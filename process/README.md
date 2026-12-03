@@ -23,6 +23,7 @@ The recommendation was to develop *News in Transit* as the bounded study and use
 4. **Matched stories (all years).** The text-reuse method from 1797 was run on all 41 years. It found 48,251 stories printed in two or more papers, kept apart as "not checked".
 5. **The telescope.** The event telescope became a sky of all 48,390 stories. Time runs into the depth (the further away, the earlier), with Place, Topic and Orbit views and a search. Orbit grew out of the first question, about problems that keep coming back: it shows which stories return at the same season.
 6. **The site.** Home, Telescope, Pulses, How it works and Research notes now share one header. The plan for it is in [`docs/site-plan.md`](../docs/site-plan.md).
+7. **One ladder (1 December 2026).** A first visit met seven menu words and three instruments that overlapped. The site was cut back to one ladder, a printing, a story, a thread, with one view for each: the sky, the story (which took over what the pulse view showed: where and when each newspaper printed it, with the words beside the scan) and a thread. Pulses and the radio page were retired; their old links still arrive.
 
 ![The site's Home page](../docs/images/home.jpg)
 

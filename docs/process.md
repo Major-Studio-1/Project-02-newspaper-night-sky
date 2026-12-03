@@ -597,20 +597,115 @@ At the owner's word, everything handled differently from the reviewed stories is
 
 **Three diagrams on How it works (23 November 2026).** At the owner's word, the page also shows three diagrams: from a scanned page to a star in the sky, how a year is read (the admission rule), and what a story is made of, the last following one example, Congress's resolutions opening the ports in 1776. They are drawn when the site is built, from the build's own numbers (`pipeline/method_diagrams.py`), so they stay current as years are added; the build stops if the example changes.
 
+### The simplification: one ladder, three views (1 December 2026)
+
+By the end of November a first visit met a menu of seven words, three instruments that overlapped (the Telescope, Pulses and the radio) and two long reading pages; Threads alone ran to about 158 laptop screens. The owner asked for a site a newcomer understands at once, and decided what goes. The site now follows one ladder, **a printing → a story → a thread**, with one view for each step: the sky (every story), the story, and a thread.
+
+- **One story view** (`pipeline/story.js`), the same wherever a story is named. In order: its tier (AI-reviewed or Matched by algorithm, in the words of 2 December, below), its title, one sentence of counted facts, where and when it was printed, its words beside the scan, and every printing as a table.
+  - *Where and when it was printed:* a row per newspaper, north at the top, time across. A small dot is a surviving issue, a large dot a printing, an open ring a printing of part of the text or of a summary, a diamond the day the text is dated. Play lets the days pass. It draws no lines between newspapers.
+  - *Its words beside the scan:* one printing at a time, with what the scan check found (the transcription matches the scan, has small misreadings, or changes the text) and the misreadings themselves. Under the table come the newspapers that have issues from those days and no printing of the story.
+  - *Its data:* the build writes one file per reviewed year, `reviewed/YEAR.json` (`pipeline/story_data.py`), with each printing's scan-check grade and misreadings from the reviews' verdict files, and the day a thread's piece is dated. 6,387 of the 6,500 reviewed printings carry a grade; the first two readings of 1797 left none. Matched stories are read from `years/YEAR.json` as before and are shown as the passages the machine matched, not checked.
+- **The Telescope:** a click on a star opens its story beside the sky. The small card it replaces showed neither words nor scan, so most reviewed stories could be read only on Pulses. The sky and its timeline stay in use beside the story; on a phone the story covers the sky until it is closed. The list under the sky opens a story the same way, and the address keeps it (`story=`). A link may also name one text of a story (one of the 354 sub-stories of the reviewed years, which are not stars): its story opens with that text lit.
+- **Pulses is retired.** What it showed, each newspaper lighting up on the days it printed a story, is the middle of the story view. `pulses.html` still exists and sends every old link on: one that names a story opens that story, one that names years opens the sky on those years.
+- **Threads in three layers:** the list of threads (one sentence and a small line of stars each); one thread (its sentence, its chart, a numbered list of its pieces under short headings); and a row, which opens the story view with that piece's text lit. On the laptop the list is about one and a half screens and a thread about two and a half. The acts' paragraphs are still checked by the build and no longer drawn. Each thread has one new sentence in the ledger (`one`: at most 30 words, its quoted phrases checked against the printings).
+- **Listen** is the music only. The radio is no longer a page, a tab or a switch in the header; a story is read aloud from its own Hear button, with the same recordings. The Telescope's tool for hearing an area went with the switch, because nothing else could turn the radio off again. A way of hearing the site made for visitors who do not see the page is planned as a round of its own.
+- **The menu** has four words, the tool first: Telescope, Threads, Listen, How it works. Findings and the research notes are in the footer. The Notebook is still built, but no page links to it.
+- **Home** is a first screen (one sentence, the two tiers of evidence with their colours, one button) and three blocks, one per scroll and unnumbered: the sky, one story, a thread. The six questions and the cards left it.
+  - *One sky behind the words, which changes with the scroll:* the same stars by Place, by Topic and by Orbit (the Telescope's three arrangements, with its own control, which shows which and chooses one); then the tour story's printings lighting up town by town, day by day; then that story's thread, its reviewed stories set out in the order first printed. The owner asked for it after the first build, whose sky drifted through the years in one arrangement: the picture should change as the page is scrolled, and Topic and Orbit, highlights of the site, should be seen on Home too.
+  - The sky on Home is a sample: the 4,500 stories printed in most newspapers. With reduced motion each state stands still; on a phone the sky is a band that stays at the top while the words pass under it. On a large screen the picture, its labels and the words beside it are all drawn larger.
+  - Each state has an address: `index.html#the-sky`, `#sky-topic`, `#sky-orbit`, `#one-story` and `#a-thread`.
+- **A tour on the pages themselves** (Home's button; `telescope.html?story=…&tour=1`), in six steps: the whole sky; one star named and kept in view; the same stars by Topic, then by Orbit; its story opened and played; then its thread, on the Threads page.
+  - Every step waits for the visitor: Next and Back in a card low on the screen, or the → and ← keys; End tour or Esc gives the page back. Each step is an address (`tour=1` to `tour=5`), and the tour starts from Place whatever the browser remembered.
+  - A ring with the story's name stays on the star, and a dotted trail follows it while the stars change places. On Threads the story's row is framed and its mark on the chart pings.
+  - The first design, of the same day, let the steps pass by themselves under a thin bar. The owner's notes from a 27-inch screen (the bar small and its Next hard to find, no way back, the first steps skipped after a visit to Orbit, the star's mark late and faint) led to this one.
+- **The exhibition** keeps seven scenes. In the two story scenes the story stands beside the sky and its days play again and again; the last scene is music from the newspapers of 1776.
+- **What stayed:** the two tiers of evidence are kept apart in every view; every view is still an address, and old addresses still arrive; nothing runs on a server; no colour was added.
+- **Size:** the site does not grow. The per-year files (11.3 MB) take the place of the Pulses page (11.5 MB), and `data.json` (15 MB), which no page reads any more, stays out of the public copy: the build still writes it for `archive_errata.py` and `audio_render.py`, and the export leaves it out.
+- **Checked:** every link between the site's pages (387), every kind of old link, and every page at three screen sizes (1333×633, 1920×1080 and a phone), with no page error and no page wider than its screen. Threads went from 158 laptop screens to 1.7 for the list and 2.6 to 3.5 for a thread.
+- **Left for later rounds:** the batch of marks and names, How it works in three depths, the place of Findings, and Listen for visitors who do not see the page.
+
+The plan, the sketches and the measurements are in `docs/notes/2026-12-01-simplification/`.
+
+### After the owner's first look: the tiers' words, Home's heading, one scale for every screen (2 December 2026)
+
+The owner looked at the build of 1 December on a 27-inch monitor and on the laptop, and asked for three things.
+
+- **The words for the two tiers.** Home's first screen said "840 reviewed against their page scans · the rest matched by machine, not checked". The owner found it confusing, "even for me". The act had two words (reviewed, checked), and "by machine" on the second line suggested that people had done the first, when AI agents did both.
+  - The owner proposed "840 AI reviewed against source page scans, N ML matched using traditional OCR outputs" and asked whether that was correct to say. It was checked against the pipeline before it was used.
+  - The first half is right: AI agents compared every printing with its page scan.
+  - The second half needed two corrections. The matching is a fixed rule that finds runs of the same words, not a trained model. And it read the dataset's newer AI transcription for 98% of the pages (76,250 of the 77,749 usable pages of the first census), and the Library of Congress's OCR for the other 1,499.
+  - So every legend and definition now says **AI-reviewed against the page scans** and **matched by algorithm, not reviewed**. Home gives both with their numbers, 840 and 47,550, which add up to the stars of the sky.
+  - The act has one verb, review; "compared with its page scan" says what it consists of. "Check" is kept for what is a check: the scan check of one printing, and the two tests of the matching.
+  - *The short name followed the same day.* The first version kept "Reviewed" on buttons, counts and headings, and "a reviewed story" in sentences. Asked whether those should change too, the owner said to change them. So the tier is named AI-reviewed wherever a visitor reads its name: "AI-reviewed only" on the Telescope's switch, "9 AI-reviewed stories" in a thread's row, "AI-reviewed stories" as a heading of How it works and in its diagrams. "Reviewed" alone no longer names the tier. What stays: "not reviewed" for matched stories, since nobody reviewed them, and the verb ("reviewed by AI"). The second tier's short name stays Matched. Addresses keep their spelling (`evidence=checked`), so every old link still works.
+  - Reading every sentence for the name found six that were no longer true, and they were corrected with it.
+    - How it works still said that every printing "on the pulse page" links to its page; it is the story that does, since Pulses came down.
+    - It still described the Radio switch over the sky, which no page has carried since 1 December; that paragraph is gone, and hearing a story is told under Hear.
+    - The Telescope's notes said that a reviewed story "usually also appears as a matched star"; since the twin rule the sky draws it once, as the AI-reviewed star, and the note now says so.
+    - Listen's description for search engines and link previews still offered the newspapers "read aloud by your browser"; it now describes the music.
+    - The appendix said a reviewed story gets "a voice on the radio"; it gets a recorded voice.
+    - One thread's closing note still called a thread a "storyline".
+  - *How the name was checked.* After the build, a script read the built pages for "reviewed" standing alone as a name: their text, their attributes, the strings of their scripts, and the text each page shows in the 176 states of the whole check at five window sizes. Only the Notebook, which no page links to, still has it; it keeps the words of its time.
+  - This sets aside a decision of 24 November, when the owner turned down "AI-checked" as a label because it read as distrust. With both tiers named by how they were made, the owner now writes "AI-reviewed".
+  - How it works says the two facts where it explains matched stories. That section is now headed "by algorithm · not reviewed", and "How matched stories were checked" became "How the matching was tested". The sentence that sent readers to the pulse page for each printing's result now points to the data release.
+- **Home's heading follows its sky.** The sky's block kept one heading, "Every story at once", while the picture behind it changed. The owner: "we cannot just change the views but the main texts looking like not adjusting at all".
+  - The heading now ends with the arrangement in view: "on the map", "by topic", "around the year". The new words come up from below when the page goes down, and from above when it goes back up.
+  - The Place · Topic · Orbit control still runs sideways while the page scrolls down. The owner noticed it and left it open. It stays, because it is the Telescope's own control and is met again there; the heading's moving line gives the vertical cue.
+  - On a phone the first screen's two tier lines pushed the page wider than the screen once they grew longer. Each line now wraps, with its dot beside its first line.
+- **One scale for every screen.** The owner: "we need to fit multiple screens. not just focusing only on one." Step 10 had enlarged the tour and Home for a large monitor and left every other page at laptop size.
+  - *The rule.* The page's root font size grows with the window: 16 px up to a window 1,700 px wide, 20 px at 2,560, 24 px at most, and never more than the window's height carries, so a wide, short window stays smaller. Every length of the site is written in rem, so a whole page grows with its root. On a large screen the site looks as it does on a smaller one, larger, as it would under the browser's own zoom.
+  - *The conversion.* `docs/notes/2026-12-01-simplification/dev/scale_convert.py` rewrote 1,442 px lengths in `pipeline/site.css` and the page templates. New styles are written in rem.
+  - *Left in px on purpose:* hairlines; the breakpoints of the `@media` rules; and text inside drawings that have their own units, because an SVG with a viewBox already grows with its box.
+  - *What the scripts draw* follows the same scale. The Telescope's stars, labels and timeline, the story view's strip and the music's picture are drawn in design pixels and shown at the page's scale. The pointer, the tip beside a star, and the tour's ring, name and trail convert between the two.
+  - *Home* had a type scale of its own since step 10. It became this rule; Home's headings and the tour's card keep their own growth on top of it.
+  - *Below 1,700 px nothing changes.* This was checked element by element (below), so the laptop and the phone show exactly what they showed.
+- **How the scale was checked.** Two comparisons, both by script, of a copy of the pages kept from before the conversion against the converted pages:
+  - *The same at scale 1.* At 1333×633 and at 390×844, every element of 16 page states has the same box and the same font size before and after: 9,153 elements at the laptop size and 8,859 at the phone's. Only running animations differ.
+  - *As a zoom above it.* At a larger window, each converted page is compared with the kept page in the window a browser zoom would make of it, enlarged by the scale: 2560×1440 against 2048×1152 × 1.25, 3840×2160 against 2560×1440 × 1.5, 1920×1080 against 1804×1015 × 1.064, and six more sizes between and beyond them (1760×990, 2048×1152, 2304×1296, 3072×1728, 3440×1440 and 2560×1080).
+  - *What the check found, now fixed:* the text of a thread's chart was enlarged twice; and at scales that are not whole numbers, "1 year" and "Look back" in the Telescope's bottom bar broke into two lines, because the bar was short of room by a fraction of a pixel.
+  - *What it cannot see* is what a canvas draws. Those were compared by eye, each converted page beside the kept page enlarged: the sky in its three arrangements, a story open, the tour, the music's picture. The pointer was tested by script: at three sizes, every tip that came up belonged to a star within the hover's reach of the pointer.
+  - *The exhibition and Watch* follow the same rule and passed the same two comparisons.
+  - *Not checked:* a real large monitor (the windows were emulated); touch; the frame rate on a real graphics card at the larger sizes.
+
+### One meaning for each colour (2 December 2026)
+
+The owner's rule of 24 November: a mark, a colour or a word means one thing on a page and the same across the site. An audit that week listed where the site broke it, and its fixes were put off. The simplification then removed most of the list with Pulses and the radio. Six places were left. The owner saw each drawn as it was and as proposed, and said to adopt them.
+
+- **The rule.** Warm white is AI-reviewed. Cool grey is matched by algorithm. Gold is what a search found, or what a chart's caption picks out. Pale blue is "now". Blue is a link or a control. No colour was added: each is one the site already drew.
+- **The six places.**
+  - *Listen's picture.* A printing's ring was gold if its story was AI-reviewed and blue if it was matched. The rings take the sky's two colours, and so do the dot in the list of stories and the words of the key.
+  - *The dot over a year that has AI-reviewed stories,* on the Telescope's timeline and on Listen's year strip, was gold, the colour of a search's bars just above it. It is warm white; the bars stay gold.
+  - *The line of "now"* was gold in Listen's picture and blue in a story's strip. Both take the timeline's pale blue.
+  - *The star being read aloud* wore a gold ring, and the box of its words a gold edge and heading. The ring is now dashed, in the white of the chosen star's rings, and the box is white.
+  - *How it works* drew the AI-reviewed tier in green: its pill, the boxes of its three diagrams, their captions in mint, and three dots in the colours that the years' categories once had on the sky. All are warm white, with one dot, and "840 in colour" became "840 warm white".
+  - *Findings.* The printings of the Declaration, an AI-reviewed story, were gold dots. They are warm white. Gold stays in the other charts, where the caption says what it picks out.
+- **What the real pages asked for beyond the drawing.**
+  - *Stronger rings.* A ring was drawn at 30% of its colour until its day is played, and at 55% after. Gold and blue could be told apart that faint, by their hue. Warm white and cool grey are both near grey and looked the same. The rings are now drawn at 55% and 80%.
+  - *Where the dashed ring stands.* The star being read is usually the chosen star, which already wears a solid ring and a faint one outside it. The gold ring sat between them; in white, three rings crowded. While the star is read, the dashed ring takes the faint ring's place.
+  - *The example in the second diagram.* Its star, its nine printings and the nine newspapers' chips were green, the colour its category had in 1776. They are warm white, as the sky draws them. The dot beside "CATEGORY · 1776" is gone: a category has no colour on the site any more (the sky dropped those colours on 24 November, and Pulses, which kept them, came down on 1 December). It is named in words.
+- **How it was checked.**
+  - *The validator* was run again on the four sets of colours that sit together. The two tiers are 19.2 apart (17.4 in the colour-blind simulations); a search's gold and the white ring, 15.6 (15.3). Two pairs are close: the warm white dot and the gold bar, 8.4 (8.2), and the warm white ring and the pale blue line, 9.8 (8.6). They are told apart by shape and place: the dot and the bar are in different rows; one is a ring, the other a line. These colours are near-whites and greys on purpose, so they fail the validator's lightness band and chroma floor, which are made for coloured series.
+  - *The pages.* Before the build each place was looked at beside its old picture. After it, 18 states were photographed at 1333×633, 390×844 and 1920×1080, and a script read each mark's colour from the page. What a canvas draws was compared by eye.
+  - *The whole check,* as after the tiers' names: 176 states at five window sizes, no page error, no page wider than its window; all 390 links between the site's pages arrive.
+  - *Not checked:* a real large monitor, touch, a screen reader, and how the two tier colours read on a projector.
+- **Left as it was:** gold small headings, the current page's underline, the years in the list of threads and Listen's Play button, which are text and controls; gold in Findings' other charts; the colours of regions and of compared searches.
+
 ## The website
 
-The views are joined into one site with nine pages and a shared header, plus an exhibition page:
-- **Home** (`index.html`): a slow time tunnel of stars, then one question, "What do you want to see?", three facts about the source, the findings as ready views, a thread and the notebook (above).
-- **Telescope** (`telescope.html`): every story as a star.
-- **Pulses** (`pulses.html`): one story or one year, paper by paper.
-- **Listen** (`radio.html`, called Radio in the menu until 23 November): two tabs, Radio, the newspapers read aloud day by day (below), and Music, the year as music with the first sketch's picture.
+Since 1 December 2026 (the simplification, above) the site has four pages in its menu and a shared header:
+- **Telescope** (`telescope.html`): every story as a star; a star opens its story beside the sky.
+- **Threads** (`stories.html`, called Stories until 24 November 2026): eight threads, each one affair followed from story to story; a row opens the story.
+- **Listen** (`radio.html`, called Radio in the menu until 23 November): a year, or one of its stories, as music.
   - Piano and Concerto load their recordings the first time they play (a few seconds on a first visit). Since 24 November 2026 Play says "Loading…" meanwhile and the picture waits, so picture and music start together; before, the picture ran on in silence.
-- **Threads** (`stories.html`, called Stories until 24 November 2026): threads from the reviewed papers, each piece beside its scan (above).
-- **Findings** (`findings.html`): what the archive shows, tested (above).
-- **Notebook** (`notebook.html`): how the site was made, as it happened (above).
 - **How it works** (`method.html`): the method in plain language.
-- **Research notes** (`notes.html`): the earlier studies.
+
+Beside them:
+- **Home** (`index.html`): a first screen, then three blocks (the sky, one story, a thread) over one sky that changes with the scroll; a button starts the tour.
+- **Findings** (`findings.html`) and **Research notes** (`notes.html`), linked from the footer.
 - **Exhibition** (`exhibit.html`, linked from the footer): a self-running loop for a large screen (below).
+- **Notebook** (`notebook.html`): still built; no page links to it.
+- `pulses.html` sends the old Pulses links on to the story or the sky.
+
+The dated paragraphs below stand as they were written. Where they speak of Pulses, of the radio's page and switch, or of a star's card, read them as history: the simplification replaced those.
 
 A first visit to the Telescope or Pulses shows a three-line hint, once per browser (12 November 2026): on the Telescope, drag to turn, slide the timeline to travel in time, click a star to open its card; on Pulses, what lights up, where to pick a story, and that a newspaper opens its passage. It never blocks a click, any touch, key or wheel hides it, and it never shows in an exhibition or in Watch.
 

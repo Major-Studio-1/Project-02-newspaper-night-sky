@@ -16,9 +16,11 @@ REPO = 'https://github.com/Major-Studio-1/Project-02-newspaper-night-sky'
 PAGES = 'https://newspapers.icare.love/'
 # The course repository keeps the proposal as submitted on 1 November 2026, at this commit.
 PROPOSAL = 'https://github.com/Major-Studio-1/Project-02-newspapers/tree/85ba363414d55edd68c96fef4b9ee944b99acef1'
-# Threads first (the owner, 24 November 2026; the page was called Stories until that evening): a visitor's way in is one affair
-# read in its printings; the instruments follow.
-MENU = [('stories', 'stories.html', 'Threads'), ('telescope', 'telescope.html', 'Telescope'), ('pulses', 'pulses.html', 'Pulses'), ('radio', 'radio.html', 'Listen'), ('findings', 'findings.html', 'Findings'), ('notebook', 'notebook.html', 'Notebook'), ('method', 'method.html', 'How it works')]
+# Four words, the tool first (the owner, 1 December 2026): the sky, the threads, the music, and why to trust it. Pulses
+# was retired that day (its picture is part of every story now, and pulses.html sends old links on), the radio is no
+# longer a door, the Notebook's links are gone (its page is still built), and Findings stands in the footer until its
+# place is decided. Before that, from 24 November, Threads led a menu of seven.
+MENU = [('telescope', 'telescope.html', 'Telescope'), ('stories', 'stories.html', 'Threads'), ('radio', 'radio.html', 'Listen'), ('method', 'method.html', 'How it works')]
 # A night sky: one bright four-pointed star and a small companion.
 MARK = ('<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">'
         '<path d="M10 2l1.7 6.3L18 10l-6.3 1.7L10 18l-1.7-6.3L2 10l6.3-1.7z" fill="currentColor"/>'
@@ -71,15 +73,15 @@ def head():
     return f'<link rel="stylesheet" href="site.css"><link rel="icon" href="{ICON}">'
 
 
-# The pages where the radio reads aloud over an instrument. Its switch sits in the same place on each: the top right of
-# the header. Listen (radio.html) is the radio's own page, with its own power button under its Radio tab, so its header
-# carries no switch: two "Radio" buttons on one page did different things (the owner, 24 November 2026).
-RADIO_PAGES = ('telescope', 'pulses')
+# The radio read aloud over the instruments from a switch at the top right of their header, until 1 December 2026: it
+# is no longer a door of its own (the owner: it kept visitors from the Telescope). A story is still read aloud from its
+# own Hear button, and a version made for visitors who do not see the page is to be designed. No page carries the
+# header's switch now; the Telescope keeps the code that answers it.
+RADIO_PAGES = ()
 RADIO_SWITCH = ('<button type="button" id="radio" class="toggle radio-switch has-ico" aria-pressed="false" '
                 'title="Hear the newspapers: turned on, the radio plays on its own; point at a star or a newspaper, pick one, or select an area to choose what you hear">' + icon('radio') + 'Radio</button>')
-# Music from the data (work/music.js) plays on Pulses, driven by its playhead. Its switch stands just left of the radio's,
-# so the radio's stays in the same place on every page.
-MUSIC_PAGES = ('pulses',)
+# Music from the data (work/music.js) played on Pulses from a switch beside the radio's; it plays on Listen now.
+MUSIC_PAGES = ()
 MUSIC_SWITCH = ('<button type="button" id="music" class="toggle radio-switch music-switch has-ico" aria-pressed="false" '
                 'title="Music from the data: every note is a surviving issue or a printing. Turned on, it plays whenever Pulses plays">' + icon('music') + 'Music</button>')
 
@@ -101,15 +103,15 @@ def header(active, stories):
 
 
 def footer(release):
-    links = [('index.html', 'Home'), ('stories.html', 'Threads'), ('telescope.html', 'Telescope'), ('pulses.html', 'Pulses'), ('radio.html', 'Listen'), ('findings.html', 'Findings'),
-             ('notebook.html', 'Notebook'), ('method.html', 'How it works'), ('notes.html', 'Research notes'), ('exhibit.html', 'Exhibition mode'), (f'{REPO}/tree/main/data', 'Data release'), (REPO, 'Code')]
+    links = [('index.html', 'Home'), ('telescope.html', 'Telescope'), ('stories.html', 'Threads'), ('radio.html', 'Listen'), ('method.html', 'How it works'), ('findings.html', 'Findings'),
+             ('notes.html', 'Research notes'), ('exhibit.html', 'Exhibition mode'), (f'{REPO}/tree/main/data', 'Data release'), (REPO, 'Code')]
     nav = ''.join(f'<a href="{html.escape(h)}">{t}</a>' for h, t in links)
     return (f'<footer class="site-footer"><div class="site-inner">'
             f'<div class="foot-brand"><b>Newspaper Night Sky</b><span>American newspapers, 1770–1810, seen through one surviving archive.</span></div>'
             f'<nav aria-label="More">{nav}</nav>'
             f'<p class="foot-note">Source: Smithsonian Revolution Crossroads, drawn from the Library of Congress <i>Chronicling America</i> newspapers '
             f'(Hugging Face dataset <code>RevolutionCrossroads/loc_chronicling_america_1770-1810</code>, pinned revision). '
-            f'Reviewed stories were read and checked against the page scans; matched stories were found automatically by shared wording and are not checked. '
+            f'AI-reviewed stories had every printing compared with its page scan; matched stories were put together by algorithm, from shared wording in the machine transcriptions, and are not reviewed. '
             f'Data foundation v{html.escape(release)}. Made with AI assistance (OpenAI Codex, Anthropic Claude).</p></div></footer>')
 
 

@@ -9,13 +9,13 @@ import html
 from datetime import date
 
 PARTS = [
- ('private', 'Printed in several papers, not shown as reviewed stories because they turn on private persons',
-  "A reviewed story gets our own title, a colour and a voice on the radio. For a story whose subject is a private person, "
-  "not an office-holder, that would put the person's name forward in our words, so these were kept out of the reviewed "
+ ('private', 'Printed in several papers, not shown as AI-reviewed stories because they turn on private persons',
+  "An AI-reviewed story gets our own title, a colour and a recorded voice. For a story whose subject is a private person, "
+  "not an office-holder, that would put the person's name forward in our words, so these were kept out of the AI-reviewed "
   "stories. Their printings are here, with their page scans."),
  ('held', 'Held back for framing in 1797, not yet read',
   "Two candidates of 1797 were set aside 'for framing' before the rule 'every story alike' (11 November 2026). The "
-  "stories once held back in 1776, 1793, 1807 and 1808 were read like every other on 12 November and are reviewed "
+  "stories once held back in 1776, 1793, 1807 and 1808 were read like every other on 12 November and are AI-reviewed "
   "stories now where they reached their year's count; these two have not been read yet."),
  ('excerpts', "Excerpts that stop short of a private person's name",
   "These stories are on the site like any other; only their excerpts leave the name out. It is in the printings, on "
@@ -59,14 +59,14 @@ def render(appx, page_date, paper_name, scan_base):
            "<p>Almost everything on this site went through the same steps. The items below did not, and they are listed "
            "here so that nothing is left out without a word. They are described in plain words, without repeating the "
            "names of private persons; every printing links to its page scan, where the papers' own words can be read. "
-           "The printings were found by machine and by phrase searches, and were not checked against the scans.</p>"]
+           "The printings were found by algorithm and by phrase searches, and were not compared with the scans.</p>"]
     for part, title, intro in PARTS:
         out.append(f'<h3>{html.escape(title)}</h3><p>{html.escape(intro)}</p><ul class="appx">')
         for e in appx[part]:
             if part == 'excerpts':
-                href = f"pulses.html?year={e['year']}&amp;focus=group:{e['group']}"
+                href = f"telescope.html?story=group:{e['group']}"
                 out.append(f"<li><span class=\"k\">{e['year']} · {html.escape(e['label'])}.</span> {html.escape(e['note'])} "
-                           f'<a href="{href}">See it in Pulses</a></li>')
+                           f'<a href="{href}">Open its story</a></li>')
                 continue
             rows = sorted((page_date(k), k) for k in e['printings'])
             papers = len({k.split('|')[0] for k in e['printings']})

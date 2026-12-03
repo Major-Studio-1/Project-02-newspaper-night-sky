@@ -1,55 +1,108 @@
-"""Home (index.html): one question, three facts about the source, then the findings, a storyline and the notebook.
+"""Home (index.html), as the owner described it on 1 December 2026: a first screen that stands by itself, then three
+blocks, and the three facts about the source. One sky stays behind the words and changes as the page is scrolled.
 
-Home asks one thing, what the visitor wants to see, and each question opens the instrument and arrangement that answer
-it; everything else is chosen later, on the instrument, when it changes what is seen. Before any picture, three facts
-about the source, shown as facts: what the archive is, how much of it survives and when, and the two kinds of evidence
-(with how often the machine's reading changes a fact). Then the site's other offerings: the findings as ready views,
-a storyline, and the notebook of how it was made. Every number is passed in by the build, never typed here."""
+  - The first screen: what the site is in one sentence, the two tiers of evidence with their colours, and one button,
+    the tour (on the pages themselves: the sky, one star kept in view through Place, Topic and Orbit, its story, its
+    thread), with a plain link to the sky beside it.
+  - Three blocks, the full width, in this order: the sky (every story at once), one story (the tour's own, the
+    Declaration of Independence), a thread. No numbers on them and no preview pictures. The sky's block is three
+    screens of scroll under words that stay: the stars behind take the Telescope's three arrangements in turn, and its
+    control (the Telescope's own Place, Topic, Orbit) shows which and chooses one. For the story the sky moves close
+    to its towns and lights its printings day by day; for the thread it sets the thread's stories in order.
+  - The source: what the archive is, how much of it survives and when, and the two kinds of evidence (with how often
+    the machine's reading changes a fact).
+The six questions, the finding cards, the thread card and the notebook card of before have left Home. Every number is
+passed in by the build, never typed here; sky_data() is what the page's sky draws."""
 import html
+from urllib.parse import quote
 
 import findings_parts
-import stories_parts
 
 esc = html.escape
 WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
 
-# The question picks the instrument (the owner, 11 November 2026). Each: the question, what it shows, the instrument and
-# its arrangement, an icon, and the link that opens it so.
-QUESTIONS = [
-    ('Where did it start?', 'A map of the towns that printed each story first.', 'Telescope · Place', 'place',
-     'telescope.html?view=place&angle=front'),
-    ('What was it about?', 'A ring of 24 subjects; the further out a star, the more papers printed it.', 'Telescope · Topic', 'topic',
-     'telescope.html?view=topic&angle=front'),
-    ('When in the year?', 'The calendar ring. Search a word, such as fever or ice, to see its season.', 'Telescope · Orbit', 'orbit',
-     'telescope.html?view=orbit&angle=front&lookback=all'),   # a season shows over all the years, as on Findings
-    ('How did it spread?', 'Each newspaper flashes on the map on the day it prints the story.', 'Pulses', 'pulse', 'pulses.html'),
-    ('How many over time?', 'Forty-one years seen from the side: the busy years and the thin ones.', 'Telescope · Side', 'side',
-     'telescope.html?view=place&angle=side&lookback=all'),
-    ('What did a day sound like?', 'Tune the radio to any day and hear what its papers printed.', 'Radio', 'radio', 'radio.html'),
+# The story the tour and the second block follow. The build checks that it is a reviewed story told by a thread.
+TOUR_STORY = 'group:declaration-of-independence'
+TOUR = f'telescope.html?story={quote(TOUR_STORY)}&tour=1'
+# The sky's three arrangements: the Telescope's names for them and its own sentences (LAYOUT_NOTE in work/telescope.html),
+# the address that opens the Telescope in each, and the words the block's heading ends with while it is in view
+# ("Every story at once / on the map").
+WAYS = [
+    ('place', 'Place', 'each star sits on the map where its story was first printed in this archive, north up.', 'view=place&angle=front', 'on the map'),
+    ('topic', 'Topic', 'each star sits under what its story is about, in a ring of topics.', 'view=topic&angle=front', 'by topic'),
+    ('orbit', 'Orbit', 'each star sits at the time of year its story was first printed, the months around the ring.', 'view=orbit&angle=front&lookback=all', 'around the year'),
 ]
-
-# The storyline Home offers, by its id. The Stories page lists its storylines by year (24 November 2026), so Home does
-# not simply take the first; the build fails if work/stories.json no longer has this one.
-STORYLINE = 'chesapeake-1807'
+PALETTE = ['rgba(170,182,207,A)', 'rgba(255,233,194,A)']   # matched, reviewed: the Telescope's two colours
 
 
-def render(*, years, thin, newspapers, pages, matched, reviewed, reviewed_years, audit, findings, storylines, notebook_entries):
-    """years: [(year, newspapers, pages)]; thin: the years with too little archive (finding 1's rule); audit: the matched
-    audit's summary; findings: [(n, kind, title, door label, door link)] from findings_parts; storylines: the storylines
-    as checked by stories_parts (Home offers the one named STORYLINE); notebook_entries: how many entries the notebook has."""
-    storyline = next((s for s in storylines if s['id'] == STORYLINE), None)
-    assert storyline or not storylines, f'Home offers the storyline {STORYLINE}, which work/stories.json no longer has'
+def hero(*, reviewed, stories):
+    """The first screen's two lines under the sentence: the tiers, and the way in. reviewed: the reviewed stories;
+    stories: the stars of the sky, so the two numbers add up to the sky. Each line says how its stories were made (the
+    owner, 2 December 2026): AI agents compared every printing of the first with its page scan; the second were matched
+    by a fixed rule, shared runs of words in the machine transcriptions, and nobody reviewed them."""
+    return ('<p class="tiers"><span><i style="background:#ffe9c2"></i><span><b>' + f'{reviewed:,}' + ' AI-reviewed</b> against the source page scans</span></span>'
+            '<span><i style="background:#aab6cf"></i><span><b>' + f'{stories - reviewed:,}' + ' matched by algorithm</b> in the machine transcriptions, not reviewed</span></span></p>'
+            f'<p class="cta"><a class="tour" href="{esc(TOUR)}">Take the tour <small>one minute</small></a><a class="open" href="telescope.html">or open the sky</a></p>')
+
+
+def blocks(*, stories, story, threads):
+    """The three blocks. stories: how many stars the sky holds; story: the tour's story (its 'name', 'papers' and 'days');
+    threads: how many threads the Threads page has."""
+    n = WORDS[threads].capitalize() if threads < len(WORDS) else str(threads)
+    first = WAYS[0]
+    ways = ''.join(f'<button type="button" data-way="{k}" data-cap="{esc(note)}" data-open="telescope.html?{esc(q)}" data-by="{esc(by)}" aria-pressed="{"true" if k == first[0] else "false"}">'
+                   f'__ICON_{k}__<span class="lbl">{name}</span></button>' for k, name, note, q, by in WAYS)
+    stops = ''.join(f'<div class="stop" id="sky-{k}"></div>' for k, *_ in WAYS[1:])
+    return (
+        # data-scene: what the page's sky shows while this part is in view (work/home.html); the sky's block holds three.
+        f'<section class="blk sky3" id="the-sky" data-scene="1" data-steps="{len(WAYS)}" aria-labelledby="blk-sky"><div class="pin"><p class="k">The sky</p>'
+        f'<h2 id="blk-sky">Every story at once<span class="by" id="way-by"><span>{esc(first[4])}</span></span></h2>'
+        f'<p class="s">{stories:,} stories, each a star. The same stars can be laid out three ways.</p>'
+        f'<p class="ways"><span class="seg slide" data-roving id="ways" role="group" aria-label="Arrange the stars by">{ways}</span></p>'
+        f'<p class="cap" id="way-cap" aria-live="polite"><b>{first[1]}:</b> {esc(first[2])}</p>'
+        f'<p class="go"><a class="more" id="way-open" href="telescope.html?{esc(first[3])}">Open the sky →</a></p></div>{stops}</section>'
+        '<section class="blk" id="one-story" data-scene="4" aria-labelledby="blk-story"><p class="k">One story</p><h2 id="blk-story">Watch it travel</h2>'
+        f'<p class="s">{esc(story["name"])} reached {story["papers"]} newspapers in {story["days"]} days. Every printing has its page scan.</p>'
+        f'<p class="go"><a class="more" href="telescope.html?story={quote(TOUR_STORY)}">Open this story →</a></p></section>'
+        '<section class="blk" id="a-thread" data-scene="5" aria-labelledby="blk-thread"><p class="k">A thread</p><h2 id="blk-thread">Follow what came next</h2>'
+        f'<p class="s">{n} threads each follow one affair from story to story, in the order the papers printed them.</p>'
+        f'<p class="go"><a class="more" href="stories.html">Read a thread →</a><span class="or">or</span><a class="way" href="{esc(TOUR)}">take the tour</a></p></section>')
+
+
+def sky_data(stars, *, towns, topics, families, prints, thread, size=4500):
+    """What Home's sky draws (the page's home-data).
+
+    stars: the Telescope's stars (id, kind, long, first, papers, prints, title, flat, flon, topic, topic2, tconf).
+    towns, topics, families: as the Telescope has them. prints: the tour story's printings, [day, lat, lon, town].
+    thread: the thread that tells the tour story: its 'name', its chart's 'from' and 'to' (days) and its reviewed
+    stories in the 'order' they were first printed.
+
+    The sky is a sample: the stories printed in most newspapers (long-running texts left out, as on the Telescope), in
+    the order first printed. Each carries what the Telescope's three arrangements need: the town where it was first
+    printed, its topic (with its second topic and how purely it is the first) and its day."""
+    sample = sorted((s for s in stars if not s['long']), key=lambda s: (-s['papers'], -s['prints'], s['first']))[:size]
+    sample.sort(key=lambda s: s['first'])
+    at = {s['id']: k for k, s in enumerate(sample)}
+    by = {s['id']: s for s in stars}
+    tour = by[TOUR_STORY]
+    return {
+        'towns': towns, 'palette': PALETTE,
+        'sky': {'day': [s['first'] for s in sample], 'lat': [s['flat'] for s in sample], 'lon': [s['flon'] for s in sample], 'papers': [s['papers'] for s in sample],
+                'color': [1 if s['kind'] else 0 for s in sample], 'topic': [s['topic'] for s in sample], 'topic2': [s['topic2'] for s in sample],
+                'conf': [round(s['tconf'] * 100) for s in sample]},
+        'wedges': [t['family'] for t in topics], 'families': [[f['short'], f['tiny']] for f in families],
+        'story': {'title': tour['title'], 'prints': prints},
+        # each story of the thread: the day first printed, its newspapers, its place in the sample (-1: not in it), and whether it is the tour's
+        'thread': {'name': thread['name'], 'from': thread['from'], 'to': thread['to'],
+                   'stories': [[by[t]['first'], by[t]['papers'], at.get(t, -1), int(t == TOUR_STORY)] for t in thread['order']]},
+    }
+
+
+def render(*, years, thin, newspapers, pages, stories, reviewed, reviewed_years, audit):
+    """The source: three facts, each with its picture. years: [(year, newspapers, pages)]; thin: the years with too
+    little archive (finding 1's rule); stories: the stars of the sky; reviewed: the reviewed stories among them; audit:
+    the matched audit's summary."""
     arch = {y: p for y, p, _ in years}
-    out = []
-
-    # Explore: the question.
-    cards = ''.join(f'<a class="q" href="{esc(link)}"><h3>{esc(q)}</h3><p>{esc(what)}</p><span class="go">__ICON_{icon}__{esc(tool)}</span></a>'
-                    for q, what, tool, icon, link in QUESTIONS)
-    out.append('<section class="ask" aria-labelledby="ask-title"><div class="head"><p class="k">Explore</p><h2 id="ask-title">What do you want to see?</h2>'
-               '<p class="sub">Each question opens the instrument that answers it, ready to use; change anything once you are there.</p></div>'
-               f'<div class="qs">{cards}</div></section>')
-
-    # The source: three facts, each with its picture.
     lows = sorted(thin, key=lambda y: (arch[y], y)); low = arch[lows[0]]; low_years = [y for y in thin if arch[y] == low]
     after = [arch[y] for y in years_range(1800, 1810)]
     chart = findings_parts.bars([arch[y] for y in years_range(1770, 1810)], years_range(1770, 1810),
@@ -80,38 +133,15 @@ def render(*, years, thin, newspapers, pages, matched, reviewed, reviewed_years,
          [('The finding', 'findings.html#f1')]),
         ('Two kinds of evidence',
          '<p class="misread"><span><i>Printed</i><b>ſtaves</b></span><span><i>Read by the machine</i><b class="wrong">slaves</b></span></p>',
-         f'{matched:,} stories were found by machine, by the wording their printings share; {reviewed} were reviewed, every printing read against '
-         f'its page scan, in {ry}. The machine’s reading changes a fact in about one passage in {WORDS[one_in]}, so the scans have the last word.',
-         [('How the stories were checked', 'method.html#checks'), ('What we found wrong in the archive', 'findings.html#archive')]),
+         f'{reviewed} stories were reviewed by AI, every printing compared with its page scan, in {ry}. The other {stories - reviewed:,} were matched by '
+         f'algorithm, by the wording their printings share in the machine transcriptions, and are not reviewed. The machine’s reading changes a fact in '
+         f'about one passage in {WORDS[one_in]}, so the scans have the last word.',
+         [('How the matching was tested', 'method.html#checks'), ('What we found wrong in the archive', 'findings.html#archive')]),
     ]
     cells = ''.join(f'<div class="fact"><h3>{esc(h)}</h3>{pic}<p>{esc(text)}</p><p class="links">'
                     + ''.join(f'<a href="{esc(href)}">{esc(t)} →</a>' for t, href in links) + '</p></div>' for h, pic, text, links in facts)
-    out.append('<section class="source" aria-labelledby="source-title"><div class="head"><p class="k">The source</p>'
-               f'<h2 id="source-title">What you are looking at</h2></div><div class="facts3">{cells}</div></section>')
-
-    # Findings: the tested patterns as ready views (the source's own findings, 1 and 2, are the facts above).
-    # No number on Home: findings 1 and 2 are the facts above, so the cards would start at 3 (the owner, 24 November 2026);
-    # the Findings page keeps the numbers, and each card's link opens its finding there.
-    bowls = ''.join(f'<article class="bowl"><span class="n">{esc(kind)}</span><h3>{esc(title)}</h3><p class="links">'
-                    f'<a href="{esc(link)}">{esc(label)}</a><a href="findings.html#f{n}">Read the finding</a></p></article>'
-                    for n, kind, title, label, link in findings if n > 2)
-    out.append('<section class="bowls" aria-labelledby="bowls-title"><div class="head"><p class="k">Findings</p><h2 id="bowls-title">What the archive shows</h2>'
-               '<p class="sub">Each tested, with how sure it is and what it does not say. Open the view that shows it, or read the finding.</p></div>'
-               f'<div class="bowl-grid">{bowls}</div><p class="all"><a href="findings.html">All the findings, and what we found wrong in the archive →</a></p></section>')
-
-    # Stories and the notebook.
-    doors = []
-    if storyline:
-        s = storyline
-        doors.append(f'<a class="door" href="stories.html#{esc(s["id"])}"><span class="k">Threads</span><h2>{esc(s["title"])}</h2><p>{esc(s["standfirst"])}</p>'
-                     f'<p class="meta">{s["year"]} · {len(stories_parts.stars(s))} reviewed stories · {len(s["by"])} printed pieces · {len(s["every"])} printings · {len({o["node"] for o in s["every"]})} newspapers</p>'
-                     '<span class="go">Read the thread →</span></a>')
-    doors.append('<a class="door" href="notebook.html"><span class="k">Notebook</span><h2>How this was made</h2>'
-                 '<p>Told as it happened: what we wanted to know, the decisions and the wrong turns, the archive’s own errors, and the care taken '
-                 'for the people who visit and for the people in the papers.</p>'
-                 f'<p class="meta">{notebook_entries} dated entries</p><span class="go">Open the notebook →</span></a>')
-    out.append(f'<section class="more" aria-label="Stories and the notebook">{"".join(doors)}</section>')
-    return '\n'.join(out)
+    return ('<section class="source" aria-labelledby="source-title"><div class="head"><p class="k">The source</p>'
+            f'<h2 id="source-title">What you are looking at</h2></div><div class="facts3">{cells}</div></section>')
 
 
 def years_range(a, b):

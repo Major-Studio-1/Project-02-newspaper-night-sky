@@ -5,46 +5,47 @@
 <title>Story telescope · Newspaper Night Sky</title>
 __SITE_HEAD__
 <style>
-:root{color-scheme:dark;--bg:#050711;--ink:#edf2ff;--muted:#a2afc8;--line:#28334c;--blue:#8ccfff;--gold:#ffd27a;--panel:#0d1526;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg)}a{color:var(--blue)}h1,h2,p{margin:0}h1{font-size:26px;font-weight:500;letter-spacing:-.03em}h2{font-size:17px;font-weight:500}
-button,input{font:inherit;color:var(--ink)}button{background:#11192b;border:1px solid var(--line);border-radius:7px;padding:7px 11px;cursor:pointer}button:hover{background:#1a2740}
+body{font-size:.9375rem}
+:root{color-scheme:dark;--bg:#050711;--ink:#edf2ff;--muted:#a2afc8;--line:#28334c;--blue:#8ccfff;--gold:#ffd27a;--panel:#0d1526;font:clamp(16px,min(calc(8.1px + .465vw),calc(9.6px + 1.04vh)),24px)/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}a{color:var(--blue)}h1,h2,p{margin:0}h1{font-size:1.625rem;font-weight:500;letter-spacing:-.03em}h2{font-size:1.0625rem;font-weight:500}
+button,input{font:inherit;color:var(--ink)}button{background:#11192b;border:1px solid var(--line);border-radius:.4375rem;padding:.4375rem .6875rem;cursor:pointer}button:hover{background:#1a2740}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible,#timeline:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.view:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
-.muted{color:var(--muted)}.small{font-size:12px}.mono{font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.search{display:flex;align-items:center;gap:6px;background:#0b1222;border:1px solid var(--line);border-radius:8px;padding:2px 4px 2px 10px;min-width:0}
-.search .ico{color:#6f7d99}.search input{flex:1;min-width:0;background:none;border:0;padding:6px 2px;outline:none}.search input::placeholder{color:#6f7d99}
-.search button{border:0;background:none;padding:4px 8px;color:var(--muted)}.search:focus-within{border-color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible,#timeline:focus-visible{outline:.125rem solid var(--blue);outline-offset:.1875rem}.view:focus-visible{outline:.125rem solid var(--blue);outline-offset:-.1875rem}
+.muted{color:var(--muted)}.small{font-size:.75rem}.mono{font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.search{display:flex;align-items:center;gap:.375rem;background:#0b1222;border:1px solid var(--line);border-radius:.5rem;padding:.125rem .25rem .125rem .625rem;min-width:0}
+.search .ico{color:#6f7d99}.search input{flex:1;min-width:0;background:none;border:0;padding:.375rem .125rem;outline:none}.search input::placeholder{color:#6f7d99}
+.search button{border:0;background:none;padding:.25rem .5rem;color:var(--muted)}.search:focus-within{border-color:var(--blue)}
 /* Glass controls (.seg.slide single choices, .toggle on/off buttons) are shared with the Pulses page: styles in site.css,
    behaviour in glass.js. */
-.label{font-size:12px;color:var(--muted)}
+.label{font-size:.75rem;color:var(--muted)}
 /* ---- The instrument: the receipt line, the sky under it and time under the sky; together they fill the screen under
    the header (--hdr). The controls wait in the receipt's steps (site.css, glass.js) until a part of the line opens one. ---- */
 body.page-telescope .site-inner{max-width:none}
-.scope{position:relative;display:flex;flex-direction:column;height:calc(100dvh - var(--hdr,53px));min-height:500px;border-bottom:1px solid var(--line)}
+.scope{position:relative;display:flex;flex-direction:column;height:calc(100dvh - var(--hdr,3.3125rem));min-height:31.25rem;border-bottom:1px solid var(--line)}
 .scope>.rc{flex:none}
 /* In the steps: the search with its help and ideas, the reach, the arrangement, the colour and the star size. */
-.q-help{flex:none;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid #2a3550;background:none;color:var(--muted);font:600 12px/1 system-ui,sans-serif;cursor:pointer}
+.q-help{flex:none;width:1.5rem;height:1.5rem;padding:0;border-radius:50%;border:1px solid #2a3550;background:none;color:var(--muted);font:600 .75rem/1 system-ui,sans-serif;cursor:pointer}
 .q-help[aria-expanded="true"]{color:var(--ink);border-color:#8ccfff88}
-.more-chips{font:inherit;font-size:12px;color:#8ccfff;background:none;border:0;padding:3px 6px;min-height:24px;cursor:pointer}.more-chips:hover{text-decoration:underline}
-.rc-body .sizer .glass-range{flex:1;min-width:0}.rc-body .sizer output{min-width:3.2em;text-align:right;color:var(--muted);font-size:12px}
-.rc-body .act-link{margin-right:8px}
+.more-chips{font:inherit;font-size:.75rem;color:#8ccfff;background:none;border:0;padding:.1875rem .375rem;min-height:1.5rem;cursor:pointer}.more-chips:hover{text-decoration:underline}
+.rc-body .sizer .glass-range{flex:1;min-width:0}.rc-body .sizer output{min-width:3.2em;text-align:right;color:var(--muted);font-size:.75rem}
+.rc-body .act-link{margin-right:.5rem}
 /* Watch: the line's words as the caption over the sky, top centre. (The exhibition's own captions are in the band beside its
    scenes, which are never overlaid, so its scenes have none.) */
-#receipt-cap{position:absolute;z-index:6;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(1500px,86%);text-align:center}
+#receipt-cap{position:absolute;z-index:6;top:.875rem;left:50%;transform:translateX(-50%);width:max-content;max-width:min(93.75rem,86%);text-align:center}
 #receipt-cap .rc-line{justify-content:center}
 body.exhibit #receipt{display:none!important}body.watching #receipt-cap{display:flex}
-body.watching .stage>.caption{top:calc(var(--cap-h,0px) + 24px)}   /* the search card waits under the caption, not over its end */
-.skykey{position:absolute;left:10px;bottom:9px;z-index:3;max-width:min(42%,440px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:11.5px;color:var(--muted)}
-.skykey.open{max-width:calc(100% - 70px)}
+body.watching .stage>.caption{top:calc(var(--cap-h,0) + 1.5rem)}   /* the search card waits under the caption, not over its end */
+.skykey{position:absolute;left:.625rem;bottom:.5625rem;z-index:3;max-width:min(42%,27.5rem);display:flex;flex-direction:column;align-items:flex-start;gap:.375rem;font-size:.71875rem;color:var(--muted)}
+.skykey.open{max-width:calc(100% - 4.375rem)}
 .skykey .key{position:static;max-width:none;pointer-events:auto}.skykey.open .key{display:none}
 /* On a short screen the Topic ring's names reach the sky's corners, so the key there waits behind its button. */
 @media(max-height:719px){.viewport[data-layout="topic"] .skykey:not(.open) .key{display:none}}
-.skykey .legend{max-height:min(46vh,420px);overflow:auto;padding:8px 10px;background:#050711e6;border:1px solid #ffffff1f;border-radius:8px;flex-direction:column;align-items:flex-start;gap:5px;font-size:12px}
-.key-more{font:inherit;font-size:11.5px;color:var(--ink);background:#0b1222cc;border:1px solid #2a3550;border-radius:999px;padding:3px 12px;min-height:24px;cursor:pointer;backdrop-filter:blur(8px)}
+.skykey .legend{max-height:min(46vh,26.25rem);overflow:auto;padding:.5rem .625rem;background:#050711e6;border:1px solid #ffffff1f;border-radius:.5rem;flex-direction:column;align-items:flex-start;gap:.3125rem;font-size:.75rem}
+.key-more{font:inherit;font-size:.71875rem;color:var(--ink);background:#0b1222cc;border:1px solid #2a3550;border-radius:62.4375rem;padding:.1875rem .75rem;min-height:1.5rem;cursor:pointer;backdrop-filter:blur(.5rem)}
 .key-more[aria-expanded="true"]{border-color:#8ccfff88}
-.cam .angle-pair{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.cam .angle-pair{display:flex;flex-direction:column;gap:.375rem;margin-bottom:.375rem}
 .cam .angle[aria-pressed="true"]{color:#8ccfff;border-color:#8ccfff99;box-shadow:0 0 0 1px #8ccfff44}
-body.exhibit .key-more{display:none}body.exhibit .skykey{font-size:clamp(12px,.9vw,20px)}
+body.exhibit .key-more{display:none}body.exhibit .skykey{font-size:clamp(.75rem,.9vw,1.25rem)}
 .stage{position:relative;display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0}
 .viewport{position:relative;flex:1 1 auto;min-height:0}
 .view{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#0f1a30 0,transparent 60%),#050711}
@@ -52,97 +53,138 @@ body.exhibit .key-more{display:none}body.exhibit .skykey{font-size:clamp(12px,.9
 /* Things that float over the sky, each in its own corner: the search card top right, the camera buttons bottom right,
    what is on air at the bottom, the colour key bottom left (inside the view), "now" top left (drawn on the canvas). */
 .hud{position:absolute;z-index:6}
-.cam{right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
-.cam button{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:17px;line-height:1;color:var(--ink);background:#0b1222cc;border:1px solid #2a3550;backdrop-filter:blur(8px)}
-.cam button:hover{background:#1a2740}.cam .ico{width:17px;height:17px}
+.cam{right:.75rem;bottom:.75rem;display:flex;flex-direction:column;gap:.375rem}
+.cam button{width:2.25rem;height:2.25rem;padding:0;display:grid;place-items:center;border-radius:50%;font-size:1.0625rem;line-height:1;color:var(--ink);background:#0b1222cc;border:1px solid #2a3550;backdrop-filter:blur(.5rem)}
+.cam button:hover{background:#1a2740}.cam .ico{width:1.0625rem;height:1.0625rem}
 /* Select is a tool for the sky, like the camera: lit gold while on (a drag then hears an area). */
-.cam .tool{margin-bottom:6px}.cam .tool[aria-pressed="true"]{color:#ffd27a;border-color:#ffd27a99;box-shadow:0 0 0 1px #ffd27a55,0 0 14px #ffd27a33}
+.cam .tool{margin-bottom:.375rem}.cam .tool[hidden]{display:none}.cam .tool[aria-pressed="true"]{color:#ffd27a;border-color:#ffd27a99;box-shadow:0 0 0 1px #ffd27a55,0 0 .875rem #ffd27a33}
 /* The search card: what the search found, over the sky's top right corner. */
-.caption{top:10px;right:12px;width:min(430px,42%);display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.45;padding:8px 10px 8px 12px;border:1px solid var(--line);border-radius:10px;background:#070b17eb;box-shadow:0 8px 28px #0007}
+.caption{top:.625rem;right:.75rem;width:min(26.875rem,42%);display:flex;align-items:flex-start;gap:.5rem;font-size:.78125rem;line-height:1.45;padding:.5rem .625rem .5rem .75rem;border:1px solid var(--line);border-radius:.625rem;background:#070b17eb;box-shadow:0 .5rem 1.75rem #0007}
 .caption.idle{display:none}
-.caption .text{flex:1;min-width:0}.caption b{color:var(--gold);font-weight:600}.caption button{padding:3px 9px;font-size:12px;flex:none}
+.caption .text{flex:1;min-width:0}.caption b{color:var(--gold);font-weight:600}.caption button{padding:.1875rem .5625rem;font-size:.75rem;flex:none}
 /* Compared searches: one line each, a colour swatch beside the words (the text itself stays in ink colours). */
-.caption .cmp{display:flex;align-items:baseline;gap:2px 6px;flex-wrap:wrap}.caption .cmp+.cmp{margin-top:3px}.caption .t{color:var(--ink);font-weight:600}
-.sw{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(1px)}
-.caption .x{border:0;background:none;padding:0 4px;color:var(--muted);font-size:13px;line-height:1}.caption .x:hover{color:var(--ink);background:none}.caption .note{display:block;margin-top:4px;color:var(--muted);font-size:11.5px}
+.caption .cmp{display:flex;align-items:baseline;gap:.125rem .375rem;flex-wrap:wrap}.caption .cmp+.cmp{margin-top:.1875rem}.caption .t{color:var(--ink);font-weight:600}
+.sw{display:inline-block;width:.5625rem;height:.5625rem;border-radius:50%;flex:none;transform:translateY(1px)}
+.caption .x{border:0;background:none;padding:0 .25rem;color:var(--muted);font-size:.8125rem;line-height:1}.caption .x:hover{color:var(--ink);background:none}.caption .note{display:block;margin-top:.25rem;color:var(--muted);font-size:.71875rem}
 /* Try chips are on/off buttons (.toggle): the chip of the current search is lit. A compare chip shows its colours
    instead of the light, dim when off. */
-.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.chips .toggle{font-size:12px;padding:3px 10px 3px 8px}
-.chips .cmp-chip::before{display:none}.chips .tri{display:inline-flex;gap:2px;opacity:.55;transition:opacity .2s}.chips .tri i{width:6px;height:6px;border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:.3125rem;align-items:center}.chips .toggle{font-size:.75rem;padding:.1875rem .625rem .1875rem .5rem}
+.chips .cmp-chip::before{display:none}.chips .tri{display:inline-flex;gap:.125rem;opacity:.55;transition:opacity .2s}.chips .tri i{width:.375rem;height:.375rem;border-radius:50%}
 .chips .cmp-chip[aria-pressed="true"] .tri{opacity:1}
 /* Time: Drift, Earlier and Later, and the look-back around the timeline, under the sky. */
-.dock{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:#070b17}
-.dock .timeline-wrap{flex:1 1 auto;min-width:200px;border-radius:7px;overflow:hidden;background:#050711;border:1px solid #1a2338}
-#timeline{display:block;width:100%;height:64px;cursor:pointer;touch-action:none}
-.dock .step{width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1;border-radius:50%}
-.dock .ctl{display:flex;align-items:center;gap:7px}
-.tip{position:absolute;z-index:3;max-width:320px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;pointer-events:none;box-shadow:0 6px 24px #0008}
-.tip[hidden]{display:none}.tip strong{display:block;font-weight:500;margin-bottom:4px;line-height:1.35}.tip .kind{color:var(--muted);font-size:11.5px}
-/* The chosen story: a click on a star opens its card beside it, and the card stays until it is closed (✕, Esc, a click on
-   empty sky) or its star leaves the view. Pointing only previews (.tip). */
-.star-card{z-index:7;width:310px;max-width:calc(100% - 16px);padding:10px 12px 11px;font-size:12.5px;line-height:1.4;background:#070b17;border:1px solid #33415f;border-radius:10px;box-shadow:0 10px 32px #000a}
-.star-card strong{display:block;font-weight:600;margin:0 24px 4px 0;line-height:1.35}.star-card .kind{color:var(--muted);font-size:11.5px}
-.star-card .acts{margin-top:9px}.star-card .trace{margin-top:9px;padding-top:8px;border-top:1px solid #1d2740}
-.card-close{position:absolute;top:5px;right:5px;width:26px;height:26px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--muted);font-size:13px}
-.card-close:hover{color:var(--ink);background:#ffffff14}
-body.exhibit .star-card{display:none}
-@media(max-width:560px){.star-card{width:calc(100% - 16px)}}
+.dock{flex:none;display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem;border-top:1px solid var(--line);background:#070b17}
+.dock .timeline-wrap{flex:1 1 auto;min-width:12.5rem;border-radius:.4375rem;overflow:hidden;background:#050711;border:1px solid #1a2338}
+#timeline{display:block;width:100%;height:4rem;cursor:pointer;touch-action:none}
+.dock .step{width:2rem;height:2rem;padding:0;display:grid;place-items:center;font-size:1.125rem;line-height:1;border-radius:50%}
+.dock .ctl{display:flex;align-items:center;gap:.4375rem}
+/* Only the timeline gives way when the bar is short of room by a fraction of a pixel (its canvas has a whole number of
+   pixels, the page's scale has not): the controls keep their width, so no label breaks into two lines. */
+.dock>:not(.timeline-wrap){flex-shrink:0}.dock .ctl .label{white-space:nowrap}
+.tip{position:absolute;z-index:3;max-width:20rem;background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .625rem;font-size:.78125rem;pointer-events:none;box-shadow:0 .375rem 1.5rem #0008}
+.tip[hidden]{display:none}.tip strong{display:block;font-weight:500;margin-bottom:.25rem;line-height:1.35}.tip .kind{color:var(--muted);font-size:.71875rem}
+/* The chosen story (1 December 2026): a click on a star opens its story beside the sky (work/story.js; styles in
+   site.css), in place of the small card of before. The sky and its dock give up the right of the page and stay in use.
+   It stays until it is closed (✕, Esc, a click on empty sky) or its star leaves the view. On a narrow screen it covers
+   the sky. Pointing only previews (.tip). */
+.stage{--story-w:min(40rem,48vw)}
+.story-pane{position:absolute;z-index:8;top:0;right:0;bottom:0;width:var(--story-w);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:var(--panel);border-left:1px solid var(--line);padding:.75rem 1.125rem 1.125rem}
+.story-pane[hidden]{display:none}
+body.story-open .viewport,body.story-open .dock{margin-right:var(--story-w)}
+body.story-open .stage>.caption{right:calc(var(--story-w) + .75rem)}
+body.story-open .dock{flex-wrap:wrap;gap:.375rem .5rem}body.story-open .dock .timeline-wrap{order:-1;flex-basis:100%}   /* the narrower dock keeps every control: the timeline takes a row of its own */
+.story-pane .trace{display:flex;flex-wrap:wrap;gap:.375rem;align-items:center;flex-basis:100%}.story-pane .trace .label,.story-pane .trace .none{font-size:.78125rem;color:var(--muted)}
+@media(max-width:900px){
+  .story-pane{position:fixed;z-index:30;inset:var(--hdr,3.3125rem) 0 0 0;width:auto;border-left:0;padding:.75rem .875rem 1.125rem}
+  body.story-open .viewport,body.story-open .dock{margin-right:0}body.story-open .stage>.caption{right:.75rem}
+}
+body.watching .story-pane{display:none}
+/* The tour (1 December 2026; redrawn the same evening after the owner's notes on a 27-inch screen). Its guide is the card
+   of site.css (.tour-card), low in the middle; the sky ends above the card, so nothing lies over the stars. The star it
+   follows wears a ring that pings and its name, and a dotted trail shows its way while the stars change places. */
+body.tour .dock{display:none}
+body.tour .viewport{overflow:hidden}   /* the ring's pings and the star's name end at the sky's edge */
+body.tour .stage{padding-bottom:calc(var(--tour-h,7.5rem) + 2*clamp(.625rem,2.2vh,2.125rem))}
+body.tour.story-open .tour-card{left:calc((100vw - var(--story-w))/2);width:min(calc(100vw - var(--story-w) - 1.25rem),clamp(32.5rem,50vw,73.75rem))}
+.tour-trail{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.tour-trail.fade{opacity:0;transition:opacity 1.6s ease .6s}
+.tour-trail polyline{fill:none;stroke:#edf2ff;stroke-opacity:.62;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 8}
+.tour-mark{position:absolute;left:0;top:0;z-index:5;pointer-events:none;--r:clamp(.9375rem,1.1vmin + .4375rem,1.875rem)}
+.tour-mark[hidden]{display:none}
+.tour-mark svg{position:absolute;left:calc(-1*var(--r));top:calc(-1*var(--r));width:calc(2*var(--r));height:calc(2*var(--r));overflow:visible}
+.tour-mark circle{fill:none;stroke:#edf2ff;stroke-width:.1375rem;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
+.tour-mark .tm-halo{stroke:#050711;stroke-opacity:.75;stroke-width:.34375rem}   /* a dark edge under the ring, so it reads over a crowd of stars */
+.tour-mark .tm-ping{opacity:0;animation:tm-ping 2.4s cubic-bezier(.2,.6,.3,1) infinite}.tour-mark .tm-ping2{animation-delay:1.2s}
+.tour-mark .tm-lock{opacity:0}.tour-mark.lock .tm-lock{animation:tm-lock 1.3s cubic-bezier(.16,.8,.24,1) 1 both}
+.tm-tag{position:absolute;left:calc(var(--r) + 1rem);top:0;transform:translateY(-50%);white-space:nowrap;max-width:min(56vw,24em);overflow:hidden;text-overflow:ellipsis;font:600 clamp(.875rem,.5vw + .5rem,1.375rem)/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;color:#edf2ff;background:#0b1222eb;border:1px solid #56627d;border-radius:.55em;padding:.22em .7em}
+.tour-mark::before{content:"";position:absolute;top:-1px;left:var(--r);width:1rem;height:.125rem;background:#edf2ff}   /* the ring's tie to its name */
+.tour-mark.left .tm-tag{left:auto;right:calc(var(--r) + 1rem)}.tour-mark.left::before{left:auto;right:var(--r)}
+/* Where there is no room beside the star for its whole name (a phone), the name stands over it, or under it near the top. */
+.tour-mark.over .tm-tag{top:calc(-1*var(--r) - .75rem);transform:translateY(-100%)}.tour-mark.under .tm-tag{top:calc(var(--r) + .75rem);transform:none}
+.tour-mark.over::before,.tour-mark.under::before{left:-1px;width:.125rem;height:.75rem}.tour-mark.over::before{top:calc(-1*var(--r) - .75rem)}.tour-mark.under::before{top:var(--r)}
+.views.tour-pulse .seg{animation:tc-breathe 1.7s ease-out 4}   /* the arrangement the tour has just pressed */
+@media(max-width:900px){body.tour .story-pane{padding-bottom:calc(var(--tour-h,9.375rem) + 2.5rem)}body.tour.story-open .tour-card{left:50%;width:min(calc(100vw - 1.25rem),clamp(32.5rem,50vw,73.75rem))}}
+@media(max-width:560px){body.tour.story-open .tour-card{width:calc(100vw - 1rem)}}
+@media(max-height:760px) and (min-width:900px){body.tour.story-open .tour-card{flex-direction:column;align-items:stretch;gap:.6em}body.tour.story-open .tour-card .tc-row{flex-wrap:wrap}body.tour.story-open .tour-card .tc-step{margin-right:auto}}   /* a laptop: beside an open story the card is narrow, so its words go above its buttons again */
+@media(prefers-reduced-motion:reduce){.tour-mark .tm-ping,.tour-mark.lock .tm-lock,.views.tour-pulse .seg{animation:none}.tour-mark .tm-ring{stroke-width:.2rem}}
+/* In the exhibition a scene may name a story: it stands beside the sky, larger, with no buttons, and its days play again and again. */
+body.exhibit .stage{--story-w:44vw}body.exhibit .story-pane{zoom:1.45;width:calc(var(--story-w) / 1.45);overflow:hidden;padding:1rem 1.375rem}
+body.exhibit .story-pane .sv-tools,body.exhibit .story-pane .sv-fold,body.exhibit .story-pane .sv-foot,body.exhibit .story-pane .sv-main,body.exhibit .story-pane .sv-step,body.exhibit .story-pane .sv-count{display:none}
 .view .first-hint{top:auto;bottom:15%}   /* below the middle of the sky, clear of "Now" */
-.message{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);z-index:2}.message[hidden]{display:none}
+.message{position:absolute;inset:0;display:grid;place-items:center;padding:1.5rem;text-align:center;color:var(--muted);z-index:2}.message[hidden]{display:none}
 /* Colour key inside the view, shown while a colour is on (the full legend opens with Key). */
-.key{position:absolute;left:10px;bottom:9px;z-index:2;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:min(36%,420px);padding:5px 9px;font-size:11.5px;color:var(--muted);background:#050711b8;border-radius:7px;pointer-events:none}
-.key[hidden]{display:none}.key span{display:flex;align-items:center;gap:5px;white-space:nowrap}.key i{width:8px;height:8px;border-radius:50%}
+.key{position:absolute;left:.625rem;bottom:.5625rem;z-index:2;display:flex;flex-wrap:wrap;gap:.25rem .75rem;max-width:min(36%,26.25rem);padding:.3125rem .5625rem;font-size:.71875rem;color:var(--muted);background:#050711b8;border-radius:.4375rem;pointer-events:none}
+.key[hidden]{display:none}.key span{display:flex;align-items:center;gap:.3125rem;white-space:nowrap}.key i{width:.5rem;height:.5rem;border-radius:50%}
 /* Legend entries that lift their stars: point at one, focus it, or tap it to keep it lifted. */
-.legend [data-em],.key [data-em]{cursor:pointer;border-radius:999px;padding:1px 8px 1px 5px;transition:background .2s,box-shadow .2s}.key [data-em]{pointer-events:auto}
+.legend [data-em],.key [data-em]{cursor:pointer;border-radius:62.4375rem;padding:1px .5rem 1px .3125rem;transition:background .2s,box-shadow .2s}.key [data-em]{pointer-events:auto}
 .legend [data-em]:hover,.legend [data-em].lifted,.key [data-em].lifted{background:#ffffff17;color:var(--ink)}
-.legend [data-em][aria-pressed="true"]{box-shadow:inset 0 0 0 1px #ffffff4d}.legend [data-em]{min-height:24px}.legend [data-em]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.legend [data-em][aria-pressed="true"]{box-shadow:inset 0 0 0 1px #ffffff4d}.legend [data-em]{min-height:1.5rem}.legend [data-em]:focus-visible{outline:.125rem solid var(--blue);outline-offset:.125rem}
 .legend .lead{color:var(--muted)}
 /* First load: a real progress bar (bytes of the story file), shown by the HTML itself so it appears at once. */
-.loading{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 45%,#0e1a33 0,#050711 72%);transition:opacity .45s}
+.loading{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(ellipse at 50% 45%,#0e1a33 0,#050711 72%);transition:opacity .45s}
 .loading[hidden]{display:none}.loading.done{opacity:0;pointer-events:none}
-.loading-box{width:min(340px,86%);text-align:center}.loading-box p{margin:0}#loading-text{font-size:15px;color:var(--ink)}#loading-sub{font-size:12px;color:var(--muted);min-height:1.4em;font-variant-numeric:tabular-nums}
-.loading-bar{height:3px;margin:14px 0 9px;background:#1c2640;border-radius:3px;overflow:hidden}
-.loading-bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#8ccfff,#ffd27a);transition:width .15s linear}
+.loading-box{width:min(21.25rem,86%);text-align:center}.loading-box p{margin:0}#loading-text{font-size:.9375rem;color:var(--ink)}#loading-sub{font-size:.75rem;color:var(--muted);min-height:1.4em;font-variant-numeric:tabular-nums}
+.loading-bar{height:.1875rem;margin:.875rem 0 .5625rem;background:#1c2640;border-radius:.1875rem;overflow:hidden}
+.loading-bar i{display:block;height:100%;width:0;border-radius:.1875rem;background:linear-gradient(90deg,#8ccfff,#ffd27a);transition:width .15s linear}
 .loading.indeterminate .loading-bar i{width:28%;animation:loading-slide 1.3s ease-in-out infinite}
 @keyframes loading-slide{from{transform:translateX(-110%)}to{transform:translateX(370%)}}
 @media(prefers-reduced-motion:reduce){.loading.indeterminate .loading-bar i{animation:none;width:100%;opacity:.35}.loading{transition:none}}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:.875rem;font-size:.75rem}.legend span{display:flex;align-items:center;gap:.375rem}.dot{width:.5625rem;height:.5625rem;border-radius:50%;display:inline-block}
 /* Under the instrument: how to read the sky, the brightest stories in view, and notes. */
-.below{max-width:1480px;margin:auto;padding:22px 24px 40px}.below .lead{font-size:15px;margin-bottom:8px}
-.how{font-size:13.5px;color:var(--muted);max-width:96ch}
-.list{margin-top:24px}.list h2{margin-bottom:8px}.list ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
-.list a{display:grid;grid-template-columns:96px 1fr auto;gap:10px;padding:8px 10px;border-left:2px solid transparent;text-decoration:none;color:var(--ink);font-size:13px}
+.below{max-width:92.5rem;margin:auto;padding:1.375rem 1.5rem 2.5rem}.below .lead{font-size:.9375rem;margin-bottom:.5rem}
+.how{font-size:.84375rem;color:var(--muted);max-width:96ch}
+.list{margin-top:1.5rem}.list h2{margin-bottom:.5rem}.list ol{margin:0;padding:0;list-style:none;display:grid;gap:.125rem}
+.list a{display:grid;grid-template-columns:6rem 1fr auto;gap:.625rem;padding:.5rem .625rem;border-left:.125rem solid transparent;text-decoration:none;color:var(--ink);font-size:.8125rem}
 .list a:hover,.list a:focus-visible{background:#142039;border-color:var(--blue)}.list time,.list .n{color:var(--muted)}
-.page-notes{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.page-notes{margin-top:1.75rem;padding-top:.875rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
 /* The radio: what is on air, like subtitles at the bottom of the sky; shown only while something is being read. */
-.on-air{left:50%;bottom:14px;transform:translateX(-50%);width:min(640px,46%);margin:0;padding:10px 16px;border:1px solid #2a3550;border-left:3px solid var(--gold,#ffd27a);border-radius:10px;background:#070b17eb;box-shadow:0 8px 28px #0008}
+.on-air{left:50%;bottom:.875rem;transform:translateX(-50%);width:min(40rem,46%);margin:0;padding:.625rem 1rem;border:1px solid #2a3550;border-left:.1875rem solid var(--ink,#edf2ff);border-radius:.625rem;background:#070b17eb;box-shadow:0 .5rem 1.75rem #0008}
 .on-air[hidden]{display:none}
-.on-air-head{display:block;color:#ffd27a;font:600 11.5px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
-.on-air-text{display:block;font:16px/1.45 Georgia,"Times New Roman",serif;color:#7f8aa3}.on-air-text .now{color:var(--ink)}
-.on-air-chorus{display:block;margin-top:6px;color:var(--muted);font:12.5px/1.4 system-ui,sans-serif}.on-air-chorus:empty{display:none}
-.select-box{position:absolute;z-index:4;border:1px solid #ffd27a;background:#ffd27a14;border-radius:4px;pointer-events:none}.view.selecting{cursor:crosshair}
+.on-air-head{display:block;color:var(--ink);font:600 .71875rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1875rem}
+.on-air-text{display:block;font:1rem/1.45 Georgia,"Times New Roman",serif;color:#7f8aa3}.on-air-text .now{color:var(--ink)}
+.on-air-chorus{display:block;margin-top:.375rem;color:var(--muted);font:.78125rem/1.4 system-ui,sans-serif}.on-air-chorus:empty{display:none}
+.select-box{position:absolute;z-index:4;border:1px solid #ffd27a;background:#ffd27a14;border-radius:.25rem;pointer-events:none}.view.selecting{cursor:crosshair}
 /* Narrow screens: the search card goes under the sky. */
 @media(max-width:999px){
   .caption{position:static;width:auto;margin:0;border-radius:0;border-width:1px 0 0;box-shadow:none;order:3}
-  .on-air{width:calc(100% - 24px);bottom:10px}
+  .on-air{width:calc(100% - 1.5rem);bottom:.625rem}
   .viewport.airing .skykey{display:none}
 }
 @media(max-width:640px){
   .scope{height:auto;min-height:0}.viewport{flex:none;height:min(66dvh,118vw)}
-  .dock{flex-wrap:wrap;gap:6px 8px;padding:8px 10px}.dock .timeline-wrap{order:-1;flex-basis:100%}.dock .ctl .label{display:none}
-  .below{padding:18px 12px 32px}.list a{grid-template-columns:74px 1fr}.list .n{grid-column:2}
-  .cam button{width:32px;height:32px}.on-air-text{font-size:15px}
+  .dock{flex-wrap:wrap;gap:.375rem .5rem;padding:.5rem .625rem}.dock .timeline-wrap{order:-1;flex-basis:100%}.dock .ctl .label{display:none}
+  .below{padding:1.125rem .75rem 2rem}.list a{grid-template-columns:4.625rem 1fr}.list .n{grid-column:2}
+  .cam button{width:2rem;height:2rem}.on-air-text{font-size:.9375rem}
 }
 /* Exhibition (?exhibit=1): the sky, the timeline and what is being read, large; no menus or lists; the cursor hides when still. */
 body.exhibit .site-header,body.exhibit .site-footer,body.exhibit .cam,body.exhibit .below,
 body.exhibit .dock>:not(.timeline-wrap),body.exhibit .caption.idle{display:none!important}
 body.exhibit .scope{height:100dvh;border:0}
-body.exhibit .caption{font-size:clamp(14px,1.2vw,26px);width:min(780px,46%)}body.exhibit .legend{font-size:clamp(12px,.9vw,20px)}
-body.exhibit .on-air{width:min(1100px,60%);bottom:2.5vh}body.exhibit .on-air-text{font-size:clamp(18px,1.8vw,40px)}body.exhibit .on-air-head{font-size:clamp(11px,.9vw,20px)}
+body.exhibit .caption{font-size:clamp(.875rem,1.2vw,1.625rem);width:min(48.75rem,46%)}body.exhibit .legend{font-size:clamp(.75rem,.9vw,1.25rem)}
+body.exhibit .on-air{width:min(68.75rem,60%);bottom:2.5vh}body.exhibit .on-air-text{font-size:clamp(1.125rem,1.8vw,2.5rem)}body.exhibit .on-air-head{font-size:clamp(.6875rem,.9vw,1.25rem)}
 body.exhibit.still,body.exhibit.still *{cursor:none!important}
-.views{right:12px;top:10px}.views .seg{backdrop-filter:blur(6px)}.stage>.caption{top:54px}   /* the arrangements on the sky; the search card under them */
+.views{right:.75rem;top:.625rem}.views .seg{backdrop-filter:blur(.375rem)}.stage>.caption{top:3.375rem}   /* the arrangements on the sky; the search card under them */
 @media(max-width:600px){.views .lbl{display:none}}body.exhibit .views,body.watching .views{display:none}
-.wheel-tip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:10px 16px;border-radius:10px;background:#070b17e6;border:1px solid #33415f;color:#e8eefc;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}.wheel-tip.on{opacity:1}
+.wheel-tip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:.625rem 1rem;border-radius:.625rem;background:#070b17e6;border:1px solid #33415f;color:#e8eefc;font-size:.9375rem;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}.wheel-tip.on{opacity:1}
 </style>
 </head>
 <body>
@@ -154,35 +196,36 @@ __SITE_HEADER__
 <div class="stage">
 <div class="viewport" id="viewport">
 <div id="view" class="view" tabindex="0" role="application" aria-roledescription="star map" aria-label="Story telescope. Up and down arrows travel through time; left and right turn the view; plus and minus zoom; 0 resets the view. The list of the brightest stories in view is further down the page.">
-<canvas id="gl"></canvas><canvas id="axes"></canvas><div id="tip" class="tip" hidden></div><div id="message" class="message" hidden></div><div id="wheel-tip" class="wheel-tip" aria-hidden="true"></div><div id="first-hint" class="first-hint" role="note" hidden><b>How to use the telescope</b><ol><li>Drag to turn the sky; Ctrl + scroll (or a pinch) zooms.</li><li>Slide the timeline below to travel in time: the farther a star, the earlier its story.</li><li>Click a star to open its card; tap the underlined words above the sky to change what is shown.</li></ol><small>Shown once. Any touch or key hides it.</small></div>
+<canvas id="gl"></canvas><canvas id="axes"></canvas><div id="tip" class="tip" hidden></div><div id="message" class="message" hidden></div><div id="wheel-tip" class="wheel-tip" aria-hidden="true"></div><div id="first-hint" class="first-hint" role="note" hidden><b>How to use the telescope</b><ol><li>Drag to turn the sky; Ctrl + scroll (or a pinch) zooms.</li><li>Slide the timeline below to travel in time: the farther a star, the earlier its story.</li><li>Click a star to open its story; tap the underlined words above the sky to change what is shown.</li></ol><small>Shown once. Any touch or key hides it.</small></div>
 <div id="loading" class="loading indeterminate" role="status" aria-live="polite"><div class="loading-box"><p id="loading-text">Opening the telescope…</p><div class="loading-bar" aria-hidden="true"><i id="loading-fill"></i></div><p id="loading-sub"></p></div></div>
 </div>
 <div class="cam hud" role="group" aria-label="Camera and tools"><button type="button" id="select-area" class="tool" aria-pressed="false" title="Drag across the sky to hear the stories in an area (Alt-drag works too)">__ICON_select__<span class="sr-only">Select an area to hear</span></button><span id="angle" class="angle-pair" role="group" aria-label="Viewing angle"><button type="button" class="angle" data-angle="front" title="Front: look straight back through time">__ICON_front__<span class="sr-only">Front</span></button><button type="button" class="angle" data-angle="side" title="Side: see the time axis from the side">__ICON_side__<span class="sr-only">Side</span></button></span><button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="reset-view" title="Back to the whole picture">__ICON_fit__<span class="sr-only">Reset view</span></button></div>
 <div class="views hud" id="views"><span class="seg slide" data-roving id="layout-hud" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place" title="Where each story was first printed">__ICON_place__<span class="lbl">Place</span></button><button type="button" data-layout="topic" title="What each story is about">__ICON_topic__<span class="lbl">Topic</span></button><button type="button" data-layout="orbit" title="The time of year">__ICON_orbit__<span class="lbl">Orbit</span></button></span></div><div id="skykey" class="skykey hud"><div class="legend" id="legend" hidden></div><div id="key" class="key"></div><button type="button" id="key-more" class="key-more" aria-expanded="false" aria-controls="legend">Key</button></div>
-<section id="card" class="star-card hud" aria-label="The chosen story" hidden><button type="button" id="card-close" class="card-close" aria-label="Close" title="Close (Esc)">✕</button><div id="card-info"></div>
-<div class="acts"><button type="button" id="card-hear" class="toggle has-ico" aria-pressed="false"><svg class="ico when-off" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><svg class="ico when-on" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg><span class="lbl">Hear</span></button><a id="card-follow" class="act-link" href="pulses.html">__ICON_pulse__<span>Follow it in Pulses</span></a><a id="card-story" class="act-link" href="stories.html" hidden>__ICON_book__<span>Read the thread</span></a></div>
-<div id="card-trace" class="trace" role="group" aria-label="Trace a word"></div></section>
 <p id="on-air" class="on-air hud" hidden><span class="on-air-head" id="on-air-head">Radio</span><span class="on-air-text" id="on-air-text"></span><span class="on-air-chorus" id="on-air-chorus"></span></p>
 <div id="receipt-cap" class="rc-cap"></div>
+<svg id="tour-trail" class="tour-trail fade" aria-hidden="true"><polyline id="tour-trail-line" points=""/></svg>
+<div id="tour-mark" class="tour-mark" aria-hidden="true" hidden><svg viewBox="-1 -1 2 2"><circle class="tm-lock" r="1"/><circle class="tm-ping" r="1"/><circle class="tm-ping tm-ping2" r="1"/><circle class="tm-halo" r="1"/><circle class="tm-ring" r="1"/></svg><span class="tm-tag" id="tour-tag"></span></div>
 </div>
 <div id="caption" class="caption hud idle" aria-live="polite"><span class="text" id="caption-text"></span><button type="button" id="caption-compare" hidden title="Add another search in its own colour">Compare with…</button><button type="button" id="caption-clear" hidden>Clear</button></div>
 <div class="dock">
 <button type="button" id="drift" class="toggle has-ico" aria-pressed="true" title="Let time pass slowly: older stories recede into the distance">__ICON_drift__Drift</button>
 <button type="button" id="earlier" class="step" title="Move 'now' earlier" aria-label="Earlier">‹</button>
-<div class="timeline-wrap"><canvas id="timeline" tabindex="0" aria-label="Timeline 1770 to 1810. Above, the stories in the sky by month; below, how many newspapers survive each year in this archive, with gold dots for the reviewed years. Click or drag to move 'now'; the bright bracket is the stretch of time you are looking back through. The up and down arrow keys also move through time."></canvas></div>
+<div class="timeline-wrap"><canvas id="timeline" tabindex="0" aria-label="Timeline 1770 to 1810. Above, the stories in the sky by month; below, how many newspapers survive each year in this archive, with warm white dots for the years that have AI-reviewed stories. Click or drag to move 'now'; the bright bracket is the stretch of time you are looking back through. The up and down arrow keys also move through time."></canvas></div>
 <button type="button" id="later" class="step" title="Move 'now' later" aria-label="Later">›</button>
 <span class="ctl"><span class="label" id="span-label">Look back</span><span class="seg slide" data-roving id="span" role="group" aria-labelledby="span-label"><button type="button" data-years="1">1 year</button><button type="button" data-years="5">5</button><button type="button" data-years="10">10</button><button type="button" data-years="41">All</button></span></span>
 <button type="button" id="watch" class="watch-btn" title="Watch: hide every control and let the sky play by itself, full screen. Esc brings the controls back.">__ICON_fit__<span class="lbl">Watch</span></button>
 </div>
+<div id="tour" class="tour-card" role="group" aria-label="Guided tour" hidden><p class="tc-say" id="tour-say" aria-live="polite"></p><div class="tc-row"><span class="tc-step"><span class="tc-dots" id="tour-dots" aria-hidden="true"></span><span id="tour-count"></span></span><button type="button" class="tc-end" id="tour-skip">End tour</button><button type="button" class="tc-back" id="tour-back">‹ Back</button><button type="button" class="tc-next" id="tour-next">Next ›</button></div></div>
+<aside id="story" class="story-pane" aria-label="The chosen story" hidden><div id="story-view"></div></aside>
 </div>
 </div>
 <!-- The receipt's steps: each waits here until its part of the line opens it, in place, and comes back when it closes. -->
 <div class="rc-steps" hidden>
 <div class="rc-body" id="step-evidence">
-<div class="row"><span class="seg slide" data-roving id="evidence" role="group" aria-label="Which evidence"><button type="button" data-ev="all" title="The reviewed stories and the stories found by shared wording, together">All stories</button><button type="button" data-ev="checked" title="Only the reviewed stories: every printing checked against its page scan">Reviewed only</button></span></div>
-<ul class="tiers"><li><span class="rc-dots" aria-hidden="true"><i style="background:#ffe9c2"></i></span><span><b>Reviewed:</b> <span id="tier-checked"></span></span></li>
-<li><span class="rc-dot" aria-hidden="true" style="background:#aab6cf"></span><span><b>Found by shared wording, not checked:</b> <span id="tier-found"></span></span></li></ul>
-<div class="row"><button type="button" class="toggle" id="long" aria-pressed="false" title="Texts printed again and again over a long time: laws and documents, and also standing notices and advertisements. All of them were found by shared wording.">Long-running texts</button><span class="lab">laws, notices and advertisements printed again and again</span></div>
+<div class="row"><span class="seg slide" data-roving id="evidence" role="group" aria-label="Which evidence"><button type="button" data-ev="all" title="The AI-reviewed stories and the stories matched by algorithm, together">All stories</button><button type="button" data-ev="checked" title="Only the AI-reviewed stories: every printing compared with its page scan">AI-reviewed only</button></span></div>
+<ul class="tiers"><li><span class="rc-dots" aria-hidden="true"><i style="background:#ffe9c2"></i></span><span><b>AI-reviewed against the page scans:</b> <span id="tier-checked"></span></span></li>
+<li><span class="rc-dot" aria-hidden="true" style="background:#aab6cf"></span><span><b>Matched by algorithm, not reviewed:</b> <span id="tier-found"></span></span></li></ul>
+<div class="row"><button type="button" class="toggle" id="long" aria-pressed="false" title="Texts printed again and again over a long time: laws and documents, and also standing notices and advertisements. All of them were matched by algorithm.">Long-running texts</button><span class="lab">laws, notices and advertisements printed again and again</span></div>
 </div>
 <div class="rc-body" id="step-stories">
 <div class="row"><span class="lab" id="min-label">Printed in at least</span><span class="seg slide" data-roving id="min-papers" role="group" aria-label="Show stories printed in at least this many newspapers"><button type="button" data-k="2" title="at least 2 newspapers">2+</button><button type="button" data-k="3" title="at least 3 newspapers">3+</button><button type="button" data-k="4" title="at least 4 newspapers">4+</button><button type="button" data-k="6" title="at least 6 newspapers">6+</button><button type="button" data-k="10" title="at least 10 newspapers">10+</button></span><span class="lab">newspapers</span></div>
@@ -195,10 +238,10 @@ __SITE_HEADER__
 <div class="row"><span class="seg slide" data-roving id="layout" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place" title="Where each story was first printed">__ICON_place__Place</button><button type="button" data-layout="topic" title="What each story is about">__ICON_topic__Topic</button><button type="button" data-layout="orbit" title="The time of year">__ICON_orbit__Orbit</button></span></div>
 <p class="note" id="layout-label"></p>
 <div class="row"><span class="lab" id="angle-label">Seen from the</span><span class="seg slide" data-roving id="angle-seg" role="group" aria-labelledby="angle-label"><button type="button" data-angle="front" title="Front: look straight back through time">__ICON_front__Front</button><button type="button" data-angle="side" title="Side: see the time axis from the side">__ICON_side__Side</button></span></div>
-<div class="row"><a class="act-link" id="to-pulses" href="pulses.html">__ICON_pulse__<span>Follow these years in Pulses</span></a><a class="more-link" href="#how">How to read the sky ↓</a></div>
+<div class="row"><a class="more-link" href="#how">How to read the sky ↓</a></div>
 </div>
 <div class="rc-body" id="step-colour">
-<div class="row"><span class="seg slide" data-roving id="colour" role="group" aria-label="Colour the stars by"><button type="button" data-colour="region" title="Colour each star by the region where its story was first printed in this archive">Region</button><button type="button" data-colour="search" title="Colour the stories that match your search: gold for one search, one colour per search when you compare">Search</button><button type="button" data-colour="off" title="Reviewed stories warm white, matched ones cool grey">Off</button></span></div>
+<div class="row"><span class="seg slide" data-roving id="colour" role="group" aria-label="Colour the stars by"><button type="button" data-colour="region" title="Colour each star by the region where its story was first printed in this archive">Region</button><button type="button" data-colour="search" title="Colour the stories that match your search: gold for one search, one colour per search when you compare">Search</button><button type="button" data-colour="off" title="AI-reviewed stories warm white, matched ones cool grey">Off</button></span></div>
 <p class="note" id="colour-note"></p>
 <div class="row sizer"><label class="lab" for="star-size">Star size</label><input id="star-size" class="glass-range" type="range" min="0" max="11" step="1" value="5" title="Screens and rooms show the stars very differently: make every star larger or smaller for this screen. They keep their proportions, so a bigger star still means more newspapers."><output id="star-size-out" class="mono" for="star-size">100%</output></div>
 </div>
@@ -207,7 +250,7 @@ __SITE_HEADER__
 <p class="lead">Every story printed in at least two newspapers of this archive, 1770–1810, as a star. The further away, the earlier.</p>
 <p class="how" id="how"></p>
 <section class="list" aria-labelledby="list-title"><h2 id="list-title">Brightest stories in view</h2><ol id="list"></ol></section>
-<p class="page-notes">Matched stories were found automatically by shared wording across newspapers and are not checked against the scans; a match can join neighbouring items, and printings in damaged transcriptions are missed. Reviewed stories were read and checked; a reviewed story usually also appears as a matched star. Search looks at each story's title and the opening words of its first printing, not every word of every page. Topics come from the project's provisional 24-topic model. Everything follows the surviving archive: where few papers survive there are few stars, which is a gap in the collection, not proof that nothing was printed. <span id="release"></span> <a href="method.html#matched">How stories are found</a>. The first version of this telescope, from 7 November 2026, is kept as <a href="telescope-v1.html">Version 1</a>.</p>
+<p class="page-notes">Matched stories were put together by algorithm, from wording shared across newspapers in the machine transcriptions, and are not reviewed; a match can join neighbouring items, and printings in damaged transcriptions are missed. AI-reviewed stories were read and grouped one by one, every printing compared with its page scan; where the algorithm found the same story too, the sky draws it once, as the AI-reviewed star. Search looks at each story's title and the opening words of its first printing, not every word of every page. Topics come from the project's provisional 24-topic model. Everything follows the surviving archive: where few papers survive there are few stars, which is a gap in the collection, not proof that nothing was printed. <span id="release"></span> <a href="method.html#matched">How stories are found</a>. The first version of this telescope, from 7 November 2026, is kept as <a href="telescope-v1.html">Version 1</a>.</p>
 </div>
 </main>
 __SITE_FOOTER__
@@ -215,6 +258,7 @@ __SITE_FOOTER__
 <script type="application/json" id="boot">__TELESCOPE_BOOT__</script>
 <script src="glass.js"></script>
 <script src="radio.js"></script>
+<script src="story.js"></script>
 <script type="module">
 const $ = id => document.getElementById(id);
 const BOOT = JSON.parse($('boot').textContent);
@@ -330,11 +374,24 @@ const params = new URLSearchParams(location.search), wantYear = Number(params.ge
 // In an exhibition the stars are drawn larger, for a wall seen from a distance: by the square root of the screen height
 // over 480 px, between 1.25 and 1.7 times (1.5 on a 1080-pixel screen). Height / 480 itself, up to 2.8 times, was too large.
 const EXHIBIT = ['1', 'on'].includes(params.get('exhibit'));
+// The header's Radio switch (site_parts.RADIO_PAGES; no page carries it since 1 December 2026). Without it nothing here
+// may turn the radio on, since nothing could turn it off: the Select tool is hidden and Alt-drag selects nothing. A
+// story is still heard from its own Hear button, which also stops it.
+const RADIO_SWITCH = !!$('radio');
 let WATCH = false;   // Watch mode (below): the exhibition's look, switched on and off in place
-const bigScreen = () => EXHIBIT || WATCH, bigScale = () => bigScreen() ? Math.max(1.25, Math.min(1.7, Math.sqrt(innerHeight / 480))) : 1;
+// ui: the page's scale, 1 on a laptop and up to 1.5 on a large screen (the root font size in sixteenths: site.css and the
+// page's styles are in rem). The sky is drawn in design pixels, the view's real size divided by ui: W and H below.
+let ui = 1;
+const uiNow = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+const bigScreen = () => EXHIBIT || WATCH, bigScale = () => bigScreen() ? Math.max(1.25, Math.min(1.7, Math.sqrt(innerHeight / ui / 480))) : 1;
+// The tour (Home's button, ?tour=1 beside a story; at the end of this script) starts from the sky as a first visit sees
+// it, whatever this browser remembers (the owner, 1 December 2026: after a look at Orbit it opened on Orbit, and its
+// steps made no sense). Only the star size, which is this screen's, is kept; while the tour runs nothing is saved.
+const TOUR_ASKED = /^[1-5]$/.test(params.get('tour') || '') && !EXHIBIT;
+let touring = false, tourFrame = null, tourNudge = null;
 if (!EXHIBIT) try {
   const s = JSON.parse(localStorage.getItem(STORE));
-  if (s && s.span > 0) { if (!s.colourPicked) delete s.colour; delete s.tint; Object.assign(state, {...s, show: {...state.show, ...s.show, reviewed: true}, q: ''}); }
+  if (s && s.span > 0) { if (TOUR_ASKED) for (const k of Object.keys(s)) if (k !== 'size') delete s[k]; if (!s.colourPicked) delete s.colour; delete s.tint; Object.assign(state, {...s, show: {...state.show, ...s.show, reviewed: true}, q: ''}); }
 } catch {}
 if (!['region', 'off'].includes(state.colour)) state.colour = 'off';
 if (reduced) state.drift = false;
@@ -357,7 +414,7 @@ if (lookback === 'all' || yearsWanted === 'all') state.span = 41 * YEAR; else if
 if (nowWanted) state.now = dayOf(nowWanted);
 else if (state.span >= 41 * YEAR && (lookback || yearsWanted === 'all') && !oneYear && !ym) state.now = maxDay;   // "All" without a year: the whole archive
 if (['front', 'side'].includes(params.get('angle'))) state.angle = params.get('angle');
-const minWanted = params.get('min') === 'any' ? 2 : Number(params.get('min'));   // a link from Pulses may ask for any number: 2 is the least here
+const minWanted = params.get('min') === 'any' ? 2 : Number(params.get('min'));   // an old link may ask for any number: 2 is the least here
 if (minWanted > 0) state.min = [2, 3, 4, 6, 10].reduce((a, b) => Math.abs(b - minWanted) < Math.abs(a - minWanted) ? b : a);
 if (['all', 'found'].includes(params.get('evidence'))) state.show.matched = true; else if (params.get('evidence') === 'checked') state.show.matched = false;   // found: the sky always shows the checked stories too
 if (['on', 'off'].includes(params.get('long'))) state.show.long = params.get('long') === 'on';
@@ -374,11 +431,17 @@ const nearSize = v => SIZES.reduce((a, b) => Math.abs(Math.log(b / v)) < Math.ab
 const urlSize = Number(params.get('size'));
 state.size = urlSize > 0 ? nearSize(urlSize) : state.size > 0 ? nearSize(state.size) : 100;
 let saveTimer = 0;
-const save = () => { if (EXHIBIT || WATCH) return; clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { const {q, ...rest} = state; localStorage.setItem(STORE, JSON.stringify(rest)); } catch {} }, 400); };
+const save = () => { if (EXHIBIT || WATCH || touring) return; clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { const {q, ...rest} = state; localStorage.setItem(STORE, JSON.stringify(rest)); } catch {} }, 400); };
 const clampNow = d => Math.min(maxDay, Math.max(0, d));
 state.now = clampNow(state.now); state.span = Math.min(42 * YEAR, Math.max(60, state.span));
 // The story a link names; a matched story that is the twin of a reviewed one opens as the reviewed star.
-const wantStory = (params.get('story') || '').replace(/^auto:/, ''), storyIndex = !wantStory ? -1 : D.id.includes(wantStory) ? D.id.indexOf(wantStory) : D.id.indexOf((BOOT.twins || {})[wantStory] || '\u0000');
+// A link may also name one text of a reviewed story (a law's supplement, a letter within an affair): its story opens with
+// that text lit (BOOT.parts: each text's story). While a text is lit, the link the page writes names the text.
+const wantStory = (params.get('story') || '').replace(/^auto:/, ''), wantPart = (BOOT.parts || {})[wantStory] || '';
+let litText = wantPart ? wantStory : '';
+const storyIndex = !wantStory ? -1 : D.id.includes(wantStory) ? D.id.indexOf(wantStory) : D.id.indexOf(wantPart || (BOOT.twins || {})[wantStory] || '\u0000');
+const TOUR = TOUR_ASKED && storyIndex >= 0;
+touring = TOUR;   // from here on, so that nothing this page sets up for the tour is saved over the visitor's own settings   // Home's button: the tour (below), around this story
 if (storyIndex >= 0) {   // a link to one story opens on its year, unless it names the years itself (the receipt's links do)
   if (!timeWanted) { state.now = clampNow(D.first[storyIndex] + 25); state.span = YEAR; }
   state.min = Math.min(state.min, D.papers[storyIndex]);
@@ -418,7 +481,7 @@ const attr = (name, arr, n) => geo.setAttribute(name, new THREE.BufferAttribute(
 attr('position', pos, 3); attr('aColor', col, 3); attr('aRegC', regCol, 3); attr('aSize', size, 1); attr('aKind', kind, 1); attr('aHit', hit, 1); attr('aReg', regIx, 1);
 attr('aPlace', place, 2); attr('aTopic', topic, 2); attr('aOrbit', orbit, 2);
 const uniforms = {uNow: {value: state.now}, uSpan: {value: state.span}, uLZ: {value: LZ}, uCross: {value: 1}, uMix: {value: new THREE.Vector3(1, 0, 0)},
-  uMin: {value: 3}, uShow: {value: new THREE.Vector3(1, 1, 0)}, uSearch: {value: 0}, uPR: {value: 1}, uScale: {value: 1}, uRef: {value: 3},
+  uMin: {value: 3}, uShow: {value: new THREE.Vector3(1, 1, 0)}, uSearch: {value: 0}, uPR: {value: 1}, uUI: {value: 1}, uScale: {value: 1}, uRef: {value: 3},
   // Search colours (raw sRGB, like the regions): uC1-uC3 for the compared searches (gold for a single search), uC4 for "more than one".
   // uByS: how far colour shows the searches (0 or 1, faded in between).
   uC1: {value: new THREE.Vector3()}, uC2: {value: new THREE.Vector3()}, uC3: {value: new THREE.Vector3()}, uC4: {value: new THREE.Vector3()}, uByS: {value: 0},
@@ -458,7 +521,7 @@ const VERTEX = `
 // A star: a bright core a few pixels wide in a faint halo (24 November 2026). The core widens only slowly as the sprite
 // grows, so a near star is a bright point in a wider glow; its centre is whiter than its colour, a star's sparkle.
 const STAR = `float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard;
-      float cr = (1.4 + 0.05 * vSize) / max(vSize * 0.5, 1.0), core = exp(-r * r / (cr * cr)), glow = exp(-r * r * 5.0) * 0.18, a = (core + glow) * vAlpha;`;
+      float cr = (1.4 * uUI + 0.05 * vSize) / max(vSize * 0.5, 1.0), core = exp(-r * r / (cr * cr)), glow = exp(-r * r * 5.0) * 0.18, a = (core + glow) * vAlpha;`;
 // Two layers of the same stars. Plain colours glow, and where stars overlap the brightest shows (blended by MAX, 24
 // November 2026): a crowd reads as many stars, never as one white blob, and needs no thinning. Region colours and search colours are
 // laid over each other instead (nearer, newer stars on top), so overlapping colours never add up to a false one: crowded
@@ -473,11 +536,11 @@ const tintNow = () => uniforms.uRegW.value;
 // light. Added up, a busy town burned white, and thinned to avoid that, it turned into a dark smear (the owner, 24 November 2026).
 const material = new THREE.ShaderMaterial({uniforms: {...uniforms, uWeight: {value: 1 - tintNow()}}, transparent: true, depthTest: false, depthWrite: false,
   blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, premultipliedAlpha: true, vertexShader: VERTEX,
-  fragmentShader: `varying vec3 vColor; varying float vAlpha, vHot, vMatch, vDim, vSize; uniform float uWeight;
+  fragmentShader: `varying vec3 vColor; varying float vAlpha, vHot, vMatch, vDim, vSize; uniform float uWeight, uUI;
     void main() { ${STAR} vec3 c = mix(vColor, vec3(1.0), core * 0.3); gl_FragColor = vec4(c * min(a, 1.0) * uWeight * (1.0 - vHot) * vDim, min(a, 1.0)); }`});
 const materialOver = new THREE.ShaderMaterial({uniforms: {...uniforms, uWeight: {value: tintNow()}}, transparent: true, depthTest: false, depthWrite: false,
   blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: VERTEX,
-  fragmentShader: `varying vec3 vColor; varying float vAlpha, vHot, vMatch, vDim, vSize; uniform float uWeight, uDense;
+  fragmentShader: `varying vec3 vColor; varying float vAlpha, vHot, vMatch, vDim, vSize; uniform float uWeight, uDense, uUI;
     void main() { ${STAR}
       // Regions: translucent, more so in crowded views (search matches are not thinned); search colours: nearly opaque.
       float p = mix(1.2, 1.2 + 0.4 * dot(vColor, vec3(0.2126, 0.7152, 0.0722)), vHot);
@@ -538,11 +601,12 @@ function world(i) {
   return [(place[i * 2] * m[0] + topic[i * 2] * m[1] + orbit[i * 2] * m[2]) * c, (place[i * 2 + 1] * m[0] + topic[i * 2 + 1] * m[1] + orbit[i * 2 + 1] * m[2]) * c, zOf(D.first[i])];
 }
 function resize() {
-  W = view.clientWidth; H = view.clientHeight; if (!W || !H) return;
-  aspect = W / H; renderer.setSize(W, H, false); camera.aspect = aspect; uniforms.uPR.value = renderer.getPixelRatio();
+  const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return;
+  ui = uiNow(); W = w / ui; H = h / ui;   // design pixels: the view as it measures at scale 1
+  aspect = W / H; renderer.setSize(w, h, false); camera.aspect = aspect; uniforms.uPR.value = renderer.getPixelRatio() * ui; uniforms.uUI.value = ui;
   uniforms.uCross.value = Math.min(1, aspect);
-  const dpr = devicePixelRatio || 1; axes.width = W * dpr; axes.height = H * dpr; actx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  tl.width = tl.clientWidth * dpr; tl.height = tl.clientHeight * dpr; tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const dpr = devicePixelRatio || 1; axes.width = w * dpr; axes.height = h * dpr; actx.setTransform(dpr * ui, 0, 0, dpr * ui, 0, 0);
+  tl.width = tl.clientWidth * dpr; tl.height = tl.clientHeight * dpr; tctx.setTransform(dpr * ui, 0, 0, dpr * ui, 0, 0);
   // Keep a zoom the reader chose (scaled to the new size); otherwise show the fitted view.
   const oldFit = fitDist, ratio = cam.dist / oldFit;
   if (userCam) { const [yaw, pitch] = ANGLES[state.angle]; fitDist = fitDistance(yaw, pitch); uniforms.uRef.value = fitDist - LZ * .42; cam.dist = camTarget.dist = fitDist * ratio; applyCamera(); }
@@ -552,7 +616,7 @@ function resize() {
 const sizes = new ResizeObserver(resize); sizes.observe(view); sizes.observe(tl);
 
 // ---- Visibility, counts and ranges ----
-// One population: reviewed stories always show; "Reviewed only" hides the ones found automatically (show.matched
+// One population: reviewed stories always show; "AI-reviewed only" hides the ones matched by algorithm (show.matched
 // false), long-running ones among them included.
 const visible = i => (D.kind[i] ? true : state.show.matched && (D.long[i] ? state.show.long : true)) && D.papers[i] >= state.min;
 let hitCount = -1, TEXT = null, textLoading = null;
@@ -583,7 +647,7 @@ const line = (pts, color, width = 1) => {
 const persp = w => Math.min(uniforms.uRef.value / w, NEAR);   // as the shader sizes a star at depth w
 const circle = (r, z, n = 72) => { const pts = []; for (let k = 0; k <= n; k++) { const t = k / n * TAU; pts.push(project(r * Math.sin(t), r * Math.cos(t), z)); } return pts; };
 const rect = (h, z) => [[-h, -h], [h, -h], [h, h], [-h, h], [-h, -h]].map(([x, y]) => project(x, y, z));
-let hover = -1, sel = -1;   // the star under the pointer; the chosen star (its card is open)
+let hover = -1, sel = -1;   // the star under the pointer; the chosen star (its story is open)
 function drawAxes() {
   actx.clearRect(0, 0, W, H); if (!W) return;
   actx.font = '11px system-ui, sans-serif'; actx.textBaseline = 'middle';
@@ -637,17 +701,18 @@ function drawAxes() {
     const [x, y, z] = world(hover), p = project(x, y, z), r = Math.max(7, size[hover] * uniforms.uScale.value * persp(p[2]) / 2 + 5);
     actx.strokeStyle = '#edf2ff'; actx.lineWidth = 1.2; actx.beginPath(); actx.arc(p[0], p[1], r, 0, TAU); actx.stroke(); actx.lineWidth = 1;
   }
-  for (const i of speakingStars) {   // the stars on air
+  for (const i of speakingStars) {   // the star being read aloud: a dashed ring in the ink of the chosen star's rings (gold is the search's)
     if (fade(state.now - D.first[i]) < .05) continue;
-    const [x, y, z] = world(i), p = project(x, y, z), r = Math.max(9, size[i] * uniforms.uScale.value * persp(p[2]) / 2 + 8);
-    actx.strokeStyle = '#ffd27a'; actx.lineWidth = 1.5; actx.beginPath(); actx.arc(p[0], p[1], r, 0, TAU); actx.stroke(); actx.lineWidth = 1;
+    const [x, y, z] = world(i), p = project(x, y, z), r = Math.max(12, size[i] * uniforms.uScale.value * persp(p[2]) / 2 + 10);
+    actx.strokeStyle = '#edf2ff'; actx.lineWidth = 1.5; actx.setLineDash([5, 4]); actx.beginPath(); actx.arc(p[0], p[1], r, 0, TAU); actx.stroke(); actx.setLineDash([]); actx.lineWidth = 1;
   }
-  if (sel >= 0 && fade(state.now - D.first[sel]) >= .05) {   // the chosen star: a double ring
+  if (sel >= 0 && !touring && fade(state.now - D.first[sel]) >= .05) {   // the chosen star: a double ring (the tour draws its own, larger)
     const [x, y, z] = world(sel), p = project(x, y, z), r = Math.max(8, size[sel] * uniforms.uScale.value * persp(p[2]) / 2 + 6);
     actx.strokeStyle = '#edf2ff'; actx.lineWidth = 1.8; actx.beginPath(); actx.arc(p[0], p[1], r, 0, TAU); actx.stroke();
-    actx.globalAlpha = .45; actx.lineWidth = 1; actx.beginPath(); actx.arc(p[0], p[1], r + 4, 0, TAU); actx.stroke(); actx.globalAlpha = 1;
+    actx.lineWidth = 1;   // the faint outer ring; while the star is read aloud its dashed ring stands there instead
+    if (!speakingStars.has(sel)) { actx.globalAlpha = .45; actx.beginPath(); actx.arc(p[0], p[1], r + 4, 0, TAU); actx.stroke(); actx.globalAlpha = 1; }
   }
-  placeCard();
+  starStays();
 }
 // A label is nudged inwards where it would run past the edge of the view (narrow phone screens).
 function fitText(s, x, y, align) {
@@ -763,13 +828,14 @@ function drawMonthPetals(c) {
 
 // ---- The timeline bar (always fully visible). Two rows on one time line, each with its own scale. Above: the stories in
 // the sky first printed each month (with a search, each year's share that mentions it, in gold). Below: the newspapers
-// that survive each year in this archive, with a gold dot where stories were reviewed: the same bars as the year
+// that survive each year in this archive, with a warm white dot where stories were AI-reviewed: the same bars as the year
 // strip on Pulses, so a thin stretch of sky can be read as a gap in the archive rather than silence. Over both, the
 // stretch you look back through and "now" (the moment), as on Pulses. On a wide bar the rows are named at the left. ----
 const ARCHIVE = BOOT.years || [], maxPapers = Math.max(1, ...ARCHIVE.map(y => y[1])), TL_R = 14;
 let TL_L = 14, tlHover = 0;
-const tlX = d => TL_L + d / (maxDay + 1) * (tl.clientWidth - TL_L - TL_R);
-const tlDay = x => (x - TL_L) / (tl.clientWidth - TL_L - TL_R) * (maxDay + 1);
+const tlW = () => tl.clientWidth / ui;   // the bar's width in design pixels
+const tlX = d => TL_L + d / (maxDay + 1) * (tlW() - TL_L - TL_R);
+const tlDay = x => (x - TL_L) / (tlW() - TL_L - TL_R) * (maxDay + 1);
 const yearStart = y => (Date.UTC(y, 0, 1) - EPOCH) / MS;
 let perMonth = null, perYear = null;
 function countPerMonth() {
@@ -777,7 +843,7 @@ function countPerMonth() {
   for (let i = 0; i < N; i++) if (visible(i)) { perMonth[Math.floor(D.first[i] / (YEAR / 12))]++; perYear[D.year[i] - 1770]++; }
 }
 function drawTimeline() {
-  const w = tl.clientWidth, h = tl.clientHeight; if (!w) return;
+  const w = tlW(), h = tl.clientHeight / ui; if (!w) return;
   TL_L = w >= 560 ? 66 : 14;
   tctx.clearRect(0, 0, w, h);
   if (!perMonth) countPerMonth();
@@ -790,7 +856,7 @@ function drawTimeline() {
   for (const [y, papers, , checked] of ARCHIVE) {   // the archive: newspapers surviving each year
     const x0 = tlX(yearStart(y)), x1 = tlX(yearStart(y + 1)), cx = (x0 + x1) / 2, sw = Math.max(1.5, (x1 - x0) * .56), inView = yearStart(y + 1) > from && yearStart(y) < state.now;
     if (papers) { const bh = Math.max(1, papers / maxPapers * (r2b - r2t - 3)); tctx.fillStyle = y === tlHover ? '#46587e' : inView ? '#56698f' : '#2c3955'; tctx.fillRect(cx - sw / 2, r2b - bh, sw, bh); }
-    if (checked) { tctx.fillStyle = '#ffd27a'; tctx.beginPath(); tctx.arc(cx, r2t + 1.2, 1.6, 0, TAU); tctx.fill(); }
+    if (checked) { tctx.fillStyle = REVIEWED; tctx.beginPath(); tctx.arc(cx, r2t + 1.2, 1.6, 0, TAU); tctx.fill(); }
   }
   if (TL_L > 20) {   // the rows' names
     tctx.font = '10px system-ui, sans-serif'; tctx.textAlign = 'right'; tctx.textBaseline = 'middle'; tctx.fillStyle = '#6f7d99';
@@ -825,20 +891,20 @@ function tlName(y) {
   if (!perMonth) countPerMonth();   // the counts, even before the timeline was first drawn
   const [, papers, pages, checked] = row, n = perYear[y - 1770];
   const inWave = searching() && waves ? searchSeries().filter(s => waves[s] && waves[s].set.has(y)) : [];
-  return `${y}: ${papers} ${papers === 1 ? 'newspaper survives' : 'newspapers survive'} in this archive (${pages.toLocaleString('en-US')} pages)${checked ? `; ${checked} reviewed stories` : ''}. ${n.toLocaleString('en-US')} ${n === 1 ? 'story' : 'stories'} in the sky first printed that year, with these settings.`
+  return `${y}: ${papers} ${papers === 1 ? 'newspaper survives' : 'newspapers survive'} in this archive (${pages.toLocaleString('en-US')} pages)${checked ? `; ${checked} AI-reviewed stories` : ''}. ${n.toLocaleString('en-US')} ${n === 1 ? 'story' : 'stories'} in the sky first printed that year, with these settings.`
     + (inWave.length ? ` A wave year for ${inWave.map(s => s < SLOTS.length ? `“${shortLabel(SLOTS[s].label)}”` : 'the searches together').join(' and ')}.` : '');
 }
 let tlDrag = false;
 tl.addEventListener('pointerdown', e => { tlDrag = true; try { tl.setPointerCapture(e.pointerId); } catch {} jumpTo(e); });
 tl.addEventListener('pointermove', e => {
   if (tlDrag) { jumpTo(e); return; }
-  const y = tlYearAt(e.clientX - tl.getBoundingClientRect().left); if (y === tlHover) return;
+  const y = tlYearAt((e.clientX - tl.getBoundingClientRect().left) / ui); if (y === tlHover) return;
   tlHover = y; tl.title = tlName(y); drawTimeline();
 });
 tl.addEventListener('pointerleave', () => { if (tlHover) { tlHover = 0; tl.removeAttribute('title'); drawTimeline(); } });
 tl.addEventListener('pointerup', () => { tlDrag = false; });
 tl.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') travel(-state.span * .1); else if (e.key === 'ArrowRight') travel(state.span * .1); else return; e.preventDefault(); });
-function jumpTo(e) { interact(); const r = tl.getBoundingClientRect(); state.now = clampNow(Math.round(tlDay(e.clientX - r.left))); hideTip(); refresh(); save(); }   // whole days, so a link gives back the same stars
+function jumpTo(e) { interact(); const r = tl.getBoundingClientRect(); state.now = clampNow(Math.round(tlDay((e.clientX - r.left) / ui))); hideTip(); refresh(); save(); }   // whole days, so a link gives back the same stars
 
 // ---- Status, list and the search caption ----
 let listTimer = 0, lastList = 0;
@@ -855,7 +921,6 @@ function updateStatus() {
   const now = performance.now(); clearTimeout(listTimer);
   if (now - lastList > 1000) { lastList = now; updateList(); } else listTimer = setTimeout(() => { lastList = performance.now(); updateList(); }, 300);
 }
-const pulseUrl = i => `pulses.html?year=${D.year[i]}&focus=${encodeURIComponent(D.kind[i] ? D.id[i] : 'auto:' + D.id[i])}`;
 function updateList() {
   const s = searching(), [a, b] = s ? [0, N] : inWindow(), byReach = (x, y) => D.papers[y] - D.papers[x] || D.prints[y] - D.prints[x] || D.first[x] - D.first[y];
   let top = [];
@@ -869,11 +934,12 @@ function updateList() {
   $('list-title').textContent = s ? (compared() ? 'Most widely printed matches of each search' : `Most widely printed matches for “${state.q}”`) : 'Brightest stories in view';
   const ol = $('list'); ol.replaceChildren();
   for (const i of top.slice(0, s ? 20 : 12)) {
-    const li = document.createElement('li'), link = document.createElement('a'); link.href = pulseUrl(i);
+    const li = document.createElement('li'), link = document.createElement('a'); link.href = '?story=' + encodeURIComponent(D.id[i]);
+    link.addEventListener('click', e => { if (bigScreen() || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); pick(i); });   // opens its story in place
     const t = document.createElement('time'); t.textContent = fmt(D.first[i]);
     const title = document.createElement('span');
     if (s && compared()) title.append(...slotDots(hitMask[i]));
-    title.append(D.title[i] + (D.kind[i] ? ' · reviewed' : ''));
+    title.append(D.title[i] + (D.kind[i] ? ' · AI-reviewed' : ''));
     const n = document.createElement('span'); n.className = 'n'; n.textContent = `${D.papers[i]} papers · ${D.prints[i]} printings`;
     link.append(t, title, n); li.append(link); ol.append(li);
   }
@@ -898,7 +964,7 @@ const compared = () => SLOTS.length > 1;
 const slotColour = j => compared() ? COMPARE[j] : GOLD;
 function slotDots(mask) {   // colour dots for the searches a story matches; none while colour shows something else
   if (colourMode() !== 'search') return [];
-  return SLOTS.flatMap((_, j) => mask & (1 << j) ? [Object.assign(document.createElement('i'), {className: 'sw', style: `background:${slotColour(j)};margin-right:5px`})] : []);
+  return SLOTS.flatMap((_, j) => mask & (1 << j) ? [Object.assign(document.createElement('i'), {className: 'sw', style: `background:${slotColour(j)};margin-right:.3125rem`})] : []);
 }
 function setSearchColours() {
   [uniforms.uC1, uniforms.uC2, uniforms.uC3].forEach((u, j) => { const c = srgb(slotColour(j)); u.value.set(c.r, c.g, c.b); });
@@ -1031,7 +1097,7 @@ function frame(now) {
   const dt = lastFrame ? Math.min(.1, (now - lastFrame) / 1000) : 0; lastFrame = now;
   const ease = (from, to, rate) => reduced ? to : from + (to - from) * Math.min(1, dt * rate);
   let moved = dirty;
-  for (let k = 0; k < 3; k++) { if (Math.abs(mixTarget[k] - mixNow[k]) > .0005) { mixNow[k] = ease(mixNow[k], mixTarget[k], 2.4); moved = true; } else mixNow[k] = mixTarget[k]; }
+  for (let k = 0; k < 3; k++) { if (Math.abs(mixTarget[k] - mixNow[k]) > .0005) { mixNow[k] = ease(mixNow[k], mixTarget[k], touring ? 1.5 : 2.4); moved = true; } else mixNow[k] = mixTarget[k]; }
   uniforms.uMix.value.set(mixNow[0], mixNow[1], mixNow[2]);
   const mode = colourMode();   // the colours fade in or out over about half a second
   for (const [u, to] of [[uniforms.uRegW, +(mode === 'region')], [uniforms.uByS, +(mode === 'search')], [uniforms.uEm, +!!emNow()]]) {
@@ -1052,6 +1118,7 @@ function frame(now) {
     if (now - lastList > 1000) updateStatus();
   }
   applyCamera();
+  if (tourFrame) tourFrame();
   // While only Drift moves the sky, 30 frames a second are enough; anything you do is drawn at once.
   if (moved && !movedBefore && now - lastRender < 32) return;
   if (moved) { drawAxes(); drawTimeline(); if (dirty) updateStatus(); dirty = false; }
@@ -1106,41 +1173,43 @@ let wheelTipTimer = 0;
 const pageScrolls = () => !document.body.classList.contains('exhibit') && document.documentElement.scrollHeight > innerHeight + 2;
 view.addEventListener('wheel', e => {
   if (!e.ctrlKey && !e.metaKey && pageScrolls()) { wheelTip.classList.add('on'); clearTimeout(wheelTipTimer); wheelTipTimer = setTimeout(() => wheelTip.classList.remove('on'), 1500); return; }
-  e.preventDefault(); wheelTip.classList.remove('on'); const r = view.getBoundingClientRect();
-  zoomAt(Math.exp(e.deltaY * (Math.abs(e.deltaY) < 40 ? .01 : .0015)), e.clientX - r.left, e.clientY - r.top);
+  e.preventDefault(); wheelTip.classList.remove('on');
+  zoomAt(Math.exp(e.deltaY * (Math.abs(e.deltaY) < 40 ? .01 : .0015)), ...spot(e));
 }, {passive: false});
 view.addEventListener('contextmenu', e => e.preventDefault());
 const pointers = new Map(); let drag = null, hoverPending = null;
+// Where a pointer is in the view, in design pixels (pointers are kept in them too: their distances and steps are).
+const spot = (e, r = view.getBoundingClientRect()) => [(e.clientX - r.left) / ui, (e.clientY - r.top) / ui];
 const two = () => { const [p, q] = [...pointers.values()]; return {d: Math.hypot(p.x - q.x, p.y - q.y) || 1, x: (p.x + q.x) / 2, y: (p.y + q.y) / 2}; };
 view.addEventListener('pointerdown', e => {
   interact(); try { view.setPointerCapture(e.pointerId); } catch {}
-  pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
-  const pan = e.button === 1 || e.button === 2 || e.shiftKey, vr = view.getBoundingClientRect();
-  const selecting = e.button === 0 && pointers.size === 1 && (e.altKey || selectMode);
+  const [px0, py0] = spot(e); pointers.set(e.pointerId, {x: px0, y: py0});
+  const pan = e.button === 1 || e.button === 2 || e.shiftKey;
+  const selecting = RADIO_SWITCH && e.button === 0 && pointers.size === 1 && (e.altKey || selectMode);
   drag = {moved: drag ? drag.moved : 0, button: e.button, mode: selecting ? 'select' : pointers.size === 2 ? 'two' : pan ? 'pan' : 'orbit', two: pointers.size === 2 ? two() : null,
-    x0: e.clientX - vr.left, y0: e.clientY - vr.top};
+    x0: px0, y0: py0};
 });
 view.addEventListener('pointermove', e => {
-  const r = view.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const [px, py] = spot(e);
   if (e.pointerType === 'mouse') { pointer.x = px / W * 2 - 1; pointer.y = -(py / H * 2 - 1); }
   if (!pointers.has(e.pointerId) || !drag) { if (!WATCH) hoverPending = [px, py]; return; }   // Watch shows no cards
-  const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, {x: px, y: py});
   if (drag.mode === 'select') {   // drawing the area to hear
     drag.moved = Math.max(drag.moved, Math.abs(px - drag.x0) + Math.abs(py - drag.y0));
     if (!selBox) { selBox = document.createElement('div'); selBox.className = 'select-box'; view.append(selBox); }
-    Object.assign(selBox.style, {left: Math.min(drag.x0, px) + 'px', top: Math.min(drag.y0, py) + 'px', width: Math.abs(px - drag.x0) + 'px', height: Math.abs(py - drag.y0) + 'px'});
+    Object.assign(selBox.style, {left: Math.min(drag.x0, px) * ui + 'px', top: Math.min(drag.y0, py) * ui + 'px', width: Math.abs(px - drag.x0) * ui + 'px', height: Math.abs(py - drag.y0) * ui + 'px'});
     return;
   }
   if (drag.mode === 'two' && pointers.size === 2) {
-    const t2 = two(); zoomAt(drag.two.d / t2.d, t2.x - r.left, t2.y - r.top); panBy(t2.x - drag.two.x, t2.y - drag.two.y);
+    const t2 = two(); zoomAt(drag.two.d / t2.d, t2.x, t2.y); panBy(t2.x - drag.two.x, t2.y - drag.two.y);
     drag.two = t2; drag.moved = 99; return;
   }
-  const dx = e.clientX - prev.x, dy = e.clientY - prev.y; drag.moved += Math.abs(dx) + Math.abs(dy);
+  const dx = px - prev.x, dy = py - prev.y; drag.moved += Math.abs(dx) + Math.abs(dy);
   if (drag.moved > 4) { view.classList.add('dragging'); if (drag.mode === 'pan') panBy(dx, dy); else orbitBy(dx, dy); }
 });
 view.addEventListener('pointerup', e => {
   if (drag && drag.mode === 'select') {   // the area is drawn: its most widely printed stories speak together
-    const r = view.getBoundingClientRect(), x1 = e.clientX - r.left, y1 = e.clientY - r.top;
+    const [x1, y1] = spot(e);
     if (selBox) { selBox.remove(); selBox = null; }
     if (drag.moved > 6) {
       const xa = Math.min(drag.x0, x1), xb = Math.max(drag.x0, x1), ya = Math.min(drag.y0, y1), yb = Math.max(drag.y0, y1), s = searching(), [a, b] = inWindow(), inside = [];
@@ -1156,8 +1225,9 @@ view.addEventListener('pointerup', e => {
   }
   pointers.delete(e.pointerId);
   if (drag && drag.moved <= 4 && pointers.size === 0 && drag.button === 0) {   // a click chooses the star under it (Watch and the exhibition only watch)
-    const r = view.getBoundingClientRect(); findHover(e.clientX - r.left, e.clientY - r.top, e.pointerType !== 'mouse' ? 22 : 12);
-    if (!bigScreen()) { choose(hover); if (e.pointerType !== 'mouse') hideTip(); }   // on a touch screen the card says it all
+    findHover(...spot(e), e.pointerType !== 'mouse' ? 22 : 12);
+    if (touring) { if (hover >= 0 && tourNudge) tourNudge(); }   // the tour keeps its star: End tour gives the sky back
+    else if (!bigScreen()) { choose(hover); if (e.pointerType !== 'mouse') hideTip(); }   // on a touch screen the card says it all
   }
   if (pointers.size === 0) { drag = null; view.classList.remove('dragging'); } else if (drag) drag.mode = 'orbit';
 });
@@ -1183,7 +1253,7 @@ function findHover(px, py, radius = 12) {
 function starInfo(best) {
   const strong = document.createElement('strong'); strong.textContent = D.title[best];
   const k = document.createElement('div'); k.className = 'kind';
-  k.textContent = D.kind[best] ? `Reviewed${BOOT.categories[D.cat[best]].year ? ' ' + BOOT.categories[D.cat[best]].year : ''} · ${BOOT.categories[D.cat[best]].label}` : D.long[best] ? 'Matched · long-running · not checked' : 'Matched by shared wording · not checked';
+  k.textContent = D.kind[best] ? `AI-reviewed${BOOT.categories[D.cat[best]].year ? ' ' + BOOT.categories[D.cat[best]].year : ''} · ${BOOT.categories[D.cat[best]].label}` : D.long[best] ? 'Matched by algorithm · long-running · not reviewed' : 'Matched by algorithm · not reviewed';
   const n = document.createElement('div'); n.className = 'mono';
   n.textContent = `${D.papers[best]} newspapers · ${D.prints[best]} printings · ${fmt(D.first[best])}${D.last[best] > D.first[best] ? ' – ' + fmt(D.last[best]) : ''}`;
   const where = document.createElement('div'); where.className = 'kind';
@@ -1207,12 +1277,12 @@ function starInfo(best) {
 }
 function showTip(best) {
   const tip = $('tip');
-  if (best === sel) { tip.hidden = true; return; }   // its card is open
+  if (best === sel) { tip.hidden = true; return; }   // its story is open
   const hint = document.createElement('div'); hint.className = 'kind';
-  hint.textContent = radioOn ? 'Click to hear it in full, follow it, or trace its words' : 'Click to hear it, follow it, or trace its words';
+  hint.textContent = radioOn ? 'Click to open its story and hear it in full' : 'Click to open its story: where it was printed, its words and its scan';
   tip.replaceChildren(...starInfo(best), hint); tip.hidden = false;
-  const [x, y, z] = world(best), p = project(x, y, z), tw = tip.offsetWidth, th = tip.offsetHeight;
-  tip.style.left = Math.max(6, Math.min(W - tw - 6, p[0] + 14)) + 'px'; tip.style.top = (p[1] - th - 12 < 6 ? p[1] + 14 : p[1] - th - 12) + 'px';
+  const [x, y, z] = world(best), p = project(x, y, z), tw = tip.offsetWidth / ui, th = tip.offsetHeight / ui;
+  tip.style.left = Math.max(6, Math.min(W - tw - 6, p[0] + 14)) * ui + 'px'; tip.style.top = (p[1] - th - 12 < 6 ? p[1] + 14 : p[1] - th - 12) * ui + 'px';
 }
 function hideTip() { $('tip').hidden = true; if (hover >= 0) { hover = -1; drawAxes(); } }
 view.addEventListener('keydown', e => {
@@ -1236,7 +1306,7 @@ const HOW = {
 const COLOUR_HOW = {
   region: '<b>Colour: Region.</b> Where each story was first printed in this archive: New England, the Middle States, or the South and West.',
   search: '<b>Colour: Search.</b> The stories that match your search, in gold, or in one colour per search when you compare; the other stories turn faint and pale.',
-  off: '<b>Colour: Off.</b> Warm white stars are reviewed stories, every printing checked against its page scan; cool grey ones were found by shared wording and are not checked.'};
+  off: '<b>Colour: Off.</b> Warm white stars are AI-reviewed stories, every printing compared with its page scan; cool grey ones were matched by algorithm and are not reviewed.'};
 const LAYOUT_NOTE = {   // the arrangement, in the step that chooses it
   place: '<b>Place:</b> each star sits on the map where its story was first printed in this archive, north up.',
   topic: '<b>Topic:</b> each star sits under what its story is about, in a ring of topics.',
@@ -1245,7 +1315,7 @@ const LAYOUT_NOTE = {   // the arrangement, in the step that chooses it
 // chosen option. Tap an option, drag the thumb, or use the arrow keys.
 Glass.init();
 function syncThumbs(force) { Glass.sync(force); }
-function syncChips() { for (const b of document.querySelectorAll('#chips button[data-q], #card-trace button[data-q]')) b.setAttribute('aria-pressed', String(b.dataset.q === state.q)); }
+function syncChips() { for (const b of document.querySelectorAll('#chips button[data-q], #story-trace button[data-q]')) b.setAttribute('aria-pressed', String(b.dataset.q === state.q)); }
 function syncSpanButtons() {
   const y = state.span / YEAR, near = PRESETS.reduce((a, b) => Math.abs(Math.log(b / y)) < Math.abs(Math.log(a / y)) ? b : a);
   for (const b of $('span').querySelectorAll('button')) b.setAttribute('aria-pressed', String(Number(b.dataset.years) === near && Math.abs(Math.log(near / y)) < .2));
@@ -1279,7 +1349,7 @@ function syncButtons() {
     + ' Bigger, brighter stars were printed in more newspapers. Star size, with the colour on the line above the sky, makes them all larger or smaller for your screen; they keep their proportions. ' + COLOUR_HOW[mode]
     + ' <b>Search and compare:</b> a search draws the matching stories a little larger and makes the others faint, and Colour switches to Search. Put “vs” between up to three searches (fever vs ice), or use “Compare with…” after a search: each search gets its own colour, and a white star mentions more than one. The timeline compares their yearly shares, and Orbit their months. Choose Region or Off to keep those colours; the searches are then shown together, as the bright stars. Point at a search or a region in the legend, or tap it, to lift its stars.'
     + ' <b>Moving around:</b> drag to turn the view, right-drag (or Shift-drag, or two fingers) to move it, and Ctrl + scroll (⌘ + scroll on a Mac) or pinch to zoom; a plain scroll moves the page. Place, Topic and Orbit are also on the sky, top right. “Reset view” brings back the whole picture.'
-    + ' <b>Moving through time:</b> use the timeline bar, “Earlier” and “Later”, or the ↑ ↓ keys; “Look back” sets how many years deep you see, and “All” shows the whole archive. The timeline has two rows: above, the stories in the sky by month; below, how many newspapers survive each year (gold dots: the reviewed years). Where the lower row is thin, the sky is thin because little survives, not because little was printed. <b>A star:</b> point at it to preview it; click it to choose it. Its card stays beside it, with Hear, Follow it in Pulses, and a few words of its title to trace through the years. With the radio on, the chosen story is also heard in full. ✕, Esc or a click on empty sky closes the card.'
+    + ' <b>Moving through time:</b> use the timeline bar, “Earlier” and “Later”, or the ↑ ↓ keys; “Look back” sets how many years deep you see, and “All” shows the whole archive. The timeline has two rows: above, the stories in the sky by month; below, how many newspapers survive each year (warm white dots: the years that have AI-reviewed stories). Where the lower row is thin, the sky is thin because little survives, not because little was printed. <b>A star:</b> point at it to preview it; click it to open its story beside the sky: where and when it was printed, its words beside the scan, every printing, with Hear and a few words of its title to trace through the years. ✕, Esc or a click on empty sky closes it. The list under the sky opens a story the same way.'
     + (reduced ? '' : ' Drift lets time pass slowly: new stories arrive at the front and older ones recede. It pauses while you explore.');
 }
 function setLayout(name) {
@@ -1309,7 +1379,7 @@ const LISTEN_OFF = 'Select an area to hear: drag across the sky (or hold Alt and
 const LISTEN_ON = 'Select an area to hear: drag across the sky (or hold Alt and drag), and its stories speak together. Point at a star to hear it alone.';
 const pinned = new Set(), speakingStars = new Set();
 function syncRadio() {   // Select is always there: an area selected to hear turns the radio on
-  $('radio').setAttribute('aria-pressed', String(radioOn)); $('on-air').hidden = !airing;   // a story heard from its card plays with the radio off too
+  if ($('radio')) $('radio').setAttribute('aria-pressed', String(radioOn)); $('on-air').hidden = !airing;   // a story heard from its card plays with the radio off too
   $('viewport').classList.toggle('airing', !!airing);
   $('select-area').setAttribute('aria-pressed', String(selectMode)); view.classList.toggle('selecting', selectMode);
   $('select-area').title = radioOn ? LISTEN_ON : LISTEN_OFF;
@@ -1352,66 +1422,66 @@ function radioHover(i) {
     hoverVoice = i; speakStar(i, 12);
   }, 120);
 }
-// ---- The chosen story: select, then act ----
-// A click on a star chooses it, whatever the radio is doing. Its card opens beside it, with the facts of the preview and
-// what you can do: hear it, follow it from paper to paper in Pulses, or trace a word of its title through the years (a
-// search). With the radio on, the chosen story is also heard in full. ✕, Esc or a click on empty sky closes the card and
-// stops its voice; when its star leaves the view (time travelled, a filter), the card goes and the voice may finish.
-// While a story is chosen, Drift and the radio's autoplay wait. The URL keeps it (story=), so a link opens it again.
-// A double click follows it to Pulses at once.
-function choose(i, quiet = false) {
+// ---- The chosen story: select, then read ----
+// A click on a star chooses it, whatever the radio is doing. Its story opens beside the sky (work/story.js): the tier it
+// belongs to, where and when it was printed, its words beside the scan, every printing; with Hear, the thread that tells
+// it, and words of its title to trace through the years (a search). With the radio on, the chosen story is also heard in
+// full. ✕, Esc or a click on empty sky closes it and stops its voice; when its star leaves the view (time travelled, a
+// filter), the story closes and the voice may finish. While a story is chosen, Drift and the radio's autoplay wait. The
+// URL keeps it (story=), so a link opens it again. The list under the sky opens a story the same way (pick).
+const pane = $('story'), paneView = $('story-view');
+let tourHold = false;   // the tour chooses its star two beats before it opens the story
+function choose(i, quiet = false, focus = false) {
   if (i < 0) { letGo(); for (const k of pinned) Radio.live.stop('star:' + k); pinned.clear(); return; }   // empty sky: every voice a click or an area started goes
   if (i !== sel) {
-    if (sel >= 0) { if (Radio.live.has('star:' + sel)) Radio.live.stop('star:' + sel); pinned.delete(sel); }
-    sel = i; $('tip').hidden = true; buildCard(); $('card').hidden = false; storyParam(D.id[i]); drawAxes();
+    if (sel >= 0) { if (Radio.live.has('star:' + sel)) Radio.live.stop('star:' + sel); pinned.delete(sel); litText = ''; }
+    sel = i; $('tip').hidden = true; if (!tourHold) openStory(focus); storyParam(D.id[i]); drawAxes();
   }
   if (radioOn && !quiet) hear(i);
 }
 function letGo(stopVoice = true) {
   if (sel < 0) return;
-  const i = sel; sel = -1; $('card').hidden = true; storyParam(''); drawAxes();
+  const i = sel; sel = -1; litText = ''; pane.hidden = true; document.body.classList.remove('story-open'); if (paneView._story) paneView._story.stop();
+  storyParam(''); drawAxes();
   if (stopVoice && Radio.live.has('star:' + i)) Radio.live.stop('star:' + i);
   pinned.delete(i);
 }
-const storyParam = () => syncReceipt();   // the chosen star is part of the link (story=)
-function buildCard() {
-  const i = sel;
-  $('card-info').replaceChildren(...starInfo(i));
-  $('card-follow').href = pulseUrl(i); $('card-follow').title = `Follow it from paper to paper: ${D.papers[i]} newspapers, ${D.prints[i]} printings`;
-  const told = D.kind[i] ? (BOOT.storylines || {})[D.id[i]] : null;   // a reviewed story that a storyline tells
-  $('card-story').hidden = !told; if (told) { $('card-story').href = told[0]; $('card-story').title = 'Read it as a thread: ' + told[1]; }
-  syncCard(); traceChips(i); Radio.live.clips.load().then(syncCard);   // whether it has a recording, for Hear's label
-}
-function syncCard() {
-  if (sel < 0) return;
-  const on = Radio.live.has('star:' + sel), b = $('card-hear');
-  b.setAttribute('aria-pressed', String(on)); b.querySelector('.lbl').textContent = on ? 'Stop' : 'Hear';
-  b.title = on ? 'Stop reading' : recorded(sel) ? 'Hear it: the town and the date, then a recorded voice reads it' : 'Hear the town and the date; its words show on air (this story has no recording)';
-}
-// The card sits beside its star (on a phone, across the view, above or below it), clear of the search card.
-function placeCard() {
-  if (sel < 0 || !W) return;
-  if (!visible(sel) || fade(state.now - D.first[sel]) < .05) { letGo(false); return; }   // its star has left the view
-  const card = $('card'), [x, y, z] = world(sel), p = project(x, y, z), cw = card.offsetWidth, ch = card.offsetHeight, m = 8;
-  let left, top;
-  if (W < 560) { left = m; top = p[1] < H / 2 ? p[1] + 24 : p[1] - ch - 24; }
-  else { left = p[0] + 22 + cw <= W - m ? p[0] + 22 : p[0] - 22 - cw; top = p[1] - ch / 2; }
-  left = Math.max(m, Math.min(W - cw - m, left)); top = Math.max(m, Math.min(H - ch - m, top));
-  const cap = $('caption');
-  if (!cap.classList.contains('idle')) {   // the search card floats over the sky on wide screens (under it on narrow ones)
-    const vr = $('viewport').getBoundingClientRect(), cr = cap.getBoundingClientRect(), cl = cr.left - vr.left, ct = cr.top - vr.top, cb = cr.bottom - vr.top;
-    if (ct < H && cb > 0 && left + cw > cl && top < cb && top + ch > ct) top = Math.min(H - ch - m, cb + m);
+// From the list under the sky: bring the star into view as a link to it does, open its story and put the reader in it.
+function pick(i) {
+  if (!visible(i) || fade(state.now - D.first[i]) < .05) {
+    state.now = clampNow(D.first[i] + 25); state.span = YEAR; state.min = Math.min(state.min, D.papers[i]);
+    if (!D.kind[i]) { state.show.matched = true; if (D.long[i]) state.show.long = true; }
+    syncButtons(); refresh(); save();
   }
-  card.style.left = left + 'px'; card.style.top = top + 'px';
+  choose(i, true, true); $('scope').scrollIntoView({block: 'start', behavior: reduced ? 'auto' : 'smooth'});
 }
+const storyParam = () => syncReceipt();   // the chosen star is part of the link (story=)
+function openStory(focus) {
+  const i = sel, told = D.kind[i] ? (BOOT.storylines || {})[D.id[i]] : null;   // a reviewed story that a thread tells
+  const facts = starInfo(i).slice(3).map(e => Object.assign(document.createElement('span'), {className: 'sv-wide', textContent: e.textContent}));   // where first printed, its topic
+  const trace = Object.assign(document.createElement('div'), {id: 'story-trace', className: 'trace'}); trace.setAttribute('role', 'group'); trace.setAttribute('aria-label', 'Trace a word');
+  pane.hidden = false; document.body.classList.add('story-open'); pane.scrollTop = 0;
+  const made = Story.open(paneView, D.id[i], {year: D.year[i], stamps: {reviewed: BOOT.reviewed_stamp, years: BOOT.year_stamp},
+    lit: litText, onText: id => { if (sel === i) { litText = id; syncReceipt(); } },
+    thread: told ? {href: told[0], title: 'Read it as a thread: ' + told[1]} : null,
+    hear: {on: () => Radio.live.has('star:' + i), toggle: () => { if (Radio.live.has('star:' + i)) Radio.live.stop('star:' + i); else hear(i); },
+           title: on => on ? 'Stop reading' : recorded(i) ? 'Hear it: the town and the date, then a recorded voice reads it' : 'Hear the town and the date; its words show on air (this story has no recording)'},
+    onClose: () => { letGo(); view.focus({preventScroll: true}); }, foot: [...facts, trace]})
+    .then(v => { if (!v || sel !== i) return null; if (focus) v.focus(); if (EXHIBIT) { v.start(); setInterval(() => { if (sel === i) v.start(); }, 16000); } return v; });   // in the exhibition its days play again and again
+  traceChips(i, trace); Radio.live.clips.load().then(syncStory);   // whether it has a recording, for Hear's label
+  return made;
+}
+function syncStory() { if (sel >= 0 && paneView._story) paneView._story.syncHear(); }
+// The story closes when its star has left the view (time travelled, a filter).
+function starStays() { if (sel >= 0 && W && (!visible(sel) || fade(state.now - D.first[sel]) < .05)) letGo(false); }
 // Trace a word: up to three words of the title whose stories are spread over the years or the months unlike the archive's
 // own stories (trace.json, from the build: a G-test against the sky), so their traces show more than the archive's
 // coverage; the most different first, each with its number of stories in all. A chip is a search: tap it to light its
 // stories, with their yearly shares and season in the search card; it stays lit while it is the search.
 let TRACE = null, traceLoading = null;
 const titleWords = t => [...new Set(t.toLowerCase().replace(/ſ/g, 's').replace(/['’]s\b/g, '').match(/[a-z]+/g) || [])].filter(w => w.length >= 4);
-async function traceChips(i) {
-  const box = $('card-trace'), label = text => Object.assign(document.createElement('span'), {className: 'label', textContent: text});
+async function traceChips(i, box) {
+  const label = text => Object.assign(document.createElement('span'), {className: 'label', textContent: text});
   if (!TRACE) {
     box.replaceChildren(label('Trace a word through the years…'));
     traceLoading = traceLoading || fetch('trace.json?v=' + BOOT.trace).then(r => r.ok ? r.json() : null).catch(() => null).then(j => (TRACE = j && j.words));
@@ -1420,7 +1490,7 @@ async function traceChips(i) {
     if (i !== sel) return;
   }
   const words = titleWords(D.title[i]).filter(w => TRACE[w]).sort((a, b) => TRACE[b][1] - TRACE[a][1]).slice(0, 3);
-  if (!words.length) { box.replaceChildren(Object.assign(label(''), {className: 'none', textContent: 'No word of this title stands out across the years to trace.'})); placeCard(); return; }
+  if (!words.length) { box.replaceChildren(Object.assign(label(''), {className: 'none', textContent: 'No word of this title stands out across the years to trace.'})); return; }
   box.replaceChildren(label('Trace a word through the years'), ...words.map(w => {
     const n = TRACE[w][0].toLocaleString('en-US'), b = document.createElement('button');
     b.type = 'button'; b.className = 'toggle'; b.dataset.q = w; b.title = `Light every story that mentions “${w}” (${n} in all), with its yearly shares and season`;
@@ -1428,7 +1498,7 @@ async function traceChips(i) {
     b.addEventListener('click', () => { interact(); runSearch(state.q === w ? '' : w); });
     return b;
   }));
-  syncChips(); placeCard();   // the card is taller now
+  syncChips();
 }
 // Hear the chosen story in full: the announcer's town, month and year, then its recording (a reviewed story's first
 // printing, or the title of a widely printed one; a story with no recording has its words on air). With the radio off
@@ -1441,13 +1511,10 @@ async function hear(i, lead = '') {
   pinned.clear(); hoverVoice = -1; pinned.add(i);
   if (Radio.live.has('star:' + i)) { Radio.live.keep('star:' + i); return; }   // already speaking (pointed at): now it reads to the end
   await Radio.live.clips.load();
-  await speakStar(i, 16, true, lead, 0, true);
-  pinned.delete(i);
+  syncStory(); await speakStar(i, 16, true, lead, 0, true);
+  pinned.delete(i); syncStory();
   if (!radioOn && !Radio.live.count) Radio.stop(true);
 }
-$('card-hear').addEventListener('click', () => { if (sel < 0) return; if (Radio.live.has('star:' + sel)) Radio.live.stop('star:' + sel); else hear(sel); });
-$('card-close').addEventListener('click', () => { letGo(); view.focus({preventScroll: true}); });
-view.addEventListener('dblclick', () => { if (!bigScreen() && sel >= 0 && hover === sel) location.href = pulseUrl(sel); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel >= 0 && !WATCH && !e.target.closest('input, textarea')) letGo(); });
 function radioSelect(list) {   // an area: these stars speak together, entering one by one, and the ones before stop
   letGo(false);   // an area replaces the chosen story (its voice carries on if the star is in the area)
@@ -1522,13 +1589,13 @@ function setRadio(on) {
 }
 Radio.live.onChange(list => {
   speakingStars.clear(); for (const v of list) if (v.key.startsWith('star:')) speakingStars.add(Number(v.key.slice(5)));
-  airing = list.length; $('on-air').hidden = !airing; $('viewport').classList.toggle('airing', !!airing); syncCard();
+  airing = list.length; $('on-air').hidden = !airing; $('viewport').classList.toggle('airing', !!airing); syncStory();
   $('on-air-head').textContent = list.length ? (list.some(v => v.silent) ? 'On air · words only' : 'On air') : 'Radio';
   const box = $('on-air-text'); box.replaceChildren();
   for (const v of list) { const line = document.createElement('span'); line.className = 'now'; line.style.display = 'block'; line.textContent = v.label; box.append(line); }
   drawAxes();
 });
-$('radio').addEventListener('click', () => setRadio(!radioOn));
+if ($('radio')) $('radio').addEventListener('click', () => setRadio(!radioOn));   // the header carries no Radio switch since 1 December 2026 (site_parts.RADIO_PAGES)
 // ---- The receipt line over the sky (Receipt, in glass.js; since 23 November 2026 it replaces the deck of controls that
 // stood beside the sky). In plain words it says what is shown: the evidence, the years, which stories, how they are
 // placed and their colour. Each part opens its own step in place, with the controls that change it; the years part lights
@@ -1538,8 +1605,8 @@ const setHdr = () => document.documentElement.style.setProperty('--hdr', (docume
 setHdr(); addEventListener('resize', setHdr);
 const count = n => n.toLocaleString('en-US'), NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const TOTAL_CHECKED = D.kind.reduce((n, k) => n + (k ? 1 : 0), 0), CHECKED_YEARS = new Set(BOOT.categories.map(c => c.year)).size;
-$('tier-checked').textContent = `${count(TOTAL_CHECKED)} stories in ${NUM[CHECKED_YEARS] || CHECKED_YEARS} years, read and checked printing by printing against the page scans.`;
-$('tier-found').textContent = `${count(N - TOTAL_CHECKED)} stories, found by the computer where newspapers print the same passage.`;
+$('tier-checked').textContent = `${count(TOTAL_CHECKED)} stories in ${NUM[CHECKED_YEARS] || CHECKED_YEARS} years; every printing compared with its page scan.`;
+$('tier-found').textContent = `${count(N - TOTAL_CHECKED)} stories, matched where newspapers print the same passage in the machine transcriptions.`;
 const yearOf = d => new Date(EPOCH + d * MS).getUTCFullYear(), isoOf = d => new Date(EPOCH + Math.round(d) * MS).toISOString().slice(0, 10);
 // The years in view, as whole years ([first, last], or null for every year). A view that starts or ends within two days of
 // a new year counts from it (an older saved view with "now" on 1 January 1781 still reads 1771–1780); while the sky
@@ -1563,17 +1630,9 @@ function linkFor() {
   u.set('evidence', state.show.matched ? 'all' : 'checked'); if (state.show.matched && state.show.long) u.set('long', 'on');
   timeParams(u); u.set('min', String(state.min)); if (state.q) u.set('q', state.q);
   u.set('view', state.layout); if (state.angle === 'side') u.set('angle', 'side'); u.set('colour', shownColour());
-  if (sel >= 0) u.set('story', D.id[sel]);
+  if (sel >= 0) u.set('story', litText || D.id[sel]);
   if (state.size !== 100) u.set('size', String(state.size)); if (!reduced && !state.drift) u.set('drift', 'off'); if (radioOn) u.set('radio', 'on');
   return 'telescope.html?' + u.toString().replace(/%2C/g, ',').replace(/%3A/g, ':');
-}
-// The same years in Pulses, with the evidence, the reach and a plain search where Pulses has them (it finds every word
-// of a search in the titles, so a comparison or a list of alternatives stays behind).
-function pulsesLink() {
-  const u = new URLSearchParams(); u.set('years', yearsParam(yearSpan()));
-  if (!state.show.matched) u.set('evidence', 'checked'); else u.set('min', String(state.min));
-  if (/^[a-z0-9' -]+$/i.test(state.q) && !/\b(vs|or)\b/i.test(state.q)) u.set('q', state.q);
-  return 'pulses.html?' + u;
 }
 // A search's short name in the line: an idea's own name (Fever), or its first words.
 const IDEA_NAME = new Map([...CHIPS.map(([l, q]) => [q, l]), ...COMPARE_CHIPS.flatMap(([l, q]) => q.split(/\s+vs\s+/).map((x, j) => [x.trim(), l.split(' · ')[j]]))]);
@@ -1586,8 +1645,8 @@ const ARRANGED = {place: 'on the map, where first printed', topic: 'by topic', o
 function receiptCfg(caption) {
   const c = count(inView.checked), f = count(inView.found), names = state.q ? searchNames() : [], m = searching() ? ' that match the search' : '';
   return {lead: 'Showing', caption, link: linkFor(), parts: [
-    {key: 'evidence', step: STEPS.evidence, text: state.show.matched ? `${c} reviewed + ${f} found by shared wording${state.show.long ? ', long-running too' : ''}` : `${c} reviewed`,
-      title: `Which evidence. In view${m}: ${c} reviewed stories, every printing checked against its page scan` + (state.show.matched ? ` and ${f} found by shared wording, not checked` : '')},
+    {key: 'evidence', step: STEPS.evidence, text: state.show.matched ? `${c} AI-reviewed + ${f} matched by algorithm${state.show.long ? ', long-running too' : ''}` : `${c} AI-reviewed`,
+      title: `Which evidence. In view${m}: ${c} AI-reviewed stories, every printing compared with its page scan` + (state.show.matched ? ` and ${f} matched by algorithm, not reviewed` : '')},
     {key: 'years', step: STEPS.years, text: yearsText(yearSpan()), title: 'Which years: travel through time on the timeline under the sky'},
     {key: 'stories', step: STEPS.stories, title: 'Which stories: how widely printed, or a search',
       text: `in ${state.min}+ newspapers` + (!names.length ? '' : names.length > 1 ? ', ' + names.map(x => `‘${x}’`).join(' vs ') : `, mentioning ‘${names[0]}’`)},
@@ -1600,15 +1659,15 @@ function syncReceipt() {
   if (!receiptReady) return;
   const cfg = receiptCfg(false); Receipt.update($('receipt'), cfg); Receipt.update($('receipt-cap'), cfg);
   if (WATCH) $('scope').style.setProperty('--cap-h', $('receipt-cap').offsetHeight + 'px');   // the search card sits under the caption
-  $('to-pulses').href = pulsesLink();
   if (!EXHIBIT && !WATCH && cfg.link !== lastLink) { lastLink = cfg.link; try { history.replaceState(null, '', cfg.link); } catch {} }
 }
 Receipt.mount($('receipt'), receiptCfg(false)); Receipt.mount($('receipt-cap'), receiptCfg(true)); receiptReady = true;
 $('select-area').addEventListener('click', () => { selectMode = !selectMode; syncRadio(); });
+$('select-area').hidden = !RADIO_SWITCH;
 // ?radio=on turns the radio on (sound starts at the first touch, click or key); ?exhibit=1 is the exhibition mode: the sky,
 // the timeline and what is being read, large, with no menus or lists.
 let radioKept = null; try { radioKept = sessionStorage.getItem('nns-radio'); } catch {}
-if (params.get('radio') === 'on' || (radioKept === 'on' && params.get('radio') !== 'off')) {
+if (RADIO_SWITCH && (params.get('radio') === 'on' || (radioKept === 'on' && params.get('radio') !== 'off'))) {   // with no switch to turn it off, the radio stays off whatever the address asks
   radioOn = true; syncRadio();
   let started = false; const start = () => { if (started) return; started = true; Radio.unlock(); Radio.live.preload(); Radio.welcome(); autoNow = 'short'; };
   for (const t of ['pointerdown', 'keydown']) document.addEventListener(t, start, {capture: true, once: true});
@@ -1707,7 +1766,7 @@ syncChips();
 const legend = $('legend');
 // em: the group the entry can lift ("b" + a search's bit, or "r" + region index + 1).
 const swatch = (label, color, title, cls, em) => {
-  const s = document.createElement('span'), d = document.createElement('i'); d.className = cls || 'dot'; d.style.background = color; d.style.boxShadow = '0 0 6px ' + color;
+  const s = document.createElement('span'), d = document.createElement('i'); d.className = cls || 'dot'; d.style.background = color; d.style.boxShadow = '0 0 .375rem ' + color;
   if (title) s.title = title; s.append(d, document.createTextNode(label));
   if (em) { s.dataset.em = em; if (!cls) { s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-pressed', 'false'); s.title = (title ? title + ' · ' : '') + 'Point at it or tap it to lift these stars'; } }
   return s;
@@ -1754,7 +1813,7 @@ function buildLegend() {   // one colour meaning at a time, the same in the lege
     $('key').replaceChildren(...REGIONS.map((r, j) => swatch(r.label, r.color, '', 'k', 'r' + (j + 1))));
   } else {
     lead.textContent = 'Colours:';
-    legend.replaceChildren(lead, swatch('Reviewed · read and checked against the scans', REVIEWED), swatch('Matched by shared wording · not checked', AUTO), swatch('Long-running match', LONG), ...note);
+    legend.replaceChildren(lead, swatch('AI-reviewed against the page scans', REVIEWED), swatch('Matched by algorithm · not reviewed', AUTO), swatch('Long-running match', LONG), ...note);
     $('key').replaceChildren(...offKey());
   }
   $('key').hidden = false; keepEm();
@@ -1767,8 +1826,8 @@ const reviewedYearsInView = () => { const from = state.now - state.span; return 
 const offKeySig = () => (state.show.reviewed && reviewedYearsInView().length ? 'r' : '') + '|' + (+state.show.matched) + (+state.show.long);
 function offKey() {
   const out = []; offSig = offKeySig();
-  if (offSig[0] === 'r') out.push(swatch('Reviewed · checked against the scans', REVIEWED, '', 'k'));
-  if (state.show.matched) out.push(swatch('Matched · not checked', AUTO, '', 'k'));
+  if (offSig[0] === 'r') out.push(swatch('AI-reviewed against the page scans', REVIEWED, '', 'k'));
+  if (state.show.matched) out.push(swatch('Matched by algorithm · not reviewed', AUTO, '', 'k'));
   if (state.show.long) out.push(swatch('Long-running', LONG, '', 'k'));
   return out;
 }
@@ -1786,7 +1845,7 @@ function keepEm() {   // a lifted group stays lifted only while the legend still
   emHover = ''; applyEm();
 }
 buildLegend(); keyReady = true;
-new ResizeObserver(() => { const dpr = devicePixelRatio || 1; tl.width = tl.clientWidth * dpr; tl.height = tl.clientHeight * dpr; tctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawTimeline(); }).observe(tl);
+new ResizeObserver(() => { const dpr = devicePixelRatio || 1; ui = uiNow(); tl.width = tl.clientWidth * dpr; tl.height = tl.clientHeight * dpr; tctx.setTransform(dpr * ui, 0, 0, dpr * ui, 0, 0); drawTimeline(); }).observe(tl);
 caption(); setLayout(state.layout); mixNow.splice(0, 3, ...mixTarget);
 syncButtons(); resize(); requestAnimationFrame(frame);
 $('loading').classList.add('done'); setTimeout(() => { $('loading').hidden = true; firstHint('nns-hint-telescope'); }, 500);   // the stars are in place
@@ -1795,14 +1854,123 @@ $('loading').classList.add('done'); setTimeout(() => { $('loading').hidden = tru
 function firstHint(key) {
   const el = $('first-hint'); let seen = false;
   try { seen = !!localStorage.getItem(key); } catch {}
-  if (seen || document.body.classList.contains('exhibit')) return;
+  if (seen || sel >= 0 || TOUR || document.body.classList.contains('exhibit')) return;   // a link that opens a story shows the story, not the hint
   el.hidden = false;
   const done = () => { el.hidden = true; try { localStorage.setItem(key, '1'); } catch {} for (const t of ['pointerdown', 'keydown', 'wheel']) document.removeEventListener(t, done, true); };
   for (const t of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(t, done, {capture: true, passive: true});
 }
 
 if (params.get('q')) runSearch(params.get('q'), true);   // colour as the link says (bySearch was set from it)
-if (storyIndex >= 0 && !bigScreen()) choose(storyIndex, true);   // the linked story, chosen: its card is open (no sound before a touch)
+// ---- The tour (1 December 2026, the owner; redrawn the same evening after the owner's notes on a 27-inch screen) ----
+// A first visit is walked through the site on the pages themselves, one star kept in view the whole way: the sky · one
+// star · the same stars by topic · by season · its story · and, on the Threads page, its thread. It runs when the address
+// says tour=1 beside a story (Home's button); tour=5 is the way back from the Threads page, to the story.
+//   - Every step waits for the visitor: Next and Back in the card (site.css), or the → and ← keys; Esc or End tour ends
+//     it. Nothing passes by itself (in the first design each step did, and a visitor still looking was left behind).
+//   - Every step is a whole state (the arrangement, the star, its story open or not), so Back is the step before, set
+//     again; and the tour starts from Place whatever this browser remembered (TOUR_ASKED, above).
+//   - From the second step the star wears a ring that pings and its name. A larger ring closes on it when it is first
+//     named, and a dotted trail follows it while the stars change places, which they do more slowly here (frame).
+//   - The card keeps the height of its longest step, so its buttons stay under the pointer and the sky keeps its size.
+//   - A click on the sky chooses nothing while the tour runs (turning and zooming still work): End tour gives the sky back.
+function startTour(i, first = 0) {
+  const card = $('tour'), say = $('tour-say'), dots = $('tour-dots'), count = $('tour-count'), next = $('tour-next'), back = $('tour-back'), skip = $('tour-skip');
+  const mark = $('tour-mark'), trail = $('tour-trail'), trailLine = $('tour-trail-line'), views = $('views');
+  const thread = D.kind[i] ? (BOOT.storylines || {})[D.id[i]] : null, ys = yearSpan(), days = D.last[i] - D.first[i] + 1, T = D.topic[i] >= 0 ? D.topics[D.topic[i]] : null;
+  const b = text => Object.assign(document.createElement('b'), {textContent: text});
+  const steps = [
+    {layout: 'place', say: ['Every star is a story that two or more newspapers printed.' + (ys ? ` These are the stories of ${ys[0] === ys[1] ? ys[0] : ys[0] + ' and ' + ys[1]}.` : '')]},
+    {layout: 'place', star: true, say: ['Here is one of them: ', b(D.title[i]), '. Keep an eye on it.']},
+    {layout: 'topic', star: true, say: ['The same stars by ', b('Topic'), ': what each story is about.' + (T ? ` Ours is now under ${T.label}.` : '') + ' The buttons at the top right change the arrangement.']},
+    {layout: 'orbit', star: true, say: ['And by ', b('Orbit'), `: the year as a circle, each story at the time of year it was first printed. Ours sits in ${fmt(D.first[i], {month: 'long'})}.`]},
+    {layout: 'orbit', star: true, open: true, say: [D.kind[i] ? `Now its story is open beside the sky. ${D.papers[i]} newspapers printed it in ${days} days; each dot is a printing, and each has its page scan.`
+      : `Now its story is open beside the sky. The algorithm found its wording in ${D.papers[i]} newspapers over ${days} days; it is not reviewed.`]}];
+  const total = steps.length + (thread ? 1 : 0), driftWas = state.drift;
+  let at = -1, over = false, marked = false, left = false, trailPts = null, cardH = 0, tagW = 0, tagH = 0, tagHow = null, tagX = null;
+  dots.replaceChildren(...Array.from({length: total}, () => document.createElement('i')));
+  const tag = $('tour-tag'); tag.textContent = D.title[i];
+  const fill = k => say.replaceChildren(...steps[k].say.map(x => typeof x === 'string' ? x : x.cloneNode(true)));
+  const tall = h => { cardH = h; card.style.minHeight = h + 'px'; document.documentElement.style.setProperty('--tour-h', h + 'px'); };
+  function measure() {   // the longest step sets the card's height, at the width the card has now (it is narrower beside an open story)
+    card.style.minHeight = ''; tagW = 0; let h = 0;
+    for (let k = 0; k < steps.length; k++) { fill(k); h = Math.max(h, card.offsetHeight); }
+    if (at >= 0) fill(at); tall(h);
+  }
+  function show(k) {
+    if (over) return;
+    if (k >= steps.length) {   // the last step is the thread itself, on its own page, with this story's row marked
+      if (!thread) return end();
+      const row = thread[0].split('#')[1] || '';
+      location.href = 'stories.html?tour=1' + (row ? '&row=' + encodeURIComponent(row) + '#' + row.replace(/-(?:[A-Z]|act-[IVX]+)$/, '') : ''); return;
+    }
+    k = Math.max(0, k); const s = steps[k], onward = k > at; at = k;
+    fill(k); count.textContent = `Step ${k + 1} of ${total}`;
+    [...dots.children].forEach((d, j) => { d.classList.toggle('on', j < k); d.classList.toggle('now', j === k); });
+    back.disabled = k === 0; next.textContent = k < steps.length - 1 ? 'Next ›' : thread ? 'Its thread ›' : 'Explore the sky';
+    if (userCam) resetCamera();
+    if (s.star) { tourHold = true; if (sel !== i) choose(i, true); tourHold = !s.open; } else if (sel >= 0) letGo();
+    if (state.layout !== s.layout) {
+      if (marked && s.star && !reduced) { trailPts = []; trailLine.setAttribute('points', ''); trail.classList.remove('fade'); }
+      setLayout(s.layout);
+    }
+    if (s.open && sel === i) { if (pane.hidden) openStory().then(v => { if (v && at === k && !over) v.start(); }); }
+    else if (!pane.hidden) { pane.hidden = true; document.body.classList.remove('story-open'); if (paneView._story) paneView._story.stop(); }
+    mark.classList.remove('lock'); if (s.star && !marked && onward) { void mark.offsetWidth; mark.classList.add('lock'); }
+    marked = !!s.star;
+    views.classList.remove('tour-pulse'); if (onward && !s.open && s.layout !== 'place') { void views.offsetWidth; views.classList.add('tour-pulse'); }
+    measure(); dirty = true;
+  }
+  const go = d => { next.classList.remove('breathe'); show(at + d); };
+  const keys = e => {
+    if (over || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') { if (at > 0) go(-1); } else if (e.key === 'Escape') end(); else return;
+    e.preventDefault(); e.stopPropagation();
+  };
+  function end() {   // the visitor takes over, where the tour was
+    if (over) return;
+    over = true; touring = false; tourHold = false; tourFrame = tourNudge = null; card.hidden = true; mark.hidden = true; trail.classList.add('fade'); views.classList.remove('tour-pulse');
+    document.body.classList.remove('tour'); state.drift = driftWas; syncButtons(); dirty = true;
+    try { localStorage.setItem('nns-hint-telescope', '1'); } catch {}   // the tour said more than the first-visit hint does
+    document.removeEventListener('keydown', keys, true); removeEventListener('resize', measure);
+    if (sel >= 0 && pane.hidden) openStory();
+    view.focus({preventScroll: true});
+  }
+  tourFrame = () => {   // each frame: the ring and the name stay on the star, and the trail grows while the stars change places
+    const on = marked && visible(i) && fade(state.now - D.first[i]) >= .05;
+    if (mark.hidden === on) mark.hidden = !on;
+    if (!on) return;
+    const [x, y, z] = world(i), p = project(x, y, z);
+    mark.style.transform = `translate(${(p[0] * ui).toFixed(1)}px,${(p[1] * ui).toFixed(1)}px)`;
+    // The name stands to the right of the star until the star is well to the right, and keeps its side while the star
+    // travels unless the room there runs out. Where neither side has room for the whole name (a phone), it stands over
+    // the star (under it near the top of the sky), kept inside the sky.
+    const gap = Math.max(15, Math.min(30, .011 * Math.min(innerWidth, innerHeight) / ui + 7)) + 16, room = s => (s ? p[0] : W - p[0]) - gap - 8;
+    if (!tagW) { tag.style.maxWidth = ''; tag.style.left = ''; tagX = null; tagW = tag.offsetWidth / ui; tagH = tag.offsetHeight / ui; tag.style.maxWidth = Math.min(tagW + 2, W - 16) * ui + 'px'; }
+    const beside = Math.max(room(true), room(false)) >= tagW;
+    if (beside) {
+      if (!trailPts || room(left) < tagW) { if (p[0] > W * .64) left = true; else if (p[0] < W * .56) left = false; }
+      if (room(left) < tagW) left = !left;
+    }
+    const how = beside ? (left ? 'left' : '') : p[1] > gap + tagH + 4 ? 'over' : 'under';
+    if (how !== tagHow) { tagHow = how; for (const c of ['left', 'over', 'under']) mark.classList.toggle(c, how === c); }
+    if (beside) { if (tagX !== null) { tagX = null; tag.style.left = ''; } }
+    else { const w = Math.min(tagW, W - 16), tx = Math.round(Math.max(8 - p[0], Math.min(W - 8 - w - p[0], -w / 2))); if (tx !== tagX) { tagX = tx; tag.style.left = tx * ui + 'px'; } }
+    if (trailPts) {
+      const q = trailPts[trailPts.length - 1];
+      if (!q || Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) > 3) { trailPts.push([p[0], p[1]]); trailLine.setAttribute('points', trailPts.map(a => (a[0] * ui).toFixed(1) + ',' + (a[1] * ui).toFixed(1)).join(' ')); }
+      if (mixNow.every((m, j) => m === mixTarget[j])) { trailPts = null; trail.classList.add('fade'); }
+    }
+  };
+  tourNudge = () => { skip.classList.remove('nudge'); void skip.offsetWidth; skip.classList.add('nudge'); };   // a star clicked during the tour: this is the way out
+  next.addEventListener('click', () => go(1)); back.addEventListener('click', () => go(-1)); skip.addEventListener('click', end);
+  document.addEventListener('keydown', keys, true);
+  document.body.classList.add('tour'); state.drift = false; syncButtons();
+  card.hidden = false; addEventListener('resize', measure);
+  if (!reduced) next.classList.add('breathe');
+  show(first); next.focus({preventScroll: true});
+}
+if (storyIndex >= 0 && TOUR) startTour(storyIndex, +params.get('tour') - 1);
+else if (storyIndex >= 0 && (EXHIBIT || !bigScreen())) choose(storyIndex, true);   // the linked story, chosen: its story is open (no sound before a touch)
 </script>
 </body>
 </html>

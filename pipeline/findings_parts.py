@@ -13,6 +13,7 @@ import datetime, html, math, re, statistics
 from urllib.parse import quote
 
 GOLD, SLATE, SOFT, INK, MUTED, GRID, SURFACE = '#ffd27a', '#56698f', '#8b98b5', '#e8edf7', '#8b98b5', '#1a2338', '#0b1222'
+REVIEWED = '#ffe9c2'   # the printings of an AI-reviewed story: the tier's warm white, as on the sky (gold is what a caption picks out)
 EPOCH = datetime.date(1770, 1, 1)
 YEARS = list(range(1770, 1811))
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
@@ -145,7 +146,7 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
         + key((GOLD, f'{t0}–{t1}: less than a fifth of a typical year\'s stories'), (SLATE, 'other years')),
         f'Counts from the dataset itself: {sum(arch[y][1] for y in YEARS):,} pages of 110 newspapers. A fact about the source, not a test.',
         'Nothing about what those papers printed, only how much of them survives. A full year is full because more papers survive, not because more happened.',
-        [(f'Follow {t0 - 2}–{t1 + 2} in Pulses', f'pulses.html?years={t0 - 2}-{t1 + 2}'), ('See the thin sky', f'telescope.html?year={t1 + 2}&lookback=10')],
+        [(f'See {t0 - 2}–{t1 + 2} in the sky', f'telescope.html?years={t0 - 2}-{t1 + 2}'), ('See the thin sky', f'telescope.html?year={t1 + 2}&lookback=10')],
         table([(y, arch[y][0], f'{arch[y][1]:,}', f'{per_year[y]:,}') for y in YEARS], ['Year', 'Newspapers', 'Pages', 'Stories'])))
 
     # 2 · the source: how far the machine's reading can be trusted
@@ -168,7 +169,7 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
         + key((SLATE, 'faithful'), (SOFT, 'minor errors'), (GOLD, 'a misreading that changes a fact: a number, a date, a name or a word with another meaning')),
         f'A random sample (seed {audit["meta"]["seed"]}) of {audit["meta"]["population"]:,} matched stories, read against the scans by eight reviewers under one written rule, with a blind second reader for 30 of them. All {audit["on_page"]["yes"]["count"]} passages found were on their pages. The range runs from the reviewers’ own calls to the strict rule.',
         'Which passages are wrong: it is a rate over a sample, not a mark on each passage. The automatic check that every printing gets (is the passage in both transcriptions of its page?) does not predict these errors, so check the scan before quoting.',
-        [('Read the ports resolution, with its scans', 'pulses.html?year=1776&focus=' + quote('group:congress-opens-ports')), ('How the stories were checked', 'method.html#checks')],
+        [('Read the ports resolution, with its scans', 'telescope.html?story=' + quote('group:congress-opens-ports')), ('How the stories were checked', 'method.html#checks')],
         table([(name, f'{f_} ({100 * f_ / located:.0f}%)', f'{m_} ({100 * m_ / located:.0f}%)', f'{x_} ({100 * x_ / located:.0f}%)') for name, f_, m_, x_ in rows], ['', 'Faithful', 'Minor errors', 'Fact-changing'])))
 
     # 3 · how a story travels: the Declaration, each printing by its date and by its town's distance from the town that
@@ -204,7 +205,7 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
     seen, dots = {}, []
     for dt, name, town, dist in pts:   # printings on the same day in the same town stand one above the other
         k = seen.get((dt, round(dist)), 0); seen[(dt, round(dist))] = k + 1; cx, cy = xd(dt), yd(dist) - 9 * k; dots.append((cx, cy))
-        svg.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{GOLD}" stroke="{SURFACE}" stroke-width="2"><title>{esc(name)}, {esc(town)}, {dt.day} {dt.strftime("%B %Y")} ({dist:.0f} km from {esc(home)})</title></circle>')
+        svg.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{REVIEWED}" stroke="{SURFACE}" stroke-width="2"><title>{esc(name)}, {esc(town)}, {dt.day} {dt.strftime("%B %Y")} ({dist:.0f} km from {esc(home)})</title></circle>')
     towns = {}
     for dt, name, town, dist in pts: towns.setdefault(town, [dt, dist, set()])[2].add(name)
     # Each town is named once, beside its first printing: the first of right, above, below or left that touches no dot,
@@ -222,9 +223,9 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
     out.append(finding(3, 'A story travels', f'The Declaration reached {len(first_of)} newspapers in {span + 1} days: the farther, the later',
         f'Adopted on 4 July 1776, the Declaration of Independence was first printed in this archive on {d0.day} {d0.strftime("%B")} in {esc(home)}. By {d1.day} {d1.strftime("%B")} it had appeared in {len(first_of)} of its newspapers, and the farther a paper\u2019s town from {esc(home)}, the later it printed it.',
         f'<div class="cap"><b>Each dot is one printing</b>: across, its date; up, how far its town is from {esc(home)}, as the crow flies</div>{"".join(svg)}',
-        f'A reviewed story: each printing was found, read and checked against its scan. Distance and delay agree closely: a rank correlation of {rho:.2f} over its {len(first_of)} newspapers, as travel by post road and ship would make them. It is one story, so it shows how this one travelled.',
+        f'An AI-reviewed story: each printing was found, read and compared with its page scan. Distance and delay agree closely: a rank correlation of {rho:.2f} over its {len(first_of)} newspapers, as travel by post road and ship would make them. It is one story, so it shows how this one travelled.',
         'Who copied whom. A paper may have taken the text from any earlier paper, a handbill or a letter; the dots show when and where each printed it, not the road the text took. The distances are straight lines; the roads and the sea were longer.',
-        [('Watch it pulse from paper to paper', 'pulses.html?year=1776&focus=' + quote('group:declaration-of-independence')), ('See it in the sky', 'telescope.html?story=' + quote('group:declaration-of-independence'))],
+        [('Watch it travel from paper to paper', 'telescope.html?story=' + quote('group:declaration-of-independence')), ('Read it in its thread', 'stories.html#king-and-congress-1776')],
         table([(f'{dt.day} {dt.strftime("%b")}', esc(name), esc(town), f'{dist:.0f} km') for dt, name, town, dist in pts], ['Date', 'Newspaper', 'Town', f'From {esc(home)}'])))
 
     # 4 · coming back: the embargo's waves (the telescope's wave rule)
@@ -246,7 +247,7 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
         '<p class="cap">The three small waves between are European: 1796, Spain’s embargoes on British and Dutch ships; 1798, French embargoes on American ships feared; 1801, Russia and Britain embargo each other’s ships.</p>',
         'A wave year has 3 or more such stories, twice the word’s usual share and P &lt; .05. The same rule finds the war with Tripoli (1801–1805) exactly, both American embargoes, the Algiers crisis and the great fever years; fire, the control, stays flat but for one borderline year.',
         'It follows the word, not one policy: 1796, 1798 and 1801 are Spanish, French, Russian and British embargoes. It counts reprinted stories, not events.',
-        [('Trace it in the sky', 'telescope.html?q=embargo&lookback=all'), (f'Follow {last[0]} in Pulses', f'pulses.html?year={last[0]}')],
+        [('Trace it in the sky', 'telescope.html?q=embargo&lookback=all'), (f'See {last[0]} in the sky', f'telescope.html?years={last[0]}')],
         table([(y, emb_y[y], f'{per_year[y]:,}', f'{100 * share[y]:.2f}%', 'wave' if y in waves else 'too little archive' if y in thin else '') for y in YEARS if emb_y[y] or y in thin],
               ['Year', 'Stories mentioning it', 'All stories', 'Share', ''])))
 
@@ -364,7 +365,7 @@ def archive(e, repo):
          f'{len(x["staves"]["printings"])} of the {x["staves"]["of"]} printings of the resolution opening the ports (1776), ‘NECESSARY INFORMATION!!’ '
          'for ‘WAR INEVITABLE!!!’ (1807), and ‘Juan’ for Junot and ‘MANUEL’ for Murat (1808).',
          'Each printing read against its scan, under one written rule.',
-         'The reviewed passages keep the machine’s text, and their notes name each error. The matched stories carry an automatic check only.',
+         'The AI-reviewed passages keep the machine’s text, and their notes name each error. The matched stories carry an automatic check only.',
          ('transcription.csv', f'{t["changes_what_was_printed"]} printings, with the reviewers’ notes')),
         ('Printed text left out',
          f'{t["leaves_out_text"]} of those {t["changes_what_was_printed"]} leave printed text out, often behind a bare ‘...’. In the King’s speech of '

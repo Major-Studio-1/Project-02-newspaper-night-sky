@@ -125,8 +125,11 @@ for src in sorted(p for p in PUBLIC.rglob('*') if p.is_file()):
         copy(src, rel)
 
 # 2 · The site, exactly as built, without its recordings: the radio voices are published from their own repository
-#     (section 8), so this site stays under GitHub Pages' 1 GB limit.
-shutil.copytree(SITE, TARGET / 'site', ignore=lambda d, names: ['audio'] if Path(d) == SITE else [])
+#     (section 8), so this site stays under GitHub Pages' 1 GB limit. And without data.json (15 MB): since 1 December
+#     2026 no page reads it (the story view reads reviewed/YEAR.json instead); the build still writes it, because
+#     archive_errata.py and audio_render.py read it from the local build.
+assert not [p.name for p in SITE.glob('*.html') if 'data.json"' in p.read_text(encoding='utf8') or "data.json'" in p.read_text(encoding='utf8')], 'a page reads data.json again: publish it'
+shutil.copytree(SITE, TARGET / 'site', ignore=lambda d, names: ['audio', 'data.json'] if Path(d) == SITE else [])
 
 # 3 · The data release, without research.sqlite, assets/ and sources/ (listed in the manifest).
 #     The three largest tables are gzipped with a fixed timestamp, so an unchanged table gives an unchanged file.
@@ -152,7 +155,7 @@ SCRIPTS = ['audit_dataset.py', 'discover_topics.py', 'recheck_full_corpus.py',
            'year_search_pages.py', 'story_items.py', 'story_phrase_search.py',
            'reuse_all.py', 'reuse_families_all.py', 'reuse_titles_all.py', 'story_topics_all.py', 'check_cycles_topics.py', 'check_cycle_lengths.py', 'check_waves.py',
            'transcription_check.py', 'audit_matched.py',
-           'build_pulse_explorer.py', 'site_parts.py', 'site.css', 'glass.js', 'radio.js', 'music.js', 'home.html', 'telescope.html', 'pulse_explorer.html', 'radio.html', 'exhibit.html', 'method.html', 'notes.html', 'findings.html', 'findings_parts.py', 'method_diagrams.py', 'home_parts.py', 'notebook.html', 'notebook_parts.py', 'notebook.json', 'stories.html', 'stories_parts.py', 'stories.json', 'appendix_parts.py', 'appendix.json',
+           'build_pulse_explorer.py', 'site_parts.py', 'site.css', 'glass.js', 'radio.js', 'music.js', 'home.html', 'telescope.html', 'pulses_moved.html', 'story.js', 'story_data.py', 'radio.html', 'exhibit.html', 'method.html', 'notes.html', 'findings.html', 'findings_parts.py', 'method_diagrams.py', 'home_parts.py', 'notebook.html', 'notebook_parts.py', 'notebook.json', 'stories.html', 'stories_parts.py', 'stories.json', 'appendix_parts.py', 'appendix.json',
            'export_public_repo.py', 'audio_render.py', 'audio_manifest.json', 'archive_errata.py', 'not_admitted.py', 'not_admitted.json']
 ARCHIVE = ['build.py', 'migrate_v0_2_0.py', 'apply_ledger.py', 'apply_corrections.py', 'add_reuse_layer.py', 'add_reuse_titles.py',
            'add_story_topics.py', 'merge_printings.py', 'add_checks_layer.py', 'add_reviewed_topics.py', 'refile_revx_pages.py', 'redate_issues.py', 'correct_filing.py', 'correct_filing_1802.py', 'set_current.py', 'validate.py', 'consumer.py', 'check_consumers.py', 'README.md']

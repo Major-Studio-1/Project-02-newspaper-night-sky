@@ -3,133 +3,133 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Listen · Newspaper Night Sky</title>
-<meta name="description" content="Listen to the past: pick a year from 1770 to 1810 and hear what its newspapers printed, day by day, read aloud by your browser, or hear the year as music.">
+<meta name="description" content="Listen to a year of American newspapers, 1770 to 1810, or to one of its stories, as music: every note is a surviving issue or a printing.">
 <!-- The page is "Listen" in the menu since 23 November 2026 (the owner): its two tabs are the radio and the music. Its address stays radio.html. -->
 <link rel="stylesheet" href="site.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23050711'/%3E%3Cpath d='M10.5 3l1.6 5.9 5.9 1.6-5.9 1.6-1.6 5.9-1.6-5.9-5.9-1.6 5.9-1.6z' fill='%238ccfff'/%3E%3Ccircle cx='18.5' cy='18.5' r='1.6' fill='%238ccfff' fill-opacity='.6'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark;--bg:#050711;--ink:#edf2ff;--muted:#a2afc8;--line:#28334c;--blue:#8ccfff;--gold:#ffd27a;--amber:#f3dcae;--needle:#ff6a4d;
-  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg)}a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.radio{max-width:1040px;margin:auto;padding:26px 24px 10px}
-h1{font-size:clamp(28px,3.4vw,40px);font-weight:500;letter-spacing:-.02em;margin:0}
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;font:clamp(16px,min(calc(8.1px + .465vw),calc(9.6px + 1.04vh)),24px)/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible{outline:.125rem solid var(--blue);outline-offset:.1875rem}
+.radio{max-width:65rem;margin:auto;padding:1.625rem 1.5rem .625rem}
+h1{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:500;letter-spacing:-.02em;margin:0}
 /* The page's title and its two stations on one line, then one sentence, so that the instrument is in view on arrival,
    on a phone too (the owner, 24 November 2026: too much stacked above it). */
-.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:0 0 8px}.head h1{line-height:1.2}
-.lede{color:#c6d0e4;font-size:17px;margin:0 0 18px;max-width:62em}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.375rem;margin:0 0 .5rem}.head h1{line-height:1.2}
+.lede{color:#c6d0e4;font-size:1.0625rem;margin:0 0 1.125rem;max-width:62em}
 [hidden]{display:none!important}
-.label{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center}.ctl{display:inline-flex;align-items:center;gap:8px}
+.label{font-size:.78125rem;color:var(--muted);display:inline-flex;align-items:center}.ctl{display:inline-flex;align-items:center;gap:.5rem}
 /* One card for both stations, read top to bottom in the same order (the owner, 24 November 2026: the controls' logic was
    not clear, Season belonged with the year, and the two volumes differed): when (one year for both stations, and the
    music's season beside it); the station's gold button and what plays now; the words or the picture; how it sounds (one
    volume for both, the radio's, remembered; the radio's voice; the music's speed and sound); then, for the music, one
    story instead of the year, what the passage holds, and the key. */
-.station{border:1px solid #2a3550;border-radius:22px;padding:16px 18px 18px;background:linear-gradient(180deg,#0e1628,#090e1b);box-shadow:inset 0 1px 0 #ffffff12,0 20px 60px #00000080}
+.station{border:1px solid #2a3550;border-radius:1.375rem;padding:1rem 1.125rem 1.125rem;background:linear-gradient(180deg,#0e1628,#090e1b);box-shadow:inset 0 1px 0 #ffffff12,0 1.25rem 3.75rem #00000080}
 /* When: the year strip of Pulses (the owner, 23 November: a year is chosen exactly, not on a slider), one slot per year,
-   its bar the newspapers that survive that year and a gold dot where stories were reviewed, the chosen year under
+   its bar the newspapers that survive that year and a warm white dot where stories were AI-reviewed, the chosen year under
    a pale band and where the station is in it as a thin line; the years before and after; and, for the music, the season,
    which follows it through the year and starts it at a season's first month (dimmed while one story plays). */
-.when{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px}
-.m-yearpick{display:flex;align-items:center;gap:8px;flex:none}
-.m-yearnow{font:600 17px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:2.9em;text-align:center}
-.m-step.toggle{width:30px;height:30px;padding:0;justify-content:center;font-size:17px;line-height:1;color:var(--ink)}.m-step.toggle::before{display:none}.m-step:disabled{opacity:.35;cursor:default}
-.when .years-wrap{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:1px}
-.when .years{position:relative;display:flex;align-items:stretch;height:30px;padding:3px 4px 0;border-radius:8px;background:#070b17;border:1px solid var(--line);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
-.when .years button{-webkit-appearance:none;appearance:none;position:relative;z-index:1;flex:1 1 0;min-width:0;padding:0;margin:0;border:0;border-radius:2px;background:none;color:inherit;font:inherit;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
-.when .years button:hover .bar{background:#46587e}.when .years button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-.when .years .bar{display:block;width:max(2px,56%);border-radius:1px 1px 0 0;background:#2c3955;transition:background .2s}
+.when{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1rem;margin:0 0 .875rem}
+.m-yearpick{display:flex;align-items:center;gap:.5rem;flex:none}
+.m-yearnow{font:600 1.0625rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:2.9em;text-align:center}
+.m-step.toggle{width:1.875rem;height:1.875rem;padding:0;justify-content:center;font-size:1.0625rem;line-height:1;color:var(--ink)}.m-step.toggle::before{display:none}.m-step:disabled{opacity:.35;cursor:default}
+.when .years-wrap{flex:1 1 18.75rem;min-width:0;display:flex;flex-direction:column;gap:1px}
+.when .years{position:relative;display:flex;align-items:stretch;height:1.875rem;padding:.1875rem .25rem 0;border-radius:.5rem;background:#070b17;border:1px solid var(--line);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
+.when .years button{-webkit-appearance:none;appearance:none;position:relative;z-index:1;flex:1 1 0;min-width:0;padding:0;margin:0;border:0;border-radius:.125rem;background:none;color:inherit;font:inherit;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.when .years button:hover .bar{background:#46587e}.when .years button:focus-visible{outline:.125rem solid var(--blue);outline-offset:1px}
+.when .years .bar{display:block;width:max(.125rem,56%);border-radius:1px 1px 0 0;background:#2c3955;transition:background .2s}
 .when .years button[aria-pressed="true"] .bar{background:#56698f}
-.when .years button.reviewed::before{content:"";position:absolute;top:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
-.when .years .band{position:absolute;z-index:0;top:3px;bottom:0;left:0;width:0;border-radius:2px;pointer-events:none;background:#8ccfff22;box-shadow:inset 0 0 0 1px #8ccfff88;
+.when .years button.reviewed::before{content:"";position:absolute;top:.125rem;left:50%;width:.25rem;height:.25rem;margin-left:-.125rem;border-radius:50%;background:#ffe9c2}
+.when .years .band{position:absolute;z-index:0;top:.1875rem;bottom:0;left:0;width:0;border-radius:.125rem;pointer-events:none;background:#8ccfff22;box-shadow:inset 0 0 0 1px #8ccfff88;
   transition:transform .3s cubic-bezier(.3,1.3,.5,1),width .3s cubic-bezier(.3,1.3,.5,1)}
 .when .years.dragging .band,.when .years:not(.ready) .band{transition:none}
-.when .years .moment{position:absolute;z-index:2;top:0;bottom:0;left:0;width:2px;margin-left:-1px;border-radius:1px;background:#cfe9ff;pointer-events:none}
-.when .years-axis{position:relative;height:15px;font-size:11px;color:#8b98b5}.when .years-axis span{position:absolute;top:2px;transform:translateX(-50%)}
-.when .years-axis span::before{content:"";position:absolute;left:50%;top:-2px;width:1px;height:3px;background:#28334c}
+.when .years .moment{position:absolute;z-index:2;top:0;bottom:0;left:0;width:.125rem;margin-left:-1px;border-radius:1px;background:#cfe9ff;pointer-events:none}
+.when .years-axis{position:relative;height:.9375rem;font-size:.6875rem;color:#8b98b5}.when .years-axis span{position:absolute;top:.125rem;transform:translateX(-50%)}
+.when .years-axis span::before{content:"";position:absolute;left:50%;top:-.125rem;width:1px;height:.1875rem;background:#28334c}
 .station.story #m-season{opacity:.5}
 /* Now: the station's one main button, in gold, breathing until it is first pressed, and what plays now beside it; then
    the words being read, or the picture. */
-.set{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"power now next" "cap cap cap" "hint hint hint";gap:14px 20px;align-items:center}
-.power{width:84px;height:84px;border-radius:50%;border:1px solid #ffffff2a;color:var(--ink);font:600 14px/1.1 system-ui,sans-serif;cursor:pointer;
-  background:radial-gradient(circle at 35% 30%,#ffffff22,#ffffff05 60%),#0c1426;box-shadow:inset 0 1px 1px #ffffff40,inset 0 -2px 4px #00000066,0 4px 18px #00000080}
-.power::before{content:"";display:block;width:12px;height:12px;margin:0 auto 7px;border-radius:50%;border:2px solid #6f7d99}
-.power[aria-pressed="true"]{border-color:#ffd27a88;box-shadow:inset 0 1px 1px #ffffff40,0 0 26px #ffd27a33}
-.power[aria-pressed="true"]::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px var(--gold)}
+.set{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"power now next" "cap cap cap" "hint hint hint";gap:.875rem 1.25rem;align-items:center}
+.power{width:5.25rem;height:5.25rem;border-radius:50%;border:1px solid #ffffff2a;color:var(--ink);font:600 .875rem/1.1 system-ui,sans-serif;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#ffffff22,#ffffff05 60%),#0c1426;box-shadow:inset 0 1px 1px #ffffff40,inset 0 -.125rem .25rem #00000066,0 .25rem 1.125rem #00000080}
+.power::before{content:"";display:block;width:.75rem;height:.75rem;margin:0 auto .4375rem;border-radius:50%;border:.125rem solid #6f7d99}
+.power[aria-pressed="true"]{border-color:#ffd27a88;box-shadow:inset 0 1px 1px #ffffff40,0 0 1.625rem #ffd27a33}
+.power[aria-pressed="true"]::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 .75rem var(--gold)}
 /* The first thing to press, as Play is on the Music tab: until the radio is first turned on, a gold ring breathes. */
 .power.invite{border-color:#ffd27a73;animation:p-invite 2.4s ease-in-out infinite}
-@keyframes p-invite{0%,100%{box-shadow:inset 0 1px 1px #ffffff40,inset 0 -2px 4px #00000066,0 0 0 0 #ffd27a00,0 4px 18px #00000080}50%{box-shadow:inset 0 1px 1px #ffffff40,inset 0 -2px 4px #00000066,0 0 0 7px #ffd27a24,0 4px 22px #ffd27a40}}
-@media(prefers-reduced-motion:reduce){.power.invite{animation:none;box-shadow:inset 0 1px 1px #ffffff40,inset 0 -2px 4px #00000066,0 0 0 3px #ffd27a26}}
-.power{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.power::before{display:none}.power .ico{width:24px;height:24px;color:#8b98b5;transition:color .2s,filter .2s}.power[aria-pressed="true"] .ico{color:var(--gold);filter:drop-shadow(0 0 6px var(--gold))}
+@keyframes p-invite{0%,100%{box-shadow:inset 0 1px 1px #ffffff40,inset 0 -.125rem .25rem #00000066,0 0 0 0 #ffd27a00,0 .25rem 1.125rem #00000080}50%{box-shadow:inset 0 1px 1px #ffffff40,inset 0 -.125rem .25rem #00000066,0 0 0 .4375rem #ffd27a24,0 .25rem 1.375rem #ffd27a40}}
+@media(prefers-reduced-motion:reduce){.power.invite{animation:none;box-shadow:inset 0 1px 1px #ffffff40,inset 0 -.125rem .25rem #00000066,0 0 0 .1875rem #ffd27a26}}
+.power{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3125rem}.power::before{display:none}.power .ico{width:1.5rem;height:1.5rem;color:#8b98b5;transition:color .2s,filter .2s}.power[aria-pressed="true"] .ico{color:var(--gold);filter:drop-shadow(0 0 .375rem var(--gold))}
 .power{grid-area:power}
-.now{grid-area:now;min-width:0}.now-date{font:400 clamp(24px,3.2vw,36px)/1.15 var(--serif);margin:0;letter-spacing:-.01em;white-space:nowrap}
-.now-where{margin:6px 0 0;color:var(--muted);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now{grid-area:now;min-width:0}.now-date{font:400 clamp(1.5rem,3.2vw,2.25rem)/1.15 var(--serif);margin:0;letter-spacing:-.01em;white-space:nowrap}
+.now-where{margin:.375rem 0 0;color:var(--muted);font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #skip{grid-area:next}#skip:disabled{opacity:.45;cursor:default}
-.caption{grid-area:cap;border:1px solid #1c2640;border-radius:16px;padding:20px 22px;background:#070b17;min-height:200px}
-.cap-intro{margin:0 0 10px;color:var(--gold);font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
-.cap-text{margin:0;font:400 clamp(19px,2vw,24px)/1.55 var(--serif);color:#7f8aa3;max-width:62ch}
+.caption{grid-area:cap;border:1px solid #1c2640;border-radius:1rem;padding:1.25rem 1.375rem;background:#070b17;min-height:12.5rem}
+.cap-intro{margin:0 0 .625rem;color:var(--gold);font:600 .75rem/1.4 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.cap-text{margin:0;font:400 clamp(1.1875rem,2vw,1.5rem)/1.55 var(--serif);color:#7f8aa3;max-width:62ch}
 .cap-text span.now{color:var(--ink)}
-.cap-meta{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px;color:var(--muted)}
-.tier{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line)}.tier.r{border-color:#199e7088;color:#96dfc4}
-.hint{grid-area:hint;margin:-4px 2px 0;color:var(--muted);font-size:13.5px}.hint:empty{margin:-14px 0 0}
-.mcard{display:grid;grid-template-columns:auto 15.5em minmax(0,1fr);grid-template-areas:"play date what" "view view view";gap:12px 18px;align-items:center}
+.cap-meta{margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.375rem .875rem;align-items:center;font-size:.84375rem;color:var(--muted)}
+.tier{display:inline-block;font-size:.75rem;padding:.125rem .5625rem;border-radius:6.1875rem;border:1px solid var(--line)}.tier.r{border-color:#ffe9c288;color:#ffe9c2}
+.hint{grid-area:hint;margin:-.25rem .125rem 0;color:var(--muted);font-size:.84375rem}.hint:empty{margin:-.875rem 0 0}
+.mcard{display:grid;grid-template-columns:auto 15.5em minmax(0,1fr);grid-template-areas:"play date what" "view view view";gap:.75rem 1.125rem;align-items:center}
 /* Play (the owner, 23 November: easy to find): the tab's one main control, in the gold of the radio's power when on and of
    the picture's "now"; until the first press it breathes softly. */
-#m-play{min-height:40px;padding:6px 18px 6px 14px;font-size:14px;font-weight:600;color:var(--ink);border-color:#ffd27a73;
-  background:linear-gradient(180deg,#ffd27a2b,#ffd27a0d 60%,#ffd27a1a);box-shadow:inset 0 1px 1px #ffffff3d,0 2px 14px #ffd27a1f}
+#m-play{min-height:2.5rem;padding:.375rem 1.125rem .375rem .875rem;font-size:.875rem;font-weight:600;color:var(--ink);border-color:#ffd27a73;
+  background:linear-gradient(180deg,#ffd27a2b,#ffd27a0d 60%,#ffd27a1a);box-shadow:inset 0 1px 1px #ffffff3d,0 .125rem .875rem #ffd27a1f}
 #m-play:hover{background:linear-gradient(180deg,#ffd27a3d,#ffd27a14 60%,#ffd27a24)}
-#m-play .ico{width:18px;height:18px;opacity:1;color:var(--gold)}
-#m-play[aria-pressed="true"]{border-color:#ffd27aa6;box-shadow:inset 0 1px 1px #ffffff52,0 0 22px #ffd27a40}
-#m-play[aria-pressed="true"] .ico{color:var(--gold);filter:drop-shadow(0 0 5px #ffd27a)}
+#m-play .ico{width:1.125rem;height:1.125rem;opacity:1;color:var(--gold)}
+#m-play[aria-pressed="true"]{border-color:#ffd27aa6;box-shadow:inset 0 1px 1px #ffffff52,0 0 1.375rem #ffd27a40}
+#m-play[aria-pressed="true"] .ico{color:var(--gold);filter:drop-shadow(0 0 .3125rem #ffd27a)}
 #m-play.invite{animation:m-invite 2.4s ease-in-out infinite}
-@keyframes m-invite{0%,100%{box-shadow:inset 0 1px 1px #ffffff3d,0 0 0 0 #ffd27a00,0 2px 14px #ffd27a1f}50%{box-shadow:inset 0 1px 1px #ffffff3d,0 0 0 6px #ffd27a24,0 2px 20px #ffd27a40}}
-@media(prefers-reduced-motion:reduce){#m-play.invite{animation:none;box-shadow:inset 0 1px 1px #ffffff3d,0 0 0 3px #ffd27a26}}
+@keyframes m-invite{0%,100%{box-shadow:inset 0 1px 1px #ffffff3d,0 0 0 0 #ffd27a00,0 .125rem .875rem #ffd27a1f}50%{box-shadow:inset 0 1px 1px #ffffff3d,0 0 0 .375rem #ffd27a24,0 .125rem 1.25rem #ffd27a40}}
+@media(prefers-reduced-motion:reduce){#m-play.invite{animation:none;box-shadow:inset 0 1px 1px #ffffff3d,0 0 0 .1875rem #ffd27a26}}
 #m-play{grid-area:play;justify-self:start}
 /* The day keeps one height while it plays (the owner, 23 November: the text jumped): the date in a column of its own,
    and three lines (who printed, the strings, the story on the keyboard), each cut short rather than wrapping. */
-.m-date{grid-area:date;font-size:17px;font-weight:500;line-height:1.45;font-variant-numeric:tabular-nums;white-space:nowrap}
-.m-what{grid-area:what;min-width:0;display:grid;color:var(--muted);font-size:12.5px;line-height:1.5}.m-what span{min-height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-view{grid-area:view;position:relative;border:1px solid #1c2640;border-radius:12px;background:#050711b3;overflow:hidden}
-.m-view canvas{display:block;width:100%;height:270px}
+.m-date{grid-area:date;font-size:1.0625rem;font-weight:500;line-height:1.45;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-what{grid-area:what;min-width:0;display:grid;color:var(--muted);font-size:.78125rem;line-height:1.5}.m-what span{min-height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-view{grid-area:view;position:relative;border:1px solid #1c2640;border-radius:.75rem;background:#050711b3;overflow:hidden}
+.m-view canvas{display:block;width:100%;height:16.875rem}
 /* How it sounds: one volume for both stations, then the radio's voice or the music's speed and sound. */
-.how{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:16px 0 2px}
-.vol{display:inline-flex;align-items:center;gap:8px}.vol .ico{margin-right:6px}.vol input{width:150px}
-#voice{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-shelf{margin:16px 0 8px}.m-shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
-.m-shelf-head h2{font-size:14px;font-weight:600;margin:0}.m-shelf-head span{font-size:12.5px;color:var(--muted)}
-.m-rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:#28334c transparent}
-.m-card{flex:0 0 212px;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;text-align:left;padding:8px 11px 7px;border-radius:12px;color:var(--ink);font:13px/1.3 system-ui,sans-serif;cursor:pointer;
+.how{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1.375rem;margin:1rem 0 .125rem}
+.vol{display:inline-flex;align-items:center;gap:.5rem}.vol .ico{margin-right:.375rem}.vol input{width:9.375rem}
+#voice{max-width:16.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-shelf{margin:1rem 0 .5rem}.m-shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;margin-bottom:.375rem}
+.m-shelf-head h2{font-size:.875rem;font-weight:600;margin:0}.m-shelf-head span{font-size:.78125rem;color:var(--muted)}
+.m-rail{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.125rem .125rem .5rem;scrollbar-width:thin;scrollbar-color:#28334c transparent}
+.m-card{flex:0 0 13.25rem;scroll-snap-align:start;display:flex;flex-direction:column;gap:.1875rem;text-align:left;padding:.5rem .6875rem .4375rem;border-radius:.75rem;color:var(--ink);font:.8125rem/1.3 system-ui,sans-serif;cursor:pointer;
   background:linear-gradient(180deg,#ffffff10,#ffffff04);border:1px solid #ffffff1f}
 .m-card:hover{background:linear-gradient(180deg,#ffffff16,#ffffff06)}
-.m-card[aria-pressed="true"]{background:linear-gradient(180deg,#ffffff2e,#ffffff0d 55%,#ffffff17);border-color:#ffffff4a;box-shadow:inset 0 1px 1px #ffffff52,inset 0 -1px 2px #00000040,0 2px 14px #8ccfff26}
-.m-card .tag{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-card .tag i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--gold)}
+.m-card[aria-pressed="true"]{background:linear-gradient(180deg,#ffffff2e,#ffffff0d 55%,#ffffff17);border-color:#ffffff4a;box-shadow:inset 0 1px 1px #ffffff52,inset 0 -1px .125rem #00000040,0 .125rem .875rem #8ccfff26}
+.m-card .tag{font-size:.6875rem;color:var(--muted);display:flex;align-items:center;gap:.3125rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-card .tag i{width:.4375rem;height:.4375rem;border-radius:50%;flex:none;background:#ffe9c2}
 .m-card .title{font-weight:500;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em}
-.m-card .meta{font-size:11.5px;color:var(--muted)}
-.m-sum{color:var(--muted);font-size:12.5px;line-height:1.45;margin:6px 2px 0;min-height:2.9em}
-.m-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
-.m-key div{border:1px solid #1c2640;border-radius:12px;padding:9px 12px;background:#0b1222b3;font-size:12.5px;color:#c9d3e8}
-.m-key b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.m-card .meta{font-size:.71875rem;color:var(--muted)}
+.m-sum{color:var(--muted);font-size:.78125rem;line-height:1.45;margin:.375rem .125rem 0;min-height:2.9em}
+.m-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.75rem,1fr));gap:.625rem;margin-top:.875rem}
+.m-key div{border:1px solid #1c2640;border-radius:.75rem;padding:.5625rem .75rem;background:#0b1222b3;font-size:.78125rem;color:#c9d3e8}
+.m-key b{display:block;color:var(--ink);font-size:.8125rem;margin-bottom:.125rem}
 .m-key [data-for]{display:none}.station[data-sound="wood"] [data-for~="wood"],.station[data-sound="piano"] [data-for~="piano"],.station[data-sound="concerto"] [data-for~="concerto"]{display:inline}
-.notes{max-width:74ch;margin:30px 0 0;color:#c6d0e4;font-size:15px}.notes h2{font-size:19px;font-weight:500;margin:0 0 8px}.notes li{margin:5px 0}
-.touch{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);z-index:60;display:none;padding:10px 20px;border-radius:99px;border:1px solid #ffd27a88;
-  background:#0b1222f2;color:var(--ink);font:500 clamp(15px,1.3vw,28px)/1.3 system-ui,sans-serif;cursor:pointer;box-shadow:0 0 30px #ffd27a33}
+.notes{max-width:74ch;margin:1.875rem 0 0;color:#c6d0e4;font-size:.9375rem}.notes h2{font-size:1.1875rem;font-weight:500;margin:0 0 .5rem}.notes li{margin:.3125rem 0}
+.touch{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);z-index:60;display:none;padding:.625rem 1.25rem;border-radius:6.1875rem;border:1px solid #ffd27a88;
+  background:#0b1222f2;color:var(--ink);font:500 clamp(.9375rem,1.3vw,1.75rem)/1.3 system-ui,sans-serif;cursor:pointer;box-shadow:0 0 1.875rem #ffd27a33}
 .touch.show{display:block}
 /* Two tabs: the radio, and the music on its own with its picture (the owner, 23 November 2026). They only choose what
    the page shows; each station has one button that starts it, in gold: the radio's power and the music's Play. Their
    icons are the radio's and the music's switches on Telescope and Pulses. */
-.tabs{display:flex}.tabs .seg.slide button{font-size:14px;padding:6px 18px 6px 15px}
+.tabs{display:flex}.tabs .seg.slide button{font-size:.875rem;padding:.375rem 1.125rem .375rem .9375rem}
 @media(max-width:720px){
-  .radio{padding:16px 16px 6px}.station{padding:12px;border-radius:18px}
-  .head{gap:8px 16px;margin-bottom:6px}.tabs .seg.slide button{padding:6px 14px 6px 12px}.lede{font-size:15px;line-height:1.5;margin-bottom:14px}
-  .when{gap:8px 14px}.when .years-wrap{flex-basis:100%}.when .years-axis span.minor{display:none}
-  .set{gap:12px 12px}.power{width:70px;height:70px;font-size:13px}
+  .radio{padding:1rem 1rem .375rem}.station{padding:.75rem;border-radius:1.125rem}
+  .head{gap:.5rem 1rem;margin-bottom:.375rem}.tabs .seg.slide button{padding:.375rem .875rem .375rem .75rem}.lede{font-size:.9375rem;line-height:1.5;margin-bottom:.875rem}
+  .when{gap:.5rem .875rem}.when .years-wrap{flex-basis:100%}.when .years-axis span.minor{display:none}
+  .set{gap:.75rem .75rem}.power{width:4.375rem;height:4.375rem;font-size:.8125rem}
   /* the date and the paper may take two lines each on a phone; the block keeps one height, so nothing below it moves */
-  .now{display:flex;flex-direction:column;justify-content:center;min-height:92px}.now-date{font-size:20px;white-space:normal}
-  .now-where{font-size:13.5px;line-height:1.4;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-  .caption{padding:16px;min-height:180px}
-  .mcard{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"play date" "view view" "what what";gap:10px 12px}
-  .m-date{font-size:15px}.m-view canvas{height:220px}.m-card{flex-basis:180px}.m-sum{min-height:5.8em}.vol input{width:120px}
+  .now{display:flex;flex-direction:column;justify-content:center;min-height:5.75rem}.now-date{font-size:1.25rem;white-space:normal}
+  .now-where{font-size:.84375rem;line-height:1.4;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .caption{padding:1rem;min-height:11.25rem}
+  .mcard{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"play date" "view view" "what what";gap:.625rem .75rem}
+  .m-date{font-size:.9375rem}.m-view canvas{height:13.75rem}.m-card{flex-basis:11.25rem}.m-sum{min-height:5.8em}.vol input{width:7.5rem}
 }
-@media(max-width:480px){#skip .lbl{display:none}#skip.toggle{padding:6px 9px}#skip .ico{margin:0}}
+@media(max-width:480px){#skip .lbl{display:none}#skip.toggle{padding:.375rem .5625rem}#skip .ico{margin:0}}
 /* Exhibition: no header, notes or controls, larger type, the cursor hidden when still; the music plays by itself. */
 body.exhibit .site-header,body.exhibit .site-footer,body.exhibit .notes,body.exhibit .lede,body.exhibit .tabs,body.exhibit .when,body.exhibit .how,
   body.exhibit .m-shelf,body.exhibit .m-key,body.exhibit .m-sum,body.exhibit #m-play{display:none}
@@ -142,17 +142,17 @@ body.exhibit.still,body.exhibit.still *{cursor:none!important}
 </style>
 </head>
 <body class="page-radio">
-<svg class="ico-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="11.5" rx="2.5"/><circle cx="9" cy="14.25" r="3"/><path d="M15 12.5h3M15 16h3M7 8.5 16.5 4"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6.5L19 4v11.5"/><circle cx="6.6" cy="18" r="2.4"/><circle cx="16.6" cy="15.5" r="2.4"/></symbol><symbol id="i-place" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-10.8a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="10.2" r="2.3"/></symbol><symbol id="i-topic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></symbol><symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M18.93 8A8 8 0 0 1 8 18.93M5.07 16A8 8 0 0 1 16 5.07"/><circle cx="17.66" cy="6.34" r="1.7" fill="currentColor" stroke="none"/><circle cx="6.34" cy="17.66" r="1.7" fill="currentColor" stroke="none"/></symbol><symbol id="i-drift" viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5c0 4.6 4 5.3 4 8.5s-4 3.9-4 8.5M16 3.5c0 4.6-4 5.3-4 8.5s4 3.9 4 8.5"/></symbol><symbol id="i-select" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="14" height="11" rx="1.5" stroke-dasharray="2.5 2.3"/><path d="M13.5 12.5l7 2.8-3 1.2-1.2 3z"/></symbol><symbol id="i-front" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/><path d="M3.5 3.5l5 5M20.5 3.5l-5 5M3.5 20.5l5-5M20.5 20.5l-5-5"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><path d="M3.5 4.5 20.5 10M3.5 19.5 20.5 14M3.5 4.5v15M10 6.6v10.8M15.5 8.4v7.2"/></symbol><symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="1.6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol><symbol id="i-tour" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8"/><path d="M7.05 6.6a7 7 0 1 0 9.9 0"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 5.5l9 6.5-9 6.5zM18.5 5.5v13"/></symbol><symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10.5v3M8 7.5v9M12 4.5v15M16 8v8M20 10.5v3"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15M5.8 8.5h1.6M5.8 11.5h1.6"/></symbol><symbol id="i-telescope" viewBox="0 0 24 24"><path d="M3 13.6 15 8l1.6 3.5-12 5.6zM15 8l3.9-1.8 1.6 3.5-3.9 1.8M10.6 15.3 7.5 21M11.7 14.8l2.8 6.2"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.2-5.5 3.6 11 2.4-7.5 1.6 2H21"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.2 5.6-.9 8 .9 2.4-1.8 5-2.1 8-.9v13c-3-1.2-5.6-.9-8 .9-2.4-1.8-5-2.1-8-.9zM12 6.4v13"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol></svg><a class="skip-link" href="#content">Skip to content</a><header class="site-header" id="site-header"><div class="site-inner"><a class="brand" href="index.html" aria-label="Newspaper Night Sky, home"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2l1.7 6.3L18 10l-6.3 1.7L10 18l-1.7-6.3L2 10l6.3-1.7z" fill="currentColor"/><circle cx="19" cy="19" r="1.7" fill="currentColor" fill-opacity=".6"/></svg><span>Newspaper Night Sky</span></a><nav class="site-nav" aria-label="Main"><a href="stories.html">Threads</a><a href="telescope.html">Telescope</a><a href="pulses.html">Pulses</a><a href="radio.html" aria-current="page">Listen</a><a href="findings.html">Findings</a><a href="notebook.html">Notebook</a><a href="method.html">How it works</a></nav><form class="site-search" action="telescope.html" role="search"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><label class="sr-only" for="site-q">Search every story</label><input id="site-q" name="q" type="search" placeholder="Search 48,390 stories" autocomplete="off" spellcheck="false"></form><button type="button" class="site-menu" aria-expanded="false" aria-controls="site-header"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>Menu</button></div></header><script>(()=>{const h=document.getElementById('site-header'),b=h.querySelector('.site-menu');b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});})();</script><div id="content" tabindex="-1"></div>
+<svg class="ico-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="11.5" rx="2.5"/><circle cx="9" cy="14.25" r="3"/><path d="M15 12.5h3M15 16h3M7 8.5 16.5 4"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6.5L19 4v11.5"/><circle cx="6.6" cy="18" r="2.4"/><circle cx="16.6" cy="15.5" r="2.4"/></symbol><symbol id="i-place" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-10.8a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="10.2" r="2.3"/></symbol><symbol id="i-topic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></symbol><symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M18.93 8A8 8 0 0 1 8 18.93M5.07 16A8 8 0 0 1 16 5.07"/><circle cx="17.66" cy="6.34" r="1.7" fill="currentColor" stroke="none"/><circle cx="6.34" cy="17.66" r="1.7" fill="currentColor" stroke="none"/></symbol><symbol id="i-drift" viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11M8 3.5c0 4.6 4 5.3 4 8.5s-4 3.9-4 8.5M16 3.5c0 4.6-4 5.3-4 8.5s4 3.9 4 8.5"/></symbol><symbol id="i-select" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="14" height="11" rx="1.5" stroke-dasharray="2.5 2.3"/><path d="M13.5 12.5l7 2.8-3 1.2-1.2 3z"/></symbol><symbol id="i-front" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/><path d="M3.5 3.5l5 5M20.5 3.5l-5 5M3.5 20.5l5-5M20.5 20.5l-5-5"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><path d="M3.5 4.5 20.5 10M3.5 19.5 20.5 14M3.5 4.5v15M10 6.6v10.8M15.5 8.4v7.2"/></symbol><symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="1.6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol><symbol id="i-tour" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8"/><path d="M7.05 6.6a7 7 0 1 0 9.9 0"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 5.5l9 6.5-9 6.5zM18.5 5.5v13"/></symbol><symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10.5v3M8 7.5v9M12 4.5v15M16 8v8M20 10.5v3"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15M5.8 8.5h1.6M5.8 11.5h1.6"/></symbol><symbol id="i-telescope" viewBox="0 0 24 24"><path d="M3 13.6 15 8l1.6 3.5-12 5.6zM15 8l3.9-1.8 1.6 3.5-3.9 1.8M10.6 15.3 7.5 21M11.7 14.8l2.8 6.2"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.2-5.5 3.6 11 2.4-7.5 1.6 2H21"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.2 5.6-.9 8 .9 2.4-1.8 5-2.1 8-.9v13c-3-1.2-5.6-.9-8 .9-2.4-1.8-5-2.1-8-.9zM12 6.4v13"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol></svg><a class="skip-link" href="#content">Skip to content</a><header class="site-header" id="site-header"><div class="site-inner"><a class="brand" href="index.html" aria-label="Newspaper Night Sky, home"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2l1.7 6.3L18 10l-6.3 1.7L10 18l-1.7-6.3L2 10l6.3-1.7z" fill="currentColor"/><circle cx="19" cy="19" r="1.7" fill="currentColor" fill-opacity=".6"/></svg><span>Newspaper Night Sky</span></a><nav class="site-nav" aria-label="Main"><a href="telescope.html">Telescope</a><a href="stories.html">Threads</a><a href="radio.html" aria-current="page">Listen</a><a href="method.html">How it works</a></nav><form class="site-search" action="telescope.html" role="search"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><label class="sr-only" for="site-q">Search every story</label><input id="site-q" name="q" type="search" placeholder="Search 48,390 stories" autocomplete="off" spellcheck="false"></form><button type="button" class="site-menu" aria-expanded="false" aria-controls="site-header"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>Menu</button></div></header><script>(()=>{const h=document.getElementById('site-header'),b=h.querySelector('.site-menu');b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});})();</script><div id="content" tabindex="-1"></div>
 <main class="radio">
 <div class="head"><h1>Listen</h1>
-<div class="tabs"><span class="seg slide" id="tabs" role="group" aria-label="What to listen to"><button type="button" data-tab="radio" aria-pressed="true" title="The radio: the newspapers read aloud, day by day"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-radio"/></svg>Radio</button><button type="button" data-tab="music" aria-pressed="false" title="Music from the data, with its picture"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-music"/></svg>Music</button></span></div></div>
+<div class="tabs" hidden><span class="seg slide" id="tabs" role="group" aria-label="What to listen to"><button type="button" data-tab="radio" aria-pressed="true" title="The radio: the newspapers read aloud, day by day"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-radio"/></svg>Radio</button><button type="button" data-tab="music" aria-pressed="false" title="Music from the data, with its picture"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-music"/></svg>Music</button></span></div></div>
 <p class="lede" id="lede-radio" data-only="radio">Tune to a year and hear what its newspapers printed, one morning after another, read aloud.</p>
 <p class="lede" id="lede-music" data-only="music" hidden>Music from the newspapers that survive: every note is an issue or a printing of a story.</p>
 <section class="station" id="station" aria-label="Listen" data-sound="wood" data-tab="radio">
   <div class="when">
     <div class="m-yearpick"><span class="label" id="m-year-label">Year</span>
       <button type="button" class="toggle m-step" id="m-prev" aria-label="The year before" title="The year before">‹</button><b class="m-yearnow" id="m-yearnow"></b><button type="button" class="toggle m-step" id="m-next" aria-label="The year after" title="The year after">›</button></div>
-    <div class="years-wrap"><div id="m-years" class="years" role="group" aria-labelledby="m-year-label" title="Each bar: the newspapers that survive that year in this archive (gold dot: reviewed stories). Tap a year, or slide along the bars"></div><div id="m-years-axis" class="years-axis" aria-hidden="true"></div></div>
+    <div class="years-wrap"><div id="m-years" class="years" role="group" aria-labelledby="m-year-label" title="Each bar: the newspapers that survive that year in this archive (warm white dot: AI-reviewed stories). Tap a year, or slide along the bars"></div><div id="m-years-axis" class="years-axis" aria-hidden="true"></div></div>
     <span class="ctl" data-only="music" hidden><span class="label" id="m-season-label">Season</span><span class="seg slide" data-roving id="m-season" role="group" aria-labelledby="m-season-label"><button type="button" data-season="winter" title="Winter: from 1 January; December is winter again, as the next one begins">Winter</button><button type="button" data-season="spring" title="Spring: March to May">Spring</button><button type="button" data-season="summer" title="Summer: June to August">Summer</button><button type="button" data-season="autumn" title="Autumn: September to November">Autumn</button></span></span>
   </div>
   <div class="set" data-only="radio" role="group" aria-label="The radio">
@@ -170,7 +170,7 @@ body.exhibit.still,body.exhibit.still *{cursor:none!important}
     <button id="m-play" class="toggle play has-ico" type="button" aria-pressed="false"><svg class="ico when-off" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><svg class="ico when-on" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg><span class="lbl">Play</span></button>
     <span class="m-date" id="m-date"></span>
     <div class="m-what" id="m-what"><span></span><span></span><span></span></div>
-    <div class="m-view"><canvas id="m-cv" aria-label="Newspapers by latitude, north at the top; time runs left to right; the gold line is now"></canvas></div>
+    <div class="m-view"><canvas id="m-cv" aria-label="Newspapers by latitude, north at the top; time runs left to right; the pale blue line is now"></canvas></div>
   </div>
   <div class="how">
     <label class="vol"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-volume"/></svg>Volume</span><input id="volume" class="glass-range" type="range" min="0" max="1" step="0.05"></label>
@@ -182,7 +182,7 @@ body.exhibit.still,body.exhibit.still *{cursor:none!important}
   <p class="m-sum" id="m-sum" data-only="music" hidden></p>
   <div class="m-key" data-only="music" hidden>
     <div><b>Presses</b>Each surviving issue is a grey dot<span data-for="wood"> and a soft wooden note, its pitch the town's latitude, south low and north high</span><span data-for="piano concerto"> and a step of the piano's left hand, which rocks through each bar's chord and climbs higher when more newspapers print</span>; struck, it glows. A day with no surviving issue is a rest.</div>
-    <div><b>Stories</b>A printing of a story is a ring, gold if it was checked against the scans and blue if it was found by shared wording<span data-for="wood">; a plucked string sounds it</span><span data-for="piano concerto">; the piano's right hand sings it, by steps, higher in the busier weeks</span><span data-for="concerto">, a flute opening each rise and a clarinet answering after its peak</span>. The papers that printed the story in the 40 days before ring with it.</div>
+    <div><b>Stories</b>A printing of a story is a ring, warm white if it is AI-reviewed and cool grey if it was matched by algorithm<span data-for="wood">; a plucked string sounds it</span><span data-for="piano concerto">; the piano's right hand sings it, by steps, higher in the busier weeks</span><span data-for="concerto">, a flute opening each rise and a clarinet answering after its peak</span>. The papers that printed the story in the 40 days before ring with it.</div>
     <div><b>Strings</b>Soft strings hold <span data-for="wood">the season's chord</span><span data-for="piano concerto">each bar's chord, leaning to tension while the weeks get busier and resolving as they quieten, and the cellos join in the busiest weeks</span>. They are fuller when more newspapers survive around now, not when there is more news.</div>
     <div><b>Air and New Year</b>A faint breath under everything, so a gap in the archive sounds like a gap, not like the music stopping; <span data-for="wood">a soft drum</span><span data-for="piano concerto">a stroke of the timpani</span> on each 1 January. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0); flute and clarinet: VSCO 2 Community Edition (CC0). <a href="method.html#music">How the music works</a>.</div>
   </div>
@@ -190,7 +190,7 @@ body.exhibit.still,body.exhibit.still *{cursor:none!important}
 <section class="notes" data-only="radio" aria-labelledby="notes-title">
   <h2 id="notes-title">What you hear</h2>
   <ul>
-    <li><b>The words</b> are passages the newspapers printed on that date, as the archive transcribed them: one passage from each paper that day. Reviewed passages (1770–1783 and 1787–1810) come first; they were checked against the page scans, and their notes record misreadings, but the words read aloud are still the machine transcription (in 1776 you hear “slaves” where the papers printed “staves”). Matched passages were found automatically and not checked.</li>
+    <li><b>The words</b> are passages the newspapers printed on that date, as the archive transcribed them: one passage from each paper that day. AI-reviewed passages (1770–1783 and 1787–1810) come first: each was compared with its page scan, and their notes record misreadings, but the words read aloud are still the machine transcription (in 1776 you hear “slaves” where the papers printed “staves”). Matched passages were matched by algorithm and are not reviewed.</li>
     <li><b>The order:</b> the radio starts on today's date in the chosen year. Each day starts with a greeting to the town of the first paper. Then the radio moves to the next day with surviving pages. Days with no surviving page are skipped, which is a gap in the archive, not silence in the town.</li>
     <li><b>The voices</b> were recorded once, when the site was built, with Kokoro, an open speech model: two announcers who take turns, and nine readers, each newspaper keeping one. They are modern and synthetic, not voices of the time. A passage without a recording is read by your browser's own voice, which differs between browsers and devices (Edge offers natural voices; Voice tries another). Nothing is sent anywhere.</li>
     <li><b>The sounds</b> are made in your browser for atmosphere: the hiss of the set, church bells, a ship's bell in harbour towns, horses on busy streets, birds in the country and a drum under war news. They are not recordings of the time. New York's police siren is a deliberate anachronism.</li>
@@ -198,8 +198,8 @@ body.exhibit.still,body.exhibit.still *{cursor:none!important}
 </section>
 </main>
 <div class="touch" id="touch" role="button" tabindex="0">Touch for sound</div>
-<footer class="site-footer"><div class="site-inner"><div class="foot-brand"><b>Newspaper Night Sky</b><span>American newspapers, 1770–1810, seen through one surviving archive.</span></div><nav aria-label="More"><a href="index.html">Home</a><a href="stories.html">Threads</a><a href="telescope.html">Telescope</a><a href="pulses.html">Pulses</a><a href="radio.html">Listen</a><a href="findings.html">Findings</a><a href="notebook.html">Notebook</a><a href="method.html">How it works</a><a href="notes.html">Research notes</a><a href="exhibit.html">Exhibition mode</a><a href="https://github.com/Major-Studio-1/Project-02-newspaper-night-sky/tree/main/data">Data release</a><a href="https://github.com/Major-Studio-1/Project-02-newspaper-night-sky">Code</a></nav><p class="foot-note">Source: Smithsonian Revolution Crossroads, drawn from the Library of Congress <i>Chronicling America</i> newspapers (Hugging Face dataset <code>RevolutionCrossroads/loc_chronicling_america_1770-1810</code>, pinned revision). Reviewed stories were read and checked against the page scans; matched stories were found automatically by shared wording and are not checked. Data foundation v0.11.46. Made with AI assistance (OpenAI Codex, Anthropic Claude).</p></div></footer>
-<script type="application/json" id="radio-data">{"release_version":"0.11.46","year_stamp":"0daf9efa98ee","years":[{"year":1770,"papers":4,"pages":450,"matched":294,"reviewed":3},{"year":1771,"papers":4,"pages":544,"matched":349,"reviewed":1},{"year":1772,"papers":6,"pages":675,"matched":514,"reviewed":11},{"year":1773,"papers":5,"pages":842,"matched":747,"reviewed":50},{"year":1774,"papers":8,"pages":1209,"matched":933,"reviewed":25},{"year":1775,"papers":7,"pages":1286,"matched":1025,"reviewed":25},{"year":1776,"papers":16,"pages":2319,"matched":1324,"reviewed":33},{"year":1777,"papers":11,"pages":1320,"matched":750,"reviewed":26},{"year":1778,"papers":11,"pages":970,"matched":495,"reviewed":26},{"year":1779,"papers":9,"pages":1660,"matched":848,"reviewed":27},{"year":1780,"papers":7,"pages":1406,"matched":728,"reviewed":23},{"year":1781,"papers":7,"pages":1615,"matched":936,"reviewed":25},{"year":1782,"papers":8,"pages":1517,"matched":832,"reviewed":30},{"year":1783,"papers":9,"pages":1100,"matched":470,"reviewed":23},{"year":1784,"papers":5,"pages":644,"matched":176,"reviewed":0},{"year":1785,"papers":2,"pages":380,"matched":130,"reviewed":0},{"year":1786,"papers":2,"pages":356,"matched":112,"reviewed":0},{"year":1787,"papers":10,"pages":1297,"matched":808,"reviewed":13},{"year":1788,"papers":7,"pages":2379,"matched":976,"reviewed":7},{"year":1789,"papers":5,"pages":742,"matched":402,"reviewed":6},{"year":1790,"papers":5,"pages":950,"matched":613,"reviewed":5},{"year":1791,"papers":6,"pages":1242,"matched":946,"reviewed":18},{"year":1792,"papers":8,"pages":1629,"matched":1288,"reviewed":29},{"year":1793,"papers":12,"pages":1751,"matched":1422,"reviewed":15},{"year":1794,"papers":9,"pages":2119,"matched":1610,"reviewed":34},{"year":1795,"papers":11,"pages":1668,"matched":989,"reviewed":21},{"year":1796,"papers":7,"pages":1552,"matched":864,"reviewed":28},{"year":1797,"papers":8,"pages":1587,"matched":668,"reviewed":29},{"year":1798,"papers":8,"pages":1656,"matched":750,"reviewed":21},{"year":1799,"papers":10,"pages":1772,"matched":973,"reviewed":48},{"year":1800,"papers":14,"pages":2575,"matched":1874,"reviewed":16},{"year":1801,"papers":14,"pages":2372,"matched":1693,"reviewed":15},{"year":1802,"papers":14,"pages":2968,"matched":1887,"reviewed":14},{"year":1803,"papers":17,"pages":3250,"matched":1982,"reviewed":23},{"year":1804,"papers":14,"pages":3472,"matched":2317,"reviewed":20},{"year":1805,"papers":14,"pages":3811,"matched":2704,"reviewed":20},{"year":1806,"papers":12,"pages":4381,"matched":2818,"reviewed":33},{"year":1807,"papers":11,"pages":4162,"matched":2480,"reviewed":18},{"year":1808,"papers":10,"pages":4060,"matched":2530,"reviewed":23},{"year":1809,"papers":13,"pages":4172,"matched":2508,"reviewed":36},{"year":1810,"papers":11,"pages":3933,"matched":2486,"reviewed":20}],"reviewed_years":[1770,1771,1772,1773,1774,1775,1776,1777,1778,1779,1780,1781,1782,1783,1787,1788,1789,1790,1791,1792,1793,1794,1795,1796,1797,1798,1799,1800,1801,1802,1803,1804,1805,1806,1807,1808,1809,1810]}</script>
+<footer class="site-footer"><div class="site-inner"><div class="foot-brand"><b>Newspaper Night Sky</b><span>American newspapers, 1770–1810, seen through one surviving archive.</span></div><nav aria-label="More"><a href="index.html">Home</a><a href="telescope.html">Telescope</a><a href="stories.html">Threads</a><a href="radio.html">Listen</a><a href="method.html">How it works</a><a href="findings.html">Findings</a><a href="notes.html">Research notes</a><a href="exhibit.html">Exhibition mode</a><a href="https://github.com/Major-Studio-1/Project-02-newspaper-night-sky/tree/main/data">Data release</a><a href="https://github.com/Major-Studio-1/Project-02-newspaper-night-sky">Code</a></nav><p class="foot-note">Source: Smithsonian Revolution Crossroads, drawn from the Library of Congress <i>Chronicling America</i> newspapers (Hugging Face dataset <code>RevolutionCrossroads/loc_chronicling_america_1770-1810</code>, pinned revision). AI-reviewed stories had every printing compared with its page scan; matched stories were put together by algorithm, from shared wording in the machine transcriptions, and are not reviewed. Data foundation v0.11.46. Made with AI assistance (OpenAI Codex, Anthropic Claude).</p></div></footer>
+<script type="application/json" id="radio-data">{"release_version":"0.11.46","year_stamp":"0daf9efa98ee","reviewed_stamp":"05185e05337d","years":[{"year":1770,"papers":4,"pages":450,"matched":294,"reviewed":3},{"year":1771,"papers":4,"pages":544,"matched":349,"reviewed":1},{"year":1772,"papers":6,"pages":675,"matched":514,"reviewed":11},{"year":1773,"papers":5,"pages":842,"matched":747,"reviewed":50},{"year":1774,"papers":8,"pages":1209,"matched":933,"reviewed":25},{"year":1775,"papers":7,"pages":1286,"matched":1025,"reviewed":25},{"year":1776,"papers":16,"pages":2319,"matched":1324,"reviewed":33},{"year":1777,"papers":11,"pages":1320,"matched":750,"reviewed":26},{"year":1778,"papers":11,"pages":970,"matched":495,"reviewed":26},{"year":1779,"papers":9,"pages":1660,"matched":848,"reviewed":27},{"year":1780,"papers":7,"pages":1406,"matched":728,"reviewed":23},{"year":1781,"papers":7,"pages":1615,"matched":936,"reviewed":25},{"year":1782,"papers":8,"pages":1517,"matched":832,"reviewed":30},{"year":1783,"papers":9,"pages":1100,"matched":470,"reviewed":23},{"year":1784,"papers":5,"pages":644,"matched":176,"reviewed":0},{"year":1785,"papers":2,"pages":380,"matched":130,"reviewed":0},{"year":1786,"papers":2,"pages":356,"matched":112,"reviewed":0},{"year":1787,"papers":10,"pages":1297,"matched":808,"reviewed":13},{"year":1788,"papers":7,"pages":2379,"matched":976,"reviewed":7},{"year":1789,"papers":5,"pages":742,"matched":402,"reviewed":6},{"year":1790,"papers":5,"pages":950,"matched":613,"reviewed":5},{"year":1791,"papers":6,"pages":1242,"matched":946,"reviewed":18},{"year":1792,"papers":8,"pages":1629,"matched":1288,"reviewed":29},{"year":1793,"papers":12,"pages":1751,"matched":1422,"reviewed":15},{"year":1794,"papers":9,"pages":2119,"matched":1610,"reviewed":34},{"year":1795,"papers":11,"pages":1668,"matched":989,"reviewed":21},{"year":1796,"papers":7,"pages":1552,"matched":864,"reviewed":28},{"year":1797,"papers":8,"pages":1587,"matched":668,"reviewed":29},{"year":1798,"papers":8,"pages":1656,"matched":750,"reviewed":21},{"year":1799,"papers":10,"pages":1772,"matched":973,"reviewed":48},{"year":1800,"papers":14,"pages":2575,"matched":1874,"reviewed":16},{"year":1801,"papers":14,"pages":2372,"matched":1693,"reviewed":15},{"year":1802,"papers":14,"pages":2968,"matched":1887,"reviewed":14},{"year":1803,"papers":17,"pages":3250,"matched":1982,"reviewed":23},{"year":1804,"papers":14,"pages":3472,"matched":2317,"reviewed":20},{"year":1805,"papers":14,"pages":3811,"matched":2704,"reviewed":20},{"year":1806,"papers":12,"pages":4381,"matched":2818,"reviewed":33},{"year":1807,"papers":11,"pages":4162,"matched":2480,"reviewed":18},{"year":1808,"papers":10,"pages":4060,"matched":2530,"reviewed":23},{"year":1809,"papers":13,"pages":4172,"matched":2508,"reviewed":36},{"year":1810,"papers":11,"pages":3933,"matched":2486,"reviewed":20}],"reviewed_years":[1770,1771,1772,1773,1774,1775,1776,1777,1778,1779,1780,1781,1782,1783,1787,1788,1789,1790,1791,1792,1793,1794,1795,1796,1797,1798,1799,1800,1801,1802,1803,1804,1805,1806,1807,1808,1809,1810]}</script>
 <script src="glass.js"></script>
 <script src="radio.js"></script>
 <script src="music.js"></script>
@@ -224,25 +224,27 @@ let md = (() => {
   const t = new Date(); return [t.getMonth() + 1, t.getDate()];
 })();
 let on = false, runToken = 0, cursor = null, qi = 0, previous = null, current = null, first = true, skipping = false;
-// Radio or Music; ?station=music, from the short-lived music station of the same evening, opens the Music tab too
-let tab = params.get('tab') === 'music' || params.get('station') === 'music' || (!params.has('tab') && saved.tab === 'music') ? 'music' : 'radio';
+// The music only, since 1 December 2026 (the owner): the radio is no longer a door of its own, so the page opens on the
+// music whatever the address or the browser remembers, and the switch between the two is not shown. The radio's code is
+// kept below, behind no door, until a version made for visitors who do not see the page is designed.
+let tab = 'music';
 const cache = new Map(); let reviewedAll = null;
 
 // ---- The year's printings, day by day: one passage from each paper that printed on a date ----
 const rank = it => (it.tier === 'reviewed' ? 1000 : 0) + (it.check === 'c' ? 100 : 0) + (it.reach || 0);
-function loadReviewed() { return reviewedAll || (reviewedAll = fetch('data.json?v=' + BOOT.year_stamp).then(r => r.json()).then(d => d.reviewed)); }
+function loadReviewed(y) { return fetch('reviewed/' + y + '.json?v=' + (BOOT.reviewed_stamp || BOOT.year_stamp)).then(r => r.json()); }   // one reviewed year's own file
 function loadYear(y) {
   if (!cache.has(y)) {
     const p = (async () => {
       const res = await fetch(`years/${y}.json?v=${BOOT.year_stamp}`); if (!res.ok) throw new Error('HTTP ' + res.status);
-      const raw = await res.json(), rev = BOOT.reviewed_years.includes(y) ? (await loadReviewed()).find(r => r.year === y) : null;
+      const raw = await res.json(), rev = BOOT.reviewed_years.includes(y) ? await loadReviewed(y) : null;
       const byDate = new Map(), add = it => { if (it.text && it.date.startsWith(y + '-')) { if (!byDate.has(it.date)) byDate.set(it.date, []); byDate.get(it.date).push(it); } };
       const papers = new Map(raw.newspapers.map(p => [p.lccn, p])), storyOf = new Map();
       for (const g of raw.groups) for (const m of g.members) storyOf.set(m.id ?? m, g);
       for (const o of raw.observations) {
         const g = storyOf.get(o.id), p = papers.get(o.node); if (!g || !p) continue;
         add({id: o.id, date: o.date, lccn: p.lccn, place: p.place, paper: p.name, title: g.label, text: o.excerpt, tier: 'matched', check: o.ck, reach: g.newspapers,
-          pulse: `pulses.html?year=${y}&focus=${encodeURIComponent(g.id)}`, sky: `telescope.html?story=${encodeURIComponent(g.id.replace(/^auto:/, ''))}`});
+          sky: `telescope.html?story=${encodeURIComponent(g.id.replace(/^auto:/, ''))}`});
       }
       if (rev) {
         const rp = new Map(rev.newspapers.map(p => [p.lccn, p])), cat = new Map(rev.categories.map(c => [c.id, c.label])), top = new Map();
@@ -251,7 +253,7 @@ function loadYear(y) {
         for (const o of rev.observations) {
           const s = top.get(o.id), p = rp.get(o.node); if (!s || !p) continue;
           add({id: o.id, clip: 'p:' + o.id, date: o.date, lccn: p.lccn, place: p.place, paper: p.name, title: s.label, text: o.excerpt, tier: 'reviewed', check: 'c', reach: reach.get(s.id) || 1,
-            war: /war|armies/i.test(cat.get(s.category) || ''), pulse: `pulses.html?year=${y}&focus=${encodeURIComponent(s.id)}`, sky: `telescope.html?story=${encodeURIComponent(s.id)}`});
+            war: /war|armies/i.test(cat.get(s.category) || ''), sky: `telescope.html?story=${encodeURIComponent(s.id)}`});
         }
       }
       for (const [d, list] of byDate) {
@@ -313,16 +315,16 @@ function show(it) {
   $('now-where').textContent = Radio.town(it.place) + ' · ' + Radio.paperName(it.paper); mMoment();
   const meta = $('cap-meta'); meta.replaceChildren();
   const tier = document.createElement('span'); tier.className = 'tier' + (it.tier === 'reviewed' ? ' r' : '');
-  tier.textContent = it.tier === 'reviewed' ? 'Reviewed: checked against the page scan' : 'Matched by shared wording · not checked';
+  tier.textContent = it.tier === 'reviewed' ? 'AI-reviewed against the page scan' : 'Matched by algorithm · not reviewed';
   const title = document.createElement('span'); title.textContent = it.title.length > 90 ? it.title.slice(0, 88) + '…' : it.title;
   meta.append(tier, title);
-  if (!exhibit) for (const [label, href] of [['Follow this story ↗', it.pulse], ['See it in the sky ↗', it.sky]]) { const a = document.createElement('a'); a.href = href; a.textContent = label; meta.append(a); }
+  if (!exhibit) for (const [label, href] of [['See it in the sky ↗', it.sky]]) { const a = document.createElement('a'); a.href = href; a.textContent = label; meta.append(a); }
 }
 function idle() {
   const [m, d] = md;
   $('now-date').textContent = `${d} ${MONTHS[m - 1]} ${year}`;
   const y = YEARS.get(year);
-  $('now-where').textContent = y ? `${y.papers} newspaper${y.papers === 1 ? '' : 's'} survive from ${year}${y.reviewed ? ` · ${y.reviewed} reviewed stories` : ''}` : '';
+  $('now-where').textContent = y ? `${y.papers} newspaper${y.papers === 1 ? '' : 's'} survive from ${year}${y.reviewed ? ` · ${y.reviewed} AI-reviewed stories` : ''}` : '';
   if (!on) { $('cap-intro').textContent = ''; $('cap-text').textContent = 'Turn the radio on to hear the first paper printed on or after this date.'; $('cap-meta').replaceChildren(); }
   mMoment();
 }
@@ -369,15 +371,15 @@ const SEASONS = {winter: 0, spring: 2, summer: 5, autumn: 8}, seasonOf = day => 
 const mc = {year, story: params.get('story') || null, speed: [1.75, 3.5, 7].includes(Number(params.get('speed'))) ? Number(params.get('speed')) : 3.5,
   season: params.get('season') in SEASONS ? params.get('season') : null,
   playing: false, day: null, from: 0, to: 0, last: 0, timer: 0, raf: 0, token: 0, built: null, pic: null, prefetched: false};
-// The year strip, as on Pulses but for one year: a slot per year, its bar the newspapers that survive it, a gold dot where
-// stories were reviewed, the chosen year under a pale band and the music's moment in it as a thin line.
+// The year strip, as on Pulses but for one year: a slot per year, its bar the newspapers that survive it, a warm white dot where
+// stories were AI-reviewed, the chosen year under a pale band and the music's moment in it as a thin line.
 const yearsEl = $('m-years'), yearBtns = [], yBand = document.createElement('i'), yMoment = document.createElement('i');
 yBand.className = 'band'; yMoment.className = 'moment'; yMoment.hidden = true; yearsEl.append(yBand, yMoment);
 {
   const most = Math.max(1, ...BOOT.years.map(y => y.papers || 0)), n = (k, w) => `${(k || 0).toLocaleString('en-US')} ${w}${k === 1 ? '' : 's'}`;
   for (const y of BOOT.years) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.year = String(y.year); b.tabIndex = -1;
-    const text = `${y.year}: ${n(y.papers, 'newspaper')}, ${n(y.pages, 'page')}, ${y.matched.toLocaleString('en-US')} matched ${y.matched === 1 ? 'story' : 'stories'}${y.reviewed ? `, ${y.reviewed} reviewed` : ''}`;
+    const text = `${y.year}: ${n(y.papers, 'newspaper')}, ${n(y.pages, 'page')}, ${y.matched.toLocaleString('en-US')} matched ${y.matched === 1 ? 'story' : 'stories'}${y.reviewed ? `, ${y.reviewed} AI-reviewed` : ''}`;
     b.setAttribute('aria-label', text); b.title = text; if (y.reviewed) b.classList.add('reviewed');
     const bar = document.createElement('i'); bar.className = 'bar'; bar.style.height = Math.max(10, Math.round(100 * (y.papers || 0) / most)) + '%'; b.append(bar);
     yearsEl.append(b); yearBtns[y.year - 1770] = b;
@@ -455,7 +457,7 @@ function mShelf() {   // the year's stories: the reviewed ones first, then the m
   for (const s of b.stories.slice().sort((x, z) => z.rev - x.rev || z.papers - x.papers || x.first - z.first).slice(0, 18)) {
     const c = document.createElement('button'); c.type = 'button'; c.className = 'm-card'; c.dataset.id = s.id; c.setAttribute('aria-pressed', String(mc.story === s.id));
     const tag = document.createElement('span'); tag.className = 'tag'; if (s.rev) tag.append(document.createElement('i'));
-    const dt = new Date(EPOCH + s.first * 864e5); tag.append(`${s.rev ? 'Reviewed' : 'Found by shared wording'} · ${MON[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`);
+    const dt = new Date(EPOCH + s.first * 864e5); tag.append(`${s.rev ? 'AI-reviewed' : 'Matched by algorithm'} · ${MON[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`);
     const t = document.createElement('span'); t.className = 'title'; t.textContent = s.label;
     const m = document.createElement('span'); m.className = 'meta'; m.textContent = `${s.papers} newspapers · ${s.pr.length} printings`;
     c.append(tag, t, m); box.append(c);
@@ -463,8 +465,8 @@ function mShelf() {   // the year's stories: the reviewed ones first, then the m
 }
 function mSum() {   // what the passage holds, and how long it lasts at this pace
   const b = mc.built, s = mc.story && b.byId.get(mc.story), secs = Math.round((mc.to - mc.from + 1) / mc.speed), lasts = secs >= 90 ? `about ${Math.round(secs / 60)} minutes` : `${secs} seconds`;
-  if (s) $('m-sum').textContent = `${s.label} (${s.rev ? 'reviewed: every printing checked against its page scan' : 'found by shared wording, not checked'}): ${s.pr.length} printings in ${s.papers} newspapers, every one a note, over the presses of those weeks. It lasts ${lasts}.`;
-  else { const rv = b.stories.filter(x => x.rev).length; $('m-sum').textContent = `${mc.year}: ${b.index.papers.length} newspapers survive; their ${b.index.coverage.d.length.toLocaleString('en-US')} surviving issues are the presses, and the ${b.stories.length.toLocaleString('en-US')} stories printed in three or more of them${rv ? ` (${rv} reviewed)` : ''} play on the keyboard. The year lasts ${lasts}; then the next one follows.`; }
+  if (s) $('m-sum').textContent = `${s.label} (${s.rev ? 'AI-reviewed: every printing compared with its page scan' : 'matched by algorithm, not reviewed'}): ${s.pr.length} printings in ${s.papers} newspapers, every one a note, over the presses of those weeks. It lasts ${lasts}.`;
+  else { const rv = b.stories.filter(x => x.rev).length; $('m-sum').textContent = `${mc.year}: ${b.index.papers.length} newspapers survive; their ${b.index.coverage.d.length.toLocaleString('en-US')} surviving issues are the presses, and the ${b.stories.length.toLocaleString('en-US')} stories printed in three or more of them${rv ? ` (${rv} AI-reviewed)` : ''} play on the keyboard. The year lasts ${lasts}; then the next one follows.`; }
 }
 // The sound is ready before the picture moves: Piano and Concerto load their recordings the first time (a few seconds on
 // a first visit), and the picture once ran on in silence meanwhile (the owner, 24 November 2026). Play says "Loading"
@@ -630,7 +632,7 @@ syncDial(); idle(); loadYear(year).catch(() => {});
 // Only the exhibition or a link that asks for it (?on=1) starts the sound here. The owner (23 November 2026): on this page
 // the radio waits for its button, even when it was on on the page before; Telescope and Pulses still carry it on.
 let kept = null; try { kept = sessionStorage.getItem('nns-radio'); } catch {}
-const asked = exhibit || ['1', 'on'].includes(params.get('on'));
+const asked = exhibit;   // on=1 started the radio; the music waits for its Play, except in the exhibition
 if (tab === 'music') { setTab('music', asked); if (asked && !Radio.unlock()) $('touch').classList.add('show'); }   // sound needs a touch first
 else if (asked) { const sound = Radio.unlock(); setOn(true); if (!sound) $('touch').classList.add('show'); }   // sound needs a touch first, unless the browser already allows it
 if (!asked && kept === 'on') try { sessionStorage.setItem('nns-radio', 'off'); } catch {}   // the switch shows off here, and stays off on the next page

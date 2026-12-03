@@ -1142,26 +1142,28 @@ async function setSound(v) {
 }
 
 // ---- The picture, for the Radio page's Music tab: the first sketch's, which the owner liked best, kept in its style.
-// Newspapers by latitude, north at the top; time runs left to right; the gold line is now. Each surviving issue is a
+// Newspapers by latitude, north at the top; time runs left to right; the pale blue line is now. Each surviving issue is a
 // grey dot, a little larger when more of its pages survive and a little brighter when it is the paper's first issue of
 // the week (the beat the presses strike full); a struck one glows white. A printing on the stories' keyboard is a ring,
-// gold if reviewed and blue if matched; when it sounds, a soft bar spans the papers that had printed the story in the 40
+// warm white if AI-reviewed and cool grey if matched (the sky's two colours); when it sounds, a soft bar spans the papers that had printed the story in the 40
 // days before, which ring with it. Faint stripes mark the Sundays, when nobody printed. No row lines and no grid, and no
 // colour but the stories and now. When the view is wide, a paper's touching dots join into one grey run. It draws the
 // passage in view at the day it is given, and it draws while the music is off too: nothing sounds and nothing loads.
 let pictured = false, lastNames = null;   // lastNames: the rows' names as last written, for silent checks
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const TOWN_FONT = '11.5px system-ui,sans-serif';
-const TONE = {reviewed: '255,210,122', matched: '140,207,255'}, SHADE = {past: ['#6a7693', '#4a5470'], later: ['#424c66', '#323a52']};   // [first issue of the week, the others]
+const TONE = {reviewed: '255,233,194', matched: '170,182,207'}, SHADE = {past: ['#6a7693', '#4a5470'], later: ['#424c66', '#323a52']};   // [first issue of the week, the others]
 const LEVEL_WORDS = ['at rest', 'calm', 'building', 'tense', 'at its height'];
 const EVERY = {week: 'a chord a week', 'two weeks': 'a chord every two weeks', month: 'a chord a month', 'two months': 'a chord every two months', season: 'a chord a season'};
 function makePicture(cv) {
   pictured = true;
-  const g = cv.getContext('2d'), size = {W: 0, H: 0};
+  const g = cv.getContext('2d'), size = {W: 0, H: 0, U: 1};
+  // The picture is drawn in design pixels and shown at the page's scale (U: the root font size in sixteenths, 1 on a laptop).
+  const pageScale = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
   let rowsKey = '', rows = [], rowOf = new Map(), labels = null, labelsKey = '', gutW = 92, ra = null, rb = null;
   // The canvas's size is read only when it changes: reading it in every frame, just after the words under the picture
   // have changed, would make the browser lay out the whole page each frame.
-  new ResizeObserver(([e]) => { size.W = e.contentRect.width; size.H = e.contentRect.height; }).observe(cv);
+  new ResizeObserver(([e]) => { size.W = e.contentRect.width; size.H = e.contentRect.height; size.U = pageScale(); }).observe(cv);
   const rowsFor = (y0, y1) => {   // the newspapers with a surviving issue in the years in view (and the story's papers), north at the top; in one town, the earliest first
     const first = new Map();
     for (let d = M.dayOf(y0); d < M.dayOf(y1 + 1); d++) { const l = A.byDay.get(d); if (l) l.forEach(p => { if (!first.has(p)) first.set(p, d); }); }
@@ -1217,8 +1219,8 @@ function makePicture(cv) {
   }
   function draw(now) {
     if (!archive() || !V || V.pending) return;
-    if (!size.W) { size.W = cv.clientWidth; size.H = cv.clientHeight; }
-    const dpr = Math.min(2, window.devicePixelRatio || 1), W = size.W, H = size.H; if (!W || !H) return;
+    if (!size.W) { size.W = cv.clientWidth; size.H = cv.clientHeight; size.U = pageScale(); }
+    const u = size.U || 1, dpr = Math.min(2, window.devicePixelRatio || 1) * u, W = size.W / u, H = size.H / u; if (!W || !H) return;   // dpr: canvas pixels to a design pixel
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     const sp = S.speed, nowD = Math.floor(now), range = [V.from, V.to + 1], narrow = W < 600;
@@ -1306,7 +1308,7 @@ function makePicture(cv) {
       }
       for (const o of ks) {
         const tone = V.rev.get(o.s) === true ? TONE.reviewed : TONE.matched;
-        g.strokeStyle = `rgba(${tone},${past ? .55 + .45 * k : .3})`; g.lineWidth = 1.4 + 1.4 * k; g.beginPath();
+        g.strokeStyle = `rgba(${tone},${past ? .8 + .2 * k : .55})`; g.lineWidth = 1.4 + 1.4 * k; g.beginPath();
         for (const p of o.ps) { const i = rowOf.get(p); if (i === undefined) continue; const y = Y(i), r = 5 + 3 * k; g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); }
         g.stroke();
       }
@@ -1314,7 +1316,7 @@ function makePicture(cv) {
     // outside the passage, dimmed; now
     if (range[0] > left) { g.fillStyle = '#050711cc'; g.fillRect(x0, 0, X(range[0] - .5) - x0, H); }
     if (range[1] < left + span) { g.fillStyle = '#050711cc'; g.fillRect(X(range[1] - .5), 0, x1 - X(range[1] - .5), H); }
-    const xn = X(now); g.fillStyle = '#ffd27a'; g.fillRect(Math.round(xn), top - 6, 1.5, H - top + 6);
+    const xn = X(now); g.fillStyle = '#cfe9ff'; g.fillRect(Math.round(xn), top - 6, 1.5, H - top + 6);
   }
   function words(d) {   // the day under the picture: who printed, what the strings hold, the story on the keyboard
     if (!archive() || !V || V.pending) return {date: '', what: ''};
@@ -1326,7 +1328,7 @@ function makePicture(cv) {
     const str = `strings: ${act} paper${act === 1 ? '' : 's'} around now${b ? (EVERY[b.unit] ? ` (${c.ch.name}: ${LEVEL_WORDS[c.level]}; ${EVERY[b.unit]})` : '') : S.speed >= 56 ? '' : ` (${M.seasonOf(d)} chord)`}`;
     const s0 = ks.length ? ks[0].s : undefined, w = s0 !== undefined && V.papersOf.get(s0) ? V.papersOf.get(s0).size : 0;
     const st = !ks.length ? '' : V.story ? ` · the story printed in ${ks.reduce((n, o) => n + o.n, 0)} paper${ks.length === 1 && ks[0].n === 1 ? '' : 's'} today`
-      : ` · story: “${String(V.labels[s0] || `a story in ${w} papers`).replace(/\s+…$/, '…').slice(0, 80)}” (${w} papers, ${V.rev.get(s0) ? 'reviewed' : 'matched, not checked'})`;
+      : ` · story: “${String(V.labels[s0] || `a story in ${w} papers`).replace(/\s+…$/, '…').slice(0, 80)}” (${w} papers, ${V.rev.get(s0) ? 'AI-reviewed' : 'matched by algorithm, not reviewed'})`;
     return {date: `${WEEKDAYS[dt.getUTCDay()]} ${M.fmt(d)}`, what: `${printing} · ${str}${st}`};
   }
   return {draw, words};

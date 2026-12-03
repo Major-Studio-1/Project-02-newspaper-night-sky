@@ -601,6 +601,22 @@ import stories_parts
 storylines=stories_parts.check(json.loads((ROOT/'stories.json').read_text(encoding='utf8')),reviewed_data,{y:spec['children'] for y,spec in REVIEWED.items()},ROOT.parent)
 storyline_links=stories_parts.links(storylines)
 print(f"stories: {len(storylines)} storylines, {sum(len(s['by']) for s in storylines)} pieces, {sum(len(s['every']) for s in storylines)} printings")
+# ---- Stories, one file per reviewed year (reviewed/YEAR.json): what a star of the Telescope or a row of a thread opens
+# (work/story.js, 1 December 2026). Each printing carries the scan check's grade of its transcription, and each piece a
+# thread tells the day its text is dated (work/story_data.py). ----
+import story_data
+origins={p['group']:{'date':p['signed'],'label':f"{p.get('dated','Dated').lower()} {stories_parts.day(p['signed'],stories_parts.D(p['signed']).year!=p['prints'][0]['_year'])}"}
+         for s in storylines for p in s['by'].values()}
+reviewed_dir=OUT/'reviewed';reviewed_dir.mkdir(exist_ok=True)
+graded=0
+for y,d in sorted(reviewed_data.items()):
+    year_file=story_data.year_file(d,story_data.checks(y,ROOT.parent),origins)
+    graded+=sum('check' in o for o in year_file['observations'])
+    (reviewed_dir/f'{y}.json').write_text(json.dumps(year_file,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+for stale in reviewed_dir.glob('*.json'):
+    if int(stale.stem) not in reviewed_data: stale.unlink()   # a year that is no longer reviewed leaves no file behind
+reviewed_stamp=hashlib.sha256(b''.join(hashlib.sha256((reviewed_dir/f'{y}.json').read_bytes()).digest() for y in sorted(reviewed_data))).hexdigest()[:12]
+print(f'reviewed year files: {len(reviewed_data)}; {graded:,} of {len(observations):,} printings carry their scan check')
 # ---- All years: automatic reuse families (not checked against scans), one data file per year ----
 years_dir=OUT/'years';years_dir.mkdir(exist_ok=True)
 fam_path=release/'derived/reuse_families.parquet'
@@ -808,7 +824,22 @@ trace_cover=sum(1 for s in stars if title_words(s['title'])&trace_words.keys())
 print(f'trace: {len(trace_words):,} words; {trace_cover:,} of {len(stars):,} stories have at least one')
 assert trace_cover>=.9*len(stars), 'most stories should offer a word to trace'
 reg_count=collections.Counter(s['reg'] for s in stars)
-tele_boot={'release_version':manifest['version'],'stamp':tele_stamp,'trace':trace_stamp,'stories':len(stars),'twins':twins,'storylines':storyline_links,
+# A reviewed story's texts (its sub-stories) are not stars. A link that names one (the appendix of How it works, an old
+# Pulses link) opens its story with that text lit: each text's story, as work/story.js finds a story's texts.
+parts={}
+for d in reviewed_list:
+    tops=[(g['id'],{m['id'] for m in g['members']}) for g in d['groups'] if not g['child']]
+    for c in d['groups']:
+        if not c['child']: continue
+        ids={m['id'] for m in c['members']}; owners=[t for t,mem in tops if ids and ids<=mem]
+        assert len(owners)==1,('a sub-story needs exactly one story',d['year'],c['id'],owners)
+        parts[c['id']]=owners[0]
+star_ids={s['id'] for s in stars}
+assert all(p in star_ids for p in parts.values()) and not star_ids&set(parts),'a sub-story is a text of a star, never a star'
+tele_boot={'release_version':manifest['version'],'stamp':tele_stamp,'trace':trace_stamp,'stories':len(stars),'twins':twins,'parts':parts,'storylines':storyline_links,
+           # The story view (work/story.js) reads one file per year when a star is opened: stamps of those files, so that
+           # browsers fetch fresh copies after a rebuild (reviewed/YEAR.json, and years/YEAR.json for a matched story).
+           'reviewed_stamp':reviewed_stamp,'year_stamp':hashlib.sha256(b''.join(hashlib.sha256((years_dir/f'{y}.json').read_bytes()).digest() for y in range(1770,1811))).hexdigest()[:12],
            # The archive under the timeline, as on the Pulses year strip: [year, newspapers with surviving pages, pages, reviewed stories].
            'years':[[y['year'],y['papers'],y['pages'],y['reviewed']] for y in years_index],
            'regions':[{'label':label,'states':states,'color':color,'stories':reg_count[i]} for i,(label,states,color,_) in enumerate(REGIONS)],
@@ -821,6 +852,7 @@ from urllib.parse import quote
 VER=manifest['version']; N_STARS=len(stars)
 shutil.copyfile(ROOT/'site.css',OUT/'site.css')
 shutil.copyfile(ROOT/'glass.js',OUT/'glass.js')   # the glass controls shared by the Telescope and Pulses pages
+shutil.copyfile(ROOT/'story.js',OUT/'story.js')   # the story view: what a star of the Telescope or a row of a thread opens
 shutil.copyfile(ROOT/'radio.js',OUT/'radio.js')   # the radio's voice and sounds, made in the browser (Radio page, Pulses, Telescope)
 shutil.copyfile(ROOT/'music.js',OUT/'music.js')   # music from the data, made in the browser (Pulses); its recordings are in audio/music/, which the build leaves alone
 # The offline bundle: the two libraries the pages once loaded from jsdelivr are kept with the site, so it runs without the
@@ -861,17 +893,14 @@ index={'epoch':'1770-01-01','scan_base':f'https://huggingface.co/datasets/{DATAS
 (years_dir/'index.json').write_text(json.dumps(index,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 # A stamp of the year files' contents (and the index), so browsers fetch fresh copies after a rebuild.
 year_stamp=hashlib.sha256(b''.join(hashlib.sha256((years_dir/f'{y}.json').read_bytes()).digest() for y in range(1770,1811))+hashlib.sha256((years_dir/'index.json').read_bytes()).digest()).hexdigest()[:12]
-boot={'release_version':VER,'reviewed':reviewed_list,'years':years_index,'year_stamp':year_stamp,'trace':trace_stamp,'twins':twins,'storylines':storyline_links,'index_bytes':(years_dir/'index.json').stat().st_size,
-      # Topics for the story shelf's chips: each topic's plain name and family (as in the telescope).
-      'topics':[{'label':SHORT[tid(x)],'family':fam_index[topic_labels[tid(x)]['category']]} for x in topic_list],
-      'families':[{'short':s,'tiny':t} for f,s,t in FAMILIES]}
-payload=json.dumps(boot,ensure_ascii=False).replace('</','<\\/')
-html=(ROOT/'pulse_explorer.html').read_text(encoding='utf8').replace('__PULSE_DATA__',payload)
-assert '__PULSE_DATA__' not in html
-(OUT/'pulses.html').write_text(fill(html,'pulses',VER,N_STARS),encoding='utf8')
+# Pulses was retired on 1 December 2026: where and when a story was printed is part of the story now (work/story.js), and
+# its address sends every old link on to the story or to the sky (work/pulses_moved.html). Its template,
+# work/pulse_explorer.html, is kept and no longer built.
+shutil.copyfile(ROOT/'pulses_moved.html',OUT/'pulses.html')
 (OUT/'data.json').write_text(json.dumps({'release_version':VER,'reviewed':reviewed_list},ensure_ascii=False,indent=2),encoding='utf8')
-# The radio: a year dial over the surviving papers of each year. It reads the year files and data.json, read aloud in the browser.
-radio_boot={'release_version':VER,'year_stamp':year_stamp,'years':[{k:y[k] for k in ('year','papers','pages','matched','reviewed')} for y in years_index],
+# Listen: music from a year's newspapers (and, kept in the page, the radio's year dial). It reads the year files, and a
+# reviewed year's own file (reviewed/YEAR.json).
+radio_boot={'release_version':VER,'year_stamp':year_stamp,'reviewed_stamp':reviewed_stamp,'years':[{k:y[k] for k in ('year','papers','pages','matched','reviewed')} for y in years_index],
             'reviewed_years':sorted(reviewed_data)}
 radio=(ROOT/'radio.html').read_text(encoding='utf8').replace('__RADIO_DATA__',json.dumps(radio_boot,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 assert '__RADIO_DATA__' not in radio
@@ -883,7 +912,7 @@ peace=by_id['group:peace-and-plenty-boarding']
 decl=by_id['group:declaration-of-independence']   # reviewed in data release v0.7.0
 day_text=lambda d:datetime.date.fromordinal(EPOCH+d).strftime('%d %B %Y').lstrip('0')
 assert day_text(decl['first'])=='6 July 1776', 'The exhibition says the Declaration was first printed two days after it was adopted'
-pulse_link=lambda s:f"pulses.html?year={s['year']}&focus={quote(s['id'] if s['kind'] else 'auto:'+s['id'])}"
+story_link=lambda s:f"telescope.html?story={quote(s['id'])}"   # a story, opened beside the sky
 
 # Exhibition: a self-running loop of scenes, each a page in its exhibition mode (?exhibit=1), for a large screen.
 # The scenes follow docs/site-plan.md (phase 2); each links to the same view on the web for the QR code.
@@ -894,11 +923,11 @@ exhibit_scenes=[
    'text':'Every story printed in at least two newspapers of this archive, 1770–1810. Each star sits where its story was first printed. Time runs into the distance: the front is now, and the further away a star is, the earlier the story.',
    'url':'telescope.html?exhibit=1&view=place&lookback=10&year=1780&drift=on','link':'telescope.html?view=place&lookback=10&year=1780'},
   {'title':'A privateer boards the Peace and Plenty','seconds':60,
-   'text':"Captain Dunbar's account of a French privateer boarding his brig, printed in three papers in 1797 and retold in a fourth. Each pulse is one newspaper printing it on its date; every printing was checked against its scan.",
-   'url':pulse_link(peace)+'&exhibit=1&speed=7&radio=on','link':pulse_link(peace)},
+   'text':"Captain Dunbar's account of a French privateer boarding his brig, printed in three papers in 1797 and retold in a fourth. Each dot is one newspaper printing it on its day; every printing was compared with its page scan.",
+   'url':story_link(peace)+'&exhibit=1','link':story_link(peace)},
   {'title':'The Declaration of Independence','seconds':60,
-   'text':f"First printed in this archive on {day_text(decl['first'])}, two days after Congress adopted it, and in {decl['papers']} papers by {day_text(decl['last'])[:-5]}. The radio reads the first printing.",
-   'url':pulse_link(decl)+'&exhibit=1&speed=7&radio=on','link':pulse_link(decl)},
+   'text':f"First printed in this archive on {day_text(decl['first'])}, two days after Congress adopted it, and in {decl['papers']} papers by {day_text(decl['last'])[:-5]}. Each dot is one newspaper printing it on its day.",
+   'url':story_link(decl)+'&exhibit=1','link':story_link(decl)},
   {'title':'Some news returns with the seasons','seconds':60,
    'text':'Independence Day in amber, fever in blue. Time of year runs around the ring, and each turn of the spiral is a year; the coloured lines show the months. The Fourth of July comes back every summer, and fever reports cluster in late summer.',
    'url':f"telescope.html?exhibit=1&view=orbit&lookback=all&colour=search&drift=off&q={quote(july_q+' vs '+fever_q)}",'link':f"telescope.html?view=orbit&lookback=all&q={quote(july_q+' vs '+fever_q)}"},
@@ -908,9 +937,9 @@ exhibit_scenes=[
   {'title':'What is missing','seconds':45,
    'text':'Only two newspaper series survive for 1785–86, against 11 to 17 a year after 1800. A thin sky is a gap in the surviving archive, not silence in the towns.',
    'url':'telescope.html?exhibit=1&view=place&lookback=5&year=1789&drift=off','link':'telescope.html?view=place&lookback=5&year=1789'},
-  {'title':'The radio: a morning in 1776','seconds':120,
-   'text':'Any day from 1770 to 1810, read aloud: a greeting to the town, then what its newspapers printed that morning. The voices are recorded and modern; the sounds are atmosphere, not recordings of the time.',
-   'url':'radio.html?exhibit=1&year=1776&date=07-06&on=1','link':'radio.html?year=1776&date=07-06'}]
+  {'title':'Music from the newspapers of 1776','seconds':90,
+   'text':'Every note is a surviving issue or a printing of a story, in the order of the days of 1776. The instruments were recorded in our time; nothing here was recorded then.',
+   'url':'radio.html?exhibit=1&tab=music&year=1776','link':'radio.html?tab=music&year=1776'}]
 assert all(y['papers'] for y in years_index if y['year'] in (1780,1789,1800)), 'every exhibition year has surviving papers'
 exhibit=(ROOT/'exhibit.html').read_text(encoding='utf8').replace('__EXHIBIT_DATA__',json.dumps({'pages':PAGES,'scenes':exhibit_scenes},ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 assert '__EXHIBIT_DATA__' not in exhibit
@@ -983,24 +1012,31 @@ print(f'notebook: {n_notebook} entries')
 # Stories: the storylines checked above, each piece's opening beside its scan crop (the crops are already in assets/).
 from PIL import Image
 stories_html=stories_parts.render(storylines,lambda src:Image.open(OUT/src).size,sky=stars)
-(OUT/'stories.html').write_text(fill(fill_text((ROOT/'stories.html').read_text(encoding='utf8').replace('__STORIES__',stories_html)),'stories',VER,N_STARS),encoding='utf8')
-# Home (work/home_parts.py): the question, three facts about the source, the findings as ready views, a storyline and the
-# notebook; and a sample of stars for the hero sky, drawn by the page itself.
+stories_page=((ROOT/'stories.html').read_text(encoding='utf8').replace('__STORIES__',stories_html)
+              .replace('__N_THREADS__',stories_parts.words(len(storylines)).capitalize()).replace('__REVIEWED_STAMP__',reviewed_stamp))
+(OUT/'stories.html').write_text(fill(fill_text(stories_page),'stories',VER,N_STARS),encoding='utf8')
+# Home (work/home_parts.py): the first screen, three blocks (the sky, one story, a thread) and three facts about the
+# source; and what its sky draws, by the page itself.
 import home_parts
 per_year_stories,thin_years=findings_parts.year_counts(stars)
 home_html=home_parts.render(years=[(y['year'],y['papers'],y['pages']) for y in years_index],thin=thin_years,newspapers=manifest['counts']['newspapers'],
-    pages=manifest['counts']['eligible_pages'],matched=len(families),reviewed=len(stories),reviewed_years=sorted(reviewed_data),
-    audit=json.loads((ROOT.parent/'outputs/matched_audit/summary.json').read_text(encoding='utf8')),findings=findings_parts.SUMMARY,
-    storylines=storylines,notebook_entries=n_notebook)
-assert len([f for f in findings_parts.SUMMARY if f[0]>2])>=4, 'Home offers the findings as ready views'
-sample=sorted((s for s in stars if not s['long']),key=lambda s:(-s['papers'],-s['prints'],s['first']))[:4500]
-sample.sort(key=lambda s:s['first'])
-palette=['rgba(170,182,207,A)','rgba(57,135,229,A)','rgba(217,89,38,A)','rgba(25,158,112,A)']
-home_data={'towns':tele_boot['towns'],'palette':palette,
-           'sky':{'day':[s['first'] for s in sample],'lat':[s['flat'] for s in sample],'lon':[s['flon'] for s in sample],'papers':[s['papers'] for s in sample],
-                  'color':[tele_cats[s['cat']]['slot']+1 if s['kind'] else 0 for s in sample]}}
+    pages=manifest['counts']['eligible_pages'],stories=N_STARS,reviewed=len(stories),reviewed_years=sorted(reviewed_data),
+    audit=json.loads((ROOT.parent/'outputs/matched_audit/summary.json').read_text(encoding='utf8')))
+# The tour and Home's second block follow one story: a reviewed story that a thread tells.
+tour=by_id[home_parts.TOUR_STORY]
+assert tour['kind'] and home_parts.TOUR_STORY in storyline_links, 'the tour follows a reviewed story told by a thread'
+home_hero=home_parts.hero(reviewed=len(stories),stories=N_STARS)
+home_blocks=home_parts.blocks(stories=N_STARS,story={'name':('' if tour['title'].startswith('The ') else 'The ')+tour['title'],'papers':tour['papers'],'days':tour['last']-tour['first']+1},threads=len(storylines))
+# What Home's sky draws (home_parts.sky_data): a sample of the stars with what the Telescope's three arrangements need,
+# the tour story's printings (day, town) and the thread that tells it (its reviewed stories in the order first printed).
+tour_obs=sorted((observations[m] for s in stories if s['id']==home_parts.TOUR_STORY for m in s['members']),key=lambda o:(o['date'],o['node']))
+tour_line=next(s for s in storylines if home_parts.TOUR_STORY in stories_parts.stars(s))
+home_data=home_parts.sky_data(stars,towns=tele_boot['towns'],topics=tele['topics'],families=tele['families'],
+    prints=[[dnum(o['date']),towns[o['node']]['lat'],towns[o['node']]['lon'],towns[o['node']]['place'].split(',')[0]] for o in tour_obs],
+    thread={'name':tour_line['short'],'from':dnum(tour_line['chart']['from']),'to':dnum(tour_line['chart']['to']),'order':stories_parts._star_order(tour_line)[0]})
+assert len(home_data['story']['prints'])==tour['prints'] and all(by_id[t]['kind'] for t in stories_parts._star_order(tour_line)[0]), "Home's story and thread are the tour's"
 home=(ROOT/'home.html').read_text(encoding='utf8').replace('__HOME_DATA__',json.dumps(home_data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
-home=home.replace('__HOME__',home_html).replace('__N_STORIES__',f'{N_STARS:,}')
+home=home.replace('__HOME__',home_html).replace('__HOME_HERO__',home_hero).replace('__HOME_BLOCKS__',home_blocks)
 (OUT/'index.html').write_text(fill(home,'home',VER,N_STARS),encoding='utf8')
 def copy_with_assets(src,dest):
     """Copy a report and the local files it links to (images, data), keeping their relative paths.
@@ -1015,13 +1051,13 @@ def copy_with_assets(src,dest):
 shutil.rmtree(OUT/'notes',ignore_errors=True)   # notes/ is generated: start clean, so no stale file lingers
 copy_with_assets(ROOT.parent/'outputs/attention_pilot_report.html',OUT/'notes/attention')
 copy_with_assets(ROOT.parent/'outputs/reading_evidence_2026-11-03/reading_notebook.html',OUT/'notes/reading')
-for leftover in [m for m in ['__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__']
+for leftover in [m for m in ['__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
                  for page in ['index.html','method.html','notes.html','findings.html','notebook.html','stories.html'] if m in (OUT/page).read_text(encoding='utf8')]:
     raise AssertionError('Unfilled placeholder '+leftover)
 assert '__FINDINGS__' not in (OUT/'findings.html').read_text(encoding='utf8') and '__NOTEBOOK__' not in (OUT/'notebook.html').read_text(encoding='utf8')
 assert '__STORIES__' not in (OUT/'stories.html').read_text(encoding='utf8')
 
-pages={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest() for name in ['index.html','telescope.html','pulses.html','radio.html','stories.html','exhibit.html','method.html','notes.html','findings.html','notebook.html','site.css','glass.js','radio.js','music.js']}
+pages={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest() for name in ['index.html','telescope.html','pulses.html','radio.html','stories.html','exhibit.html','method.html','notes.html','findings.html','notebook.html','site.css','glass.js','story.js','radio.js','music.js']}
 # The radio's recorded voices (work/audio_render.py writes audio/ next to the pages; this build leaves it alone). Report
 # how many reviewed passages have a recording; a passage without one is read by the browser's voice on the Radio page, and introduced by the announcer elsewhere.
 audio_summary=None
@@ -1041,6 +1077,7 @@ receipt={'passed':True,'release_version':VER,
                   +(['Every storyline quotes printed text: each opening is from a printing the scan check found faithful, and every quoted phrase is in a printing, its group or its scan verdict'] if storylines else []),
          'matched_printings':sum(len(v) for v in apps_by.values()),
          'storylines':[{'id':s['id'],'year':s['year'],'pieces':len(s['by']),'printings':len(s['every']),'newspapers':len({o['node'] for o in s['every']})} for s in storylines],
+         'reviewed_year_files':{'files':len(reviewed_data),'mb':round(sum(f.stat().st_size for f in reviewed_dir.glob('*.json'))/1e6,1),'printings_with_scan_check':graded},
          'recorded_voices':audio_summary,
          'pages_sha256':pages}
 (OUT/'build_validation.json').write_text(json.dumps(receipt,indent=2),encoding='utf8')

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newspaper Night Sky</title>
+<meta name="robots" content="noindex">
+<script>
+// Pulses was retired on 1 December 2026: where and when a story was printed is now part of the story itself, which a
+// star of the Telescope opens. Every old Pulses link still arrives: one that names a story opens that story, one that
+// names years opens the sky on those years, with the evidence, the reach and the search it asked for.
+(() => {
+  const p = new URLSearchParams(location.search), to = new URLSearchParams();
+  const story = (p.get('story') || p.get('focus') || '').replace(/^auto:/, '');
+  if (story) to.set('story', story);
+  else {
+    const years = p.get('years') || p.get('year'); if (years) to.set('years', years);
+    if (p.get('evidence') === 'checked') to.set('evidence', 'checked');
+    const min = p.get('min'); if (min) to.set('min', min === 'any' ? '2' : min);
+    if (p.get('q')) to.set('q', p.get('q'));
+  }
+  const q = to.toString();
+  location.replace('telescope.html' + (q ? '?' + q : ''));
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=telescope.html"></noscript>
+<style>html{font-size:clamp(16px,min(calc(8.1px + .465vw),calc(9.6px + 1.04vh)),24px)}body{margin:0;background:#050711;color:#a2afc8;font:1rem/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#8ccfff}</style>
+</head>
+<body>
+<p>Pulses is now part of the Telescope: <a href="telescope.html">open the sky</a>.</p>
+</body>
+</html>

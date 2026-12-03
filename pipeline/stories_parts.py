@@ -15,9 +15,15 @@ this module checks it against the reviewed data of the site build (from the curr
     (or of the act's pieces); in a setting note or a note on the machine's reading, it appears in that printing's
     verdict, review note or excerpt;
   - numbers and dates in the paragraphs come from the data ({A.papers} and the like, filled here);
-  - the towns of 'reach' are towns of the printing papers, and every Pulses door opens a reviewed group of its year.
-Used by work/build_pulse_explorer.py: check() before the pages boot (links() gives Pulses and the telescope their
-'Read the thread' links), render() for the page."""
+  - the towns of 'reach' are towns of the printing papers, and every door to a star opens a reviewed story.
+Used by work/build_pulse_explorer.py: check() before the pages boot (links() gives the telescope its 'Read the
+thread' links), render() for the page.
+
+The page has three layers (1 December 2026): the page is the list of its threads; a thread is one sentence, a chart
+and a numbered list of its printed pieces under its acts' titles; a row opens the story view (work/story.js), the view
+a star of the Telescope opens, with that row's text lit. The acts' paragraphs, the standfirst and the setting notes
+are checked as before; the paragraphs are no longer drawn, so the page carries the newspapers' words, and ours only
+as titles, labels and counts."""
 import glob, html, json, math, re, unicodedata
 from datetime import date, timedelta
 from pathlib import Path
@@ -167,19 +173,18 @@ def check(ledger, reviewed, children, root):
                     crop_ok(m['printing'], m['crop'], f'act {a["num"]}')
             acts.append({**a, 'text': text, 'ps': ps})
         phrases_in(s['title'], [src for p in by.values() for src in p['sources']], 'title')
+        assert s.get('one') and '{' not in s['one'] and len(s['one'].split()) <= 30, f'{sid}: a thread needs one plain sentence ("one", at most 30 words)'
+        phrases_in(s['one'], [src for p in by.values() for src in p['sources']], 'one')
         every = sorted({o['legacy_id']: o for p in by.values() for o in p['prints']}.values(), key=lambda o: (o['date'], o['legacy_id']))
         places = {papers[o['node']]['place'] for o in every}
         for town in s.get('reach', []):
             assert any(pl.startswith(town) for pl in places), f'{sid}: {town} is not a town of the printing papers'
         for _, href in [d for a in s['acts'] for d in a.get('doors', [])] + s.get('after', {}).get('doors', []):
             u = urlsplit(href)
-            assert u.path in ('pulses.html', 'telescope.html', 'radio.html', 'findings.html') and not u.netloc, f'{sid}: door {href} leaves the site'
+            assert u.path in ('telescope.html', 'findings.html', 'stories.html') and not u.netloc, f'{sid}: door {href} leaves the site'
             qs = parse_qs(u.query)
-            if u.path == 'pulses.html' and 'focus' in qs:
-                yy = int(qs['year'][0])
-                assert qs['focus'][0] in {g['id'] for g in reviewed[yy]['groups']}, f'{sid}: door {href} opens no reviewed group of {yy}'
             if u.path == 'telescope.html' and 'story' in qs:
-                assert qs['story'][0] in groups, f'{sid}: door {href} opens no reviewed story of {y}'
+                assert any(qs['story'][0] == g['id'] for r in reviewed.values() for g in r['groups']), f'{sid}: door {href} opens no reviewed story'
         kids_of = {par: {'group:' + c for c in children[groups[par]['_year']].get(par.split(':', 1)[1], [])} for par in s['parents']}
         parent_of = {'group:' + c: 'group:' + par for yy in years for par, cs in children[yy].items() for c in cs}
         top_of = {p['group']: parent_of.get(p['group'], p['group']) for p in by.values()}   # the reviewed story (a star) each piece is or belongs to
@@ -219,49 +224,9 @@ def _figure(s, oid, crop, sizes, note=''):
             f'{(" · " + esc(note)) if note else ""} · <a href="{esc(o["source_url"])}">the whole page (PDF)</a></figcaption></figure>')
 
 
-def _printed_by(s, p):
-    chips = ''.join(f'<li><span>{esc(s["papers"][o["node"]]["name"])}</span> {D(o["date"]).day} {D(o["date"]):%b}</li>' for o in p['prints'])
-    focus = 'pulses.html?year=%d&amp;focus=%s' % (p['prints'][0]['_year'], p['group'].replace(':', '%3A'))
-    return (f'<div class="by"><details><summary>Printed by {p["papers"]} newspapers, {span(p["prints"][0]["date"], p["prints"][-1]["date"])}</summary>'
-            f'<ul>{chips}</ul></details><a href="{focus}">Follow it in Pulses</a></div>')
-
-
-def _setting(s, p):
-    if not p['set']:
-        return ''
-    rows = []
-    for oid, text in p['set']:
-        o = s['obs'][oid]
-        pp = s['papers'][o['node']]
-        rows.append(f'<li><b>{esc(pp["name"])}</b> <span class="d">{esc(pp["place"].split(",")[0])}, {day(o["date"])}</span> {text}</li>')
-    return f'<div class="set"><h4>How the papers set it</h4><ul>{"".join(rows)}</ul></div>'
-
-
 def stars(s):
     """The reviewed stories a storyline holds (each a star of the Telescope), in the order of their pieces."""
     return list(dict.fromkeys(s['top_of'][p['group']] for p in sorted(s['by'].values(), key=lambda p: p['key'])))
-
-
-def _star_line(s, p):
-    """Which reviewed story a piece is, or belongs to, with the way to its star (the words Pulses uses: 'See it in the sky')."""
-    top = s['top_of'][p['group']]
-    sky = f'<a href="telescope.html?story={quote(top)}">See it in the sky</a>'
-    if top == p['group']:
-        return f'<p class="star">A reviewed story · {sky}</p>'
-    n = sum(1 for q in s['by'].values() if s['top_of'][q['group']] == top)
-    return f'<p class="star">One of {words(n)} pieces of a reviewed story: {esc(s["top_label"][top])} · {sky}</p>'
-
-
-def _piece(s, p, sizes):
-    o = s['obs'][p['quote']]
-    name = s['papers'][o['node']]['name']
-    second = _figure(s, p['second']['printing'], p['second']['crop'], sizes, p['second']['note']) if p.get('second') else ''
-    return (f'<article class="piece" id="{s["id"]}-{p["key"]}" aria-label="{esc(p["label"])}"><div class="meta"><span class="kind">{esc(p["kind"])}</span>'
-            f'<span class="when">{p.get("dated", "Dated")} {day(p["signed"], D(p["signed"]).year != p["prints"][0]["_year"])}</span><span class="who">{esc(p["who"])}</span></div>'
-            f'{_star_line(s, p)}<p class="says">{p["says"]}</p>'
-            f'<div class="evidence"><blockquote>{esc(o["excerpt"].strip())}<cite>The opening as printed in the <i>{esc(name)}</i>, {day(o["date"])}. '
-            f'The transcription matches the scan.</cite></blockquote>{_figure(s, p["quote"], p.get("crop") or p["quote"], sizes)}{second}</div>'
-            f'{_setting(s, p)}{_printed_by(s, p)}</article>')
 
 
 def _star_order(s):
@@ -297,7 +262,7 @@ def _head(s, sky, order, first):
     band = (H - top - bottom) / (pmax - 2)
     Y = lambda n: top + (pmax - n + .5) * band
     out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="{s["id"]}-hc"><title id="{s["id"]}-hc">{esc(s["short"])}: its {len(order)} '
-           f'reviewed stories by the day each was first printed and how many newspapers printed it, among the other stories of those months</title>']
+           f'AI-reviewed stories by the day each was first printed and how many newspapers printed it, among the other stories of those months</title>']
     m = date(x0.year, x0.month, 1)
     while m <= x1:
         if m >= x0:
@@ -329,60 +294,15 @@ def _head(s, sky, order, first):
     n_rev = sum(1 for _, st, _ in back if st['kind'])
     counts = [(s['year_papers'][y], y) for y in s['years']]
     held = f'{counts[0][0]} newspapers in {counts[0][1]}' + ''.join(f'{" and" if k == len(counts) - 1 else ","} {n} in {y}' for k, (n, y) in enumerate(counts[1:], 1))
-    key = (f'<figcaption class="key"><i class="rk">1</i> a reviewed story of this thread, placed by the day it was first printed, on the same time '
-           f'line as the chart below, and by how many newspapers printed it; the line joins them in that order and shows order only, not that one '
-           f'caused the next. The rows below carry the same numbers. Faint: the other stories first printed in these months in three or more '
-           f"newspapers, in the Telescope's colours, <i class=\"k-rev\">●</i> reviewed · read and checked against the scans ({n_rev}), "
-           f'<i class="k-back">●</i> matched by shared wording · not checked ({len(back) - n_rev}); stories with the same count are spread a little up '
-           f'and down so that none hides another, and that spread means nothing. The archive holds {held}, by catalogue number.</figcaption>')
-    return f'<figure class="chart hc"><div class="cw">{"".join(out)}</div>{key}</figure>'
-
-
-def _chart(s, num=None):
-    ps = s['pieces']
-    by = s['by']
-    W, L, top, RH = 960, 222, 34, 27
-    x0, x1 = D(s['chart']['from']), D(s['chart']['to'])
-    w = W - L - 18
-    X = lambda d: L + ((D(d) if isinstance(d, str) else d) - x0).days / (x1 - x0).days * w
-    H = top + RH * len(ps) + 34
-    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="{s["id"]}-ch"><title id="{s["id"]}-ch">{esc(s["short"])} as it reached the page: '
-           f'one row per printed piece, in the order the papers first printed it; one dot per printing</title>']
-    m = date(x0.year, x0.month, 1)
-    while m <= x1:
-        if m >= x0:
-            x = X(m)
-            out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top - 8}" y2="{H - 26}" class="grid"/><text x="{x + 3:.1f}" y="{H - 10}" class="tick">{m.year if (m.month == 1 and len(s["years"]) > 1) else format(m, "%b")}</text>')
-        m = date(m.year + (m.month == 12), m.month % 12 + 1, 1)
-    mk = s['chart'].get('mark')
-    if mk:
-        xa = X(mk['date'])
-        out.append(f'<line x1="{xa:.1f}" x2="{xa:.1f}" y1="{top - 16}" y2="{H - 26}" class="mark"><title>{esc(mk["title"])}</title></line>'
-                   f'<text x="{xa + 4:.1f}" y="{top - 18}" class="mark-l">{esc(mk["label"])}</text>')
-    for i, p0 in enumerate(sorted(ps, key=lambda p: (by[p['key']]['prints'][0]['date'], p['key']))):
-        p = by[p0['key']]
-        y = top + i * RH + RH / 2
-        if num:      # the number of the reviewed story the piece belongs to, as in the head chart above
-            out.append(f'<circle cx="{L - 15}" cy="{y:.1f}" r="7" class="rn-c"/><text x="{L - 15}" y="{y + 3.4:.1f}" class="rn" text-anchor="middle">{num[p["key"]]}</text>')
-        out.append(f'<text x="{L - 28 if num else L - 12}" y="{y + 4:.1f}" class="row" text-anchor="end"><a href="#{s["id"]}-{p["key"]}">{esc(p["row"])}</a></text>')
-        first = p['prints'][0]['date']
-        if p.get('sat'):
-            a, b = X(p['sat'][0]), X(p['sat'][1])
-            out.append(f'<rect x="{a:.1f}" y="{y - 2.5:.1f}" width="{b - a:.1f}" height="5" rx="2.5" class="sat"><title>The court sat from {day(p["sat"][0])} to {day(p["sat"][1], True)}</title></rect>')
-        xs = X(p['signed'])
-        if p['signed'] != first:
-            out.append(f'<line x1="{xs:.1f}" x2="{X(first):.1f}" y1="{y:.1f}" y2="{y:.1f}" class="lag"/>')
-        out.append(f'<path d="M{xs:.1f} {y - 6:.1f}l6 6-6 6-6-6z" class="signed"><title>{esc(p["row"])}: {p.get("dated", "dated").lower()} {day(p["signed"], True)}</title></path>')
-        same = {}
-        for o in p['prints']:
-            same.setdefault(o['date'], []).append(o)
-        for d0, os_ in same.items():
-            for k, o in enumerate(os_):
-                dy = (k - (len(os_) - 1) / 2) * 6.5
-                pp = s['papers'][o['node']]
-                out.append(f'<circle cx="{X(d0):.1f}" cy="{y + dy:.1f}" r="4.3" class="dot"><title>{esc(pp["name"])}, {esc(pp["place"])}: {day(d0, True)}</title></circle>')
-    out.append('</svg>')
-    return ''.join(out)
+    short = ('<figcaption class="key"><i class="rk">1</i> an AI-reviewed story of this thread, by the day it was first printed and the number of newspapers. '
+             'Faint: the other stories of those months.</figcaption>')
+    key = (f'<details class="numbers how"><summary>How to read this chart</summary><p class="key"><i class="rk">1</i> an AI-reviewed story of this thread, placed by the day it was first printed '
+           f'and by how many newspapers printed it; the line joins them in that order and shows order only, not that one '
+           f'caused the next. The rows of the list carry the same numbers. Faint: the other stories first printed in these months in three or more '
+           f"newspapers, in the Telescope's colours, <i class=\"k-rev\">●</i> AI-reviewed against the page scans ({n_rev}), "
+           f'<i class="k-back">●</i> matched by algorithm · not reviewed ({len(back) - n_rev}); stories with the same count are spread a little up '
+           f'and down so that none hides another, and that spread means nothing. The archive holds {held}, by catalogue number.</p></details>')
+    return f'<figure class="chart hc"><div class="cw">{"".join(out)}</div>{short}</figure>{key}'
 
 
 def _table(s):
@@ -393,58 +313,96 @@ def _table(s):
             f'<th scope="col">First printed</th><th scope="col">Last printed</th><th scope="col">Newspapers</th><th scope="col">Printings</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
 
 
-def _act(s, a, sizes):
+def _sentence(text):
+    """The first sentence of a paragraph (a title such as Mr. does not end one)."""
+    for m in re.finditer(r'[.!?](?=\s+[A-Z‘“]|$)', text):
+        if not re.search(r'\b(?:Mr|Mrs|Messrs|Gen|Capt|Col|Com|Lieut|Gov|Dr|St|Esq|No|Hon|Rev|Maj|Adm)\.$', text[:m.end()]):
+            return text[:m.end()]
+    return text
+
+
+def _spark(s):
+    """A thread's reviewed stories as its head chart places them (the day first printed, the newspapers that printed
+    each), joined in that order: the small line beside the thread in the list of threads."""
+    order, first = _star_order(s)
+    papers = [len({o['node'] for p in s['by'].values() if s['top_of'][p['group']] == t for o in p['prints']}) for t in order]
+    days = [D(first[t][0]).toordinal() for t in order]
+    W, H, pad = 200, 32, 7
+    X = lambda v: pad + ((v - min(days)) / (max(days) - min(days)) if max(days) > min(days) else .5) * (W - 2 * pad)
+    Y = lambda v: pad + ((max(papers) - v) / (max(papers) - min(papers)) if max(papers) > min(papers) else .5) * (H - 2 * pad)
+    pts = [(X(d), Y(n)) for d, n in zip(days, papers)]
+    return (f'<svg class="spark" viewBox="0 0 {W} {H}" width="{W}" height="{H}" aria-hidden="true"><polyline points="'
+            + ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts) + '"/>' + ''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.3"/>' for x, y in pts) + '</svg>')
+
+
+def _row(s, p, num):
+    """One printed piece: a row of the thread's list, and what the story view needs to open it (the reviewed story it
+    is or belongs to, its own text, the printing the ledger quotes, and the ledger's notes on single printings)."""
+    sid, top, first = s['id'], s['top_of'][p['group']], p['prints'][0]
+    notes = {oid: text for oid, text in p['set']}
+    if p.get('second'):
+        notes.setdefault(p['second']['printing'], esc(p['second']['note']))
+    data = {'story': top, 'text': p['group'], 'year': first['_year'], 'first': p['quote'], 'notes': notes}
+    return (f'<div class="piece" id="{sid}-{p["key"]}"><button type="button" class="prow" aria-expanded="true" aria-controls="{sid}-{p["key"]}-body">'
+            f'<span class="rk">{num}</span><span class="d">{day(first["date"], len(s["years"]) > 1)}</span>'
+            f'<span class="t"><b>{esc(p["row"])}</b><span>{esc(p["kind"])} · {esc(p["who"])}</span></span>'
+            f'<span class="n">{p["papers"]} newspapers</span><span class="car" aria-hidden="true">▸</span></button>'
+            f'<div class="pbody" id="{sid}-{p["key"]}-body" data-story="{esc(json.dumps(data, ensure_ascii=False))}"><p class="says">{p["says"]}</p>'
+            f'<p class="fallback"><a href="telescope.html?story={quote(top)}">Open this story in the sky</a></p></div></div>')
+
+
+def _machine(s, a, sizes):
+    """What the scan check found of the machine's reading of one printing of the act: a row of its own."""
+    m = a.get('machine')
+    if not m:
+        return ''
+    head = 'Found while reading' if m['kind'] == 'found' else 'Read by the machine'
+    plain = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m['text']))).strip()
+    mid = f'{s["id"]}-act-{a["num"]}-m'
+    return (f'<div class="piece m"><button type="button" class="prow m" aria-expanded="true" aria-controls="{mid}"><span></span><span class="d"></span>'
+            f'<span class="t"><b>{head}</b><span>{esc(plain[:84] + ("…" if len(plain) > 84 else ""))}</span></span>'
+            f'<span class="n">{"1 scan" if m.get("crop") else ""}</span><span class="car" aria-hidden="true">▸</span></button>'
+            f'<aside class="machine" id="{mid}"><h4>{head}</h4><p>{m["text"]}</p>'
+            + (_figure(s, m['printing'], m['crop'], sizes) if m.get('crop') else '') + '</aside></div>')
+
+
+def _act(s, a, sizes, num):
     ps = a['ps']
     when = span(min(o['date'] for p in ps for o in p['prints']), max(o['date'] for p in ps for o in p['prints']))
-    m = a.get('machine')
-    machine = ''
-    if m:
-        head = 'Found while reading' if m['kind'] == 'found' else 'Read by the machine'
-        machine = (f'<aside class="machine"><h4>{head}</h4><p>{m["text"]}</p>'
-                   + (_figure(s, m['printing'], m['crop'], sizes) if m.get('crop') else '') + '</aside>')
-    doors = ''.join(f'<a href="{esc(h)}">{esc(t)}</a>' for t, h in a.get('doors', []))
-    if a.get('voices'):   # two voices that answered each other in print, side by side in date order
-        cells = ''.join(f'<div class="cell {p["side"]}"><p class="vhead">{s["voices"][p["side"]]}</p>{_piece(s, p, sizes)}</div>' for p in ps)
-        body = f'<div class="voices">{cells}</div>'
-    else:
-        body = ''.join(_piece(s, p, sizes) for p in ps)
-    return (f'<section class="act" id="{s["id"]}-act-{a["num"]}" aria-labelledby="{s["id"]}-act-{a["num"]}-h"><header><span class="num">Act {a["num"]}</span>'
-            f'<h3 id="{s["id"]}-act-{a["num"]}-h">{esc(a["title"])}</h3><span class="span">{when}</span></header>'
-            f'<p class="tell">{a["text"]}</p>{body}{machine}<p class="doors">{doors}</p></section>')
+    aid = f'{s["id"]}-act-{a["num"]}'
+    return (f'<section class="act" id="{aid}" aria-labelledby="{aid}-h"><header><h3 id="{aid}-h">{esc(a["title"])}</h3><span class="span">{when}</span></header>'
+            + ''.join(_row(s, p, num[p['key']]) for p in ps) + _machine(s, a, sizes) + '</section>')
 
 
-def _storyline(s, sizes, sky=None):
+def _years(s):
+    return str(s['year']) if len(s['years']) < 2 else f'{s["years"][0]}–{s["years"][-1]}'
+
+
+def _storyline(s, sizes, sky=None, after=None):
     every = s['every']
-    head, num = '', None
-    if sky:      # the head chart, and the same numbers beside the rows of the chart below
-        order, first = _star_order(s)
-        head = _head(s, sky, order, first)
-        num = {k: order.index(s['top_of'][p['group']]) + 1 for k, p in s['by'].items()}
+    order, first = _star_order(s)
+    num = {k: order.index(s['top_of'][p['group']]) + 1 for k, p in s['by'].items()}    # a row carries its reviewed story's number
+    head = _head(s, sky, order, first) if sky else ''
     reach = (', ' + ' to '.join(s['reach'])) if s.get('reach') else ''
-    after = s.get('after')
-    epi = ''
-    if after:
-        doors = ''.join(f'<a href="{esc(h)}">{esc(t)}</a>' for t, h in after.get('doors', []))
-        epi = f'<div class="epi"><h3>{esc(after["title"])}</h3><p>{after["text"]}</p><p class="doors">{doors}</p></div>'
-    return (f'<section class="story" id="{s["id"]}" aria-labelledby="{s["id"]}-h"><p class="sk">Thread · {s["year"] if len(s["years"]) < 2 else str(s["years"][0]) + "–" + str(s["years"][-1])}</p>'
-            f'<h2 id="{s["id"]}-h">{s["title"]}</h2><p class="stand">{s["standfirst"]}</p>'
-            f'<p class="facts"><span><b>{len(stars(s))}</b> reviewed stories</span><span><b>{len(s["by"])}</b> printed pieces</span><span><b>{len(every)}</b> printings</span>'
+    folds = f'<details class="numbers"><summary>The affair in one paragraph</summary><p class="stand">{s["standfirst"]}</p></details>{_table(s)}'
+    epi = s.get('after')
+    if epi:
+        doors = ''.join(f'<a href="{esc(h)}">{esc(t)}</a>' for t, h in epi.get('doors', []))
+        folds += f'<details class="numbers"><summary>{esc(epi["title"])}</summary><div class="epi"><p>{epi["text"]}</p><p class="doors">{doors}</p></div></details>'
+    nxt = f'<a href="#{after["id"]}">Next: {esc(after["short"])} →</a>' if after else ''
+    return (f'<section class="story" id="{s["id"]}" aria-labelledby="{s["id"]}-h"><p class="sk"><a class="back" href="#threads">← All threads</a>Thread · {_years(s)}</p>'
+            f'<h2 id="{s["id"]}-h">{s["title"]}</h2><p class="stand">{s.get("one") or _sentence(s["standfirst"])}</p>'
+            f'<p class="facts"><span><b>{len(stars(s))}</b> AI-reviewed stories</span>'
             f'<span><b>{len({o["node"] for o in every})}</b> newspapers{esc(reach)}</span><span><b>{span(every[0]["date"], every[-1]["date"], True)}</b></span>'
-            f'<span>every printing checked against its scan</span></p>{head}'
-            f'<figure class="chart"><div class="cw">{_chart(s, num)}</div><figcaption class="key"><i>●</i> a newspaper\'s printing &nbsp; <em>◇</em> the day the piece was written or signed'
-            + (' &nbsp; <em>▬</em> the days the court sat' if any(p.get('sat') for p in s['by'].values()) else '') +
-            '. Rows go down in the order the pieces first appeared, so they step to the right by construction; what to read is the spread within each row '
-            '(how long a piece stayed in print) and the gap between a diamond and its dots (how long a piece took to reach these papers). Point at a dot for the paper and the day.</figcaption></figure>'
-            f'{_table(s)}'
-            f'{"".join(_act(s, a, sizes) for a in s["acts"])}{epi}</section>')
+            f'<span>every printing AI-reviewed against its page scan</span></p>{head}'
+            f'{"".join(_act(s, a, sizes, num) for a in s["acts"])}'
+            f'<div class="folds">{folds}</div><nav class="tnav" aria-label="More threads"><a href="#threads">← All threads</a>{nxt}</nav></section>')
 
 
 def render(lines, sizes, sky=None):
-    """The page's threads (the ledger's storylines). sizes(src) -> (width, height) of an image on the site; sky: the
-    build's stars (as in telescope.json), for each thread's head chart (left out when None)."""
-    shelf = ''
-    if len(lines) > 1:
-        shelf = '<nav class="shelf" aria-label="Threads">' + ''.join(
-            f'<a href="#{s["id"]}"><span class="y">{s["year"] if len(s["years"]) < 2 else str(s["years"][0]) + "–" + str(s["years"][-1])}</span><b>{s["title"]}</b><span>{len(stars(s))} reviewed stories, {len(s["by"])} pieces, '
-            f'{len(s["every"])} printings, {len({o["node"] for o in s["every"]})} newspapers</span></a>' for s in lines) + '</nav>'
-    return shelf + ''.join(_storyline(s, sizes, sky) for s in lines)
+    """The page: the list of its threads (the ledger's storylines), then each thread. sizes(src) -> (width, height) of
+    an image on the site; sky: the build's stars (as in telescope.json), for each thread's head chart (left out when None)."""
+    shelf = '<nav class="shelf" id="threads" aria-label="Threads">' + ''.join(
+        f'<a href="#{s["id"]}"><span class="y">{_years(s)}</span><span class="body"><b>{s["title"]}</b><span class="one">{s.get("one") or _sentence(s["standfirst"])}</span></span>'
+        f'<span class="side">{_spark(s)}<span>{len(stars(s))} AI-reviewed stories · {len({o["node"] for o in s["every"]})} newspapers</span></span></a>' for s in lines) + '</nav>'
+    return shelf + ''.join(_storyline(s, sizes, sky, lines[(k + 1) % len(lines)] if len(lines) > 1 else None) for k, s in enumerate(lines))

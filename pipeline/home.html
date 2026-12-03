@@ -3,159 +3,469 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Newspaper Night Sky</title>
-<meta name="description" content="How news moved through American newspapers, 1770–1810: every story printed in two or more papers of one surviving archive. Ask what you want to see, read what the archive shows, follow an affair as the papers printed it, and see how this was made.">
+<meta name="description" content="A night sky of the stories that American newspapers printed, 1770–1810: every story printed in two or more papers of one surviving archive. Take the tour, open the sky, watch one story travel, or follow an affair as the papers printed it.">
 <script>
-// Old pulse-page links (index.html?year=…&focus=…) now live at pulses.html.
+// Old pulse-page links (index.html?year=…&focus=…) go to pulses.html, which sends them on to the story or the sky.
 (() => { const q = new URLSearchParams(location.search); if (q.has('focus') || q.has('year')) location.replace('pulses.html' + location.search + location.hash); })();
 </script>
 __SITE_HEAD__
 <style>
-:root{color-scheme:dark;--bg:#050711;--ink:#edf2ff;--muted:#a2afc8;--line:#28334c;--blue:#8ccfff;--gold:#ffd27a;--panel:#0b1222;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+:root{color-scheme:dark;--bg:#050711;--ink:#edf2ff;--muted:#a2afc8;--line:#28334c;--blue:#8ccfff;--gold:#ffd27a;--panel:#0b1222;--t:1rem;font:clamp(16px,min(calc(8.1px + .465vw),calc(9.6px + 1.04vh)),24px)/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg)}a{color:var(--blue)}h1,h2,h3,p{margin:0}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.hero{position:relative;min-height:clamp(440px,64vh,740px);overflow:hidden;border-bottom:1px solid #1c2640;background:radial-gradient(ellipse at 66% 50%,#0f1a30 0,transparent 62%),var(--bg)}
-#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-inner{position:relative;max-width:1480px;margin:auto;padding:clamp(40px,9vh,110px) 24px 56px;pointer-events:none}
-.hero-text{max-width:560px;pointer-events:auto}
-.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.hero h1{font-size:clamp(32px,4.6vw,56px);line-height:1.08;font-weight:500;letter-spacing:-.025em;margin:14px 0 18px}
-.lede{font-size:clamp(16px,1.35vw,19px);color:#c6d0e4;max-width:52ch}
-.hero-search{display:flex;gap:8px;margin-top:26px;max-width:520px}
-.hero-search input{flex:1;min-width:0;font:inherit;color:var(--ink);background:#0b1222e6;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.hero-search input::placeholder{color:#6f7d99}
-.hero-search button{font:inherit;font-weight:600;color:#090e1b;background:var(--ink);border:0;border-radius:10px;padding:0 18px;cursor:pointer}
-.now{margin-top:18px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.now b{color:var(--ink);font-weight:600}
-.shell{max-width:1480px;margin:auto;padding:0 24px 8px}
-.shell>section{margin-top:52px}.shell>section:first-child{margin-top:36px}
-.head{margin-bottom:16px}.head .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
-.head h2{font-size:clamp(24px,2.4vw,30px);font-weight:500;letter-spacing:-.01em}.head .sub{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:80ch}
-/* Explore: the question. Each card opens the instrument that answers it. */
-.qs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.q{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#0b1222;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;transition:border-color .2s,transform .2s}
-.q:hover{border-color:#8ccfff88;transform:translateY(-2px)}.q h3{font-size:18px;font-weight:500;line-height:1.25;margin-bottom:6px}.q p{color:var(--muted);font-size:14px;flex:1}
-.q .go{display:flex;align-items:center;gap:6px;margin-top:12px;color:var(--blue);font-size:13px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:.125rem solid var(--blue);outline-offset:.1875rem}
+/* Home (1 December 2026, the owner): a first screen that stands by itself, then three blocks: the sky, one story, a
+   thread. No numbers and no preview pictures: the showing is done by the tour, on the pages themselves, and by one sky
+   that stays in place behind the words and changes as the page is scrolled. The sky's block is three screens long: its
+   words stay where they are (.pin) while the stars take the Telescope's three arrangements in turn, Place, Topic and
+   Orbit. Then the sky moves close to one story's towns and lights its printings day by day, and last sets one thread's
+   stories in the order they were first printed. It leaves with the last block.
+   --t is the size the words are set by: 16px up to a window 1700 px wide, 20px at 2560 (a 27-inch screen), 24px at
+   most, so that the words grow with the picture, whose own labels do (FS in the script). */
+html{scroll-snap-type:y proximity;scroll-padding-top:3.3125rem}
+.skyzone{position:relative;background:radial-gradient(ellipse at 66% 30%,#0f1a30 0,transparent 55%),var(--bg);border-bottom:1px solid #1c2640}
+#sky{position:sticky;top:3.3125rem;width:100%;height:calc(100dvh - 3.3125rem);display:block}
+.over{position:relative;margin-top:calc(3.3125rem - 100dvh);max-width:92.5rem;margin-left:auto;margin-right:auto;padding:0 1.5rem}
+.hero,.blk{min-height:calc(100dvh - 3.3125rem);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero-text{max-width:min(calc(var(--t)*37.5),46vw)}
+.eyebrow{font-size:calc(var(--t)*0.8125);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(2rem,4.6vw,calc(var(--t)*3.5));line-height:1.08;font-weight:500;letter-spacing:-.025em;margin:.875rem 0 1.125rem}
+.lede{font-size:clamp(1rem,1.35vw,calc(var(--t)*1.1875));color:#c6d0e4}
+/* The two tiers, one to a line: each line may wrap on a narrow screen, its dot staying beside its first line. */
+.tiers{display:grid;gap:.1875rem;margin-top:.625rem;font-size:calc(var(--t)*0.84375);color:#c6d0e4}
+.tiers>span{display:flex;align-items:flex-start;gap:.4375rem}
+.tiers i{flex:none;width:.5625rem;height:.5625rem;border-radius:50%;margin-top:calc(.775em - .28125rem)}.tiers b{font-weight:600;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.125rem;margin-top:1.625rem}
+/* The tour's button is the one solid thing on the first screen: ink on the dark sky, as the tour's own Next button is. */
+.cta .tour{display:inline-flex;align-items:baseline;gap:.55em;font-size:clamp(1rem,.42vw + .65625rem,1.3125rem);font-weight:650;color:#050711;background:var(--ink);border:1px solid var(--ink);border-radius:62.4375rem;padding:.62em 1.4em;text-decoration:none;transition:box-shadow .2s}
+.cta .tour:hover{box-shadow:0 0 0 .3125rem #edf2ff38}.cta .tour small{font-weight:400;font-size:.8em;opacity:.75}
+.cta .open{font-size:calc(var(--t)*0.90625)}
+.now{position:absolute;right:0;bottom:1.125rem;font-size:calc(var(--t)*0.8125);color:var(--muted);font-variant-numeric:tabular-nums}.now b{color:var(--ink);font-weight:600}
+.down{position:absolute;left:0;bottom:1.125rem;font-size:calc(var(--t)*0.8125);color:var(--muted);text-decoration:none}
+.down i{display:inline-block;font-style:normal;margin-right:.375rem;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(.25rem)}}
+.now,.down{transition:opacity .4s}body[data-scene]:not([data-scene="0"]) :is(.now,.down){opacity:0;pointer-events:none}   /* they belong to the first screen and leave with it */
+.blk{padding-bottom:4vh}
+.blk>*,.pin>*{text-shadow:0 1px .875rem #050711}
+.js .blk:not(.sky3)>*,.js .pin>*{opacity:0;transform:translateY(1rem);transition:opacity .9s ease,transform .9s ease}
+.js .blk:not(.sky3)>:nth-child(2),.js .pin>:nth-child(2){transition-delay:.1s}.js .blk:not(.sky3)>:nth-child(3),.js .pin>:nth-child(3){transition-delay:.2s}
+.js .blk:not(.sky3)>:nth-child(4),.js .pin>:nth-child(4){transition-delay:.3s}.js .pin>:nth-child(5){transition-delay:.36s}.js .pin>:nth-child(6){transition-delay:.42s}
+.js .blk.in:not(.sky3)>*,.js .blk.in .pin>*{opacity:1;transform:none}
+.blk .k{margin-bottom:.5rem;font-size:calc(var(--t)*0.78125);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.blk h2{margin-bottom:.875rem;font-size:clamp(2.125rem,4.6vw,calc(var(--t)*3.75));line-height:1.08;font-weight:500;letter-spacing:-.02em;max-width:min(18ch,46vw);text-wrap:balance}
+/* The sky block's heading ends with the arrangement in view ("on the map", "by topic", "around the year"): one line that
+   the next one pushes out, upward when the page goes down and downward when it goes back up. Its box is a little deeper
+   than its line, so that the tails of p and y are not cut. */
+.blk h2 .by{display:block;position:relative;overflow:hidden;height:1.08em;padding-bottom:.2em;margin-bottom:-.2em}
+#blk-sky{margin-bottom:calc(var(--t)*1.375)}
+.blk h2 .by>span{display:block;position:absolute;left:0;top:0;white-space:nowrap;transition:transform .46s cubic-bezier(.2,.7,.2,1),opacity .32s ease}
+.blk h2 .by>.below{transform:translateY(110%);opacity:0}.blk h2 .by>.above{transform:translateY(-110%);opacity:0}
+.blk .s{margin-bottom:1.375rem;font-size:calc(var(--t)*1.1875);line-height:1.55;color:#c6d0e4;max-width:min(36ch,46vw)}
+.blk .go{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem .875rem}
+.blk .more{font-size:var(--t);text-decoration:underline;text-decoration-color:#8ccfff66;text-underline-offset:.3125rem}
+.blk .way{font-size:calc(var(--t)*0.90625);color:var(--ink);text-decoration:none;border:1px solid #33415f;border-radius:62.4375rem;padding:.3125rem .9375rem;background:#0b1222cc;text-shadow:none}
+.blk .way:hover{border-color:var(--blue)}.blk .or{font-size:calc(var(--t)*0.84375);color:var(--muted)}
+/* The sky's block: three screens of scroll under words that stay; the control is the Telescope's own (site.css, glass.js). */
+.sky3{display:block;min-height:0;padding-bottom:0}
+.sky3 .pin{position:sticky;top:3.3125rem;height:calc(100dvh - 3.3125rem);display:flex;flex-direction:column;justify-content:center;padding-bottom:4vh}
+.sky3 .stop{height:calc(100dvh - 3.3125rem);scroll-snap-align:start}
+.ways{display:none;margin-bottom:.875rem}.js .ways{display:block}
+.ways .seg{text-shadow:none}.ways .seg button{font-size:calc(var(--t)*0.9375);padding:.47em 1.13em .47em .87em;cursor:pointer}.ways .seg .ico{width:1.13em;height:1.13em;margin:0 .47em 0 0}
+.blk .cap{min-height:3.15em;margin-bottom:1rem;font-size:calc(var(--t)*0.96875);line-height:1.55;color:#c6d0e4;max-width:min(42ch,46vw)}.cap b{color:var(--ink);font-weight:600}
+.shell{max-width:92.5rem;margin:auto;padding:0 1.5rem .5rem}
+.shell>section{margin-top:2.75rem;margin-bottom:1.75rem}
+.head{margin-bottom:1rem}.head .k{font-size:calc(var(--t)*0.75);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.head h2{font-size:clamp(1.5rem,2.4vw,calc(var(--t)*1.875));font-weight:500;letter-spacing:-.01em}
 /* The source: three facts, each with its picture. */
-.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.fact{display:flex;flex-direction:column;background:#0b1222;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
-.fact h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}.fact p{font-size:14.5px;color:#c6d0e4}
-.fact .links{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
-.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;color:var(--muted)!important;margin-bottom:12px}.big span{white-space:nowrap}
-.big b{font-size:28px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
-.mini{max-width:520px}.mini svg{width:100%;height:auto;display:block;margin:-6px 0 8px}
-.misread{display:flex;gap:28px;margin-bottom:12px}.misread span{display:flex;flex-direction:column}.misread i{font-style:normal;font-size:12px;color:var(--muted)}
-.misread b{font:400 32px/1.2 Georgia,"Times New Roman",serif;color:var(--ink)}.misread b.wrong{color:var(--gold)}
-/* Findings, as ready views. */
-.bowl-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.bowl{display:flex;flex-direction:column;background:#0b1222;border:1px solid var(--line);border-radius:12px;padding:16px}
-.bowl .n{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.bowl h3{font-size:16.5px;font-weight:500;line-height:1.3;margin:6px 0 12px;flex:1}
-.bowl .links{display:flex;flex-direction:column;gap:4px;font-size:14px}.all{margin-top:14px;font-size:14.5px}
-/* Stories and the notebook. */
-.more{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:28px}
-.door{display:block;text-decoration:none;color:var(--ink);background:#0b1222;border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;transition:border-color .2s,transform .2s}
-.door:hover{border-color:#8ccfff88;transform:translateY(-2px)}
-.door .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.door h2{font-size:22px;font-weight:500;margin:8px 0;line-height:1.25}.door p{color:#b9c4da;font-size:14.5px;max-width:70ch}
-.door .meta{color:var(--muted);font-size:13px;margin-top:10px}.door .go{display:inline-block;margin-top:14px;color:var(--blue);font-size:14px}
-@media(max-width:1240px){.qs,.bowl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.875rem}
+.fact{display:flex;flex-direction:column;background:#0b1222;border:1px solid var(--line);border-radius:.875rem;padding:1.125rem 1.125rem .875rem}
+.fact h3{font-size:calc(var(--t)*0.75);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.75rem}.fact p{font-size:calc(var(--t)*0.90625);color:#c6d0e4}
+.fact .links{margin-top:auto;padding-top:.75rem;display:flex;flex-wrap:wrap;gap:.25rem 1.125rem;font-size:calc(var(--t)*0.875)}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:.125rem 1.125rem;color:var(--muted)!important;margin-bottom:.75rem}.big span{white-space:nowrap}
+.big b{font-size:calc(var(--t)*1.75);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:.25rem}
+.mini{max-width:calc(var(--t)*32.5)}.mini svg{width:100%;height:auto;display:block;margin:-.375rem 0 .5rem}
+.misread{display:flex;gap:1.75rem;margin-bottom:.75rem}.misread span{display:flex;flex-direction:column}.misread i{font-style:normal;font-size:calc(var(--t)*0.75);color:var(--muted)}
+.misread b{font:400 calc(var(--t)*2)/1.2 Georgia,"Times New Roman",serif;color:var(--ink)}.misread b.wrong{color:var(--gold)}
 @media(max-width:1050px){.facts3{grid-template-columns:1fr}}
-@media(max-width:860px){.more{grid-template-columns:1fr}}
-@media(max-width:720px){.hero{min-height:0}#sky{position:relative;height:300px}.hero-inner{padding:20px 16px 28px}.shell{padding:0 16px 8px}.hero h1{margin-top:10px}
-  .shell>section{margin-top:40px}.shell>section:first-child{margin-top:28px}.qs{grid-template-columns:1fr 1fr}.bowl-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.qs{grid-template-columns:1fr}.q{padding:12px 14px}.q h3{font-size:17px;margin-bottom:2px}.q .go{margin-top:8px}}
-@media(prefers-reduced-motion:reduce){.q,.door{transition:none}.q:hover,.door:hover{transform:none}}
+/* A phone: the sky is a band that stays at the top of the screen, and the words pass under it, one block at a time. */
+@media(max-width:720px){
+  html{scroll-snap-type:none;scroll-padding-top:var(--band);--band:clamp(13.125rem,36svh,18.75rem)}
+  .hero-text,.blk h2,.blk .s,.blk .cap{max-width:none}
+  #sky{top:0;height:var(--band);z-index:2;background:radial-gradient(ellipse at 50% 30%,#0f1a30 0,transparent 70%),var(--bg);border-bottom:1px solid #1c2640}
+  .over{margin-top:0;padding:0 1rem}
+  .hero{min-height:0;display:block;padding:1.375rem 0 1.875rem}
+  .blk{min-height:calc(100svh - var(--band));justify-content:flex-start;padding:1.625rem 0 1.875rem;border-top:1px solid #1c2640}
+  .sky3{min-height:0;padding:0}.sky3 .pin{top:var(--band);height:auto;display:block;padding:1.625rem 0 1.375rem}.sky3 .stop{height:56svh}
+  .now,.down{display:none}.shell{padding:0 1rem .5rem}.blk .cap{min-height:4.7em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}.js .blk:not(.sky3)>*,.js .pin>*{opacity:1;transform:none;transition:none}.down i{animation:none}.cta .tour{transition:none}}
 </style>
 </head>
 <body>
 __SITE_HEADER__
 <main>
-<section class="hero" aria-labelledby="hero-title">
+<div class="skyzone">
 <canvas id="sky" aria-hidden="true"></canvas>
-<div class="hero-inner"><div class="hero-text">
+<div class="over">
+<section class="hero" data-scene="0" aria-labelledby="hero-title"><div class="hero-text">
 <p class="eyebrow">American newspapers · 1770–1810</p>
 <h1 id="hero-title">Watch news travel through early American newspapers.</h1>
-<p class="lede">__N_STORIES__ stories were printed in two or more papers of one surviving archive. Each star here is a story, at the town that printed it first; the further away, the earlier.</p>
-<form class="hero-search" action="telescope.html" role="search"><label class="sr-only" for="home-q">Search every story</label><input id="home-q" name="q" type="search" placeholder="Search a word or name, e.g. fever, Bonaparte" autocomplete="off" spellcheck="false"><button type="submit">Search</button></form>
+<p class="lede">Each star is a story that two or more newspapers printed.</p>
+__HOME_HERO__
+</div>
+<a class="down" href="#the-sky"><i>↓</i>What is here</a>
 <p class="now" id="now" aria-hidden="true"></p>
-</div></div>
 </section>
+__HOME_BLOCKS__
+</div>
+</div>
 <div class="shell">
 __HOME__
 </div>
 </main>
 __SITE_FOOTER__
+<script>document.documentElement.classList.add('js');
+// The words of a block come in as it arrives (the sky's block is three screens long, so its words are what is watched).
+(() => { const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.closest('.blk').classList.add('in'); }), {threshold: .35}); document.querySelectorAll('.blk').forEach(b => seen.observe(b.querySelector('.pin') || b)); })();
+</script>
+<script src="glass.js"></script>
 <script type="application/json" id="home-data">__HOME_DATA__</script>
 <script>
 (() => {
 'use strict';
 const $ = id => document.getElementById(id), D = JSON.parse($('home-data').textContent);
-// The hero sky: a light 2D version of the telescope's time tunnel. "Now" moves slowly from 1770 to 1810;
-// the further away a star is, the earlier the story. Stars sit at the town where the story was first printed.
-const cv = $('sky'), ctx = cv.getContext('2d'), S = D.sky, N = S.day.length, MS = 86400000, EPOCH = Date.UTC(1770, 0, 1), YEAR = 365.2425;
+// Home's sky: a light 2D version of the Telescope. Depth is time: "now" moves slowly from 1770 to 1810, and the further
+// away a star is, the earlier its story. As the page is scrolled, the same stars take the Telescope's three arrangements
+// in turn (Place, Topic, Orbit); then the sky shows one story's printings day by day, and one thread's stories in order.
+const cv = $('sky'), heroText = document.querySelector('.hero-text'), ctx = cv.getContext('2d'), S = D.sky, N = S.day.length, MS = 86400000, EPOCH = Date.UTC(1770, 0, 1), YEAR = 365.2425, TAU = 2 * Math.PI;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, SPAN = 9 * YEAR, MAX = Math.max(...S.day);
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif', LONG = {day: 'numeric', month: 'long', year: 'numeric'};
+const dayOf = (y, m) => (Date.UTC(y, m, 1) - EPOCH) / MS, when = (d, opts) => new Date(EPOCH + Math.floor(d) * MS).toLocaleDateString('en-GB', {...opts, timeZone: 'UTC'});
+const hash = (i, k) => { const s = Math.sin((i + 1) * k) * 43758.5453; return s - Math.floor(s); };
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), smooth = t => t * t * (3 - 2 * t), out3 = t => 1 - (1 - t) ** 3;
+
+// ---- Where each star sits in the three arrangements, worked out as the Telescope does (work/telescope.html) ----
 const COS = Math.cos(38.5 * Math.PI / 180), lons = D.towns.map(t => t.lon), lats = D.towns.map(t => t.lat);
 const lonC = (Math.min(...lons) + Math.max(...lons)) / 2, latC = (Math.min(...lats) + Math.max(...lats)) / 2;
 const HALF = Math.max(...lons.map(l => Math.abs(l - lonC) * COS), ...lats.map(l => Math.abs(l - latC))) + .7;
-const hash = (i, k) => { const s = Math.sin((i + 1) * k) * 43758.5453; return s - Math.floor(s); };
-// Each star sits near the town where its story was first printed. A busier town spreads its stars a little wider, so
-// they stay single points of light instead of one heap.
+const mapXY = (lat, lon) => [(lon - lonC) * COS / HALF, (lat - latC) / HALF];
 const townKey = new Map(), town = new Uint16Array(N);
 for (let i = 0; i < N; i++) { const k = S.lat[i] + ',' + S.lon[i]; if (!townKey.has(k)) townKey.set(k, townKey.size); town[i] = townKey.get(k); }
 const busy = new Uint32Array(townKey.size); for (let i = 0; i < N; i++) busy[town[i]]++;
-const busiest = Math.max(...busy), mx = new Float32Array(N), my = new Float32Array(N);
+const busiest = Math.max(...busy), crowd = new Float32Array(townKey.size);
+// The topics stand in equal wedges around a ring, in their families, with a gap between families.
+const FAM = D.wedges, GAP = .6, WEDGE = TAU / (Math.max(1, FAM.length) + GAP * Math.max(1, D.families.length));
+const wedgeA0 = k => (k + GAP * (FAM[k] + .5)) * WEDGE, wedgeMid = k => wedgeA0(k) + WEDGE / 2;
+const angDiff = (a, b) => { const d = (a - b) % TAU; return d > Math.PI ? d - TAU : d < -Math.PI ? d + TAU : d; };
+const famSpan = D.families.map((f, j) => { const ks = FAM.map((g, k) => g === j ? k : -1).filter(k => k >= 0); return ks.length ? [wedgeA0(ks[0]), wedgeA0(ks[ks.length - 1]) + WEDGE, ks] : null; });
+const LX = [0, 1, 2].map(() => new Float32Array(N)), LY = [0, 1, 2].map(() => new Float32Array(N));   // Place, Topic, Orbit
 for (let i = 0; i < N; i++) {
-  const a = 6.2832 * hash(i, 12.9898), r = (.035 + .1 * Math.sqrt(busy[town[i]] / busiest)) * Math.sqrt(hash(i, 78.233));
-  mx[i] = (S.lon[i] - lonC) * COS / HALF + r * Math.cos(a); my[i] = (S.lat[i] - latC) / HALF + r * Math.sin(a);
+  // Place: near the town where the story was first printed. A busier town spreads its stars a little wider, so they
+  // stay single points of light instead of one heap.
+  const [px, py] = mapXY(S.lat[i], S.lon[i]), a = 6.2832 * hash(i, 12.9898), r = (.035 + .1 * Math.sqrt(busy[town[i]] / busiest)) * Math.sqrt(hash(i, 78.233));
+  LX[0][i] = px + r * Math.cos(a); LY[0][i] = py + r * Math.sin(a);
+  // Topic and Orbit: on a ring, further out for more newspapers. Topic: in the wedge of the story's main topic, nearer the
+  // wedge's middle the more purely it is about that topic, leaning toward its second topic. Orbit: at the time of year.
+  const rr = .3 + .6 * Math.min(1, Math.sqrt(Math.max(0, S.papers[i] - 2) / 12)) + (hash(i, 91.7) - .5) * .06, k = S.topic[i];
+  let tt = TAU * hash(i, 4.1);
+  if (k >= 0) {
+    const k2 = S.topic2[i], side = k2 >= 0 && k2 !== k ? Math.sign(angDiff(wedgeMid(k2), wedgeMid(k))) || 1 : hash(i, 5.7) < .5 ? -1 : 1;
+    const off = (hash(i, 4.1) - .5) * .16 + side * (1 - clamp((S.conf[i] / 100 - .2) / .55, 0, 1)) * (.25 + .7 * hash(i, 7.3));
+    tt = wedgeMid(k) + clamp(off, -.92, .92) * WEDGE / 2;
+  }
+  LX[1][i] = rr * Math.sin(tt); LY[1][i] = rr * Math.cos(tt);
+  const dt = new Date(EPOCH + S.day[i] * MS), y = dt.getUTCFullYear(), jan1 = Date.UTC(y, 0, 1), turn = TAU * (dt - jan1) / (Date.UTC(y + 1, 0, 1) - jan1);
+  LX[2][i] = rr * Math.sin(turn); LY[2][i] = rr * Math.cos(turn);
 }
+
+// ---- One story: its printings (day, town), lit one by one. The sky moves close to the towns that printed it. ----
+const P = D.story.prints.map(([day, lat, lon, name], j, all) => { const [x, y] = mapXY(lat, lon); return {day, lag: .45 * all.slice(0, j).filter(q => q[0] === day).length, x, y, name}; });
+const p0 = P[0].day, p1 = P[P.length - 1].day, RATE = 2, LEAD = 2, RUN = (p1 - p0 + LEAD + 3) / RATE, HOLD = 3.5, FADE = .8;   // two days a second
+const xs = P.map(p => p.x), ys = P.map(p => p.y), boxW = Math.max(.08, Math.max(...xs) - Math.min(...xs)), boxH = Math.max(.08, Math.max(...ys) - Math.min(...ys));
+const CAM = {x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2, z: Math.min(2.8, 1.5 / boxW, 1.5 / boxH)};
+// ---- One thread: its reviewed stories on a chart, as at the top of the thread on the Threads page: across, the day each
+// was first printed; up, how many newspapers printed it (from three); numbered and joined in that order. The line shows
+// order only. Behind them, the other stories of those months that are in this sky. ----
+const T = D.thread, TS = T.stories, inT = new Uint8Array(N), CU = new Float32Array(N), CW = new Float32Array(N);
+let PM = Math.max(...TS.map(s => s[1]));
+for (let i = 0; i < N; i++) if (S.day[i] >= T.from && S.day[i] <= T.to) { inT[i] = 1; PM = Math.max(PM, S.papers[i]); }
+for (const s of TS) if (s[2] >= 0) inT[s[2]] = 2;   // a story of the thread: its star gives way to its numbered mark
+const chartX = d => (d - T.from) / (T.to - T.from) * 2 - 1, chartY = n => 1 - 2 * (PM - n + .5) / (PM - 2);
+for (let i = 0; i < N; i++) if (inT[i]) { CU[i] = chartX(S.day[i]); CW[i] = chartY(S.papers[i]) + (inT[i] === 1 ? (hash(i, 3.3) - .5) * 1.4 / (PM - 2) : 0); }   // stories with the same count are spread a little up and down
+
 const PAL = D.palette;
 // A star is a soft point of light, not a disc: a small white-hot core fading smoothly into its colour, with no edge.
 // One sprite per colour, drawn larger for stories printed in more papers.
 const SPRITES = PAL.map(rgba => {
-  const c = document.createElement('canvas'), s = 64, g = c.getContext('2d'), grad = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  const c = document.createElement('canvas'), s = 128, g = c.getContext('2d'), grad = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
   c.width = c.height = s;
   [[0, 'rgba(255,255,255,1)'], [.05, rgba.replace('A', '1')], [.13, rgba.replace('A', '.5')], [.3, rgba.replace('A', '.12')], [.55, rgba.replace('A', '.035')], [1, rgba.replace('A', '0')]]
     .forEach(([at, col]) => grad.addColorStop(at, col));
   g.fillStyle = grad; g.fillRect(0, 0, s, s); return c;
 });
-const crowd = new Float32Array(townKey.size);
+
+// ---- What the sky shows for each part of the page (data-scene on the parts): the first screen; the sky by Place, by
+// Topic and by Orbit; one story; a thread. Every value moves smoothly to the scene's. ----
+const SCENES = [{lay: 0}, {lay: 0, towns: 1}, {lay: 1, fams: 1}, {lay: 2, months: 1}, {lay: 0, story: 1}, {lay: 0, thread: 1}];
+const cur = {m: [1, 0, 0], towns: 0, fams: 0, months: 0, story: 0, thread: 0}, cam = {x: 0, y: 0, z: 1}, FLAT = {x: 0, y: 0, z: 1};
 // ?sky=1806 opens the sky in that year (for links and an exhibition); otherwise it starts in March 1776.
 const skyYear = Number(new URLSearchParams(location.search).get('sky'));
-let W = 0, H = 0, dpr = 1, last = 0, visible = true;
 let now = (Date.UTC(skyYear >= 1771 && skyYear <= 1810 ? skyYear : reduced ? 1798 : 1776, skyYear ? 0 : reduced ? 0 : 2, 1) - EPOCH) / MS;
-function size() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-function lower(day) { let lo = 0, hi = N; while (lo < hi) { const m = (lo + hi) >> 1; if (S.day[m] < day) lo = m + 1; else hi = m; } return lo; }
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  const wide = W > 720, cx = wide ? W * .68 : W * .5, cy = H * .5, R = Math.min(wide ? W * .3 : W * .44, H * .42);
-  ctx.lineWidth = 1;
-  for (let y = 1770; y <= 1811; y++) {   // receding year frames
-    const age = now - (Date.UTC(y, 0, 1) - EPOCH) / MS; if (age < 0 || age > SPAN || y % 2) continue;
-    const z = 1 + age / SPAN * 2.4, h = R * 1.02 / z, a = .22 * (1 - age / SPAN);
-    ctx.strokeStyle = `rgba(80,100,140,${a})`; ctx.strokeRect(cx - h, cy - h, 2 * h, 2 * h);
-    ctx.fillStyle = `rgba(139,152,181,${a * 1.8})`; ctx.font = '11px system-ui, sans-serif'; ctx.fillText(String(y), cx - h + 4, cy - h - 6);
+let scene = 0, storyT = 0, threadT = 0, veil = 1, jump = null, W = 0, H = 0, dpr = 1, last = 0, visible = true;
+let wide = true, cx = 0, cy = 0, R = 1, K = 1, FS = 1, A = 1, B = 1, MR = 9, nowLabel = '', townLabels = [], storyTowns = [], marks = [];
+const near = (x, to) => Math.abs(x - to) < .002 ? to : x;
+const loopT = () => reduced ? RUN + 1 : storyT < 0 ? 0 : storyT % (RUN + HOLD + FADE), storyDay = () => p0 - LEAD + Math.min(loopT(), RUN) * RATE;
+// A date far from the one in the sky: the stars dip out, the date changes, and they come back. A near one is glided to.
+function steer(want, dt) {
+  if (reduced) { now = want; return; }
+  if (jump !== null || Math.abs(now - want) > 500) { jump = want; veil = Math.max(0, veil - dt * 4.5); if (!veil) { now = want; jump = null; } }
+  else now = Math.abs(now - want) < .3 ? want : now + (want - now) * (1 - Math.exp(-dt * 4));
+}
+function advance(dt) {
+  const to = SCENES[scene], q = reduced ? 1 : 1 - Math.exp(-dt * 2.6), c = to.story ? CAM : FLAT;
+  for (let j = 0; j < 3; j++) { const v = to.lay === j ? 1 : 0; cur.m[j] = near(cur.m[j] + (v - cur.m[j]) * q, v); }
+  for (const key of ['towns', 'fams', 'months', 'story', 'thread']) cur[key] = near(cur[key] + ((to[key] || 0) - cur[key]) * q, to[key] || 0);
+  cam.x += (c.x - cam.x) * q; cam.y += (c.y - cam.y) * q; cam.z += (c.z - cam.z) * q;
+  if (scene === 4) { storyT += dt; steer(storyDay(), dt); }
+  else if (scene === 5) { threadT += dt; steer(T.to + 12, dt); }
+  else { jump = null; if (!reduced) { now += dt * 110; if (now > MAX + 20) now = 2 * YEAR; } }
+  if (jump === null) veil = Math.min(1, veil + dt * 2.5);
+}
+
+function size() {
+  dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // Beside the words (wide screens) the sky takes the room to the right of their column, names around a ring included;
+  // on a phone it is a band of its own above them.
+  const words = heroText.getBoundingClientRect().right;   // the words' column ends where the first screen's text ends (its width grows with --t)
+  wide = W > 720; cx = wide ? Math.max(W * .68, (words + W) / 2) : W * .5; cy = H * .5; R = wide ? Math.min(W * .3, H * .42, (W - cx - 10) / 1.12) : Math.min(W * .44, H * .4);
+  // On a large screen the same sky is drawn larger: its stars and its words grow with it, a little less than in proportion.
+  K = clamp((R / 250) ** .8, .8, 2.2); FS = clamp((R / 250) ** .6, .92, 1.75);
+  A = Math.min(R * 1.3, (wide ? W - cx : W / 2) - 26 * FS); B = R * .7; MR = (wide ? 9.5 : 8) * FS;
+  ctx.font = `${11 * FS}px ${FONT}`;
+  // Place: the towns with most stories are named first; a name is left out where it would run into one already written.
+  townLabels = [];
+  for (const t of [...D.towns].sort((a, b) => b.stories - a.stories)) {
+    const [x, y] = mapXY(t.lat, t.lon);
+    townLabels.push({x, y, name: t.name, show: !townLabels.some(q => q.show && Math.abs(q.x - x) * R < 70 * FS && Math.abs(q.y - y) * R < 13 * FS)});
   }
-  // Where a town's stars crowd together each one is fainter, so the light adds up to a cloud of points, not a white blot.
-  const from = lower(now - SPAN), end = lower(now);
+  // The story's towns, in the order they first printed it: each name to the right of its town, or to the left where the
+  // right is taken, or left out where neither is free.
+  storyTowns = []; const taken = [];
+  for (const p of P) { let t = storyTowns.find(q => q.name === p.name); if (!t) { t = {name: p.name, x: p.x, y: p.y, n: 0, side: 0, first: p.day + p.lag}; storyTowns.push(t); } p.town = t; p.j = t.n++; }
+  ctx.font = `${11.5 * FS}px ${FONT}`;
+  for (const t of storyTowns) {
+    const px = (t.x - CAM.x) * CAM.z * R, py = -(t.y - CAM.y) * CAM.z * R, tw = ctx.measureText(t.name).width, gap = (t.n > 1 ? 19 : 12) * K;
+    for (const side of [1, -1]) {
+      const x0 = side > 0 ? px + gap : px - gap - tw, b = [x0, py - 7.5 * FS, x0 + tw, py + 7.5 * FS];
+      if (taken.some(q => q[0] < b[2] + 5 && b[0] < q[2] + 5 && q[1] < b[3] && b[1] < q[3])) continue;
+      taken.push(b); t.side = side; t.gap = gap; break;
+    }
+  }
+  // The thread's marks; two that would cover each other part up and down, as on the Threads page.
+  const row = 2 * B / (PM - 2), part = Math.max(.4 * row, MR + .5);
+  marks = TS.map(([d, n]) => [chartX(d) * A, -chartY(n) * B]);
+  for (let a = 0; a < marks.length; a++) for (let b = a + 1; b < marks.length; b++)
+    if (Math.abs(marks[a][0] - marks[b][0]) < 2 * MR + 2 && Math.abs(marks[a][1] - marks[b][1]) < 1) { marks[a][1] -= part; marks[b][1] += part; }
+}
+function lower(day) { let lo = 0, hi = N; while (lo < hi) { const m = (lo + hi) >> 1; if (S.day[m] < day) lo = m + 1; else hi = m; } return lo; }
+// Words on the sky wear a dark edge, so they read over the stars.
+function word(text, x, y, colour) { ctx.lineJoin = 'round'; ctx.lineWidth = 3.5 * FS; ctx.strokeStyle = 'rgba(5,7,17,.82)'; ctx.strokeText(text, x, y); ctx.fillStyle = colour; ctx.fillText(text, x, y); }
+// One line over the picture: what it is (in ink) and one fact about it (muted); the fact gives way where the line is too long.
+function caption(lead, rest, y, a, short = '') {
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.globalAlpha = a;
+  const bold = `600 ${13 * FS}px ${FONT}`, plain = `${13 * FS}px ${FONT}`; ctx.font = bold; const w1 = ctx.measureText(lead).width;
+  ctx.font = plain; if (w1 + ctx.measureText(rest).width > W - 20) rest = short; const w2 = ctx.measureText(rest).width;
+  const x = clamp(cx - (w1 + w2) / 2, 10, Math.max(10, W - 10 - w1 - w2));
+  ctx.font = bold; word(lead, x, y, '#edf2ff'); ctx.font = plain; word(rest, x + w1, y, '#a2afc8'); ctx.globalAlpha = 1;
+}
+// Text along an arc of the ring, centred and upright: read clockwise, except across the lower half, which reads left to
+// right. Returns false (and draws nothing) when the text does not fit the arc.
+function arcText(s, r, a0, a1, px, spacing) {
+  ctx.font = `600 ${px}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const chars = [...s], wid = chars.map(ch => ctx.measureText(ch).width), tw = wid.reduce((x, y) => x + y, 0) + spacing * (chars.length - 1);
+  if (tw > r * (a1 - a0) * .94) return false;
+  const tm = (a0 + a1) / 2, back = Math.cos(tm) < 0 && Math.abs(Math.cos(tm)) > Math.abs(Math.sin(tm)) * .2, dir = back ? -1 : 1;
+  let at = tm - dir * tw / 2 / r;
+  chars.forEach((ch, j) => {
+    const t = at + dir * wid[j] / 2 / r;
+    ctx.save(); ctx.translate(cx + r * Math.sin(t), cy - r * Math.cos(t)); ctx.rotate(back ? t + Math.PI : t); ctx.fillText(ch, 0, 0); ctx.restore();
+    at += dir * (wid[j] + spacing) / r;
+  });
+  return true;
+}
+function drawTowns(a) {   // Place: the towns, on the map
+  ctx.font = `${11 * FS}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.globalAlpha = a;
+  for (const t of townLabels) {
+    const x = cx + (t.x - cam.x) * cam.z * R, y = cy - (t.y - cam.y) * cam.z * R;
+    ctx.fillStyle = '#6f7d99'; ctx.beginPath(); ctx.arc(x, y, 1.6 * FS, 0, TAU); ctx.fill();
+    if (t.show) word(t.name, x + 5 * FS, y, '#8b98b5');
+  }
+  ctx.globalAlpha = 1;
+}
+function drawFamilies(a) {   // Topic: the ring in family arcs, each family's name along its arc
+  const r = R * .93, px = (wide ? 9.5 : 9) * FS;
+  famSpan.forEach((sp, j) => {
+    if (!sp) return;
+    ctx.strokeStyle = '#8ccfff'; ctx.globalAlpha = a * .5; ctx.lineWidth = 1.4 * FS; ctx.beginPath(); ctx.arc(cx, cy, r, sp[0] - TAU / 4, sp[1] - TAU / 4); ctx.stroke();
+    ctx.globalAlpha = a * .45; ctx.lineWidth = 1; ctx.beginPath();
+    for (const k of sp[2].slice(1)) { const t = wedgeA0(k); ctx.moveTo(cx + r * .972 * Math.sin(t), cy - r * .972 * Math.cos(t)); ctx.lineTo(cx + r * Math.sin(t), cy - r * Math.cos(t)); }   // a tick between two topics of a family, inward: the names are outside
+    ctx.stroke();
+    ctx.globalAlpha = a; ctx.fillStyle = '#c3cde3';
+    const [short, tiny] = D.families[j];
+    for (const name of wide ? [short, tiny] : [tiny]) if (arcText(name.toUpperCase(), r + px * 1.25, sp[0], sp[1], px, 1.3 * FS)) return;
+    const t = (sp[0] + sp[1]) / 2, x = cx + (r + px * 1.5) * Math.sin(t), y = cy - (r + px * 1.5) * Math.cos(t);   // an arc too short for its name: written level, just outside it
+    ctx.font = `600 ${px * .95}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    const text = tiny.toUpperCase(), tw = ctx.measureText(text).width;
+    ctx.fillText(text, clamp(Math.sin(t) > .08 ? x : Math.sin(t) < -.08 ? x - tw : x - tw / 2, 6, Math.max(6, W - 6 - tw)), y);
+  });
+  ctx.globalAlpha = 1;
+}
+function drawMonths(a) {   // Orbit: the months around the ring
+  ctx.globalAlpha = a * .45; ctx.strokeStyle = '#8ccfff'; ctx.lineWidth = 1.2 * FS; ctx.beginPath(); ctx.arc(cx, cy, R * .93, 0, TAU); ctx.stroke();
+  ctx.globalAlpha = a; ctx.font = `${11 * FS}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#a2afc8';
+  for (let mo = 0; mo < 12; mo++) { const t = (mo + .5) / 12 * TAU; ctx.fillText(MONTHS[mo], cx + R * Math.sin(t), cy - R * Math.cos(t)); }
+  ctx.globalAlpha = 1;
+}
+function drawStory(a) {   // one story: each printing lights at its town on its day
+  const tl = loopT(), since = d => tl - (d - (p0 - LEAD)) / RATE, gone = tl > RUN + HOLD ? 1 - (tl - RUN - HOLD) / FADE : 1;
+  const at = t => [cx + (t.x - cam.x) * cam.z * R, cy - (t.y - cam.y) * cam.z * R];
+  ctx.font = `${11.5 * FS}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  for (const t of storyTowns) {
+    const [x, y] = at(t), lit = clamp(since(t.first) / .5, 0, 1) * gone;
+    ctx.globalAlpha = a * .7; ctx.fillStyle = '#6f7d99'; ctx.beginPath(); ctx.arc(x, y, 1.6 * FS, 0, TAU); ctx.fill();
+    if (t.side && lit > 0) { ctx.globalAlpha = a * lit; word(t.name, t.side > 0 ? x + t.gap : x - t.gap - ctx.measureText(t.name).width, y, '#c6d0e4'); }
+  }
+  let n = 0;
+  for (const p of P) {
+    const sec = since(p.day + p.lag); if (sec < 0) continue; n++;
+    const t = p.town, ang = TAU * p.j / t.n - TAU / 4, off = t.n > 1 ? 8.5 * K : 0, [tx, ty] = at(t), x = tx + off * Math.cos(ang), y = ty + off * Math.sin(ang);
+    const pop = out3(clamp(sec / .45, 0, 1)), s = 14 * K * (.4 + .6 * pop);
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * gone * pop; ctx.drawImage(SPRITES[1], x - s, y - s, 2 * s, 2 * s);
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#ffe9c2'; ctx.beginPath(); ctx.arc(x, y, 3 * K * pop, 0, TAU); ctx.fill();
+    if (sec < 1.3 && !reduced) { ctx.globalAlpha = a * gone * (1 - sec / 1.3) * .9; ctx.strokeStyle = '#ffe9c2'; ctx.lineWidth = 1.4 * FS; ctx.beginPath(); ctx.arc(x, y, K * (5 + 17 * sec / 1.3), 0, TAU); ctx.stroke(); }
+  }
+  const count = `${n} of ${P.length} printings`;
+  if (reduced) caption(`${when(p0, {day: 'numeric'})} to ${when(p1, LONG)}`, ` · ${P.length} printings`, cy - R - 14 * FS, a);
+  else caption(when(Math.min(storyDay(), p1), LONG), ' · ' + count, cy - R - 14 * FS, a);
+}
+function drawThread(a) {   // one thread: its stories numbered and joined in the order first printed
+  const n = TS.length, tp = reduced ? n : clamp(threadT / .42, 0, n), y0 = cy + B + 8 * FS;
+  ctx.globalAlpha = a; ctx.lineWidth = 1; ctx.strokeStyle = '#28334c'; ctx.beginPath(); ctx.moveTo(cx - A, y0); ctx.lineTo(cx + A, y0);
+  ctx.font = `${11 * FS}px ${FONT}`; ctx.textBaseline = 'top'; ctx.textAlign = 'center'; ctx.fillStyle = '#8b98b5';
+  const d0 = new Date(EPOCH + T.from * MS);
+  for (let y = d0.getUTCFullYear(), mo = d0.getUTCMonth(), first = true; dayOf(y, mo) <= T.to; mo === 11 ? (mo = 0, y++) : mo++, first = false) {   // months along the bottom
+    const a0 = dayOf(y, mo), xa = cx + chartX(Math.max(a0, T.from)) * A, xb = cx + chartX(Math.min(dayOf(y, mo + 1), T.to)) * A;
+    if (a0 >= T.from) { ctx.moveTo(xa, y0); ctx.lineTo(xa, y0 + 4 * FS); }
+    if (xb - xa > 20 * FS) ctx.fillText(MONTHS[mo], (xa + xb) / 2, y0 + 6 * FS);
+    if (first || !mo) { ctx.textAlign = 'left'; ctx.fillText(String(y), xa, y0 + 21 * FS); ctx.textAlign = 'center'; }
+  }
+  ctx.stroke();
+  ctx.save(); ctx.translate(cx + A + 13 * FS, cy); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'middle'; ctx.fillText('more newspapers →', 0, 0); ctx.restore();
+  ctx.strokeStyle = 'rgba(162,175,200,.6)'; ctx.lineWidth = 1.3 * FS; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(cx + marks[0][0], cy + marks[0][1]);
+  for (let j = 1; j < n && tp > j - 1; j++) { const f = clamp(tp - (j - 1), 0, 1); ctx.lineTo(cx + lerp(marks[j - 1][0], marks[j][0], f), cy + lerp(marks[j - 1][1], marks[j][1], f)); }
+  ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let j = 0; j < n && tp >= j; j++) {
+    const pop = out3(clamp((tp - j) / .7, 0, 1)), x = cx + marks[j][0], y = cy + marks[j][1], r = MR * (.5 + .5 * pop);
+    ctx.globalAlpha = a * pop; ctx.fillStyle = '#ffe9c2'; ctx.strokeStyle = '#050711'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.font = `700 ${r * 1.12}px ${FONT}`; ctx.fillStyle = '#050711'; ctx.fillText(String(j + 1), x, y + r * .06);
+    if (TS[j][3] && tp > j + .7) {   // the story of the block above, by name, beside its mark
+      ctx.font = `${11.5 * FS}px ${FONT}`; ctx.globalAlpha = a * clamp(tp - j - .7, 0, 1); const tw = ctx.measureText(D.story.title).width, gap = MR + 7 * FS;
+      ctx.textAlign = 'left'; word(D.story.title, x + gap + tw < W - 8 ? x + gap : x - gap - tw, y, '#edf2ff'); ctx.textAlign = 'center';
+    }
+  }
+  caption(T.name, ` · ${n} AI-reviewed stories, in the order first printed`, cy - B - 17 * FS, a, ` · ${n} AI-reviewed stories`);
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H); if (!W) return;
+  const m = cur.m, ring = m[1] + m[2], c = smooth(cur.thread), st = cur.story, zr = cam.z * R, fa = (1 - c) * (1 - st) * veil;
+  if (fa > .02) {   // receding frames for earlier years: squares on the map, circles on the rings
+    ctx.lineWidth = 1; ctx.font = `${11 * FS}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    for (let y = 1770; y <= 1811; y += 2) {
+      const age = now - dayOf(y, 0); if (age < 0 || age > SPAN) continue;
+      const z = 1 + age / SPAN * 2.4, a = .22 * (1 - age / SPAN) * fa, h = zr * 1.02 / z, ox = cx - cam.x * zr / z, oy = cy + cam.y * zr / z, lx = (1.02 * m[0] + .66 * ring) * zr / z;
+      if (m[0] > .02) { ctx.strokeStyle = `rgba(80,100,140,${a * m[0]})`; ctx.strokeRect(ox - h, oy - h, 2 * h, 2 * h); }
+      if (ring > .02) { ctx.strokeStyle = `rgba(80,100,140,${a * ring})`; ctx.beginPath(); ctx.arc(ox, oy, zr * .93 / z, 0, TAU); ctx.stroke(); }
+      ctx.fillStyle = `rgba(139,152,181,${a * 1.8})`; ctx.fillText(String(y), ox - lx + 4, oy - lx - 6);
+    }
+  }
+  // The stars. Where a town's stars crowd together each one is fainter, so the light adds up to a cloud of points, not a white blot.
+  const from = lower(now - SPAN), end = lower(now), dim = lerp(1, .34, st);
   crowd.fill(0); for (let i = from; i < end; i++) crowd[town[i]]++;
   ctx.globalCompositeOperation = 'lighter';
   for (let i = from; i < end; i++) {
     const age = now - S.day[i], t = age / SPAN, z = 1 + t * 2.4;
-    const fade = Math.min(1, age / 25) * (1 - Math.max(0, (t - .75) / .25));
-    const x = cx + mx[i] * R / z, y = cy - my[i] * R / z, s = 3.4 * (1.1 + .75 * Math.sqrt(S.papers[i] - 1)) / Math.sqrt(z);
-    ctx.globalAlpha = fade * Math.min(1, 2.4 / Math.sqrt(crowd[town[i]]));
-    ctx.drawImage(SPRITES[S.color[i]], x - s, y - s, 2 * s, 2 * s);
+    let x = (m[0] * LX[0][i] + m[1] * LX[1][i] + m[2] * LX[2][i] - cam.x) * zr / z, y = (m[0] * LY[0][i] + m[1] * LY[1][i] + m[2] * LY[2][i] - cam.y) * zr / z;
+    let a = Math.min(1, age / 25) * (1 - Math.max(0, (t - .75) / .25)) * lerp(.85, Math.min(1, 2.4 / Math.sqrt(crowd[town[i]])), m[0]) * dim;
+    if (st > .01) a *= lerp(1, clamp((1.4 - Math.hypot(x, y) / R) / .3, 0, 1), st);   // while the sky is close, no star strays over the words
+    let s = 3.4 * K * (1.1 + .75 * Math.sqrt(S.papers[i] - 1)) / Math.sqrt(lerp(z, 1, c));
+    if (c > 0) {
+      if (inT[i]) { x = lerp(x, CU[i] * A, c); y = lerp(y, CW[i] * B, c); a = inT[i] === 1 ? lerp(a, .55, c) : a * (1 - c); s *= lerp(1, .6, c); }
+      else a *= 1 - c;
+    }
+    if (a < .012) continue;
+    ctx.globalAlpha = a * veil; ctx.drawImage(SPRITES[S.color[i]], cx + x - s, cy - y - s, 2 * s, 2 * s);
   }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  $('now').innerHTML = `Now in the sky: <b>${new Date(EPOCH + now * MS).toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC'})}</b> · looking back nine years`;
+  if (cur.towns > .02) drawTowns(cur.towns * (1 - st));
+  if (cur.fams > .02) drawFamilies(cur.fams);
+  if (cur.months > .02) drawMonths(cur.months);
+  if (st > .02) drawStory(st * (1 - c));
+  if (c > .02) drawThread(c);
+  if (!scene) { const label = when(now, {month: 'long', year: 'numeric'}); if (label !== nowLabel) { nowLabel = label; $('now').innerHTML = `Now in the sky: <b>${label}</b> · looking back nine years`; } }
 }
+
+// ---- The part of the page in view chooses the scene; in the sky's block, the control shows and chooses the arrangement ----
+const parts = [...document.querySelectorAll('[data-scene]')], wayButtons = [...document.querySelectorAll('#ways button')], skyBlock = $('the-sky');
+let held = -1, heldUntil = 0;
+const header = document.getElementById('site-header');
+const midLine = () => { const top = wide ? (header ? header.offsetHeight : 53) : cv.getBoundingClientRect().bottom; return top + (innerHeight - top) / 2; };   // the middle of where the words pass
+function sceneInView() {
+  const mid = midLine();
+  for (const el of parts) {
+    const r = el.getBoundingClientRect(); if (r.top > mid || r.bottom <= mid) continue;
+    const steps = +el.dataset.steps || 1; return +el.dataset.scene + Math.min(steps - 1, Math.floor((mid - r.top) / r.height * steps));
+  }
+  return scene;
+}
+let wayAt = 0;
+function showWay(j) {
+  const b = wayButtons[j]; if (!b || b.getAttribute('aria-pressed') === 'true' && $('way-open').getAttribute('href') === b.dataset.open) return;
+  wayButtons.forEach((x, k) => x.setAttribute('aria-pressed', String(k === j))); if (window.Glass) Glass.sync();
+  $('way-cap').replaceChildren(Object.assign(document.createElement('b'), {textContent: b.querySelector('.lbl').textContent + ':'}), ' ' + b.dataset.cap);
+  $('way-open').href = b.dataset.open;
+  // The heading's last line follows: the new words come from below when the page has gone down, from above when it has gone back up.
+  const by = $('way-by'), neu = Object.assign(document.createElement('span'), {textContent: b.dataset.by}), down = j > wayAt; wayAt = j;
+  if (reduced) { by.replaceChildren(neu); return; }
+  by.querySelectorAll('span:not(.gone)').forEach(x => { x.classList.add('gone', down ? 'above' : 'below'); setTimeout(() => x.remove(), 520); });
+  neu.className = down ? 'below' : 'above'; by.append(neu); neu.offsetWidth; neu.className = '';
+}
+function setScene(s) {
+  if (s === scene) return;
+  if (s === 4) storyT = -1.1; if (s === 5) threadT = -.9;
+  scene = s; document.body.dataset.scene = s; showWay(clamp(s - 1, 0, 2));
+  if (reduced) { advance(0); draw(); }
+}
+function onScroll() {
+  const s = sceneInView();
+  if (held >= 0) { if (s === held || performance.now() > heldUntil) held = -1; else return; }   // a chosen arrangement stands while the page scrolls to it
+  setScene(s);
+}
+wayButtons.forEach((b, j) => b.addEventListener('click', () => {
+  const r = skyBlock.getBoundingClientRect(); held = 1 + j; heldUntil = performance.now() + 1600; showWay(j); setScene(1 + j);
+  scrollTo({top: scrollY + r.top + (j + .5) / wayButtons.length * r.height - midLine(), behavior: reduced ? 'auto' : 'smooth'});
+}));
+if (window.Glass) Glass.init();
+addEventListener('scroll', onScroll, {passive: true});
+
 function frame(t) {
   if (!visible) { last = 0; return; }
   const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t;
-  now += dt * 110; if (now > MAX + 20) now = 2 * YEAR;
-  draw(); requestAnimationFrame(frame);
+  advance(dt); draw(); requestAnimationFrame(frame);
 }
-size(); draw();
-new ResizeObserver(() => { size(); draw(); }).observe(cv);
+size(); document.body.dataset.scene = scene; onScroll(); if (reduced) advance(0); draw();
+new ResizeObserver(() => { size(); onScroll(); draw(); }).observe(cv);
 if (!reduced) {
-  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !visible) { visible = true; requestAnimationFrame(frame); } visible = v; }).observe(cv);
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !visible) { visible = true; requestAnimationFrame(frame); } visible = v; }).observe(cv);   // the sky rests once the page has scrolled past it
   requestAnimationFrame(frame);
 }
 })();

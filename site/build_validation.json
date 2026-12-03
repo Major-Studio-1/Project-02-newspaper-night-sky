@@ -394,6 +394,11 @@
       "newspapers": 10
     }
   ],
+  "reviewed_year_files": {
+    "files": 38,
+    "mb": 11.3,
+    "printings_with_scan_check": 6387
+  },
   "recorded_voices": {
     "clips": 13538,
     "packs": 880,
@@ -404,19 +409,20 @@
     "announcer_clips": 265
   },
   "pages_sha256": {
-    "index.html": "e6ce632c1e6fc8a9b259e94b05102957abd202ab8d1bab2411ee7f5b0db1ee11",
-    "telescope.html": "874f678b7cb8dd6d692a4685183109c7b47c8fa498f85684b19075d8bd8e36dd",
-    "pulses.html": "86921efdbdf71a293aeba3ccf78937a878a0e9e5a7369de0579375ed327688ec",
-    "radio.html": "d1f1d8b6bb62c743823f9200804655f673d3fd0db14ee6f8fc51e2dd28c98f2d",
-    "stories.html": "cdea423c79fb7a4136a78799ca10a48334fced6909892fd3afc491797b299ca6",
-    "exhibit.html": "660f39aa752ae4bc1700c5d2fc6cb9b2b2bb4b28b20334719e0c09717f52ccbf",
-    "method.html": "a977768b1c2bd0ab89659ed11880ba272d3a35bb09555fc24ce61b233c3bf575",
-    "notes.html": "4956dae651b9623b5483dc224df373785f094d7adee35c5ee739bb34eefb3f9d",
-    "findings.html": "757c8eff9888af4bf62c1b7739e3c63b02d17ac62236a5741288e40ef2998d20",
-    "notebook.html": "d0586d9630a405c38b5fb1f5306b3f9f1df0fdd057db2be1f57db5b6b9d695de",
-    "site.css": "a4566c3372911943dda5862d437740443b4c3faef4edb473ee015abbf5d524ae",
+    "index.html": "bff9b5f18406c8ac93b89259a935c629906e0e653814b0d19ba6cc20a7c900fd",
+    "telescope.html": "3ce7785d09421da3f46201cc52db78fd51c8dc60e0b3c2ef5d25e6a6c40342f4",
+    "pulses.html": "a93f4cefb6de49ce031379af84dba3bc50b9e23dadd1609d422d33d8c035c8ba",
+    "radio.html": "3a54eebb232f983acbbe7ec4680baca3804f5ca31d0db6a0f245f824d0cc3b26",
+    "stories.html": "9fcbdd4b2ceb5fe45a707a85dfd71f79834d024ee6987cf6cdd8f6bcc6dc0115",
+    "exhibit.html": "8fd871aa75ad62f7ab7b9aceb8dc1628b6c6e1ac0767f80c6cc86a723ac8dfed",
+    "method.html": "b75d8bb8cb332520f7fc48597834f2e5f4d3794bdffdcffa66e5b2f5500f04d3",
+    "notes.html": "e6a9741f79d282bf169ea26a4b08269adcca715bbe42da720120172a6578cc3f",
+    "findings.html": "8f44cb3bd129428ed6050609c593daf2bb60241802d46ec5880ebdea555f86f1",
+    "notebook.html": "f1a180cecff84d0c6bea906fe7da41933b2b2b4675c86b705d49a8170c40d812",
+    "site.css": "dd943b011ecca703ce70e26423d0fad8c05637941b53a94bf7ed94af79feb536",
     "glass.js": "b5c672fe664886b79ca0fb561a2c9017a1d4c13e72de5e04921a50f1f42c2b4d",
+    "story.js": "aa9effa290494be6284be4bdfb1cd86bf6bdf8235c582b3d48118580d1f0f807",
     "radio.js": "83f0ef75d3ad6faa7c336ec803d8ac7ecceb7ba8ec0d3f51eda1c1a4164c09ec",
-    "music.js": "733e4ad0dbac86e733fbd198b2325e9a718f810e2cb56310e9ca2ceddc8230e7"
+    "music.js": "a664130db1489b10e5c2c4489578123914eb4e65abd0ef02096b513c3ab11da9"
   }
 }
