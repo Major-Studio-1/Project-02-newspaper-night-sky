@@ -21,7 +21,7 @@ The reviews read the widely printed items of each reviewed year and admitted tho
 | [1773](#1773) | 58 | 21 | 32 | 2 | 3 | 0 |
 | [1774](#1774) | 208 | 15 | 186 | 0 | 7 | 0 |
 | [1775](#1775) | 421 | 13 | 399 | 1 | 8 | 0 |
-| [1776](#1776) | 26 | 8 | 4 | 1 | 1 | 12 |
+| [1776](#1776) | 36 | 11 | 10 | 2 | 1 | 12 |
 | [1777](#1777) | 129 | 68 | 60 | 0 | 1 | 0 |
 | [1778](#1778) | 100 | 51 | 48 | 0 | 1 | 0 |
 | [1779](#1779) | 155 | 17 | 135 | 0 | 2 | 1 |
@@ -53,7 +53,7 @@ The reviews read the widely printed items of each reviewed year and admitted tho
 | [1808](#1808) | 27 | 17 | 5 | 4 | 0 | 1 |
 | [1809](#1809) | 32 | 16 | 11 | 4 | 1 | 0 |
 | [1810](#1810) | 57 | 24 | 33 | 0 | 0 | 0 |
-| **All years** | **3404** | **907** | **2325** | **39** | **85** | **48** |
+| **All years** | **3414** | **910** | **2331** | **40** | **85** | **48** |
 
 **Kinds.** *Below the rule*: counted by its own words, the item is in fewer papers than the year's rule. *Not chosen*: it reaches the rule, but its months and kind of news were already covered. *Digests, lists and proceedings*: not one printed item. *Private persons*: it turns on private persons. *Other*: a different item from the one admitted, a quotation, or another reason given.
 
@@ -890,7 +890,7 @@ Read by the thin-year rule (register Y-THIN, chosen by the owner on 23 November 
 
 An item printed in 9 or more papers is admitted, except digests; items in 7 or 8 papers are chosen to cover the months and the kinds of news.
 
-### Below the rule (8)
+### Below the rule (11)
 
 - **Congress's resolutions of 23 March on privateering.** Papers: 6. An earlier document that shares wording with the resolution of 24 July, in 6 papers. Source: `stories_1776.json#not_admitted/Congress's privateering resolutions of 23 March (PEP 03-26, PG 03-27, NYP 04-04, VGa 04-13, VGb 04-19, NEC 05-02)`
 - **A London paragraph on deserters from the Cork regiments.** Papers: 5. A one-sentence paragraph in 5 papers: the finder's 8 came from neighbouring paragraphs, and the New-York Gazette of 5 February prints a different report. Source: `stories_1776_round2.json#not_admitted/Deserters from the Cork regiments (PG 01-31, PL 02-03, PP 02-05, VGb 02-16, VGa 02-17)`
@@ -900,17 +900,27 @@ An item printed in 9 or more papers is admitted, except digests; items in 7 or 8
 - **A satirical rewriting of the Howes' September declaration, with 'the King's Commissioners for deluding the good people of America'.** Papers: 4. Commentary, not the declaration, in 4 papers. Source: `stories_1776_round2.json#not_admitted/A parody of the September declaration (PG 10-02, VGa 10-25, VGb 10-25, FJ 10-29)`
 - **The Howes' proclamation of 30 November.** Papers: 1. One paper in this collection, the Freeman's Journal. Source: `stories_1776_round2.json#not_admitted/The Howes' proclamation of 30 November (FJ 12-24)`
 - **The London notice of the Howes' commission, with the letters patent of 3 May.** Papers: 6. A different document from the declarations, in 6 papers. Source: `stories_1776_round2.json#not_admitted/The London notice of the Howes' commission (PJ 07-31, PEP 08-01, PP 08-05, NEC 08-08, FJ 08-10, VGb 08-16)`
+- **London, April 1776: the two French ships seen up the Delaware with ammunition.** Papers: 6. 6 papers; below the rule. Source: `stories_1776_round4.json#not_admitted/London, April 1776: the two French ships seen up the Delaware with ammunition`
+- **Halifax, May 1776: the brig Elliot arrived from London.** Papers: 5 or 6. 5 or 6 papers; below the rule. Source: `stories_1776_round4.json#not_admitted/Halifax, May 1776: the brig Elliot arrived from London`
+- **Delaware's instructions to its deputies in Congress, June 1776.** Papers: 3 or 4. 3 or 4 papers by their own words (the Pennsylvania Journal of 19 June, Dixon and Hunter's Virginia Gazette of 13 July, the Pennsylvania Gazette of 31 July); below the rule. Found by the widely printed check as a passage that shares a clause ('reserving to the people of this colony the sole and exclusive right of regulating the internal government') with Pennsylvania's instructions, which round one admitted. Source: `stories_1776_round4.json#not_admitted/Delaware's instructions to its deputies in Congress, June 1776`
 
-### Not chosen: month and kind covered (4)
+### Not chosen: month and kind covered (10)
 
 - **Letters from Fincastle of late July.** Papers: 7. Read in round one among the items in 7 or more papers and not chosen, like other 7- and 8-paper items. Source: `stories_1776_round3.json#not_admitted/Other reports of the southern frontier in 7 papers (not held back for framing)`
 - **An express on the relief of the Watauga fort.** Papers: 7. Read in round one among the items in 7 or more papers and not chosen, like other 7- and 8-paper items. Source: `stories_1776_round3.json#not_admitted/Other reports of the southern frontier in 7 papers (not held back for framing)`
 - **A September paragraph of letters from the south on the war against the lower towns.** Papers: 7. Read in round one among the items in 7 or more papers and not chosen, like other 7- and 8-paper items. Source: `stories_1776_round3.json#not_admitted/Other reports of the southern frontier in 7 papers (not held back for framing)`
 - **Other documents in 7 or 8 papers that round one read and did not choose, not recorded one by one.** Papers: 7 or 8 each. Round one read 101 documents in 7 or more papers and listed only some of those it did not choose; they can be read again in a later round. Source: `story_discovery_1776/README.md#Candidates for a later round/with the other 7- and 8-paper items round one did not choose`
+- **London, March 1776: Colonel St. Paul appointed Minister Plenipotentiary to the Court of France.** Papers: 7. 7 papers by its own words; not chosen: June and July 1776 are covered. Source: `stories_1776_round4.json#not_admitted/London, March 1776: Colonel St. Paul appointed Minister Plenipotentiary to the Court of France`
+- **London, April 1776: letters from Warsaw on Prince Henry of Prussia's journey to Petersburg.** Papers: 8. 8 papers; not chosen: June and July 1776 are covered. Source: `stories_1776_round4.json#not_admitted/London, April 1776: letters from Warsaw on Prince Henry of Prussia's journey to Petersburg`
+- **London, April 1776: private letters from Lord Percy at Boston received at Northumberland House.** Papers: 8. 8 papers; not chosen: June and July 1776 are covered. Source: `stories_1776_round4.json#not_admitted/London, April 1776: private letters from Lord Percy at Boston received at Northumberland House`
+- **Halifax, 14 May 1776: a fleet of transports seen off Canso, supposed bound for Quebec.** Papers: 8. 8 papers; not chosen: June and July 1776 are covered. Source: `stories_1776_round4.json#not_admitted/Halifax, 14 May 1776: a fleet of transports seen off Canso, supposed bound for Quebec`
+- **Halifax, May 1776: a packet from England for Admiral Shuldham and General Howe.** Papers: 7. 7 papers; not chosen: June and July 1776 are covered. Source: `stories_1776_round4.json#not_admitted/Halifax, May 1776: a packet from England for Admiral Shuldham and General Howe`
+- **Halifax, 28 May 1776: a French schooner sent in by the Orpheus frigate.** Papers: 7. 7 papers; not chosen: June and July 1776 are covered. Source: `stories_1776_round4.json#not_admitted/Halifax, 28 May 1776: a French schooner sent in by the Orpheus frigate`
 
-### Digests, lists and proceedings (1)
+### Digests, lists and proceedings (2)
 
-- **A digest of London and Halifax news, printed in pieces (matched family R1776-0003).** Papers: 13. Several unrelated paragraphs, not one printed item. Source: `stories_1776.json#not_admitted/London and Halifax news digest (R1776-0003, 13 papers)`
+- **A digest of London and Halifax news, printed in pieces (matched family R1776-0003).** Papers: 13. Several unrelated paragraphs, not one printed item. Its single paragraphs were counted by their own words in round four (3 December 2026, C-09): the seventeen printed by 9 or more papers are admitted as stories of their own, and the others are listed. Source: `stories_1776.json#not_admitted/London and Halifax news digest (R1776-0003, 13 papers)`
+- **London, 2 April 1776: Mr. Hartley's motion in the Commons for an account of the cost of the war.** Papers: 8. 8 papers; a report of proceedings in the Commons; not chosen. Source: `stories_1776_round4.json#not_admitted/London, 2 April 1776: Mr. Hartley's motion in the Commons for an account of the cost of the war`
 
 ### Private persons (1)
 

@@ -2,6 +2,25 @@
 
 This is a reusable, versioned data release underneath the visualizations. It joins the archive inventory, existing inspected passages, grouping decisions, evidence records, and frozen topic-model outputs. It does not add a new historical event census.
 
+## Changes in v0.11.47 (2026-12-03)
+
+1776 round four (`ledgers/stories_1776_round4.json`, made by `make_stories_1776_round4.py`; register X-1776-02). In June and July 1776
+the American papers reprinted a long column of London news to 19 April and Halifax news of May, from two Halifax papers. Round one had
+set the column aside as one digest (matched family R1776-0003). The widely printed check of 2 and 3 December 2026
+(`outputs/story_discovery_all/widely_printed_check/`) counted its paragraphs one by one (C-09). At the owner's word, every paragraph
+printed by 9 or more papers is admitted as a story of its own:
+
+- 17 stories, 176 printings in 11 newspapers (S76-353 to S76-528), each read on its page scan;
+- new groups only (C-15), with their topic rows;
+- the column's paragraphs in 7 or 8 papers, those below the rule and Delaware's instructions of June 1776 are on the not-admitted
+  list (10 rows).
+
+## Changes in v0.11.42 to v0.11.46 (2026-11-25)
+
+The second rounds of 1773, 1775, 1783, 1798 and 1799 (`stories_YEAR_round2.json`, one release each): the nine items that the sweep
+check of the thin years found printed by every paper surviving for their weeks, admitted as the rule reads (X-THIN-SWEEP; 38 printings,
+each read on its scan). Record: `outputs/story_discovery_1779/sweep_check_25nov.md` and `sweep_round2_kit.md`.
+
 ## Changes in v0.11.41 (2026-11-25)
 
 A correction release (`correct_loose_ends.py`; evidence in `outputs/corrections_0_11_41/`): the data's remaining loose ends, which the owner asked on 25 November 2026 to clear in one release. Nothing is dated or moved to another issue, so nothing is matched again.

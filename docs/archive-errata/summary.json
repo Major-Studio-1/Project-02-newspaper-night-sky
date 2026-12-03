@@ -1,5 +1,5 @@
 {
- "made": "2026-11-25",
+ "made": "2026-12-03",
  "script": "work/archive_errata.py",
  "archive": {
   "dataset": "RevolutionCrossroads/loc_chronicling_america_1770-1810",
@@ -150,9 +150,9 @@
    1809,
    1810
   ],
-  "checked": 6390,
-  "changes_what_was_printed": 760,
-  "leaves_out_text": 188,
+  "checked": 6566,
+  "changes_what_was_printed": 789,
+  "leaves_out_text": 189,
   "by_year": {
    "1770": {
     "checked": 12,
@@ -198,10 +198,10 @@
     }
    },
    "1776": {
-    "checked": 350,
-    "changes_what_was_printed": 50,
+    "checked": 526,
+    "changes_what_was_printed": 79,
     "by_transcription": {
-     "RevX": 50
+     "RevX": 79
     }
    },
    "1777": {

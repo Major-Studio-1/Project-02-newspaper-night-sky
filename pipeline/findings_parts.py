@@ -8,7 +8,11 @@ cycle_lengths.json), never typed in, so they stay right when the data changes.
 Charts are inline SVG: thin bars with rounded data ends and 2-pixel gaps, recessive axes, a tooltip (<title>) on every
 mark, and the numbers in a table under each chart. Colours: gold for what a finding is about, slate for the rest, as on
 the telescope's timeline. The pair is a highlight, not a set of categories (the validator's colour-blind separation,
-dE 37, and contrast, 3:1 or more, pass; slate is meant to read as grey)."""
+dE 37, and contrast, 3:1 or more, pass; slate is meant to read as grey).
+
+Each finding is also one view of the Telescope's sky (3 December 2026): SKY lists them, each with the sentence the sky
+shows in its card and the view in the Telescope's own words. The sentences are written here, from the same numbers as
+the claims, so the two pages cannot say different things; the build puts SKY into the Telescope's start-up data."""
 import datetime, html, math, re, statistics
 from urllib.parse import quote
 
@@ -95,6 +99,9 @@ def table(rows, head):
 
 
 SUMMARY = []   # (n, kind, title, first door's label, its link) for each finding of the last render(), for Home
+SKY = []       # the findings as views of the sky, for the Telescope: {n, kind, title, say, view} (the last render())
+FACTS = {}     # a few of the last render()'s results in words, for other pages (How it works' example of a word's waves)
+SKY_ALL = 'min=2&evidence=all'   # every finding counts all the stories, in two or more newspapers: so does its view
 
 
 def year_counts(stars):
@@ -107,7 +114,13 @@ def year_counts(stars):
     return per_year, [y for y in YEARS if per_year[y] < typical / 5]
 
 
-def finding(n, kind, title, claim, body, sure, not_say, doors, numbers=''):
+def finding(n, kind, title, claim, body, sure, not_say, doors, numbers='', sky=None):
+    """sky: (the door's words, the sentence the sky shows, the view in the Telescope's own words). The finding's first
+    door then opens the Telescope on that view, with the sentence in the sky's card: telescope.html?finding=n."""
+    if sky:
+        label, say, view = sky
+        SKY.append({'n': n, 'kind': kind, 'title': title, 'say': say, 'view': f'{view}&{SKY_ALL}'})
+        doors = [(label, f'telescope.html?finding={n}'), *doors]
     SUMMARY.append((n, kind, title, *doors[0]))
     links = ''.join(f'<a href="{esc(h)}">{esc(t)}</a>' for t, h in doors)
     return (f'<section class="finding" id="f{n}"><div class="n">{n} · {esc(kind)}</div><h2>{title}</h2><p class="claim">{claim}</p>{body}'
@@ -128,7 +141,7 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
     keep = [s for s in stars if not s['long']]
     per_year, thin = year_counts(stars)
     judged = [y for y in YEARS if y not in thin]
-    out = []; SUMMARY.clear()
+    out = []; SUMMARY.clear(); SKY.clear(); FACTS.clear()
 
     # 1 · the source: what survives
     t0, t1 = thin[0], thin[-1]
@@ -138,16 +151,22 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
     c1b = bars([per_year[y] for y in YEARS], YEARS, lambda y: GOLD if y in thin else SLATE,
                lambda y, v: f'{y}: {v:,} stories in the sky first printed', 3000, H=150, title='Stories in the sky, each year')
     after = [arch[y][0] for y in range(1800, 1811)]
+    survive = (f'{arch[t0][0]} newspapers survive for {t0}'
+               + (f' and {min(arch[y][0] for y in thin[1:])} for each of {" and ".join(str(y) for y in thin[1:])}' if len(thin) > 1 else ''))
     out.append(finding(1, 'The source', 'A thin sky is a gap in the archive, not silence',
-        f'Only {", ".join(f"{arch[y][0]} newspapers survive for {y}" for y in thin[:1])}'
-        + (f' and {min(arch[y][0] for y in thin[1:])} for each of {" and ".join(str(y) for y in thin[1:])}' if len(thin) > 1 else '')
+        f'Only {survive}'
         + f', against {arch[t1 + 1][0]} in {t1 + 1} and {min(after)} to {max(after)} a year after 1800, and the stories in the sky nearly vanish with them. The low years show what was kept, not how much was printed.',
         f'<div class="cap"><b>Newspapers that survive, each year</b></div>{c1a}<div class="cap"><b>Stories in the sky, by year of first printing</b> (each row its own scale)</div>{c1b}'
         + key((GOLD, f'{t0}–{t1}: less than a fifth of a typical year\'s stories'), (SLATE, 'other years')),
         f'Counts from the dataset itself: {sum(arch[y][1] for y in YEARS):,} pages of 110 newspapers. A fact about the source, not a test.',
         'Nothing about what those papers printed, only how much of them survives. A full year is full because more papers survive, not because more happened.',
-        [(f'See {t0 - 2}–{t1 + 2} in the sky', f'telescope.html?years={t0 - 2}-{t1 + 2}'), ('See the thin sky', f'telescope.html?year={t1 + 2}&lookback=10')],
-        table([(y, arch[y][0], f'{arch[y][1]:,}', f'{per_year[y]:,}') for y in YEARS], ['Year', 'Newspapers', 'Pages', 'Stories'])))
+        [('See the thin sky', f'telescope.html?year={t1 + 2}&lookback=10')],
+        table([(y, arch[y][0], f'{arch[y][1]:,}', f'{per_year[y]:,}') for y in YEARS], ['Year', 'Newspapers', 'Pages', 'Stories']),
+        # the sky: Orbit seen from the side, where each year is one turn of a spiral and the thin years are thin turns
+        sky=(f'See {t0 - 2}–{t1 + 2} in the sky',
+             f'Each turn of this spiral is one year, {t0 - 2} at the far end and {t1 + 2} in front. The turns of {t0} to {t1} are thin: only {survive}. '
+             'They show what was kept, not how much was printed.',
+             f'years={t0 - 2}-{t1 + 2}&view=orbit&angle=side')))
 
     # 2 · the source: how far the machine's reading can be trusted
     tr, raw = audit['transcription'], audit['raw_reviewer_counts']['transcription']
@@ -169,8 +188,13 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
         + key((SLATE, 'faithful'), (SOFT, 'minor errors'), (GOLD, 'a misreading that changes a fact: a number, a date, a name or a word with another meaning')),
         f'A random sample (seed {audit["meta"]["seed"]}) of {audit["meta"]["population"]:,} matched stories, read against the scans by eight reviewers under one written rule, with a blind second reader for 30 of them. All {audit["on_page"]["yes"]["count"]} passages found were on their pages. The range runs from the reviewers’ own calls to the strict rule.',
         'Which passages are wrong: it is a rate over a sample, not a mark on each passage. The automatic check that every printing gets (is the passage in both transcriptions of its page?) does not predict these errors, so check the scan before quoting.',
-        [('Read the ports resolution, with its scans', 'telescope.html?story=' + quote('group:congress-opens-ports')), ('How the stories were checked', 'method.html#checks')],
-        table([(name, f'{f_} ({100 * f_ / located:.0f}%)', f'{m_} ({100 * m_ / located:.0f}%)', f'{x_} ({100 * x_ / located:.0f}%)') for name, f_, m_, x_ in rows], ['', 'Faithful', 'Minor errors', 'Fact-changing'])))
+        [('How the stories were checked', 'method.html#checks')],
+        table([(name, f'{f_} ({100 * f_ / located:.0f}%)', f'{m_} ({100 * m_ / located:.0f}%)', f'{x_} ({100 * x_ / located:.0f}%)') for name, f_, m_, x_ in rows], ['', 'Faithful', 'Minor errors', 'Fact-changing']),
+        sky=('Read the ports resolution, with its scans',
+             'One example is open here. In this resolution of 1776 the papers printed “ſtaves”, and the machine read “slaves” in 8 of its 9 printings. '
+             'This is one of the eight, with the scan of its page.',
+             # printing=major_problem: the story opens on a printing whose transcription changes the text, not on the faithful one a story opens on
+             'story=' + quote('group:congress-opens-ports') + '&view=place&printing=major_problem')))
 
     # 3 · how a story travels: the Declaration, each printing by its date and by its town's distance from the town that
     # printed it first. Both axes are measures, so any slope in the dots is in the data (not made by sorting the rows).
@@ -225,8 +249,12 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
         f'<div class="cap"><b>Each dot is one printing</b>: across, its date; up, how far its town is from {esc(home)}, as the crow flies</div>{"".join(svg)}',
         f'An AI-reviewed story: each printing was found, read and compared with its page scan. Distance and delay agree closely: a rank correlation of {rho:.2f} over its {len(first_of)} newspapers, as travel by post road and ship would make them. It is one story, so it shows how this one travelled.',
         'Who copied whom. A paper may have taken the text from any earlier paper, a handbill or a letter; the dots show when and where each printed it, not the road the text took. The distances are straight lines; the roads and the sea were longer.',
-        [('Watch it travel from paper to paper', 'telescope.html?story=' + quote('group:declaration-of-independence')), ('Read it in its thread', 'stories.html#king-and-congress-1776')],
-        table([(f'{dt.day} {dt.strftime("%b")}', esc(name), esc(town), f'{dist:.0f} km') for dt, name, town, dist in pts], ['Date', 'Newspaper', 'Town', f'From {esc(home)}'])))
+        [('Read it in its thread', 'stories.html#king-and-congress-1776')],
+        table([(f'{dt.day} {dt.strftime("%b")}', esc(name), esc(town), f'{dist:.0f} km') for dt, name, town, dist in pts], ['Date', 'Newspaper', 'Town', f'From {esc(home)}']),
+        sky=('Watch it travel from paper to paper',
+             f'First printed on {d0.day} {d0.strftime("%B %Y")} in {home}. The farther a paper’s town from {home}, the later it printed it. '
+             'Press Day by day to watch the printings arrive.',
+             'story=' + quote('group:declaration-of-independence') + '&view=place')))
 
     # 4 · coming back: the embargo's waves (the telescope's wave rule)
     emb_y = {y: 0 for y in YEARS}
@@ -237,19 +265,32 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
     wr = runs_of(waves)
     top = max(share.values()) * 100; ymax = math.ceil(top / 2) * 2
     last = wr[-1]
+    # What each wave was, in plain words. Two are American, the first (1794) and the last (the Embargo Act); the years
+    # between were looked up when the wave rule was checked (outputs/story_discovery_all/waves_check.md). Which of them
+    # are waves follows the data: the words below name only the years the rule marks today.
+    EUROPE = {1796: 'Spain’s embargoes on British and Dutch ships', 1798: 'French embargoes on American ships feared', 1801: 'Russia and Britain embargo each other’s ships'}
+    between = [y for y in waves if 1794 < y < last[0]]
+    told = '; '.join(f'{y}, {EUROPE[y]}' for y in between if y in EUROPE)
+    N_WORD = ['no', 'one', 'two', 'three', 'four', 'five']
+    def wave_name(a, b):
+        return 'the American embargo' if a == 1794 else 'the Embargo Act' if [a, b] == last else EUROPE.get(a, '')
+    waves_said = '; '.join((str(a) if a == b else f'{a}–{b}') + (f', {wave_name(a, b)}' if wave_name(a, b) else '') for a, b in wr)
+    FACTS.update(embargo_waves=run_text(wr), embargo_note=(f'The embargo’s waves are not all American ({told}): ' if told else '') + ('t' if told else 'T') + 'he rule follows the word, not one policy.')
     c4 = bars([100 * share[y] for y in YEARS], YEARS, lambda y: GOLD if y in waves else SLATE,
               lambda y, v: f'{y}: {emb_y[y]} of {per_year[y]:,} stories mention “embargo” ({v:.1f}%)' + (' · a wave year' if y in waves else ''), ymax, '%', H=200,
               notes=[(1794, 100 * share[1794], '1794: the American embargo'), (last[0], 100 * share[last[0]], f'{last[0]}–{str(last[1])[2:]}: the Embargo Act')], thin=set(thin),
               title='Share of the year’s stories that mention embargo')
     out.append(finding(4, 'Coming back', 'The embargo came back with every crisis',
-        f'Stories mentioning an embargo rose in {len(wr)} waves: {run_text(wr)}. Two are American, the embargo of 1794 and the Embargo Act of 1807–1809, whose year {last[0]} alone holds {emb_y[last[0]]} stories; between them come three European crises.',
+        f'Stories mentioning an embargo rose in {len(wr)} waves: {run_text(wr)}. Two are American, the embargo of 1794 and the Embargo Act of 1807–1809, whose year {last[0]} alone holds {emb_y[last[0]]} stories'
+        + (f'; between them {"comes one European crisis" if len(between) == 1 else f"come {N_WORD[len(between)] if len(between) < len(N_WORD) else len(between)} European crises"}.' if between else '.'),
         f'<div class="cap"><b>Share of the year’s stories that mention “embargo”</b> · gold: wave years · dashed outline: too little archive to judge</div>{c4}'
-        '<p class="cap">The three small waves between are European: 1796, Spain’s embargoes on British and Dutch ships; 1798, French embargoes on American ships feared; 1801, Russia and Britain embargo each other’s ships.</p>',
+        + (f'<p class="cap">{"The small wave between is European" if len(between) == 1 else "The small waves between are European"}: {told}.</p>' if told else ''),
         'A wave year has 3 or more such stories, twice the word’s usual share and P &lt; .05. The same rule finds the war with Tripoli (1801–1805) exactly, both American embargoes, the Algiers crisis and the great fever years; fire, the control, stays flat but for one borderline year.',
         'It follows the word, not one policy: 1796, 1798 and 1801 are Spanish, French, Russian and British embargoes. It counts reprinted stories, not events.',
-        [('Trace it in the sky', 'telescope.html?q=embargo&lookback=all'), (f'See {last[0]} in the sky', f'telescope.html?years={last[0]}')],
+        [(f'See {last[0]} in the sky', f'telescope.html?years={last[0]}')],
         table([(y, emb_y[y], f'{per_year[y]:,}', f'{100 * share[y]:.2f}%', 'wave' if y in waves else 'too little archive' if y in thin else '') for y in YEARS if emb_y[y] or y in thin],
-              ['Year', 'Stories mentioning it', 'All stories', 'Share', ''])))
+              ['Year', 'Stories mentioning it', 'All stories', 'Share', '']),
+        sky=('Trace it in the sky', f'On the timeline, a line over the bars marks each wave: {waves_said}.', 'q=embargo&years=all&view=place')))
 
     # 5 · seasons: fever against fire
     def by_month(found):
@@ -275,7 +316,11 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
         '<p class="cap">Share of each kind’s stories first printed in each month · dashed line: no season (8.3% a month)</p>',
         f'Circular statistics on the day of first printing: fever R {fever[2]:.2f} (Rayleigh {p_text}), fire R {fire[2]:.2f}. The archive’s surviving pages are spread evenly over the year (R 0.007), so the season is not made by which months survive.',
         'When stories were first printed in this archive, not when epidemics began; and only these three phrases, so a report that says “the sickness” is missed.',
-        [('Compare them by season in the sky', 'telescope.html?q=' + quote(f'{FEVER} vs {FIRE}') + '&view=orbit&lookback=all')]))
+        [],
+        sky=('Compare them by season in the sky',
+             f'Around the ring of the year, the fever stories crowd into late summer: {jas:.0f}% were first printed in July to September. '
+             'The fire stories, the control, are spread over the whole year.',
+             'q=' + quote(f'{FEVER} vs {FIRE}') + '&years=all&view=orbit')))
 
     # 6 · the year is the only cycle (from the cycle-length check)
     if cycles:
@@ -298,8 +343,12 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
             f'Each kind is compared with the archive’s own stories within each year, which removes the newspapers’ printing days, and against {cycles["draws"]} random draws, with the scan of many cycles paid for. The others peak elsewhere: '
             + '; '.join(f'{esc(kd["kind"].lower())} at {kd["best_days"]:g} days (P {kd["p_best"]:.2f})' for kd in others) + '; none convincingly once ten kinds are tested together.',
             'Why things come back at a season, and nothing about cycles longer than a year, such as elections every four years (below).',
-            [('Independence Day by season, in the sky', 'telescope.html?q=' + quote('anniversary of independence, fourth of july, 4th of july') + '&view=orbit&lookback=all')],
-            table([(esc(kd['kind']), kd['stories'], f'{kd["best_days"]:g} days', f'{kd["p_best"]:.3f}', f'{kd["p_at"]["week"]:.2f}') for kd in ks], ['Kind', 'Stories', 'Strongest cycle', 'P', 'A week, P'])))
+            [],
+            table([(esc(kd['kind']), kd['stories'], f'{kd["best_days"]:g} days', f'{kd["p_best"]:.3f}', f'{kd["p_at"]["week"]:.2f}') for kd in ks], ['Kind', 'Stories', 'Strongest cycle', 'P', 'A week, P']),
+            sky=('Independence Day by season, in the sky',
+                 f'Around the ring of the year, the stories of the Fourth of July stand in the same place every year. Of the {len(ks)} kinds of story tested, '
+                 f'{len(yearly)} have their strongest cycle at one year; none keeps a week or a month of its own.',
+                 'q=' + quote('anniversary of independence, fourth of july, 4th of july') + '&years=all&view=orbit')))
 
     # 7 · every four years, from 1800
     ELECT = 'election, electors'
@@ -317,8 +366,14 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
         f'<div class="cap"><b>Share of the year’s stories that mention an election</b> · gold: presidential election years</div>{c7}',
         f'Shares of all stories each year; the other years from 1789 run from {min(near):.1f}% to {max(near):.1f}%. Five election years make a short series, so this is a pattern to read, not a tested cycle.',
         'Which elections: state and congressional elections fill the other years, and the words cannot tell them apart.',
-        [('Trace elections in the sky', 'telescope.html?q=' + quote(ELECT) + '&lookback=all')],
-        table([(y, el_y[y], f'{per_year[y]:,}', f'{esh[y]:.1f}%', 'presidential' if y in terms else '') for y in span_y], ['Year', 'Election stories', 'All stories', 'Share', ''])))
+        [],
+        table([(y, el_y[y], f'{per_year[y]:,}', f'{esh[y]:.1f}%', 'presidential' if y in terms else '') for y in span_y], ['Year', 'Election stories', 'All stories', 'Share', '']),
+        # the sky's timeline draws a bar for every year with 20 stories or more: the sentence names its three tallest only while they are these three
+        sky=('Trace elections in the sky',
+             'On the timeline, the tallest bars stand in the presidential election years 1800, 1804 and 1808' + (', with 1802 nearly as tall' if esh[1802] >= .8 * min(late) else '') + '; before 1800 the rhythm is weak.'
+             if sorted(sorted((y for y in YEARS if per_year[y] >= 20), key=lambda y: -el_y[y] / per_year[y])[:3]) == [1800, 1804, 1808]
+             else 'Stories about elections peak in the presidential years 1800, 1804 and 1808; on the timeline, each bar is one year’s share.',
+             'q=' + quote(ELECT) + '&years=all&view=place')))
     return '\n'.join(out)
 
 

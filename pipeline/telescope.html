@@ -43,6 +43,7 @@ body.watching .stage>.caption{top:calc(var(--cap-h,0) + 1.5rem)}   /* the search
 .skykey .legend{max-height:min(46vh,26.25rem);overflow:auto;padding:.5rem .625rem;background:#050711e6;border:1px solid #ffffff1f;border-radius:.5rem;flex-direction:column;align-items:flex-start;gap:.3125rem;font-size:.75rem}
 .key-more{font:inherit;font-size:.71875rem;color:var(--ink);background:#0b1222cc;border:1px solid #2a3550;border-radius:62.4375rem;padding:.1875rem .75rem;min-height:1.5rem;cursor:pointer;backdrop-filter:blur(.5rem)}
 .key-more[aria-expanded="true"]{border-color:#8ccfff88}
+.key-row{display:flex;gap:.375rem;align-items:center}.fd-way{white-space:nowrap}.fd-way[aria-pressed="true"]{border-color:#edf2ff}   /* the way to the findings, beside Key */
 .cam .angle-pair{display:flex;flex-direction:column;gap:.375rem;margin-bottom:.375rem}
 .cam .angle[aria-pressed="true"]{color:#8ccfff;border-color:#8ccfff99;box-shadow:0 0 0 1px #8ccfff44}
 body.exhibit .key-more{display:none}body.exhibit .skykey{font-size:clamp(.75rem,.9vw,1.25rem)}
@@ -66,6 +67,28 @@ body.exhibit .key-more{display:none}body.exhibit .skykey{font-size:clamp(.75rem,
 .caption .cmp{display:flex;align-items:baseline;gap:.125rem .375rem;flex-wrap:wrap}.caption .cmp+.cmp{margin-top:.1875rem}.caption .t{color:var(--ink);font-weight:600}
 .sw{display:inline-block;width:.5625rem;height:.5625rem;border-radius:50%;flex:none;transform:translateY(1px)}
 .caption .x{border:0;background:none;padding:0 .25rem;color:var(--muted);font-size:.8125rem;line-height:1}.caption .x:hover{color:var(--ink);background:none}.caption .note{display:block;margin-top:.25rem;color:var(--muted);font-size:.71875rem}
+/* A finding in the sky (below, in the script: "The findings in the sky"; ?finding=4). Its words stand at the top of the
+   sky's own card, over what a search says of itself. A finding that is one story (2 and 3) stands at the top of that
+   story instead (.fd-story), beside the story's own Close. › is the main button, solid as the tour's Next. */
+.fd{display:block;min-width:0}
+.caption.has-finding{flex-wrap:wrap}.caption.has-finding.idle{display:flex}
+.stage>.caption.has-finding{right:3.5rem}body.story-open .stage>.caption.has-finding{right:calc(var(--story-w) + 3.5rem)}   /* a tall card: left of the camera buttons, which stay in reach */
+.caption.has-finding.idle .text,.caption.has-finding>button{display:none}
+.caption.has-finding>.fd{flex:0 0 100%}.caption.has-finding:not(.idle)>.fd{padding-bottom:.5rem;border-bottom:1px solid #28334c}
+.fd-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.3125rem}
+.fd-k{margin-right:auto;font-size:.6875rem;letter-spacing:.09em;text-transform:uppercase;color:#a2afc8}
+.fd-nav{display:flex;gap:.3125rem;flex:none}
+.fd .fd-nav button{width:1.75rem;height:1.75rem;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid #56627d;background:none;color:#edf2ff;font-size:.9375rem;line-height:1;cursor:pointer}
+.fd .fd-nav button:hover{border-color:#a2afc8;background:none}
+.fd .fd-nav .fd-next,.fd .fd-nav .fd-next:hover{background:#edf2ff;border-color:#edf2ff;color:#050711;font-weight:650}.fd .fd-nav .fd-next:hover{box-shadow:0 0 0 .1875rem #edf2ff40}
+.fd .fd-nav button:focus-visible{outline:.125rem solid #8ccfff;outline-offset:.125rem}
+.fd-t{display:block;margin-bottom:.1875rem;font-size:.96875rem;line-height:1.3;font-weight:650;color:#edf2ff}
+.fd-s{display:block;color:#c6d0e4}
+.fd-more{display:inline-block;margin-top:.3125rem;color:#8ccfff}
+.fd.fd-story{margin:0 2.875rem .75rem 0;padding:.5rem .75rem .5625rem;border:1px solid #3a4866;border-radius:.625rem;background:#070b17;font-size:.78125rem;line-height:1.45}
+.fd.fd-story .fd-x{display:none}   /* the story's own Close closes both */
+@media(max-width:560px){.fd.fd-story{margin-right:3.125rem}}
+body.exhibit .fd{display:none}
 /* Try chips are on/off buttons (.toggle): the chip of the current search is lit. A compare chip shows its colours
    instead of the light, dim when off. */
 .chips{display:flex;flex-wrap:wrap;gap:.3125rem;align-items:center}.chips .toggle{font-size:.75rem;padding:.1875rem .625rem .1875rem .5rem}
@@ -108,7 +131,7 @@ body.watching .story-pane{display:none}
 /* The tour (1 December 2026; redrawn the same evening after the owner's notes on a 27-inch screen). Its guide is the card
    of site.css (.tour-card), low in the middle; the sky ends above the card, so nothing lies over the stars. The star it
    follows wears a ring that pings and its name, and a dotted trail shows its way while the stars change places. */
-body.tour .dock{display:none}
+body.tour .dock,body.tour .fd-way{display:none}
 body.tour .viewport{overflow:hidden}   /* the ring's pings and the star's name end at the sky's edge */
 body.tour .stage{padding-bottom:calc(var(--tour-h,7.5rem) + 2*clamp(.625rem,2.2vh,2.125rem))}
 body.tour.story-open .tour-card{left:calc((100vw - var(--story-w))/2);width:min(calc(100vw - var(--story-w) - 1.25rem),clamp(32.5rem,50vw,73.75rem))}
@@ -173,6 +196,8 @@ body.exhibit .story-pane .sv-tools,body.exhibit .story-pane .sv-closebar,body.ex
 /* Narrow screens: the search card goes under the sky. */
 @media(max-width:999px){
   .caption{position:static;width:auto;margin:0;border-radius:0;border-width:1px 0 0;box-shadow:none;order:3}
+  .caption.has-finding{padding:.75rem .875rem .875rem}.caption .fd-t{font-size:1.0625rem}.caption .fd-s{font-size:.875rem}.caption .fd-more{font-size:.8125rem}
+  .fd .fd-nav{gap:.4375rem}.fd .fd-nav button{width:2.125rem;height:2.125rem;font-size:1.0625rem}
   .on-air{width:calc(100% - 1.5rem);bottom:.625rem}
   .viewport.airing .skykey{display:none}
 }
@@ -207,7 +232,7 @@ __SITE_HEADER__
 <div id="loading" class="loading indeterminate" role="status" aria-live="polite"><div class="loading-box"><p id="loading-text">Opening the telescope…</p><div class="loading-bar" aria-hidden="true"><i id="loading-fill"></i></div><p id="loading-sub"></p></div></div>
 </div>
 <div class="cam hud" role="group" aria-label="Camera and tools"><button type="button" id="select-area" class="tool" aria-pressed="false" title="Drag across the sky to hear the stories in an area (Alt-drag works too)">__ICON_select__<span class="sr-only">Select an area to hear</span></button><span id="angle" class="angle-pair" role="group" aria-label="Viewing angle"><button type="button" class="angle" data-angle="front" title="Front: look straight back through time">__ICON_front__<span class="sr-only">Front</span></button><button type="button" class="angle" data-angle="side" title="Side: see the time axis from the side">__ICON_side__<span class="sr-only">Side</span></button></span><button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="reset-view" title="Back to the whole picture">__ICON_fit__<span class="sr-only">Reset view</span></button></div>
-<div class="views hud" id="views"><span class="seg slide" data-roving id="layout-hud" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place" title="Where each story was first printed">__ICON_place__<span class="lbl">Place</span></button><button type="button" data-layout="topic" title="What each story is about">__ICON_topic__<span class="lbl">Topic</span></button><button type="button" data-layout="orbit" title="The time of year">__ICON_orbit__<span class="lbl">Orbit</span></button></span></div><div id="skykey" class="skykey hud"><div class="legend" id="legend" hidden></div><div id="key" class="key"></div><button type="button" id="key-more" class="key-more" aria-expanded="false" aria-controls="legend">Key</button></div>
+<div class="views hud" id="views"><span class="seg slide" data-roving id="layout-hud" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place" title="Where each story was first printed">__ICON_place__<span class="lbl">Place</span></button><button type="button" data-layout="topic" title="What each story is about">__ICON_topic__<span class="lbl">Topic</span></button><button type="button" data-layout="orbit" title="The time of year">__ICON_orbit__<span class="lbl">Orbit</span></button></span></div><div id="skykey" class="skykey hud"><div class="legend" id="legend" hidden></div><div id="key" class="key"></div><span class="key-row"><button type="button" id="key-more" class="key-more" aria-expanded="false" aria-controls="legend">Key</button><button type="button" id="findings-way" class="key-more fd-way" aria-pressed="false" hidden></button></span></div>
 <p id="on-air" class="on-air hud" hidden><span class="on-air-head" id="on-air-head">Radio</span><span class="on-air-text" id="on-air-text"></span><span class="on-air-chorus" id="on-air-chorus"></span></p>
 <div id="receipt-cap" class="rc-cap"></div>
 <svg id="tour-trail" class="tour-trail fade" aria-hidden="true"><polyline id="tour-trail-line" points=""/></svg>
@@ -377,7 +402,7 @@ const COLOURS = ['region', 'search', 'off'];
 const state ={now: (Date.UTC(1781, 0, 1) - EPOCH) / MS - 1, span: 10 * YEAR, min: 3, show: {reviewed: true, matched: true, long: false}, layout: 'place', angle: 'front', drift: !reduced, colour: 'off', q: '', size: 100};
 // The sky is plain until the reader picks a colour: a saved colour counts only once it was picked (colourPicked), so the
 // old default (Region) is not carried over. An exhibition starts from its scene's address alone, and saves nothing.
-const params = new URLSearchParams(location.search), wantYear = Number(params.get('year'));
+const params = new URLSearchParams(location.search);
 // In an exhibition the stars are drawn larger, for a wall seen from a distance: by the square root of the screen height
 // over 480 px, between 1.25 and 1.7 times (1.5 on a 1080-pixel screen). Height / 480 itself, up to 2.8 times, was too large.
 const EXHIBIT = ['1', 'on'].includes(params.get('exhibit'));
@@ -396,11 +421,25 @@ const bigScreen = () => EXHIBIT || WATCH, bigScale = () => bigScreen() ? Math.ma
 // steps made no sense). Only the star size, which is this screen's, is kept; while the tour runs nothing is saved.
 const TOUR_ASKED = /^[1-5]$/.test(params.get('tour') || '') && !EXHIBIT;
 const SEARCH_ASKED = location.hash === '#search';   // the tour's last step, on the Threads page, ends with "Try a search": the search opens (where the line of words is built)
+// The findings (the Findings page's seven; work/findings_parts.py writes them into the start-up data, each with a sentence
+// and a view of this sky; at the end of this script: "The findings in the sky"). ?finding=4 opens one: the address then
+// stands for the finding's own view, whatever else it says, and, like the tour, the finding starts from that view
+// whatever this browser remembers (only the star size is kept).
+const FINDINGS = EXHIBIT ? [] : BOOT.findings || [];
+for (const f of FINDINGS) { const v = new URLSearchParams(f.view); f.story = v.get('story') || ''; f.prefer = v.get('printing') || ''; }   // prefer: the scan grade of the printing its story opens on
+let finding = 0, findingKey = '', findingDrift = !reduced;   // the finding shown (its number) · the view it set: while the view is that one, the finding stays · the Drift to give back
+{ const f = TOUR_ASKED ? null : FINDINGS.find(x => String(x.n) === params.get('finding'));
+  if (f) {
+    finding = f.n;
+    for (const k of ['q', 'story', 'years', 'year', 'now', 'lookback', 'view', 'angle', 'colour', 'color', 'min', 'evidence', 'long', 'watch', 'radio']) params.delete(k);
+    for (const [k, v] of new URLSearchParams(f.view)) params.set(k, v);
+    params.set('drift', 'off');
+  } }
 let reading = null;   // what Read aloud is reading: {i: the star, key: the printing, how: 'recorded' | 'voice'} (the story's part of the script, below)
 let touring = false, tourFrame = null, tourNudge = null, tourTilt = false;   // tourTilt: the tour's Orbit steps see the sky a little from the side
 if (!EXHIBIT) try {
   const s = JSON.parse(localStorage.getItem(STORE));
-  if (s && s.span > 0) { if (TOUR_ASKED) for (const k of Object.keys(s)) if (k !== 'size') delete s[k]; if (!s.colourPicked) delete s.colour; delete s.tint; Object.assign(state, {...s, show: {...state.show, ...s.show, reviewed: true}, q: ''}); }
+  if (s && s.span > 0) { if (finding && s.drift === false) findingDrift = false; if (TOUR_ASKED || finding) for (const k of Object.keys(s)) if (k !== 'size') delete s[k]; if (!s.colourPicked) delete s.colour; delete s.tint; Object.assign(state, {...s, show: {...state.show, ...s.show, reviewed: true}, q: ''}); }
 } catch {}
 if (!['region', 'off'].includes(state.colour)) state.colour = 'off';
 if (reduced) state.drift = false;
@@ -409,11 +448,12 @@ if (reduced) state.drift = false;
 // ?evidence=all|checked (&long=on) &years=1771-1780|1797|all &min=3 &q=fever &view=place|topic|orbit (&angle=side)
 // &colour=off|region|search, with &story= for a chosen star, &now=1790-06-15&lookback=1 for a stretch that does not run
 // from one new year to another, and &size=150, &drift=off, &radio=on. Older links keep working: ?year=1797, ?lookback=5.
+// ?finding=4 stands for a whole view, one of the Findings page's (above).
 // With a search, colour=search (the default) colours the matches; colour=region or off keeps those colours instead.
 const dayOf = iso => (Date.parse(iso + 'T00:00:00Z') - EPOCH) / MS, endOfYear = y => (Date.UTC(y + 1, 0, 1) - EPOCH) / MS - 1;
 const yearsWanted = (params.get('years') || '').trim(), ym = /^(\d{4})(?:\s*[-–]\s*(\d{4}))?$/.exec(yearsWanted);
 const nowWanted = /^\d{4}-\d{2}-\d{2}$/.test(params.get('now') || '') ? params.get('now') : '', lookback = params.get('lookback');
-const oneYear = wantYear >= 1770 && wantYear <= 1810, timeWanted = oneYear || !!ym || yearsWanted === 'all' || !!nowWanted || !!lookback;
+const wantYear = Number(params.get('year')), oneYear = wantYear >= 1770 && wantYear <= 1810, timeWanted = oneYear || !!ym || yearsWanted === 'all' || !!nowWanted || !!lookback;
 if (oneYear) { state.now = endOfYear(wantYear); state.span = YEAR; }
 if (ym) { const a = Math.max(1770, +ym[1]), b = Math.min(1810, +(ym[2] || ym[1])); if (a <= b) { state.now = endOfYear(b); state.span = (b - a + 1) * YEAR; } }
 const urlColour = params.get('colour') || params.get('color');
@@ -440,7 +480,7 @@ const nearSize = v => SIZES.reduce((a, b) => Math.abs(Math.log(b / v)) < Math.ab
 const urlSize = Number(params.get('size'));
 state.size = urlSize > 0 ? nearSize(urlSize) : state.size > 0 ? nearSize(state.size) : 100;
 let saveTimer = 0;
-const save = () => { if (EXHIBIT || WATCH || touring) return; clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { const {q, ...rest} = state; localStorage.setItem(STORE, JSON.stringify(rest)); } catch {} }, 400); };
+const save = () => { if (EXHIBIT || WATCH || touring || finding) return; clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { const {q, ...rest} = state; localStorage.setItem(STORE, JSON.stringify(rest)); } catch {} }, 400); };
 const clampNow = d => Math.min(maxDay, Math.max(0, d));
 state.now = clampNow(state.now); state.span = Math.min(42 * YEAR, Math.max(60, state.span));
 // The story a link names; a matched story that is the twin of a reviewed one opens as the reviewed star.
@@ -985,7 +1025,7 @@ function setSearchColours() {
 // search to compare, makes colour show the searches.
 async function runSearch(q, keepColour) {
   interact();   // Drift waits while you look at the results
-  state.q = (q || '').trim(); $('q').value = state.q; if (siteQ && document.activeElement !== siteQ) siteQ.value = state.q; syncChips();
+  const asked = state.q = (q || '').trim(); $('q').value = state.q; if (siteQ && document.activeElement !== siteQ) siteQ.value = state.q; syncChips();
   syncReceipt();   // the line names the search at once; the stars follow when it has run
   const slots = parseSlots(state.q);
   if (!slots.length) {
@@ -996,8 +1036,9 @@ async function runSearch(q, keepColour) {
     const TB = BOOT.bytes && BOOT.bytes.text;
     caption(`Loading the search text, once${TB ? ` (${MB(TB)} MB)` : ''}…`);
     textLoading = textLoading || fetchJSON('telescope-text.json?v=' + BOOT.stamp, TB,
-      (f, got) => caption(`Loading the search text, once: ${MB(got)} of ${MB(TB)} MB…`)).then(j => { TEXT = j.text; });
+      (f, got) => { if (state.q) caption(`Loading the search text, once: ${MB(got)} of ${MB(TB)} MB…`); }).then(j => { TEXT = j.text; });   // only while a search waits for it
     try { await textLoading; } catch { textLoading = null; caption('Could not load the search text.'); return; }
+    if (state.q !== asked) return;   // another search, or none, was asked for while the text loaded: this one gives way
   }
   if (!keepColour && slots.length > SLOTS.length) bySearch = true;
   SLOTS = slots; slotCounts = SLOTS.map(() => 0); let n = 0;
@@ -1453,7 +1494,7 @@ function choose(i, quiet = false, focus = false) {
 function letGo(stopVoice = true) {
   if (sel < 0) return;
   const i = sel; sel = -1; litText = ''; pane.hidden = true; document.body.classList.remove('story-open'); if (paneView._story) paneView._story.stop();
-  stopReading(); sheetBack(); storyParam(''); drawAxes();
+  stopReading(); sheetBack(); sheetClosed(); storyParam(''); drawAxes();
   if (stopVoice && Radio.live.has('star:' + i)) Radio.live.stop('star:' + i);
   pinned.delete(i);
 }
@@ -1471,15 +1512,17 @@ function openStory(focus) {
   const i = sel, told = D.kind[i] ? (BOOT.storylines || {})[D.id[i]] : null;   // a reviewed story that a thread tells
   const facts = starInfo(i).slice(3).map(e => Object.assign(document.createElement('span'), {className: 'sv-wide', textContent: e.textContent}));   // where first printed, its topic
   const trace = Object.assign(document.createElement('div'), {id: 'story-trace', className: 'trace'}); trace.setAttribute('role', 'group'); trace.setAttribute('aria-label', 'Trace a word');
-  pane.hidden = false; document.body.classList.add('story-open'); pane.scrollTop = 0; sheetStar(i);
+  pane.hidden = false; document.body.classList.add('story-open'); pane.scrollTop = 0; sheetStar(i); sheetOpened();
   const made = Story.open(paneView, D.id[i], {year: D.year[i], stamps: {reviewed: BOOT.reviewed_stamp, years: BOOT.year_stamp},
     lit: litText, onText: id => { if (sel === i) { litText = id; syncReceipt(); } },
+    prefer: finding && findingNow() && findingNow().story === D.id[i] ? findingNow().prefer : '',   // a finding on misreadings opens its story on a misread printing
     thread: told ? {href: told[0], title: 'Read it as a thread: ' + told[1]} : null,
     listen: {can: p => canRead(i, p), on: p => !!reading && reading.i === i && (!p || reading.key === p.oid), stop: stopReading,
              toggle: (p, paper) => { if (reading && reading.i === i && reading.key === p.oid) stopReading(); else readAloud(i, p, paper); }},
     onClose: () => { letGo(); view.focus({preventScroll: true}); }, foot: [...facts, trace]})
-    .then(v => { if (!v || sel !== i) return null; if (focus) v.focus(); if (EXHIBIT) { v.start(); setInterval(() => { if (sel === i) v.start(); }, 16000); } return v; });   // in the exhibition its days play again and again
+    .then(v => { if (!v || sel !== i) return null; placeFinding(); if (focus) v.focus(); if (EXHIBIT) { v.start(); setInterval(() => { if (sel === i) v.start(); }, 16000); } return v; });   // in the exhibition its days play again and again
   traceChips(i, trace); Radio.live.clips.load().then(syncStory);   // whether the printing shown has a recording, for Read aloud
+  placeFinding();   // a finding that is this story stands at its top, also while the story is being fetched
   return made;
 }
 function syncStory() { if (sel >= 0 && paneView._story) paneView._story.syncListen(); }
@@ -1528,6 +1571,26 @@ function sheetStar(i) {
   });
 }
 function sheetBack() { if (sheetFrom === null) return; const y = sheetFrom; sheetFrom = null; if (sheetLike.matches) scrollTo({top: y, behavior: reduced ? 'auto' : 'smooth'}); }
+// The phone's Back closes the sheet (the owner, 2 December 2026: "yes"). Opening it adds an entry to the browser's history;
+// Back takes the entry away and the story closes with it. Closed any other way, the entry is taken back, so that the
+// next Back leaves the page as it always did. Not during the tour (its own Back and Next lead through it), the
+// exhibition or Watch, and not on a wide screen, where the story stands beside the sky.
+// A story opened while the entry of the one just closed is still being taken back (the browser steps back a moment
+// after it is asked) waits for that step, and gets its entry then (sheetAgain): added at once, it would be stepped over.
+let sheetEntry = false, sheetUndo = false, sheetAgain = false;
+function sheetOpened() {
+  if (sheetEntry || !sheetLike.matches || touring || EXHIBIT || WATCH) return;
+  if (sheetUndo) { sheetAgain = true; return; }
+  try { history.pushState({nnsSheet: 1}, ''); sheetEntry = true; } catch {}
+}
+function sheetClosed() { sheetAgain = false; if (!sheetEntry) return; sheetEntry = false; sheetUndo = true; try { history.back(); } catch { sheetUndo = false; } }
+addEventListener('popstate', () => {
+  if (sheetUndo) {   // our own step back, after the story was closed by its button, the sky or Esc
+    sheetUndo = false; if (sheetAgain) { sheetAgain = false; if (sel >= 0) sheetOpened(); }
+    lastLink = ''; syncReceipt(); return;   // the entry stepped back to has the address of when the sheet opened: written again, as the page stands now
+  }
+  if (sheetEntry) { sheetEntry = false; if (sel >= 0) { letGo(); view.focus({preventScroll: true}); } }   // the visitor's Back: the story closes
+});
 // The story closes when its star has left the view (time travelled, a filter).
 function starStays() { if (sel >= 0 && W && (!visible(sel) || fade(state.now - D.first[sel]) < .05)) letGo(false); }
 // Trace a word: up to three words of the title whose stories are spread over the years or the months unlike the archive's
@@ -1682,6 +1745,7 @@ function timeParams(u) {
 }
 const shownColour = () => state.q && bySearch ? 'search' : state.colour;   // as colourMode(), also while a linked search is still loading
 function linkFor() {
+  if (finding) return 'telescope.html?finding=' + finding;   // a finding is its own address while its view stands (the findings in the sky, below)
   const u = new URLSearchParams();
   u.set('evidence', state.show.matched ? 'all' : 'checked'); if (state.show.matched && state.show.long) u.set('long', 'on');
   timeParams(u); u.set('min', String(state.min)); if (state.q) u.set('q', state.q);
@@ -1713,9 +1777,10 @@ var receiptReady = false;   // var: updateStatus may run before the line is buil
 let lastLink = '';
 function syncReceipt() {
   if (!receiptReady) return;
+  if (finding && findingKey && findingSig() !== findingKey) leaveFinding(true);   // the view is no longer the finding's: its words go, and the link below is the view's own
   const cfg = receiptCfg(false); Receipt.update($('receipt'), cfg); Receipt.update($('receipt-cap'), cfg);
   if (WATCH) $('scope').style.setProperty('--cap-h', $('receipt-cap').offsetHeight + 'px');   // the search card sits under the caption
-  if (!EXHIBIT && !WATCH && cfg.link !== lastLink) { lastLink = cfg.link; try { history.replaceState(null, '', cfg.link); } catch {} }
+  if (!EXHIBIT && !WATCH && cfg.link !== lastLink) { lastLink = cfg.link; try { history.replaceState(history.state, '', cfg.link); } catch {} }   // the entry keeps its state: the story sheet's mark (sheetOpened)
 }
 Receipt.mount($('receipt'), receiptCfg(false)); Receipt.mount($('receipt-cap'), receiptCfg(true)); receiptReady = true;
 // "#search" in the address: the line's "which stories" step opens, with the search box and its ideas to try. The box takes
@@ -1744,6 +1809,7 @@ let watchKeep = null, watchStill = 0;
 const watchWake = () => { if (!WATCH) return; document.body.classList.remove('still'); clearTimeout(watchStill); watchStill = setTimeout(() => { if (WATCH) document.body.classList.add('still'); }, 2500); };
 function setWatch(on, full = true) {
   if (on === WATCH) return;
+  if (on) leaveFinding();   // Watch plays the sky by itself: a finding's words would not follow it
   WATCH = on; document.body.classList.toggle('exhibit', on || EXHIBIT); document.body.classList.toggle('watching', on); $('watch-exit').hidden = !on;
   if (on) {
     watchKeep = {drift: state.drift, span: state.span, now: state.now};
@@ -1913,13 +1979,97 @@ $('loading').classList.add('done'); setTimeout(() => { $('loading').hidden = tru
 function firstHint(key) {
   const el = $('first-hint'); let seen = false;
   try { seen = !!localStorage.getItem(key); } catch {}
-  if (seen || sel >= 0 || TOUR || SEARCH_ASKED || document.body.classList.contains('exhibit')) return;   // a link that opens a story shows the story, not the hint
+  if (seen || sel >= 0 || TOUR || SEARCH_ASKED || finding || document.body.classList.contains('exhibit')) return;   // a link that opens a story shows the story, not the hint
   el.hidden = false;
   const done = () => { el.hidden = true; try { localStorage.setItem(key, '1'); } catch {} for (const t of ['pointerdown', 'keydown', 'wheel']) document.removeEventListener(t, done, true); };
   for (const t of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(t, done, {capture: true, passive: true});
 }
 
 if (params.get('q')) runSearch(params.get('q'), true);   // colour as the link says (bySearch was set from it)
+// ---- The findings in the sky (3 December 2026, the owner: "按草图做") ----
+// The Findings page states what this archive shows, tested. Each finding is also one view of this sky with a sentence
+// that says what to look at; both pages take them from work/findings_parts.py, so they cannot say different things
+// (BOOT.findings: n, kind, title, say, view). ?finding=4 opens one; the button beside Key opens the first, or the one
+// last shown. The words stand at the top of the sky's own card, over what a search says of itself; a finding that is
+// one story (2 and 3) stands at the top of that story instead.
+//   - ‹ and › go through the findings in place: the stars move from one view to the next.
+//   - A finding stays while the view is its own: the evidence, the years, how widely printed, the search, the
+//     arrangement, and for a story finding its story. Change one of them and the finding is left, since its words would
+//     no longer describe the picture. Turning, zooming, the colour and the star size leave it where it is.
+//   - While a finding is shown Drift waits, the address is the finding's (telescope.html?finding=4), and nothing is
+//     saved over the visitor's own settings.
+//   - Not in the tour, the exhibition or Watch.
+const findingEl = Object.assign(document.createElement('div'), {className: 'fd', innerHTML:
+  '<div class="fd-top"><span class="fd-k"></span><span class="fd-nav"><button type="button" class="fd-prev" aria-label="The finding before" title="The finding before">‹</button>'
+  + '<button type="button" class="fd-next" aria-label="The next finding" title="The next finding">›</button>'
+  + '<button type="button" class="fd-x" aria-label="Leave the findings" title="Leave the findings: the sky stays as it is">✕</button></span></div>'
+  + '<span class="fd-t" role="heading" aria-level="2"></span><span class="fd-s"></span><a class="fd-more">Read the finding: how sure, and what it does not say →</a>'});
+findingEl.setAttribute('role', 'group'); findingEl.setAttribute('aria-label', 'A finding');
+const findingWay = $('findings-way'), findingNow = () => FINDINGS.find(f => f.n === finding) || null;
+let findingLast = 0, findingFocus = null, findingFocusAt = 0;
+// The view a finding stands for, as far as its words depend on it.
+function findingSig() {
+  const f = findingNow();
+  return [+state.show.matched, +state.show.long, Math.round(state.now), Math.round(state.span), state.min, state.q, state.layout, f && f.story ? (sel >= 0 ? D.id[sel] : '') : '*'].join('|');
+}
+// Where the finding's words stand: in the sky's card, or at the top of the open story (after its Close, which keeps its corner).
+function placeFinding() {
+  const f = findingNow(), cap = $('caption');
+  if (!f || (f.story && sel < 0)) { findingEl.remove(); cap.classList.remove('has-finding'); return; }
+  findingEl.classList.toggle('fd-story', !!f.story);
+  if (f.story) {
+    cap.classList.remove('has-finding');
+    const bar = paneView.querySelector('.sv-closebar');
+    if (bar) { if (bar.nextSibling !== findingEl) bar.after(findingEl); } else if (paneView.firstChild !== findingEl) paneView.prepend(findingEl);
+  } else { if (findingEl.parentNode !== cap) cap.prepend(findingEl); cap.classList.add('has-finding'); }
+  if (findingFocus && performance.now() - findingFocusAt < 4000 && (!document.activeElement || document.activeElement === document.body)) findingFocus.focus({preventScroll: true});   // the button just pressed keeps the keyboard when its card moves
+}
+function syncFinding() {   // the button beside Key
+  findingWay.hidden = !FINDINGS.length; if (!FINDINGS.length) return;
+  findingWay.textContent = finding ? `Findings · ${finding} of ${FINDINGS.at(-1).n}` : `${FINDINGS.length} findings`;
+  findingWay.setAttribute('aria-pressed', String(!!finding));
+  findingWay.title = finding ? 'Leave the findings: the sky stays as it is' : 'What this archive shows, tested: each finding as a view of this sky';
+}
+// A finding's view, set in place as its address sets it at start-up (the parameters above): the stars move to it.
+function setFindingView(f) {
+  const v = new URLSearchParams(f.view), ym = /^(\d{4})(?:-(\d{4}))?$/.exec(v.get('years') || ''), i = f.story ? D.id.indexOf(f.story) : -1;
+  if (sel >= 0 && i < 0) letGo();   // from one story finding to another the story changes in place: the phone's sheet stays up
+  Object.assign(state.show, {reviewed: true, matched: v.get('evidence') !== 'checked', long: false});
+  state.min = Number(v.get('min')) || 2; state.angle = v.get('angle') === 'side' ? 'side' : 'front'; state.colour = 'off'; bySearch = true;
+  if (ym) { const a = +ym[1], b = +(ym[2] || ym[1]); state.now = endOfYear(b); state.span = (b - a + 1) * YEAR; }
+  else if (i >= 0) { state.now = D.first[i] + 25; state.span = YEAR; state.min = Math.min(state.min, D.papers[i]); }   // a story's own year, as a link to it opens
+  else { state.span = 41 * YEAR; state.now = maxDay; }
+  state.now = clampNow(state.now); perMonth = null;
+  setLayout(v.get('view') || 'place'); resetCamera();
+  if (i >= 0) choose(i, true);
+  runSearch(v.get('q') || '');
+}
+function showFinding(n, arriving = false) {   // arriving: the address named it, and the page has started on its view
+  const f = FINDINGS.find(x => x.n === n); if (!f || touring || EXHIBIT || WATCH) return;
+  if (!finding) findingDrift = state.drift;
+  finding = findingLast = n; findingKey = '';   // no key while the view is being set: nothing is left half-way
+  findingEl.querySelector('.fd-k').textContent = `Finding ${n} of ${FINDINGS.at(-1).n} · ${f.kind}`;
+  findingEl.querySelector('.fd-t').textContent = f.title; findingEl.querySelector('.fd-s').textContent = f.say;
+  findingEl.querySelector('.fd-more').href = 'findings.html#f' + n;
+  state.drift = false;
+  if (!arriving) setFindingView(f);
+  placeFinding(); syncFinding(); $('drift').setAttribute('aria-pressed', 'false');
+  findingKey = findingSig(); lastLink = ''; syncReceipt();
+  if (f.story && !arriving && sheetLike.matches && !reduced) setTimeout(() => { if (finding === n && sel >= 0) sheetStar(sel); }, 1600);   // the stars have settled: the strip of sky over the sheet shows the story's star
+  if (!f.story && matchMedia('(max-width:999px)').matches) requestAnimationFrame(() => $('caption').scrollIntoView({block: 'nearest', behavior: reduced || arriving ? 'auto' : 'smooth'}));   // under the sky on a narrow screen: brought into view
+}
+function leaveFinding(within = false) {   // within: syncReceipt found the view changed, and goes on to write the view's own link
+  if (!finding) return;
+  finding = 0; findingKey = ''; findingFocus = null; state.drift = findingDrift; interact();   // Drift comes back as it was, after its usual wait
+  placeFinding(); syncFinding(); $('drift').setAttribute('aria-pressed', String(state.drift));
+  lastLink = ''; if (!within) syncReceipt();
+}
+const findingStep = d => e => { const k = FINDINGS.findIndex(f => f.n === finding), to = FINDINGS[(k + d + FINDINGS.length) % FINDINGS.length]; findingFocus = e.currentTarget; findingFocusAt = performance.now(); showFinding(to.n); };
+findingEl.querySelector('.fd-prev').addEventListener('click', findingStep(-1));
+findingEl.querySelector('.fd-next').addEventListener('click', findingStep(1));
+findingEl.querySelector('.fd-x').addEventListener('click', () => { leaveFinding(); findingWay.focus({preventScroll: true}); });
+findingWay.addEventListener('click', () => { if (finding) leaveFinding(); else showFinding(findingLast || FINDINGS[0].n); });
+syncFinding();
 // ---- The tour (1 December 2026, the owner; redrawn the same evening after the owner's notes on a 27-inch screen) ----
 // A first visit is walked through the site on the pages themselves, one star kept in view the whole way: the sky · one
 // star · the same stars by topic · by season · its story · and, on the Threads page, its thread. It runs when the address
@@ -2042,6 +2192,7 @@ function startTour(i, first = 0) {
 }
 if (storyIndex >= 0 && TOUR) startTour(storyIndex, +params.get('tour') - 1);
 else if (storyIndex >= 0 && (EXHIBIT || !bigScreen())) choose(storyIndex, true);   // the linked story, chosen: its story is open (no sound before a touch)
+if (finding) showFinding(finding, true);   // ?finding=4: the page has started on the finding's view; now its words
 </script>
 </body>
 </html>

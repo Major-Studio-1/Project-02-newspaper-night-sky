@@ -83,7 +83,8 @@
   // printing to show first: the one a thread's ledger quotes) · notes {legacy id: html} (the ledger's notes on single
   // printings) · says (html: a thread's sentence on what the text says) · thread {href, title} · sky (href) ·
   // listen {can(p): 'recorded' | 'voice' | '', on(p), toggle(p, paper), stop()} (a page's own reading aloud of the
-  // printing shown) · onClose · foot (nodes for the foot)
+  // printing shown) · onClose · foot (nodes for the foot) · prefer (a scan grade, such as 'major_problem': the earliest
+  // printing with it is shown first)
   function render(el, s, opts = {}) {
     const rev = s.tier === 'reviewed', N = s.printings.length, P = s.papers.length;
     const state = {sel: 0, text: Math.max(-1, s.texts.findIndex(t => t.id === (opts.text || opts.lit))), timer: 0};
@@ -173,8 +174,12 @@
       if (o) { const x = X(day(o.date)); mark.append(S('line', {class: 'sv-ol', x1: x, x2: x, y1: 0, y2: P * RH + 2}), S('path', {class: 'sv-o', d: `M${x} ${P * RH + 1}l4.5 4.5-4.5 4.5-4.5-4.5z`})); keyOrigin.append(h('i', {class: 'q'}, '◇ '), o.label); }
     }
     function setText(k, btn) { state.text = k; for (const b of texts.children) b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); mood(); if (!lit(s.printings[state.sel])) show(best()); if (opts.onText) opts.onText(k < 0 ? '' : s.texts[k].id); }
-    // The printing shown first: the earliest whose transcription the scan check found faithful, else the earliest.
-    const best = () => { const q = opts.first ? s.printings.findIndex(p => p.lid === opts.first && lit(p)) : -1, k = q >= 0 ? q : s.printings.findIndex(p => lit(p) && p.check === 'faithful'); return k >= 0 ? k : s.printings.findIndex(lit); };
+    // The printing shown first: the earliest whose transcription the scan check found faithful, else the earliest. A page
+    // about another grade asks for it (opts.prefer: the Telescope's finding on misreadings opens on a misread printing).
+    const best = () => {
+      const q = opts.first ? s.printings.findIndex(p => p.lid === opts.first && lit(p)) : -1, w = q < 0 && opts.prefer ? s.printings.findIndex(p => lit(p) && p.check === opts.prefer) : -1;
+      const k = q >= 0 ? q : w >= 0 ? w : s.printings.findIndex(p => lit(p) && p.check === 'faithful'); return k >= 0 ? k : s.printings.findIndex(lit);
+    };
 
     // Read aloud stands at the printing shown, since it is that printing's words that are read (the owner, 2 December
     // 2026: "Hear", at the top beside Copy link, was hard to find and easy to take for Play). The page says whether it

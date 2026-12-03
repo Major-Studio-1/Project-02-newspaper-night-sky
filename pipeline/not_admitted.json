@@ -6063,7 +6063,7 @@
    "item": "A digest of London and Halifax news, printed in pieces (matched family R1776-0003)",
    "papers": 13,
    "kind": "digest, list or proceedings",
-   "reason": "Several unrelated paragraphs, not one printed item.",
+   "reason": "Several unrelated paragraphs, not one printed item. Its single paragraphs were counted by their own words in round four (3 December 2026, C-09): the seventeen printed by 9 or more papers are admitted as stories of their own, and the others are listed.",
    "source": "stories_1776.json#not_admitted/London and Halifax news digest (R1776-0003, 13 papers)"
   },
   {
@@ -6265,6 +6265,86 @@
    "kind": "not chosen: month and kind covered",
    "reason": "Round one read 101 documents in 7 or more papers and listed only some of those it did not choose; they can be read again in a later round.",
    "source": "story_discovery_1776/README.md#Candidates for a later round/with the other 7- and 8-paper items round one did not choose"
+  },
+  {
+   "year": 1776,
+   "item": "London, March 1776: Colonel St. Paul appointed Minister Plenipotentiary to the Court of France",
+   "papers": 7,
+   "kind": "not chosen: month and kind covered",
+   "reason": "7 papers by its own words; not chosen: June and July 1776 are covered.",
+   "source": "stories_1776_round4.json#not_admitted/London, March 1776: Colonel St. Paul appointed Minister Plenipotentiary to the Court of France"
+  },
+  {
+   "year": 1776,
+   "item": "London, 2 April 1776: Mr. Hartley's motion in the Commons for an account of the cost of the war",
+   "papers": 8,
+   "kind": "digest, list or proceedings",
+   "reason": "8 papers; a report of proceedings in the Commons; not chosen.",
+   "source": "stories_1776_round4.json#not_admitted/London, 2 April 1776: Mr. Hartley's motion in the Commons for an account of the cost of the war"
+  },
+  {
+   "year": 1776,
+   "item": "London, April 1776: letters from Warsaw on Prince Henry of Prussia's journey to Petersburg",
+   "papers": 8,
+   "kind": "not chosen: month and kind covered",
+   "reason": "8 papers; not chosen: June and July 1776 are covered.",
+   "source": "stories_1776_round4.json#not_admitted/London, April 1776: letters from Warsaw on Prince Henry of Prussia's journey to Petersburg"
+  },
+  {
+   "year": 1776,
+   "item": "London, April 1776: private letters from Lord Percy at Boston received at Northumberland House",
+   "papers": 8,
+   "kind": "not chosen: month and kind covered",
+   "reason": "8 papers; not chosen: June and July 1776 are covered.",
+   "source": "stories_1776_round4.json#not_admitted/London, April 1776: private letters from Lord Percy at Boston received at Northumberland House"
+  },
+  {
+   "year": 1776,
+   "item": "London, April 1776: the two French ships seen up the Delaware with ammunition",
+   "papers": 6,
+   "kind": "below the rule",
+   "reason": "6 papers; below the rule.",
+   "source": "stories_1776_round4.json#not_admitted/London, April 1776: the two French ships seen up the Delaware with ammunition"
+  },
+  {
+   "year": 1776,
+   "item": "Halifax, 14 May 1776: a fleet of transports seen off Canso, supposed bound for Quebec",
+   "papers": 8,
+   "kind": "not chosen: month and kind covered",
+   "reason": "8 papers; not chosen: June and July 1776 are covered.",
+   "source": "stories_1776_round4.json#not_admitted/Halifax, 14 May 1776: a fleet of transports seen off Canso, supposed bound for Quebec"
+  },
+  {
+   "year": 1776,
+   "item": "Halifax, May 1776: a packet from England for Admiral Shuldham and General Howe",
+   "papers": 7,
+   "kind": "not chosen: month and kind covered",
+   "reason": "7 papers; not chosen: June and July 1776 are covered.",
+   "source": "stories_1776_round4.json#not_admitted/Halifax, May 1776: a packet from England for Admiral Shuldham and General Howe"
+  },
+  {
+   "year": 1776,
+   "item": "Halifax, 28 May 1776: a French schooner sent in by the Orpheus frigate",
+   "papers": 7,
+   "kind": "not chosen: month and kind covered",
+   "reason": "7 papers; not chosen: June and July 1776 are covered.",
+   "source": "stories_1776_round4.json#not_admitted/Halifax, 28 May 1776: a French schooner sent in by the Orpheus frigate"
+  },
+  {
+   "year": 1776,
+   "item": "Halifax, May 1776: the brig Elliot arrived from London",
+   "papers": "5 or 6",
+   "kind": "below the rule",
+   "reason": "5 or 6 papers; below the rule.",
+   "source": "stories_1776_round4.json#not_admitted/Halifax, May 1776: the brig Elliot arrived from London"
+  },
+  {
+   "year": 1776,
+   "item": "Delaware's instructions to its deputies in Congress, June 1776",
+   "papers": "3 or 4",
+   "kind": "below the rule",
+   "reason": "3 or 4 papers by their own words (the Pennsylvania Journal of 19 June, Dixon and Hunter's Virginia Gazette of 13 July, the Pennsylvania Gazette of 31 July); below the rule. Found by the widely printed check as a passage that shares a clause ('reserving to the people of this colony the sole and exclusive right of regulating the internal government') with Pennsylvania's instructions, which round one admitted.",
+   "source": "stories_1776_round4.json#not_admitted/Delaware's instructions to its deputies in Congress, June 1776"
   },
   {
    "year": 1777,

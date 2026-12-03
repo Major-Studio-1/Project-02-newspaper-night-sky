@@ -718,7 +718,21 @@ With a matched story open on a phone, the owner found three things wrong: the st
 - **Close has its own corner:** a round button at the story's top right, which stays there while the story is scrolled, on every screen.
 - **Two buttons, named by what they do.** The picture's button is "Day by day": the days pass, and each printing appears on its day. "Read aloud", with a speaker, stands beside the words of the printing shown and reads that printing.
 - **Every story can be heard.** A printing of an AI-reviewed story has its own recording, introduced by the announcer; until now only a story's first printing could be heard. A matched story is read by the browser's own voice, as the radio once read a passage without a recording. Where a browser has no voice, the button is not there.
-- *Checked* at four window sizes by script: where the sheet stands, that Close is on top, what the buttons say, and what was handed to the browser's speech (recorded, not spoken). *Not checked:* sound on a real iPhone, touch on the strip of sky, and the system's Back gesture, which still leaves the page.
+- *Checked* at four window sizes by script: where the sheet stands, that Close is on top, what the buttons say, and what was handed to the browser's speech (recorded, not spoken). *Not checked:* sound on a real iPhone and touch on the strip of sky.
+- **Back closes the sheet** (the same night, at the owner's word). Opening the sheet adds one entry to the browser's history; the phone's Back takes it away and the story closes, the visitor still on the sky. Closed by its button or by a tap on the sky, the entry is taken back, so the next Back leaves the page as it always did. On a wide screen, and during the tour, Back means what it meant. *Not checked:* the gesture on a real phone.
+
+### The findings, in the sky (3 December 2026)
+
+The Findings page states seven things this archive shows, each tested. A visitor on the Telescope had no way to them but the footer. The owner chose a sketch in which each finding is also one ready view of the sky.
+
+- **A finding is a view and a sentence.** The sentence says what to look at and stands in the sky's own card, over what a search says of itself; a finding that is one story (the misread resolution, the Declaration) stands at the top of that story. Each links to the finding itself: how sure it is, and what it does not say.
+- **One source for both pages.** `pipeline/findings_parts.py` writes the Findings page and the sky's seven sentences from the same numbers, so they cannot say different things. Every view counts all stories in two or more newspapers, as the findings do.
+- **‹ and › go through the seven in place**: the stars move from one view to the next. The button beside Key, "7 findings", is the way in; each finding has an address (`telescope.html?finding=4`), and the first door of each finding on the Findings page leads to it.
+- **A finding is left when the view is no longer its own** (the evidence, the years, how widely printed, the search, the arrangement, or its story): its words would no longer describe the picture. Turning, zooming, the colour and the star size leave it in place.
+- **The thin years are shown as a spiral.** On the map the years 1784 to 1786 do not look thin. Seen from the side, Orbit makes each year one turn, and those three turns are nearly empty.
+- **The misreading is on the screen.** A story opens on its earliest printing whose transcription matches the scan; the finding on misreadings opens its example on a printing where the machine read "slaves" for "ſtaves", with the scan.
+- *Found on the way:* the Findings page counted the embargo's waves from the data and then described them in words typed earlier ("three European crises between"); with today's data one wave stands between the two American embargoes. The words now follow the data, here and in How it works.
+- *Checked* by script at three window sizes: each finding opened by its address and reached from the one before gives the same view; what leaves a finding and what does not; the phone's Back with a story finding open. *Not checked:* a real phone, a screen reader, a real large monitor.
 
 ## The website
 
@@ -731,7 +745,7 @@ Since 1 December 2026 (the simplification, above) the site has four pages in its
 
 Beside them:
 - **Home** (`index.html`): a first screen, then three blocks (the sky, one story, a thread) over one sky that changes with the scroll; a button starts the tour.
-- **Findings** (`findings.html`) and **Research notes** (`notes.html`), linked from the footer.
+- **Findings** (`findings.html`) and **Research notes** (`notes.html`), linked from the footer. Each finding is also a view of the Telescope's sky (the button "7 findings" beside Key; `telescope.html?finding=4`).
 - **Exhibition** (`exhibit.html`, linked from the footer): a self-running loop for a large screen (below).
 - **Notebook** (`notebook.html`): still built; no page links to it.
 - `pulses.html` sends the old Pulses links on to the story or the sky.
@@ -851,5 +865,5 @@ How it works:
 | Errors found in the archive itself | `pipeline/archive_errata.py`, with every case in [archive-errata/](archive-errata/) |
 | Checks of the matched stories | `pipeline/transcription_check.py` (every printing against the page's other transcription), `pipeline/audit_matched.py` (the 200-story audit); added to the release, one printing per page, by `pipeline/archive_data/add_checks_layer.py` with `merge_printings.py` |
 | Review decisions and corrections | `pipeline/archive_data/ledgers/`, applied by `pipeline/archive_data/apply_ledger.py`; scan crops made by `pipeline/scan_ledger.py` |
-| Data release | [`data/`](../data) (v0.11.46) |
+| Data release | [`data/`](../data) (v0.11.47) |
 | Website | [`site/`](../site), built by `pipeline/build_pulse_explorer.py` from the templates beside it |

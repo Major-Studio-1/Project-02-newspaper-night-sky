@@ -50,10 +50,23 @@ REVIEWED={
   # under Britain and Europe. Each category lists its stories in the order of their first printing.
   1776:{'categories':[
           ('war','War and the armies',['quebec-siege-1776','boston-evacuation-letter','barry-takes-edward','sloop-liberty-gunpowder','hopkins-nassau-letter',
-                                       'stuart-letter-to-frontier-inhabitants','savannah-river-letter-13-may-1776','campbell-captured-letter','hudson-warships-1776','washington-patterson-interview','eighty-eight-battalions',
+                                       'stuart-letter-to-frontier-inhabitants',
+                                       # round four (release v0.11.47, 3 December 2026): the London and Halifax column, paragraph by paragraph
+                                       'london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776','bristol-letter-the-fleet-sailed-from-cork-april-1776',
+                                       'gosport-letter-ten-transports-at-spithead-april-1776','halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776',
+                                       'halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776',
+                                       'savannah-river-letter-13-may-1776','campbell-captured-letter','hudson-warships-1776','washington-patterson-interview','eighty-eight-battalions',
                                        'congress-intelligence-october-1776','gates-carleton-retreat']),
           ('britain','Britain and Europe',['king-speech-october-1775','wilkes-speech-commons','penn-before-the-lords','prohibitory-bill-commons',
-                                           'dublin-paper-naval-force','ethan-allen-cork','london-address-to-king-1776','king-speech-may-1776','howe-declarations-1776']),
+                                           'dublin-paper-naval-force','ethan-allen-cork','london-address-to-king-1776',
+                                           # round four (release v0.11.47, 3 December 2026)
+                                           'london-evening-paper-the-hogs-sent-to-boston-march-1776','london-report-orders-to-stop-provisions-for-the-transports-march-1776',
+                                           'london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776','london-paragraph-sending-cavalry-to-america-1776',
+                                           'london-report-money-sent-from-the-bank-to-portsmouth-1776','london-report-the-spaniards-recruiting-four-camps-forming-1776',
+                                           'madrid-letter-the-expedition-against-algiers-given-up-march-1776','london-report-letters-from-stockholm-on-swedens-preparations-april-1776',
+                                           'london-report-the-spaniards-augmenting-their-garrisons-april-1776','london-report-new-regulations-in-the-naval-departments-april-1776',
+                                           'london-report-a-french-fleet-equipped-at-toulon-april-1776','london-report-an-express-from-governor-tryon-april-1776',
+                                           'king-speech-may-1776','howe-declarations-1776']),
           ('government','Independence and American government',['congress-bills-of-credit','congress-fast-day-1776','congress-opens-ports','rhode-island-renunciation',
                                        'congress-may-15-resolution','virginia-independence-resolution','pennsylvania-new-instructions','declaration-of-independence',
                                        'cedars-cartel-report','prize-resolutions-extended','staten-island-conference'])],
@@ -836,7 +849,29 @@ for d in reviewed_list:
         parts[c['id']]=owners[0]
 star_ids={s['id'] for s in stars}
 assert all(p in star_ids for p in parts.values()) and not star_ids&set(parts),'a sub-story is a text of a star, never a star'
-tele_boot={'release_version':manifest['version'],'stamp':tele_stamp,'trace':trace_stamp,'stories':len(stars),'twins':twins,'parts':parts,'storylines':storyline_links,
+# Findings: what the archive shows, tested (work/findings_parts.py). Drawn from the sky's stars, the year index, the
+# Declaration's printings and the checks' outputs: the matched audit and the cycle-length check (run work/check_cycle_lengths.py
+# after a new release; without its output the page leaves that finding out and says so here).
+# They are rendered here, before the Telescope page is written: each finding is also a view of the sky with a sentence
+# (findings_parts.SKY, telescope.html?finding=4), and the Telescope's start-up data carries them.
+import findings_parts
+from site_parts import REPO
+from urllib.parse import parse_qsl
+decl_story=next(s for s in stories if s['id']=='group:declaration-of-independence')
+cycles_file=ROOT.parent/'outputs/story_discovery_all/cycle_lengths.json'
+if not cycles_file.exists(): print('findings: no cycle_lengths.json (run work/check_cycle_lengths.py); finding 6 is left out')
+findings_html=findings_parts.render(years=[(y['year'],y['papers'],y['pages']) for y in years_index],stars=stars,
+    decl_printings=[(paper_name[o['node']],o['date'],towns[o['node']]['place'],towns[o['node']]['lat'],towns[o['node']]['lon']) for o in (observations[m] for m in decl_story['members'])],
+    audit=json.loads((ROOT.parent/'outputs/matched_audit/summary.json').read_text(encoding='utf8')),
+    cycles=json.loads(cycles_file.read_text(encoding='utf8')) if cycles_file.exists() else None,repo=REPO)
+for f in findings_parts.SKY:
+    sid=dict(parse_qsl(f['view'])).get('story'); grade=dict(parse_qsl(f['view'])).get('printing')
+    assert not sid or sid in star_ids, f"finding {f['n']}: its story {sid} is not a star of the sky"
+    if grade:   # the story opens on a printing with this scan grade (a finding on misreadings): it must have one
+        yf=json.loads((reviewed_dir/f"{next(s['year'] for s in stars if s['id']==sid)}.json").read_text(encoding='utf8')); graded={o['id']:o.get('check') for o in yf['observations']}
+        assert any(graded.get(m['id'])==grade for g in yf['groups'] if g['id']==sid for m in g['members']), f"finding {f['n']}: no printing of {sid} has the scan grade {grade}"
+assert len({f['n'] for f in findings_parts.SKY})==len(findings_parts.SKY)>=6, 'each finding has one view of the sky'
+tele_boot={'findings':findings_parts.SKY,'release_version':manifest['version'],'stamp':tele_stamp,'trace':trace_stamp,'stories':len(stars),'twins':twins,'parts':parts,'storylines':storyline_links,
            # The story view (work/story.js) reads one file per year when a star is opened: stamps of those files, so that
            # browsers fetch fresh copies after a rebuild (reviewed/YEAR.json, and years/YEAR.json for a matched story).
            'reviewed_stamp':reviewed_stamp,'year_stamp':hashlib.sha256(b''.join(hashlib.sha256((years_dir/f'{y}.json').read_bytes()).digest() for y in range(1770,1811))).hexdigest()[:12],
@@ -952,6 +987,8 @@ fill_text=lambda s:(s.replace('__N_STORIES__',f'{N_STARS:,}').replace('__N_MATCH
                      # stories are the twin of more than one, and how many stars the sky would hold without drawing twins once
                      .replace('__N_ELIGIBLE__',f"{manifest['counts']['eligible_pages']:,}")   # the release's usable pages
                      .replace('__N_REVIEWED__',f'{len(stories):,}').replace('__N_TWINNED__',f'{len(paired):,}')
+                     # the findings in the sky, and the example of a word's waves in How it works (findings_parts.FACTS)
+                     .replace('__N_FINDINGS__',str(len(findings_parts.SKY))).replace('__EMBARGO_WAVES__',findings_parts.FACTS['embargo_waves']).replace('__EMBARGO_NOTE__',findings_parts.FACTS['embargo_note'])
                      .replace('__N_TWINS_SHARED__',f'{sum(n>1 for n in twin_of.values()):,}').replace('__N_ALL_STARS__',f'{len(families)+len(stories):,}')
                      # the items the reviews read and did not admit (work/not_admitted.py), one row each
                      .replace('__N_NOT_ADMITTED__',f"{len((ROOT.parent/'outputs/not_admitted/not_admitted.csv').read_text(encoding='utf8').splitlines())-1:,}"))
@@ -984,17 +1021,7 @@ method_page=fill_text(method_src).replace('__APPENDIX__',appendix_html)
 assert '__APPENDIX__' not in method_page and n_appendix==12, ('appendix', n_appendix)
 (OUT/'method.html').write_text(fill(method_page,'method',VER,N_STARS),encoding='utf8')
 (OUT/'notes.html').write_text(fill(fill_text((ROOT/'notes.html').read_text(encoding='utf8')),'notes',VER,N_STARS),encoding='utf8')
-# Findings: what the archive shows, tested (work/findings_parts.py). Drawn from the sky's stars, the year index, the
-# Declaration's printings and the checks' outputs: the matched audit and the cycle-length check (run work/check_cycle_lengths.py
-# after a new release; without its output the page leaves that finding out and says so here).
-import findings_parts
-decl_story=next(s for s in stories if s['id']=='group:declaration-of-independence')
-cycles_file=ROOT.parent/'outputs/story_discovery_all/cycle_lengths.json'
-if not cycles_file.exists(): print('findings: no cycle_lengths.json (run work/check_cycle_lengths.py); finding 6 is left out')
-findings_html=findings_parts.render(years=[(y['year'],y['papers'],y['pages']) for y in years_index],stars=stars,
-    decl_printings=[(paper_name[o['node']],o['date'],towns[o['node']]['place'],towns[o['node']]['lat'],towns[o['node']]['lon']) for o in (observations[m] for m in decl_story['members'])],
-    audit=json.loads((ROOT.parent/'outputs/matched_audit/summary.json').read_text(encoding='utf8')),
-    cycles=json.loads(cycles_file.read_text(encoding='utf8')) if cycles_file.exists() else None,repo=REPO)
+# (The findings are rendered above, before the Telescope page: its start-up data carries them.)
 # What we found wrong in the archive itself (work/archive_errata.py, which reads this build's data.json: after a new
 # reviewed year, build, run it, and build again). Without its summary the page leaves the section out and says so here.
 errata_file=ROOT.parent/'outputs/archive_errata/summary.json'
@@ -1051,7 +1078,7 @@ def copy_with_assets(src,dest):
 shutil.rmtree(OUT/'notes',ignore_errors=True)   # notes/ is generated: start clean, so no stale file lingers
 copy_with_assets(ROOT.parent/'outputs/attention_pilot_report.html',OUT/'notes/attention')
 copy_with_assets(ROOT.parent/'outputs/reading_evidence_2026-11-03/reading_notebook.html',OUT/'notes/reading')
-for leftover in [m for m in ['__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
+for leftover in [m for m in ['__N_FINDINGS__','__EMBARGO_WAVES__','__EMBARGO_NOTE__','__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
                  for page in ['index.html','method.html','notes.html','findings.html','notebook.html','stories.html'] if m in (OUT/page).read_text(encoding='utf8')]:
     raise AssertionError('Unfilled placeholder '+leftover)
 assert '__FINDINGS__' not in (OUT/'findings.html').read_text(encoding='utf8') and '__NOTEBOOK__' not in (OUT/'notebook.html').read_text(encoding='utf8')

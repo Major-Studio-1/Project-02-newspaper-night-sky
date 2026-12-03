@@ -1,0 +1,4691 @@
+{
+  "ledger_id": "ledger:stories-1776-round4",
+  "ledger_version": 1,
+  "base_release": "0.11.46",
+  "target_release": "0.11.47",
+  "recorded_date": "2026-12-03",
+  "namespace": "expansion-1776",
+  "evidence_dir": "outputs/story_discovery_1776/evidence",
+  "reviewer": "Claude Code (AI assistant). Not an independent human review.",
+  "method": "The widely printed check of 2-3 December 2026 matched the matched stories printed by 9 or more papers that have no AI-reviewed twin to the reviews' item lists, and found round one's digest of London and Halifax news (R1776-0003) to hold single paragraphs printed by 9 or more papers. Every sentence of the column was counted by its own words over the year's pages from June to September in both transcriptions; each paragraph in 9 or more papers was admitted by the year's rule (R-01, C-09) at the owner's word of 3 December 2026, and every printing compared with its page scan.",
+  "supporting_files": {
+    "work/year_search_pages.py": "retrieval_code",
+    "work/story_phrase_search.py": "retrieval_code",
+    "outputs/story_discovery_all/widely_printed_check/README.md": "retrieval_candidates",
+    "outputs/story_discovery_all/widely_printed_check/scan_read/count_column.py": "retrieval_code",
+    "outputs/story_discovery_all/widely_printed_check/scan_read/column_counts.json": "retrieval_candidates",
+    "work/archive_data/ledgers/make_stories_1776_round4.py": "ledger_code",
+    "work/archive_data/ledgers/stories_1776_round4_review.json": "scan_review",
+    "outputs/story_discovery_1776/SCAN_PROTOCOL.md": "review_protocol"
+  },
+  "scan_scope": "Each crop covers the paragraph, or for the long list of passengers its opening.",
+  "observations": [
+    {
+      "id": "S76-353",
+      "page_key": "sn83020494|1776-06-19|1|1",
+      "excerpt_start": "L O N D O N,",
+      "excerpt_end": "from diseases, and other accidents, only four",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "London, March 1776: an evening paper says that of the hogs shipped to feed the army at Boston only four were landed, at a cost of eleven hundred pounds each, and asks whether such a conquest is worth its cost.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that the paper misprints 'victorous', which RevX silently corrects. It is the first paragraph under 'LONDON, March 29.' (after the Westminster report of April 2), running from the foot of the second column (crop -1) to the top of the third (crop -2); 'Colonel St. Paul is appointed …' follows."
+      ],
+      "crops": [
+        "S76-353-1.jpg",
+        "S76-353-2.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ],
+      "scan_boxes": [
+        [
+          1440,
+          5085,
+          2572,
+          5853
+        ],
+        [
+          2608,
+          482,
+          3727,
+          2652
+        ]
+      ]
+    },
+    {
+      "id": "S76-354",
+      "page_key": "sn83020494|1776-06-19|1|1",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "hayre sack, his cloak, his cantine, his",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "London, March 1776: a writer mocks the plan of sending cavalry to fight riflemen and Indians in America.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'hayre' for the printed 'havre'. The same paper printed the paragraph again on 25 June (S76-389) in another setting of type."
+      ],
+      "crops": [
+        "S76-354.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-355",
+      "page_key": "sn83020494|1776-06-19|1|1",
+      "excerpt_start": "Yesterday morning four waggons laden with",
+      "excerpt_end": "the Transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "London, March 1776: a report that four wagons of money left the Bank under escort for Portsmouth, to pay the ships and transports bound for America.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt; the printed paragraph opens 'Yesterday morning'."
+      ],
+      "crops": [
+        "S76-355.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-356",
+      "page_key": "sn83020494|1776-06-19|1|1",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "stop all other proceedings for 20 days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "London, March 1776: a report that orders were given to stop loading provisions on the transports and to keep the soldiers from embarking for twenty days.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt except that RevX spells 'Victualling' where the print has 'Victualing'. Directly before it is 'Colonel St. Paul is appointed Minister Plenipotentiary to the Court of France.'; 'Yesterday morning four waggons laden with Money …' follows."
+      ],
+      "crops": [
+        "S76-356.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-357",
+      "page_key": "sn83020494|1776-06-19|1|1",
+      "excerpt_start": "MARCH 30. Previous to the departure",
+      "excerpt_end": "before they are paid for their hire.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "London, March 1776: a report that Britain must pay the German princes for their troops before the troops embark for America.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt. The paragraph stands in the London news on the front page of the Extraordinary of 19 June; the cavalry paragraph follows."
+      ],
+      "crops": [
+        "S76-357.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-358",
+      "page_key": "sn83020494|1776-06-19|1|1",
+      "excerpt_start": "Notwithstanding the pacific notions of the",
+      "excerpt_end": "have been hitherto amused with, we are",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "London, March 1776: a report that Spain has long been recruiting its army and navy and is forming four camps, one near Gibraltar.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "The paragraph begins at the foot of page 1 as filed (the Extraordinary's front page; new crop a crop, cut from that page's image) and ends at the head of page 2 (numbered 6), which the batch passage covers from 'credibly informed'. Scan matches it, printing 'principle' and 'Gibralter'; RevX normalises the latter to 'Gibraltar'. The passage's run-on into 'APRIL 2. Mr. Hartley' also matches."
+      ],
+      "crops": [
+        "S76-358.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-359",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "Extract of a Letter from Bristol,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "Bristol, April 1776: a letter reports that the warships and more than forty transports had sailed from Cork.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' three times (fact-changing) and gives the paper's 'N. F.' as 'N. E.'. The same paper printed the letter again on 25 June (S76-386) in another setting of type."
+      ],
+      "crops": [
+        "S76-359.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-360",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "\"Since my last arrived at Spithead",
+      "excerpt_end": "board the guards, &c. going to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "Gosport, April 1776: a letter reports that ten transports had arrived at Spithead to take the Guards to America.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ten'. Here the item stands before the Gosport heading, not under it as in most papers."
+      ],
+      "crops": [
+        "S76-360.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-361",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "Sunday last the Glasgow man of",
+      "excerpt_end": "this Province, Gov. Wright of Georgia, Tho.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "Halifax, May 1776: a report that the Glasgow sailed for England with a convoy carrying the Governor of Nova Scotia, the Governor of Georgia, the Lieutenant-Governor of Massachusetts and Loyalists from Boston.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' (fact-changing by the rule) and changes 'Murrey' and 'Councellors' slightly. The print adds Charles Dudley and George Rome of Newport after the passage's last word."
+      ],
+      "crops": [
+        "S76-361-1.jpg",
+        "S76-361-2.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-362",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "Since our last several Transports and",
+      "excerpt_end": "America, about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "Halifax, May 1776: arriving vessels bring word that transports with German troops were seen going up the Channel to join Admiral Howe, expected to sail for America.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt. The two sentences are set as two paragraphs, the second opening 'By the above vessels'."
+      ],
+      "crops": [
+        "S76-362.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-363",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates, and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "London, April 1776: a report that a French fleet of twelve ships of the line was ready to sail from Toulon.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt, numbers included."
+      ],
+      "crops": [
+        "S76-363.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-364",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "APRIL 19. Yesterday an express arrived",
+      "excerpt_end": "immediately sent to the King at Buckingham-House.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "London, April 1776: a report that an express from Governor Tryon of New York reached Lord Germain's office and was sent on to the King.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt; the paragraph opens with the dateline 'APRIL 19.'"
+      ],
+      "crops": [
+        "S76-364.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-365",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "APRIL 13. General Burgoyne carried with",
+      "excerpt_end": "penetrate into the back settlements of New-England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "London, April 1776: a report that General Burgoyne took 1,200 ready-framed flat-bottomed boats to carry his army across the Lakes into New England.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt except that RevX normalises the printed 'fraimed'. The same paper printed the item again on 25 June (S76-392) in another setting of type."
+      ],
+      "crops": [
+        "S76-365.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-366",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "APRIL 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "London, April 1776: letters from Stockholm report that Sweden is readying its army, fleet and fortresses, and that some think relations with Prussia are strained.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt. The crop shows the paragraph from 'holm adviſe' at the head of column 2; its first line, 'APRIL 16. Letters from Stock-', is at the foot of column 1, cut as a crop. The same paper printed the item again on 25 June (S76-393) in another setting of type."
+      ],
+      "crops": [
+        "S76-366-1.jpg",
+        "S76-366-2.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-367",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "Some new Regulations are to be",
+      "excerpt_end": "Admiralty Board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "London, April 1776: a report that new regulations are coming in the navy, with the dockyard commissioners called before the Admiralty.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt. The same paper prints the item again on 25 June (S76-395) and 2 July (S76-450), each time in a new setting of type."
+      ],
+      "crops": [
+        "S76-367.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-368",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "The Spaniards are augmenting every Garrison",
+      "excerpt_end": "is raised of eighteen Pounders, all Brafs.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "London, April 1776: a report that Spain is strengthening its garrisons in the Straits and has raised a new battery at Barcelona.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'Brafs' for 'Braſs'. The same paper printed the item again on 25 June (S76-396) in another setting of type."
+      ],
+      "crops": [
+        "S76-368.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-369",
+      "page_key": "sn83020494|1776-06-19|1|2",
+      "excerpt_start": "Extract of a Letter from Madrid,",
+      "excerpt_end": "another destination, and are said to be",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "Madrid, March 1776: a letter reports that Spain has given up a second expedition against Algiers and turned the preparations to guarding its settlements in America.",
+      "note": "Earliest printing found.",
+      "scan_findings": [
+        "Scan matches the excerpt. Directly before it is the paragraph 'April 13. General Burgoyne carried with him 1200 flat-bottomed boats … into the back settlements of New-England.'; the Bristol letter of April 13 follows."
+      ],
+      "crops": [
+        "S76-369.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-370",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "Extract of a letter from Bristol,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "The Freeman's Journal prints the Bristol letter of 13 April.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, 'sailed' included, except RevX's 'Farter' for the printed 'Tarter'. The paper prints '40' in figures and 'continu'd'."
+      ],
+      "crops": [
+        "S76-370.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-371",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "\"Since my last arrived at Spithead",
+      "excerpt_end": "board the guards &c. going to America.\"",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "The Freeman's Journal prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ten'. As in the American Gazette of 19 June, the item stands before the Gosport heading, here in quotation marks of its own."
+      ],
+      "crops": [
+        "S76-371.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-372",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "Sunday last the Glasgow man of",
+      "excerpt_end": "Esq; Solicitor General of this province, Gov.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "The Freeman's Journal prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt and prints 'ſailed', which RevX reads correctly here; but RevX turns 'Adino Paddock' into 'Adm. Paddock' (fact-changing) and garbles 'Monk', 'Deblois' and 'Danforth' (minor)."
+      ],
+      "crops": [
+        "S76-372.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-373",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "Since our last several Transports and",
+      "excerpt_end": "America, about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "The Freeman's Journal prints the Halifax paragraphs on the transports with German troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The two sentences are set as two paragraphs."
+      ],
+      "crops": [
+        "S76-373.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-374",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "LONDON March 29, 1776. An evening",
+      "excerpt_end": "accidents, only four hogs were landed, which",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on the hogs sent to Boston.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'crost' for the print's 'crout'. It is the first paragraph under 'LONDON March 29, 1776.' (after the Westminster report of April 2); 'Col. St. Paul is appointed …' follows."
+      ],
+      "crops": [
+        "S76-374.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-375",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havre sack, his cloak, his cantine, his",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt; RevX leaves out only the printed dash before 'The idea'."
+      ],
+      "crops": [
+        "S76-375.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-376",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates, and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on the fleet at Toulon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, numbers included."
+      ],
+      "crops": [
+        "S76-376.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-377",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "immediately sent to the King at Buckingham-House.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on the express from Governor Tryon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt ('Try-on' is broken over two lines)."
+      ],
+      "crops": [
+        "S76-377.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-378",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "April 13. General Burgoyne carried with",
+      "excerpt_end": "penetrate into the back settlements of New-England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on General Burgoyne's boats.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-378.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-379",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "Yesterday morning four waggons laden with",
+      "excerpt_end": "the transports lying there, bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on the money sent to Portsmouth.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-379.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-380",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "Admiralty board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on new regulations in the navy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (the t of 'ſent' is barely inked)."
+      ],
+      "crops": [
+        "S76-380.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-381",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "stop all other proceedings for 20 days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on the orders to stop provisions.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'for all the soldiers'. Directly before it is 'Col. St. Paul is appointed Minister plenipotentiary to the court of France.'; 'Yesterday morning four waggons laden …' follows."
+      ],
+      "crops": [
+        "S76-381.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-382",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "March 30. Previous to the departure",
+      "excerpt_end": "before they are paid for their hire.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on paying the foreign troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including the lower-case 'prince' and 'princes'."
+      ],
+      "crops": [
+        "S76-382.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-383",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "The Spaniards are augmenting every garrison",
+      "excerpt_end": "is raised of eighteen pounders, all Brads.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on the Spanish garrisons.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads 'all Braſs' as 'all Brads', a different word (fact-changing). The batch passage runs on into the next paragraphs, which match."
+      ],
+      "crops": [
+        "S76-383.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-384",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "Notwithstanding the pacific notions of the",
+      "excerpt_end": "no less than four formidable camps at",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on the Spaniards' camps.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'notions'. The second crop shows the next paragraph ('April 2. Mr. Hartley...'), into which the passage runs; it matches too."
+      ],
+      "crops": [
+        "S76-384.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-385",
+      "page_key": "sn83025583|1776-06-22|1|3",
+      "excerpt_start": "Extract of a letter from Madrid,",
+      "excerpt_end": "another destination, and are said to be",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "The Freeman's Journal prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. Directly before it is the paragraph 'April 13. General Burgoyne carried with him 1200 flat-bottomed boats … New-England.'; the Bristol letter of April 13 follows."
+      ],
+      "crops": [
+        "S76-385.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0985"
+      ]
+    },
+    {
+      "id": "S76-386",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "Extract of a Letter from Bristol,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "The American Gazette prints the Bristol letter of 13 April.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' three times (fact-changing). The page (numbered 8, running head 'JUNE 25.') is a second printing by the same paper in another setting of type: it printed the letter on 19 June too (S76-359), with 'N. F.' where this setting has 'N. E.'."
+      ],
+      "crops": [
+        "S76-386.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-387",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "\"Since my last arrived at Spithead",
+      "excerpt_end": "board the guards &c. going to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "The American Gazette prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ten', except that it prints 'boord', which RevX corrects to 'board'. Here the item is the first paragraph under the Gosport heading; the same paper's printing of 19 June (S76-360) is another setting, with the item before that heading."
+      ],
+      "crops": [
+        "S76-387.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-388",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "MARCH 29. An evening paper of",
+      "excerpt_end": "sum of eleven hundred pounds per hog;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on the hogs sent to Boston.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'seven hundred.' without 'pounds'; the print appears to read 'It an army', which RevX gives as 'If'. Under the heading 'LONDON.' the paragraph opens 'March 29.'; before the heading, after a rule, is the end of a numbered list ('… beyond all description or conception.'), and 'March 30. Yesterday morning four waggons …' follows. The same paper printed it on 19 June (S76-353) in another setting of type; this page's running head is 'June 25.'"
+      ],
+      "crops": [
+        "S76-388.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-389",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havre sack, his cloak, his cantine, his",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan reads 'his bucket'; RevX's 'buckler' is a fact-changing transcription error. This is the American Gazette's second printing of the paragraph, in another setting of type (page numbered 8, running head 'June 25.'), after the Extraordinary of 19 June (S76-354)."
+      ],
+      "crops": [
+        "S76-389.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-390",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates, and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on the fleet at Toulon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, numbers included. In this setting the paragraph follows the express paragraph directly: no Percy paragraph stands between them."
+      ],
+      "crops": [
+        "S76-390.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-391",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "APRIL 19. Yesterday an express arrived",
+      "excerpt_end": "sent to the King at Buckingham House.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on the express from Governor Tryon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including the paper's 'Lord George Germaine's' (the other printings in this batch have 'Lord Germaine's', or 'lord Germain's') and 'Governor Tryon, at New-York'. RevX drops the hyphen of 'Buckingham-Houſe' (punctuation only). This is the American Gazette's second printing, in a new setting after 19 June (S76-364); here the Toulon paragraph follows directly, with no Percy paragraph between."
+      ],
+      "crops": [
+        "S76-391.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-392",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "APRIL 13. General Burgoyne carried with",
+      "excerpt_end": "penetrate into the back settlements of New-England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on General Burgoyne's boats.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except that RevX normalises 'fraimed'. This is the American Gazette's second printing of the item, in another setting of type (page numbered 8, running head 'June 25.'), after S76-365."
+      ],
+      "crops": [
+        "S76-392.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-393",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "APRIL 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on the letters from Stockholm.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (the batch's CA text runs into other columns; RevX is right). The page (numbered 8, running head 'JUNE 25.') is a second printing by the same paper in another setting of type: it printed the item on 19 June too (S76-366)."
+      ],
+      "crops": [
+        "S76-393-1.jpg",
+        "S76-393-2.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-394",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "MARCH 30. Yesterday morning four waggons",
+      "excerpt_end": "the transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on the money sent to Portsmouth.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The paper heads the item 'MARCH 30.': a printed difference. This is the American Gazette's second printing of the item, in a new setting, after the Extraordinary of 19 June."
+      ],
+      "crops": [
+        "S76-394.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-395",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "admiralty board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on new regulations in the navy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt; an ink blot covers most of 'the' at the end of the first line, and what shows fits RevX's 'the'. This is the American Gazette's second printing of the item, in a new setting of type after 19 June (S76-367)."
+      ],
+      "crops": [
+        "S76-395.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-396",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "The Spaniards are augmenting every garrison",
+      "excerpt_end": "is raised of eighteen pounders, all brigs.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on the Spanish garrisons.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads 'all braſs' as 'all brigs' (fact-changing). The page (numbered 8, running head 'JUNE 25.') is a second printing by the same paper in another setting of type: it printed the item on 19 June too (S76-368)."
+      ],
+      "crops": [
+        "S76-396.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-397",
+      "page_key": "sn83020494|1776-06-25|1|2",
+      "excerpt_start": "Extract of a Letter from Madrid,",
+      "excerpt_end": "another destination, and are said to be",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "The American Gazette prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including the print's 'in so secure situation' without 'a'. Directly before it is the paragraph 'April 13. General Burgoyne carried with him 1200 flat-bottomed boats … New-England.'; the Bristol letter follows. The page (numbered 8, running head 'June 25.') is a second printing by the same paper in another setting of type: it printed the letter on 19 June too (S76-369)."
+      ],
+      "crops": [
+        "S76-397.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0113",
+        "R1776-0470"
+      ]
+    },
+    {
+      "id": "S76-398",
+      "page_key": "sn83020494|1776-06-25|1|3",
+      "excerpt_start": "H A L I F A",
+      "excerpt_end": "Legge, Esq; Governor, and James Monk, Esq;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "The American Gazette prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' and 'Councellors' as 'Councillors'. The same paper printed the item on 19 June (S76-361) in another setting ('Tho. Oliver', 'Lechmere')."
+      ],
+      "crops": [
+        "S76-398.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0026",
+        "R1776-0186",
+        "R1776-0381",
+        "R1776-1065"
+      ],
+      "scan_boxes": [
+        [
+          245,
+          696,
+          1374,
+          1709
+        ]
+      ]
+    },
+    {
+      "id": "S76-399",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "Extract of a letter from Bristol,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "The New-England Chronicle prints the Bristol letter of 13 April.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' three times and 'ſail' as 'fail' (fact-changing), and gives the paper's 'Tarter' as 'Parter'. The paper takes this news 'From the AMERICAN GAZETTE. SALEM, June 25.'"
+      ],
+      "crops": [
+        "S76-399.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-400",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "LONDON, March 29. An evening paper",
+      "excerpt_end": "only four hogs were landed, which, after",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on the hogs sent to Boston.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt, with '700 pounds', '50,000' and '3000' in figures. It is the first paragraph under 'LONDON, March 29.' (set off by a rule from the Westminster report of April 2); 'Colonel St. Paul is appointed …' follows."
+      ],
+      "crops": [
+        "S76-400.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ],
+      "scan_boxes": [
+        [
+          253,
+          2454,
+          1452,
+          3328
+        ]
+      ]
+    },
+    {
+      "id": "S76-401",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "his havre sack, his cloak, his cantine,",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on sending cavalry to America.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "The word after 'ſending' is faint under a crease, but what shows of it fits 'cavalry', as in the other printings, and cannot be 'a dragoon'; RevX's reading is a fact-changing transcription error. The rest of the paragraph matches."
+      ],
+      "crops": [
+        "S76-401.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-402",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates, and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on the fleet at Toulon.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt, numbers included; the paragraph is the last on the front page. The second crop, a crop, shows only the masthead's '(NUMB. 410.)', which the CA text runs on to; it is not part of the item, and the first crop shows the whole item."
+      ],
+      "crops": [
+        "S76-402-1.jpg",
+        "S76-402-2.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-403",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "immediately sent to the King at Buckingham-House.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on the express from Governor Tryon.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt. The paper heads its column 'From the AMERICAN GAZETTE. SALEM, June 25.' It prints 'Lord Germaine's' with the Percy paragraph after the item, as the American Gazette's page of 19 June does (S76-364); the American Gazette's page of 25 June (S76-391) has 'Lord George Germaine's' and no Percy paragraph."
+      ],
+      "crops": [
+        "S76-403.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-404",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "April 13. General Burgoyne carried with",
+      "excerpt_end": "penetrate into the back settlements of New-England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on General Burgoyne's boats.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-404.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-405",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "LONDON, April 16. Letters from Stockholm",
+      "excerpt_end": "are not right between the two powers:",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on the letters from Stockholm.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-405.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-406",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "Yesterday morning four waggons laden with",
+      "excerpt_end": "the transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on the money sent to Portsmouth.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-406.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-407",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "admiralty board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on new regulations in the navy.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-407.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-408",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "stop all other proceedings for 20 days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on the orders to stop provisions.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt except that RevX spells 'Victualling' where the print has 'Victualing'. Directly before it is 'Colonel St. Paul is appointed Minister Plenipotentiary to the Court of France.'; 'Yesterday morning four waggons laden with money …' follows."
+      ],
+      "crops": [
+        "S76-408.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-409",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "March 30. Previous to the departure",
+      "excerpt_end": "to furnish troops, are expected in England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on paying the foreign troops.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "The crop shows the whole paragraph; the weak match comes from a stain and tear over the ends of its first five lines and from RevX's inserted words. RevX adds 'application likewise dear, and which they used to be supplied with from North-America.' (the head of column 3) and gives 'the sum has been calculated' where the print has 'the ſum[s ſti]pulated': fact-changing transcription errors (new crop a crop shows both columns and the tear)."
+      ],
+      "crops": [
+        "S76-409.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-410",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "The Spaniards are augmenting every Garrison",
+      "excerpt_end": "is raised of eighteen pounders, all Brafs.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on the Spanish garrisons.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'Brafs' for 'Braſs'."
+      ],
+      "crops": [
+        "S76-410.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-411",
+      "page_key": "sn83020482|1776-06-27|1|1",
+      "excerpt_start": "Notwithstanding the pacific notions of the",
+      "excerpt_end": "no less than four formidable camps at",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "The New-England Chronicle prints the London paragraph on the Spaniards' camps.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the item, including 'notions'. The batch passage runs on into the next paragraph ('On the 17th instant six sail of ships from Glasgow...'), where RevX reads 'fail' for the printed 'ſail'."
+      ],
+      "crops": [
+        "S76-411.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0025"
+      ]
+    },
+    {
+      "id": "S76-412",
+      "page_key": "sn83020482|1776-06-27|1|2",
+      "excerpt_start": "HALIFAX, May 14. Sunday last the",
+      "excerpt_end": "Monk, Esq; Solicitor-General of this province, Gov.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "The New-England Chronicle prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed'. The paper abridges the list (no offices for the Olivers or the councillors; 'Col. Royall') but keeps every name, adding Dudley and 'Roome' of Newport."
+      ],
+      "crops": [
+        "S76-412.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0010",
+        "R1776-0381"
+      ]
+    },
+    {
+      "id": "S76-413",
+      "page_key": "sn83020482|1776-06-27|1|2",
+      "excerpt_start": "May 28. Since our last several",
+      "excerpt_end": "America, about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "The New-England Chronicle prints the Halifax paragraphs on the transports with German troops.",
+      "note": "The New-England Chronicle heads this run of news 'From the AMERICAN GAZETTE. SALEM, June 25.'",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ultimo'. The item opens the news dated 'May 28.', and its two sentences are set as two paragraphs."
+      ],
+      "crops": [
+        "S76-413.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0010",
+        "R1776-0381"
+      ]
+    },
+    {
+      "id": "S76-414",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Extract of a letter from Bristol,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "The New-York Packet prints the Bristol letter of 13 April.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' three times (fact-changing) and 'Ruſſel' as 'Ruffel'. In this paper the Madrid letter follows the Bristol letter instead of preceding it."
+      ],
+      "crops": [
+        "S76-414.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-415",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Since my last arrived at Spithead",
+      "excerpt_end": "board the guards, &c. going to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "The New-York Packet prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ten'. The paper prints the item without quotation marks or heading, after the French ships paragraph, and leaves out the Gosport letter that follows it in the other papers."
+      ],
+      "crops": [
+        "S76-415.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-416",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Sunday last the Glasgow man of",
+      "excerpt_end": "Governor Wright of Georgia, Thomas Oliver, Esq;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "The New-York Packet prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' and changes four names slightly ('Murray', 'Joyce', 'Iuman', 'Debois'). The paper adds '(laden chiefly with Boston Tories)', sets the passenger list as a paragraph of its own and leaves out Dudley and Rome."
+      ],
+      "crops": [
+        "S76-416.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-417",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Since our last several transports and",
+      "excerpt_end": "America, about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "The New-York Packet prints the Halifax paragraphs on the transports with German troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ult.' as 'last,'. The item is whole at the foot of column 3, where the Halifax news ends; the second crop (a crop) shows the head of column 4, an advertisement ('Now in the Preſs...'), not the item."
+      ],
+      "crops": [
+        "S76-417-1.jpg",
+        "S76-417-2.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-418",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "LONDON, March 29. An evening paper",
+      "excerpt_end": "only four hogs were landed, which after",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on the hogs sent to Boston.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except the print's apparent 'It an army', which RevX gives as 'If'. It opens the London news: the first paragraph under 'LONDON, March 29.', with a drop initial, after '[To be continued.]' and a rule; 'Colonel St. Paul is appointed …' follows."
+      ],
+      "crops": [
+        "S76-418.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-419",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havre-sack, cloak, his canteen, his broad-sword and",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except that RevX normalises the printed 'cantine' and 'gallopping'; the print has 'his belt' and 'cloak' without 'his', as RevX does."
+      ],
+      "crops": [
+        "S76-419.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-420",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on the fleet at Toulon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, numbers included, with the paper's 'three day's notice'. Here the paragraph stands before the 'April 19.' dateline, directly after the naval regulations paragraph, as in the New-York Gazette (S76-491)."
+      ],
+      "crops": [
+        "S76-420.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-421",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "sent to the King at Buckingham house.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on the express from Governor Tryon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt ('immediately' is poorly inked but legible). Here the Toulon paragraph stands before this one."
+      ],
+      "crops": [
+        "S76-421.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-422",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "April 13. General Burgoyne carried with",
+      "excerpt_end": "penetrate into the back settlements of New-England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on General Burgoyne's boats.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-422.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-423",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "April 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on the letters from Stockholm.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-423.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-424",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Yesterday morning four waggons laden with",
+      "excerpt_end": "the transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on the money sent to Portsmouth.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'was sent'. In this paper the item comes after the debate of April 2."
+      ],
+      "crops": [
+        "S76-424.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-425",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "Admiralty board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on new regulations in the navy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The paper prints 'navy departments', as the New-York Gazette does (S76-494); the other nine printings have 'naval'."
+      ],
+      "crops": [
+        "S76-425.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-426",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "stop all other proceedings for 20 days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on the orders to stop provisions.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except that RevX spells 'Victualling' where the print has 'Victualing'. Directly before it is 'Colonel St. Paul is appointed Minister Plenipotentiary to the Court of France.'; 'March 30. Previous to the departure of the foreign mercenaries …' follows."
+      ],
+      "crops": [
+        "S76-426.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-427",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "March 30. Previous to the departure",
+      "excerpt_end": "before they are paid for their hire.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on paying the foreign troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except that the paper prints 'Waldec', which RevX corrects to 'Waldeck'. In this paper the paragraph follows the War Office paragraph; the cavalry paragraph follows it."
+      ],
+      "crops": [
+        "S76-427.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-428",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "The Spaniards are augmenting every garrison",
+      "excerpt_end": "is raised of 18 pounders, all brass.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on the Spanish garrisons.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'Straights' for the printed 'Streights'."
+      ],
+      "crops": [
+        "S76-428.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-429",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Notwithstanding the pacific notion of the",
+      "excerpt_end": "no less than four formidable camps at",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "The New-York Packet prints the London paragraph on the Spaniards' camps.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-429.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-430",
+      "page_key": "sn83030135|1776-06-27|1|4",
+      "excerpt_start": "Extract of a letter from Madrid,",
+      "excerpt_end": "another destination, and are said to be",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "The New-York Packet prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. Directly before it is the end of the Bristol letter of April 13 ('… sailed from this place for Cork and America.\"'); 'April 16. Letters from Stockholm advise …' follows."
+      ],
+      "crops": [
+        "S76-430.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138"
+      ]
+    },
+    {
+      "id": "S76-431",
+      "page_key": "sn83025583|1776-06-29|1|4",
+      "excerpt_start": "April 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "The Freeman's Journal prints the London paragraph on the letters from Stockholm.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. In this paper the item follows the Madeira paragraph, not the Bristol letter (which the paper had printed on 22 June, S76-370)."
+      ],
+      "crops": [
+        "S76-431.jpg"
+      ],
+      "family": [
+        "R1776-0458",
+        "R1776-0476"
+      ]
+    },
+    {
+      "id": "S76-432",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Excerpt of a letter from Bristol,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the Bristol letter of 13 April.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' three times and 'ſail' as 'fail' (fact-changing), and spells 'Ruſſel' 'Russell'. The batch passage starts at 'This morning': the heading is printed above it, and RevX has it on the line before as 'Excerpt of a letter from Bristol, April 13.'"
+      ],
+      "crops": [
+        "S76-432.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ],
+      "scan_boxes": [
+        [
+          1377,
+          1044,
+          2536,
+          1750
+        ]
+      ]
+    },
+    {
+      "id": "S76-433",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Since my last arrived at Spithead",
+      "excerpt_end": "board the Guards, &c. going to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ten'. The item is the first paragraph under the Gosport heading."
+      ],
+      "crops": [
+        "S76-433.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-434",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Sunday last the Glasgow, Captain Howe,",
+      "excerpt_end": "of this province, Gov. Wright of Georgia,",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' and 'Murrey' as 'Murray'."
+      ],
+      "crops": [
+        "S76-434.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-435",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Since our last several transports and",
+      "excerpt_end": "America, about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the Halifax paragraphs on the transports with German troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The two sentences are set as two paragraphs."
+      ],
+      "crops": [
+        "S76-435.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-436",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "L O N D O N,",
+      "excerpt_end": "from diseases, &c. only four hogs were",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on the hogs sent to Boston.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, with 'diseases, &c.'; RevX spells 'expense' for the print's 'expence'. It is the first paragraph under 'LONDON, March 29.' (after the Westminster report of April 2); 'Col. St. Paul is appointed …' follows."
+      ],
+      "crops": [
+        "S76-436.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ],
+      "scan_boxes": [
+        [
+          239,
+          1365,
+          1414,
+          2127
+        ]
+      ]
+    },
+    {
+      "id": "S76-437",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havre-sack, his cloak, his cantine, his broad",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'could even dream'."
+      ],
+      "crops": [
+        "S76-437.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-438",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on the fleet at Toulon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan reads 'Toulon': the left half of the T's crossbar did not print, so the letter looks like Γ, but it has no bowl and cannot be P. RevX's 'Poulon' is a garble of the place name (not another real place), so minor by the rule; the numbers match."
+      ],
+      "crops": [
+        "S76-438.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-439",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "immediately sent to the King at Buckingham-house.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on the express from Governor Tryon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, with the paper's 'Gov. Tryon'."
+      ],
+      "crops": [
+        "S76-439.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-440",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "April 13. General Burgoyne carried with",
+      "excerpt_end": "penetrate into the back settlements of New-England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on General Burgoyne's boats.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including '1200' (read on the enhanced crop a crop). The item is whole at the foot of column 1 (crop -1); crop -2 shows the Madrid letter at the head of column 2, which is not part of it and explains the weak end match."
+      ],
+      "crops": [
+        "S76-440-1.jpg",
+        "S76-440-2.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-441",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "April 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on the letters from Stockholm.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-441.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-442",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Yesterday morning four waggons laden with",
+      "excerpt_end": "the transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on the money sent to Portsmouth.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-442.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-443",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "Admiralty Board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on new regulations in the navy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-443.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-444",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "all other other proceedings for twenty days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on the orders to stop provisions.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, with 'twenty days' in words and the print's doubled 'other other'; RevX spells 'victualling' for 'victualing'. Directly before it is 'Col. St. Paul is appointed Minister Plenipotentiary to the Court of France.'; RevX's passage runs on into 'Yesterday morning four waggons …', 'March 30. …' and 'It is astonishing …', where it reads 'a better notion' for the print's 'a juſter notion'."
+      ],
+      "crops": [
+        "S76-444.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-445",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "March 30. Previous to the departure",
+      "excerpt_end": "before they are paid for their hire.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on paying the foreign troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan reads 'Waldeck' and 'a juſter notion' in worn type; RevX's 'Wiedeck' and 'better' are transcription errors (graded minor: the name is a garble and 'better' keeps the sense)."
+      ],
+      "crops": [
+        "S76-445.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-446",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "The Spaniards are augmenting every garrison",
+      "excerpt_end": "is raised of 18 pounders, all brass.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on the Spanish garrisons.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX silently corrects the printed 'couſequence'."
+      ],
+      "crops": [
+        "S76-446.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-447",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Notwithstanding the pacific notion of the",
+      "excerpt_end": "no less than four formidable camps at",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the London paragraph on the Spaniards' camps.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that it prints 'Gibralter', which RevX normalises to 'Gibraltar'."
+      ],
+      "crops": [
+        "S76-447.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-448",
+      "page_key": "sn83021126|1776-07-01|1|7",
+      "excerpt_start": "Our Court seems to have quite",
+      "excerpt_end": "to watch over our settlements in America,",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "Dunlap's Pennsylvania Packet prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The letter heads the second column of the page 'SUPPLEMENT to Dunlap's Pennsylvania Packet. July 1, 1776. [No. 245.]'; in reading order the paragraph before it is 'April 13. General Burgoyne carried with him … flat bottomed boats … New-England.' at the foot of the first column, and the Bristol letter follows."
+      ],
+      "crops": [
+        "S76-448.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-449",
+      "page_key": "sn83030493|1776-07-01|1|3",
+      "excerpt_start": "General Burgoyne carried with him 1200",
+      "excerpt_end": "into the back settlements of N.w. England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "The New-York Gazette prints the London paragraph on General Burgoyne's boats.",
+      "note": "The New-York Gazette quotes the paragraph from the Boston Gazette of 24 June, 'under the London Head of April 13'.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'N.w.' for the faintly printed 'New' (and 'Army' for 'army'). The paper names its source, the Boston Gazette of 24 June; the batch passage runs on past the rule into the advertisements (crop -2), which are not part of the item."
+      ],
+      "crops": [
+        "S76-449.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0054",
+        "R1776-0059",
+        "R1776-0060",
+        "R1776-0209",
+        "R1776-0345",
+        "R1776-0569"
+      ]
+    },
+    {
+      "id": "S76-450",
+      "page_key": "sn83020494|1776-07-02|1|2",
+      "excerpt_start": "APRIL 16. Some new regulations are",
+      "excerpt_end": "the admiralty-board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "The American Gazette prints the London paragraph on new regulations in the navy.",
+      "note": "Printed a third time by the American Gazette, in another run of London news, under 'APRIL 16.'",
+      "scan_findings": [
+        "Scan matches the excerpt; 'new' and 'the naval depa-' are faintly inked but legible, and the r of 'admiralty-board' did not print ('boa d'). This is the American Gazette's third printing of the item, in a new setting, under its own dateline 'APRIL 16.' and in a different run of London news (column 1 heads it 'LONDON, April 2.'): not with the Halifax news, and the express and Toulon paragraphs are not beside it."
+      ],
+      "crops": [
+        "S76-450.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0010",
+        "R1776-0026",
+        "R1776-0300",
+        "R1776-0477",
+        "R1776-1081"
+      ]
+    },
+    {
+      "id": "S76-451",
+      "page_key": "sn83025894|1776-07-02|1|2",
+      "excerpt_start": "\"Since my last arrived at Spithead",
+      "excerpt_end": "board the guards, &c. going to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "The Pennsylvania Evening Post prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ten'. The item opens the Gosport extract, whose heading here reads 'dated April 15.'"
+      ],
+      "crops": [
+        "S76-451.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-452",
+      "page_key": "sn83025894|1776-07-02|1|2",
+      "excerpt_start": "Sunday last the Glasgow, Capt. Howe,",
+      "excerpt_end": "of this province, Governor Wright of Georgia,",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "The Pennsylvania Evening Post prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including the paper's 'Leechmere', 'Erwing' and 'Gridly', except that RevX reads the printed 'ſailed' as 'failed'."
+      ],
+      "crops": [
+        "S76-452.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-453",
+      "page_key": "sn83025894|1776-07-02|1|2",
+      "excerpt_start": "H A L I F A",
+      "excerpt_end": "America about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "The Pennsylvania Evening Post prints the Halifax paragraphs on the transports with German troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ult.' as 'last'. The paper sets the item first under 'HALIFAX (Nova-Scotia) May 14.', not under 'May 28.' as the other papers do: a printed difference."
+      ],
+      "crops": [
+        "S76-453.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ],
+      "scan_boxes": [
+        [
+          337,
+          2396,
+          1732,
+          2884
+        ]
+      ]
+    },
+    {
+      "id": "S76-454",
+      "page_key": "sn83025894|1776-07-02|1|2",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havresack, his cloak, his cantine, his broad",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "The Pennsylvania Evening Post prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except that RevX normalises the printed 'gallopping'."
+      ],
+      "crops": [
+        "S76-454.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-455",
+      "page_key": "sn83025894|1776-07-02|1|2",
+      "excerpt_start": "April 13. General Burgoyne carried with",
+      "excerpt_end": "penetrate into the back settlements of New-England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "The Pennsylvania Evening Post prints the London paragraph on General Burgoyne's boats.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt; the number is printed in words."
+      ],
+      "crops": [
+        "S76-455.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-456",
+      "page_key": "sn83025894|1776-07-02|1|2",
+      "excerpt_start": "L O N D O N,",
+      "excerpt_end": "the transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "The Pennsylvania Evening Post prints the London paragraph on the money sent to Portsmouth.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The item opens the page's London news under the dateline 'LONDON, March 20.' (new crop a crop shows the dateline, which the original crop cuts)."
+      ],
+      "crops": [
+        "S76-456.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ],
+      "scan_boxes": [
+        [
+          337,
+          357,
+          1739,
+          698
+        ]
+      ]
+    },
+    {
+      "id": "S76-457",
+      "page_key": "sn83025894|1776-07-02|1|2",
+      "excerpt_start": "March 30. Previous to the departure",
+      "excerpt_end": "before they are paid for their hire.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "The Pennsylvania Evening Post prints the London paragraph on paying the foreign troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'than to permit'."
+      ],
+      "crops": [
+        "S76-457.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-458",
+      "page_key": "sn83025894|1776-07-02|1|2",
+      "excerpt_start": "Extract of a letter from Madrid,",
+      "excerpt_end": "another destination, and are said to be",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "The Pennsylvania Evening Post prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except that the print reads 'in those parts', where RevX has 'these parts'. Directly before it is the paragraph 'April 13. General Burgoyne carried with him twelve hundred flat bottomed boats … New-England.'; RevX's passage runs on into the Gosport letter of April 15 and the Halifax news of May 14, which match."
+      ],
+      "crops": [
+        "S76-458.jpg"
+      ],
+      "family": [
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-459",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "Extract of a letter from Bristol,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the Bristol letter of 13 April.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan reads 'ſailed the 8th'; RevX's 'failed the 3th' changes the date, and RevX reads the other two 'ſailed' as 'failed' too (fact-changing). RevX also reads 'Ruſſel' as 'Ruffel'."
+      ],
+      "crops": [
+        "S76-459.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-460",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "\"Since my last arrived at Spithead",
+      "excerpt_end": "board the Guards, &c. going to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ten'. The item opens the Gosport extract, which here follows the Toulon paragraph directly (no French ships paragraph between them)."
+      ],
+      "crops": [
+        "S76-460.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-461",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "Since our last several transports and",
+      "excerpt_end": "America about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the Halifax paragraphs on the transports with German troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "The crop does show the item; it runs on over the Charleston news below, which explains the weak match at its end. New crop a crop, cut from the page image, shows 'May 28.', the Orpheus paragraph, the item and the Swan paragraph. Scan matches the excerpt, including 'arrived.' without 'here', which this paper leaves out."
+      ],
+      "crops": [
+        "S76-461.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-462",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "LONDON, March 29. An evening paper",
+      "excerpt_end": "sum of eleven hundred pounds per hog;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on the hogs sent to Boston.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'fourcours' for the print's 'fourcrout'. It is the first paragraph under 'LONDON, March 29.' (after the Westminster report ending '… private Bills.'); 'Orders are said to be given …' follows directly."
+      ],
+      "crops": [
+        "S76-462.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-463",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havre-sack, his cloak, his cantine, his broad",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'could even dream'."
+      ],
+      "crops": [
+        "S76-463.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-464",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on the fleet at Toulon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, numbers included. In this setting the paragraph follows the express paragraph directly (no Percy paragraph between them), and the Gosport letter follows it directly (no Dickenson paragraph between them)."
+      ],
+      "crops": [
+        "S76-464.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-465",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "immediately sent to the King at Buckingham-house.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on the express from Governor Tryon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, with the paper's 'Gov. Tryon'. The Toulon paragraph follows directly, with no Percy paragraph between."
+      ],
+      "crops": [
+        "S76-465.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-466",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "April 13. General Burgoyne carried with",
+      "excerpt_end": "penetrate into the back settlements of New-England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on General Burgoyne's boats.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan reads '1300' where the other printings have 1200: a printed difference, not a transcription error."
+      ],
+      "crops": [
+        "S76-466.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-467",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "April 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on the letters from Stockholm.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'at the Pruſſian ports'. The whole item is in crop -1, at the foot of column 1; crop -2 shows the next paragraph ('Letters from Warſaw ...') at the head of column 2."
+      ],
+      "crops": [
+        "S76-467-1.jpg",
+        "S76-467-2.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-468",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "Yesterday morning four waggons laden with",
+      "excerpt_end": "the transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on the money sent to Portsmouth.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-468.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-469",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "Admiralty Board the 2d of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on new regulations in the navy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, which reads 'the 2d of next month'. RevX's run-on through the express and Toulon paragraphs, the Gosport letter and 'HALIFAX (Nova-Scotia) May 14.' also matches the scan."
+      ],
+      "crops": [
+        "S76-469.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-470",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "stop all other proceedings for twenty days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on the orders to stop provisions.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, with 'twenty days' in words. Directly before it is the end of the hogs paragraph ('… is it not paying too dear for such a conquest?'), with no St. Paul paragraph between; RevX's passage runs on into 'Yesterday morning four waggons …', 'March 30. …' and 'It is astonishing …', which also match."
+      ],
+      "crops": [
+        "S76-470.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-471",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "March 30. Previous to the departure",
+      "excerpt_end": "before they are paid for their hire.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on paying the foreign troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-471.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-472",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "The Spaniards are augmenting every garrison",
+      "excerpt_end": "is raised of 18 pounders, all brads.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on the Spanish garrisons.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads 'all braſs' as 'all brads' (fact-changing). The batch passage runs on into the next paragraphs, which match."
+      ],
+      "crops": [
+        "S76-472.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-473",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "Notwithstanding the pacific notion of the",
+      "excerpt_end": "no less than four formidable camps at",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the London paragraph on the Spaniards' camps.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-473.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-474",
+      "page_key": "sn84026371|1776-07-03|1|2",
+      "excerpt_start": "Extract of a letter from Madrid,",
+      "excerpt_end": "another destination, and are said to be",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "The Pennsylvania Gazette prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "The Madrid letter matches the scan. Directly before it is the paragraph 'April 13 General Burgoyne carried with him … flat bottomed boats … New-England.'; RevX's passage runs on into the Bristol letter, where it reads 'failed' for 'ſailed' and '3th' for '8th' (fact-changing there, but outside the item and not graded)."
+      ],
+      "crops": [
+        "S76-474.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0015",
+        "R1776-0054",
+        "R1776-0060"
+      ]
+    },
+    {
+      "id": "S76-475",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "\"This morning arrived here the Hibernia,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the Bristol letter of 13 April.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' three times (fact-changing), 'Briſtol' as 'Brissel' and 'Ruſſel' as 'Russell', and silently corrects the heading's misprint 'Extrct'. The batch passage begins with the Madrid letter printed directly before it; that part matches the scan."
+      ],
+      "crops": [
+        "S76-475.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-476",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "\"Since my last arrived at Spithead",
+      "excerpt_end": "board the Guards, &c. going to America.\"",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan (worn type, legible when enlarged) matches the excerpt, including 'ten'. The item opens the Gosport extract."
+      ],
+      "crops": [
+        "S76-476.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-477",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "H A L I F A",
+      "excerpt_end": "Legge, Esq; Governor and James Mook, Esq;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan (worn type, legible when enlarged) matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' and garbles five names ('Mook', 'Leechmere', 'Joyce', 'Laughlin', 'Deblais' for Monk, Lechmere, Joye, Laughton, Deblois)."
+      ],
+      "crops": [
+        "S76-477.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ],
+      "scan_boxes": [
+        [
+          1604,
+          870,
+          2811,
+          1615
+        ]
+      ]
+    },
+    {
+      "id": "S76-478",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "March 19. An evening paper of",
+      "excerpt_end": "sum of eleven hundred pounds per hog;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the London paragraph on the hogs sent to Boston.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'flood' for 'ſtood', 'Query' for 'Quere' and 'expense' for 'expence'. The paragraph opens with its own date, 'March 29.', after a paragraph ending '… occasions much speculation among the Irish politicians.'; 'Orders are said to be given …' follows."
+      ],
+      "crops": [
+        "S76-478.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-479",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havre sack, his cloak, his canteen, his",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except that RevX normalises 'cantine' and capitalises 'indian'."
+      ],
+      "crops": [
+        "S76-479.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ],
+      "scan_boxes": [
+        [
+          372,
+          3484,
+          1604,
+          3921
+        ]
+      ]
+    },
+    {
+      "id": "S76-480",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the London paragraph on the fleet at Toulon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, numbers included. The paragraph opens column 2; the second crop, a crop, shows it whole. The first crop, a crop, shows only the end of the express paragraph at the foot of column 1."
+      ],
+      "crops": [
+        "S76-480.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-481",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "immediately sent to the King at Buckingham-House.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the London paragraph on the express from Governor Tryon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt; the n of 'Tryon' is faintly inked but has two stems, as CA also reads it. The paragraph ends column 1, whole in the first crop; the second crop, a crop, shows only the start of the Toulon paragraph at the head of column 2."
+      ],
+      "crops": [
+        "S76-481-1.jpg",
+        "S76-481-2.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-482",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "April 13. Gen. Burgoyne carried with",
+      "excerpt_end": "into the back settlements of New England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the London paragraph on General Burgoyne's boats.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Found on the page: the paper prints 'Gen. Burgoyne', which is why the batch has no passage; the existing crop shows the whole item. The page's own RevX text has it ('April 13. Gen. Burgoyne carried with him 1200 flat bottomed boats ... of New England.') and matches the scan."
+      ],
+      "crops": [
+        "S76-482.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-483",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "April 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the London paragraph on the letters from Stockholm.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'the activity' without 'great', except RevX's 'shown' for 'ſhewn'."
+      ],
+      "crops": [
+        "S76-483.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-484",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "stop all other proceedings for twenty days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the London paragraph on the orders to stop provisions.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, with 'twenty days' in words; RevX spells 'victualling' for 'victualing'. Directly before it is the end of the hogs paragraph ('… too dear for such a conquest?'); RevX's passage runs on into 'March 30. General Burgoyne took leave of his Majesty yesterday …' and the next London paragraphs, which match."
+      ],
+      "crops": [
+        "S76-484.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-485",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "Notwithstanding the pacific notion of the",
+      "excerpt_end": "no less than four formidable camps a",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the London paragraph on the Spaniards' camps.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan reads 'four formidable camps a forming', without 'at present': a printed difference, which RevX transcribes correctly."
+      ],
+      "crops": [
+        "S76-485.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ]
+    },
+    {
+      "id": "S76-486",
+      "page_key": "sn85047530|1776-07-03|1|2",
+      "excerpt_start": "Extract of a letter from Madrid,",
+      "excerpt_end": "another destination, and are said to be",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. Directly before it is the paragraph 'April 13. Gen. Burgoyne carried with him 1200 flat bottomed boats … New England.'; the Bristol letter of April 13 follows."
+      ],
+      "crops": [
+        "S76-486.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0060",
+        "R1776-0254",
+        "R1776-1082"
+      ],
+      "scan_boxes": [
+        [
+          376,
+          5023,
+          1596,
+          5549
+        ]
+      ]
+    },
+    {
+      "id": "S76-487",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "\"Since my last arrived at Spithead",
+      "excerpt_end": "board the Guards, &c. going to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "The New-York Gazette prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, including 'ten'. The item opens the Gosport extract."
+      ],
+      "crops": [
+        "S76-487.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-488",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "Sunday last the Glasgow man of",
+      "excerpt_end": "Governor Wright of Georgia, Thomas Oliver, Esq;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "The New-York Gazette prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' and 'Inman', 'Deblois' as 'Iman', 'Debois'. One line ('men of Distinction, viz. Francis Legge, Esq;') is smudged but legible."
+      ],
+      "crops": [
+        "S76-488.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-489",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "Since our last several transports and",
+      "excerpt_end": "America, about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "The New-York Gazette prints the Halifax paragraphs on the transports with German troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The two sentences are set as two paragraphs; 'CHARLESTOWN, May 22.' follows."
+      ],
+      "crops": [
+        "S76-489.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-490",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "March 30. It is astonishing how",
+      "excerpt_end": "belt, his havre-sack, cloak, his cantine, his",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "The New-York Gazette prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan reads 'ſending cavalry' and 'a dragoon'; RevX's 'feeding' and 'dragon' are fact-changing transcription errors. The paragraph opens column 4 under its own date 'March 30.' (crop -2); crop -1 shows only the end of the War Office paragraph at the foot of column 3, which stands before it."
+      ],
+      "crops": [
+        "S76-490-1.jpg",
+        "S76-490-2.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-491",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, three frigates and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "The New-York Gazette prints the London paragraph on the fleet at Toulon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "The crop, though weakly matched at its start on the text layer, shows the whole paragraph, so no new crop was cut; it matches the excerpt, numbers included. Here the paragraph stands before the 'April 19.' dateline, as in the New York Packet (S76-420)."
+      ],
+      "crops": [
+        "S76-491.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-492",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "sent to the King at Buckingham house.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "The New-York Gazette prints the London paragraph on the express from Governor Tryon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. Here the Toulon paragraph stands before this one, as in the New York Packet (S76-421)."
+      ],
+      "crops": [
+        "S76-492.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-493",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "April 2. Yesterday morning four waggons",
+      "excerpt_end": "and transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "The New-York Gazette prints the London paragraph on the money sent to Portsmouth.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The paper dates the item 'April 2.' at its head and prints 'was sent' and 'ships and transports': printed differences."
+      ],
+      "crops": [
+        "S76-493.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-494",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "Admiralty board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "The New-York Gazette prints the London paragraph on new regulations in the navy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The paper prints 'navy departments', as the New York Packet does (S76-425)."
+      ],
+      "crops": [
+        "S76-494.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-495",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "March 29. Orders are said to",
+      "excerpt_end": "stop all other proceedings for 20 days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "The New-York Gazette prints the London paragraph on the orders to stop provisions.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt. The paragraph opens with its own date, 'March 29.'; directly before it is the paragraph ending '… to grant a pardon to any offenders they think proper.', and the next column opens with 'March 30. It is astonishing …' (crop -2 shows only that)."
+      ],
+      "crops": [
+        "S76-495-1.jpg",
+        "S76-495-2.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-496",
+      "page_key": "sn83030493|1776-07-08|1|2",
+      "excerpt_start": "April 16. The Spaniards are augmenting",
+      "excerpt_end": "is raised of 18 pounders, all brass.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "The New-York Gazette prints the London paragraph on the Spanish garrisons.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's '(if' for the damaged 'of'. Here the paragraph opens with its own date, 'April 16.' (RevX has it on the same line, before the batch passage), and follows the paragraph on the frigate Amazon."
+      ],
+      "crops": [
+        "S76-496.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0138",
+        "R1776-0479",
+        "R1776-1082",
+        "R1776-1087"
+      ]
+    },
+    {
+      "id": "S76-497",
+      "page_key": "sn84024739|1776-07-13|1|6",
+      "excerpt_start": "Sunday last the Glasgow , Capt.",
+      "excerpt_end": "Governor Wright of Georgia, Thomas Oliver, Esq;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the Halifax paragraph on the Glasgow's convoy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan (a small microfilm image, legible when enlarged) matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed'."
+      ],
+      "crops": [
+        "S76-497.jpg"
+      ],
+      "family": [
+        "R1776-0001",
+        "R1776-0002",
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-498",
+      "page_key": "sn84024739|1776-07-13|1|6",
+      "excerpt_start": "Since our last several transports and",
+      "excerpt_end": "America about the middle of this month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the Halifax paragraphs on the transports with German troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan (a small microfilm image, legible when enlarged) matches the excerpt, except that RevX reads 'ſail' as 'fail' (fact-changing; medium confidence only because the image cannot show the long s's nub) and the printed 'ult.' as 'last,'. RevX also reads 'ſailed' as 'failed' twice in the shipping notes just above the item."
+      ],
+      "crops": [
+        "S76-498.jpg"
+      ],
+      "family": [
+        "R1776-0001",
+        "R1776-0002",
+        "R1776-0003"
+      ]
+    },
+    {
+      "id": "S76-499",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "Extract of a letter from Bristol,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the Bristol letter of 13 April.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan (a small image of the front page, legible when enlarged) matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' three times and 'ſail' as 'fail' (fact-changing). The paper prints '40' in figures and 'Corke'."
+      ],
+      "crops": [
+        "S76-499.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-500",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "\"Since my last arrived at Spithead",
+      "excerpt_end": "board the Guards &c. going to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "gosport-letter-ten-transports-at-spithead-april-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the Gosport letter on the transports at Spithead.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan (a low-resolution page, read enlarged) matches the excerpt, including 'ten'. The item opens the Gosport extract at the foot of the front page."
+      ],
+      "crops": [
+        "S76-500.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-501",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "LONDON, March 29. AN evening paper",
+      "excerpt_end": "in the very moderate sum of 1100l.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on the hogs sent to Boston.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (a low-resolution page, read enlarged), with the sums in figures, '1100l.' and '700l.' It is the first paragraph under 'LONDON, March 29.', which follows a rule after General Lee's letter ('… is this moment blown up.') near the foot of the first column; the whole paragraph is in crop -1, and crop -2 shows only the next paragraph ('Colonel St. Paul …') at the top of the second column."
+      ],
+      "crops": [
+        "S76-501.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-502",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havresack, his cloak, his cantine, his broadsword,",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on sending cavalry to America.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (a low-resolution page), including 'could even dream'."
+      ],
+      "crops": [
+        "S76-502.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-503",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "The last French mail brought certain",
+      "excerpt_end": "of battle, 3 frigates, and a bomb.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-a-french-fleet-equipped-at-toulon-april-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on the fleet at Toulon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (a low-resolution page, read enlarged): the paper sets the numbers in figures, '12 ſhips' and '3 frigates', as RevX has them; the only printing in this batch to do so. RevX's run-on through the Dickenson paragraph and the Gosport letter also matches the scan."
+      ],
+      "crops": [
+        "S76-503.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-504",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "sent to the king at Buckingham House.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on the express from Governor Tryon.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (a low-resolution page, read enlarged), with the paper's 'lord Germain's' and 'Governour'."
+      ],
+      "crops": [
+        "S76-504.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-505",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "April 13. General Burgoyne carried with",
+      "excerpt_end": "into the back settlements of New England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on General Burgoyne's boats.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (a low-resolution page). The item is whole at the foot of column 2 (crop -1); crop -2 shows the head of column 3 ('Extract of a letter from Madrid'), which is not part of it."
+      ],
+      "crops": [
+        "S76-505-1.jpg",
+        "S76-505-2.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-506",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "April 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on the letters from Stockholm.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan (a small image of the front page, legible) matches the excerpt."
+      ],
+      "crops": [
+        "S76-506.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-507",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "Yesterday morning four waggons laden with",
+      "excerpt_end": "the transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on the money sent to Portsmouth.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt."
+      ],
+      "crops": [
+        "S76-507.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-508",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "admiralty board the 2d of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on new regulations in the navy.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, which reads 'the 2d of next month' (a low-resolution page, read enlarged). RevX's run-on through the express, Percy and Toulon paragraphs, the Dickenson paragraph and the start of the Gosport letter also matches the scan."
+      ],
+      "crops": [
+        "S76-508.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-509",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "stop all other proceedings for 20 days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on the orders to stop provisions.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (a low-resolution page, read enlarged), including 'lying'. Directly before it is 'Colonel St. Paul is appointed minister plenipotentiary to the court of France.', at the head of the second column; 'Yesterday morning four waggons laden with money …' follows."
+      ],
+      "crops": [
+        "S76-509.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-510",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "March 30. Previous to the departure",
+      "excerpt_end": "before they are paid for their hire.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on paying the foreign troops.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (a low-resolution page), including 'are to be advanced' and 'than to permit'."
+      ],
+      "crops": [
+        "S76-510.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-511",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "The Spaniards are augmenting every garrison",
+      "excerpt_end": "is raised of 18 pounders, all brass.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on the Spanish garrisons.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan (a small image of the front page, legible) matches the excerpt."
+      ],
+      "crops": [
+        "S76-511.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-512",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "Notwithstanding the pacific notion of the",
+      "excerpt_end": "not far from the lines of Gibraltar;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the London paragraph on the Spaniards' camps.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that it prints 'pacifick', which RevX normalises."
+      ],
+      "crops": [
+        "S76-512.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-513",
+      "page_key": "sn84024742|1776-07-19|1|1",
+      "excerpt_start": "Extract of a letter from Madrid,",
+      "excerpt_end": "to watch over our settlements in America;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "Purdie's Virginia Gazette prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt (a low-resolution page, read enlarged). The letter heads the third column of the front page (NUMBER 77, July 19, 1776), under the masthead's rule; in reading order the paragraph before it is 'April 13. General Burgoyne carried with him … flat-bottomed boats … New England.' at the foot of the second column, and the Bristol letter follows."
+      ],
+      "crops": [
+        "S76-513.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0735",
+        "R1776-0736"
+      ]
+    },
+    {
+      "id": "S76-514",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "March 29. An evening paper of",
+      "excerpt_end": "sum of eleven hundred pounds per hog;",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-evening-paper-the-hogs-sent-to-boston-march-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on the hogs sent to Boston.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'four-cront' for 'four-crout'. The paragraph opens with its own date, 'March 29.', after 'March 30. Previous to the departure of the foreign mercenaries … before they are paid for their hire.'; 'Col. St. Paul is appointed …' follows."
+      ],
+      "crops": [
+        "S76-514.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ],
+      "scan_boxes": [
+        [
+          178,
+          1821,
+          1288,
+          2240
+        ]
+      ]
+    },
+    {
+      "id": "S76-515",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "It is astonishing how any man",
+      "excerpt_end": "havre-sack, his cloak, his canteen, his broad",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-paragraph-sending-cavalry-to-america-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on sending cavalry to America.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "Scan matches the excerpt except RevX's 'canteen' for the printed 'cantine'. The page filed as 20 July, edition 2, page 1 is a second copy of this front page (No. 1302) in the same setting of type, line for line (as found for a copy not counted); it is not among this batch's printings, so no two printings here share a setting."
+      ],
+      "crops": [
+        "S76-515.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ]
+    },
+    {
+      "id": "S76-516",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "April 19. Yesterday an express arrived",
+      "excerpt_end": "sent to the King at Buckingham House.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-an-express-from-governor-tryon-april-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on the express from Governor Tryon.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "The crop, though weakly matched at its start on the text layer, shows the whole paragraph, so no new crop was cut; it matches the excerpt. The page filed as 20 July, edition 2, page 1 is a second copy of this same setting (same masthead, No. 1302, same line breaks; seen on its image); it is not among this batch's printings. The No. 1303 front page (filed 29 July) does not print this paragraph. On this page no Toulon paragraph follows: after the Percy paragraph comes 'A report prevails ... that Lord George Germaine is to go over to America'."
+      ],
+      "crops": [
+        "S76-516.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ],
+      "scan_boxes": [
+        [
+          1292,
+          1071,
+          2401,
+          1273
+        ]
+      ]
+    },
+    {
+      "id": "S76-517",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "April 13. General Burgoyne carried with",
+      "excerpt_end": "into the back settlements of New England.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on General Burgoyne's boats.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "Scan matches the excerpt; the item is whole at the foot of column 1 (crop -1), and crop -2 shows the head of column 2 ('April 16. Letters from Stockholm'), which is not part of it. The page filed as 20 July, edition 2, page 1 is a second copy of this front page (No. 1302) in the same setting of type, line for line (as found for a copy not counted); it is not among this batch's printings, so no two printings here share a setting."
+      ],
+      "crops": [
+        "S76-517-1.jpg",
+        "S76-517-2.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ]
+    },
+    {
+      "id": "S76-518",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "April 16. Letters from Stockholm advise,",
+      "excerpt_end": "Time, however, will clear up this matter.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-letters-from-stockholm-on-swedens-preparations-april-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on the letters from Stockholm.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "Scan matches the excerpt, except that RevX silently corrects the printed 'Storkholm'. The item heads column 2 (crop -2); crop -1 shows only the end of the Burgoyne paragraph at the foot of column 1. The page filed as 20 July, edition 2, page 1 is a second copy of this setting (not in this batch): one printing, not two."
+      ],
+      "crops": [
+        "S76-518-1.jpg",
+        "S76-518-2.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ]
+    },
+    {
+      "id": "S76-519",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "Yesterday morning four waggons laden with",
+      "excerpt_end": "the transports lying there bound to America.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-money-sent-from-the-bank-to-portsmouth-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on the money sent to Portsmouth.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "The crop does show the item; its third line is creased, which explains the weak match. The new crop a crop (enlarged two times, contrast stretched) shows 'Majeſty's ſhi[ps] and the tranſports lying there bound to America': RevX 'forces' is a transcription error. This page and a copy not counted are two copies of one setting of type."
+      ],
+      "crops": [
+        "S76-519.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ]
+    },
+    {
+      "id": "S76-520",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "Some new regulations are to be",
+      "excerpt_end": "Admiralty Board the second of next month.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-new-regulations-in-the-naval-departments-april-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on new regulations in the navy.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "The crop, though weakly matched at its end on the text layer, shows the whole paragraph, so no new crop was cut; it matches the excerpt. The page filed as 20 July, edition 2, page 1 is a second copy of this same setting (same masthead, No. 1302, same line breaks; seen on its image); it is not among this batch's printings. The No. 1303 front page (filed 29 July) does not print this paragraph."
+      ],
+      "crops": [
+        "S76-520.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ]
+    },
+    {
+      "id": "S76-521",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "Orders are said to be given",
+      "excerpt_end": "stop all other proceedings for twenty days.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-orders-to-stop-provisions-for-the-transports-march-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on the orders to stop provisions.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "Scan matches the excerpt, with 'twenty days' in words; RevX spells 'victualling' for 'victualing'. Directly before it is 'Col. St. Paul is appointed Minister Plenipotentiary to the Court of France.'; 'It is astonishing how any man could ever dream …' and 'April 11. Advice is received from Gibraltar …' follow, and RevX's run-on matches them."
+      ],
+      "crops": [
+        "S76-521.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ]
+    },
+    {
+      "id": "S76-522",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "March 30. Previous to the departure",
+      "excerpt_end": "before they are paid for their hire.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on paying the foreign troops.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "Scan matches the excerpt. A crease hides the upper half of the first line, which explains the weak match; the enhanced crop a crop shows 'March 30. Previous to the departure of the foreign mercenaries to'. The page filed as 20 July, edition 2, page 1 is a second copy of this front page (No. 1302) in the same setting of type, line for line (as found for a copy not counted); it is not among this batch's printings, so no two printings here share a setting."
+      ],
+      "crops": [
+        "S76-522.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ],
+      "scan_boxes": [
+        [
+          178,
+          1608,
+          1287,
+          1965
+        ]
+      ]
+    },
+    {
+      "id": "S76-523",
+      "page_key": "sn84024739|1776-07-20|1|1",
+      "excerpt_start": "The Spaniards are augmenting every garrison",
+      "excerpt_end": "is raised of 18 pounders, all brass.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-augmenting-their-garrisons-april-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on the Spanish garrisons.",
+      "note": "A second copy of this page, in the same setting of type, is filed as 20 July, edition 2, page 1; it is one printing.",
+      "scan_findings": [
+        "Scan matches the excerpt. The page filed as 20 July, edition 2, page 1 is a second copy of this setting (not in this batch): one printing, not two."
+      ],
+      "crops": [
+        "S76-523.jpg"
+      ],
+      "family": [
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0054",
+        "R1776-0253"
+      ]
+    },
+    {
+      "id": "S76-524",
+      "page_key": "sn85047530|1776-07-24|1|2",
+      "excerpt_start": "Our court seems to have quite",
+      "excerpt_end": "to watch over our settlements in America,",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "The Pennsylvania Journal prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan reads the whole letter, dated 'March 19.'; RevX leaves out its last clause ('that they may be in no danger of suffering from the abovementioned disputes') and puts '...' in its place, a fact-changing omission. The letter is the first item under the dateline 'LONDON, April 16.' (before it, a paragraph ending '… sailed from the Thames by this time.'), and 'We hear from Cork …' follows. The same paper printed the letter on 3 July (S76-486), dated March 17, among other neighbours."
+      ],
+      "crops": [
+        "S76-524.jpg"
+      ],
+      "family": [
+        "R1776-0001",
+        "R1776-0002",
+        "R1776-0154",
+        "R1776-0258"
+      ]
+    },
+    {
+      "id": "S76-525",
+      "page_key": "sn83030493|1776-07-29|1|2",
+      "excerpt_start": "Our court seems to have quite",
+      "excerpt_end": "to watch over our settlements in America,",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "The New-York Gazette prints the Madrid letter on the expedition against Algiers.",
+      "note": "Same item as the other printings.",
+      "scan_findings": [
+        "Scan matches the excerpt, dated 'March 19.' Directly before it is the Cork paragraph ending '… The 300 Germans … to be incorporated with the several regiments.'; 'The Minerva, Capt. Gregory, from Jamaica for London …' follows. (The batch's CA text comes from another part of the page.)"
+      ],
+      "crops": [
+        "S76-525.jpg"
+      ],
+      "family": [
+        "R1776-0003",
+        "R1776-0009",
+        "R1776-0154",
+        "R1776-0232",
+        "R1776-0258",
+        "R1776-0305",
+        "R1776-1120"
+      ]
+    },
+    {
+      "id": "S76-526",
+      "page_key": "sn84024739|1776-07-29|1|1",
+      "excerpt_start": "Extract of a letter from BRISTOL,",
+      "excerpt_end": "imagined they must be got quite clear.",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "bristol-letter-the-fleet-sailed-from-cork-april-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the Bristol letter of 13 April.",
+      "note": "The page filed under 29 July (No. 1303) survives in a second copy of the same setting of type, filed as 20 July, edition 2, page 7, under the date line of No. 1302; it is one printing.",
+      "scan_findings": [
+        "The original crop, weakly located on the text layer, does show the whole letter, but small and with the line above it cut; the new crop a crop (enlarged two times, contrast stretched) reads clearly. Scan matches the excerpt, except that RevX reads the printed 'ſailed' as 'failed' three times (fact-changing) and 'Ruſſel' as 'Ruffel'. This page and the page filed as 20 July, edition 2, page 7 are one setting of type, so one printing: that copy is not in this batch."
+      ],
+      "crops": [
+        "S76-526.jpg"
+      ],
+      "family": [
+        "R1776-0001",
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0115"
+      ],
+      "scan_boxes": [
+        [
+          71,
+          1192,
+          629,
+          1494
+        ]
+      ]
+    },
+    {
+      "id": "S76-527",
+      "page_key": "sn84024739|1776-07-29|1|1",
+      "excerpt_start": "LONDON, March 21. NOTWITHSTANDING the pacific",
+      "excerpt_end": "that they have no less than four",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "london-report-the-spaniards-recruiting-four-camps-forming-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the London paragraph on the Spaniards' camps.",
+      "note": "The page filed under 29 July (No. 1303) survives in a second copy of the same setting of type, filed as 20 July, edition 2, page 7, under the date line of No. 1302; it is one printing.",
+      "scan_findings": [
+        "Scan matches the excerpt. The same setting of type as a copy not counted, the copy filed as 20 July, edition 2, page 7, whose date line reads '[JULY 20, 1776.] ... [No. 1302.]': count the two as one printing."
+      ],
+      "crops": [
+        "S76-527.jpg"
+      ],
+      "family": [
+        "R1776-0001",
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0115"
+      ]
+    },
+    {
+      "id": "S76-528",
+      "page_key": "sn84024739|1776-07-29|1|1",
+      "excerpt_start": "Extract of a letter from MADRID,",
+      "excerpt_end": "another destination, and are said to be",
+      "roles": [
+        "report"
+      ],
+      "groups": [
+        "madrid-letter-the-expedition-against-algiers-given-up-march-1776"
+      ],
+      "summary": "Dixon and Hunter's Virginia Gazette prints the Madrid letter on the expedition against Algiers.",
+      "note": "The page filed under 29 July (No. 1303) survives in a second copy of the same setting of type, filed as 20 July, edition 2, page 7, under the date line of No. 1302; it is one printing.",
+      "scan_findings": [
+        "The original crop a crop shows other text (the English Harbour (Antigua) news of June 3, in the second column); the letter is in the first column, cut again from the page image as a crop, and matches the excerpt. Directly before it is the end of the House of Commons report ('… Passed in the negative.\"'); the Bristol letter follows. This front page, headed '[July 29, 1776.] Williamsburg: Printed by Dixon & Hunter. [No. 1303.]', is the same setting of type, line for line, as the page filed as 20 July, edition 2, page 7 (a copy not counted), which is headed '[July 20, 1776.] … [No. 1302.]'."
+      ],
+      "crops": [
+        "S76-528.jpg"
+      ],
+      "family": [
+        "R1776-0001",
+        "R1776-0002",
+        "R1776-0003",
+        "R1776-0115"
+      ],
+      "scan_boxes": [
+        [
+          40,
+          1015,
+          630,
+          1222
+        ]
+      ]
+    }
+  ],
+  "new_groups": [
+    {
+      "id": "madrid-letter-the-expedition-against-algiers-given-up-march-1776",
+      "kind": "message_group",
+      "label": "Madrid, March 1776: 'Our Court seems to have quite given up the proposed attempt of a second expedition against Algiers'",
+      "definition": "Printings of an extract of a letter from Madrid of 17 March 1776 (19 March in two printings): 'Our Court seems to have quite given up the proposed attempt of a second expedition against Algiers. All the preparations for that expedition have now another destination, and are said to be intended to watch over our settlements in America ...' A letter-writer's report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own under its heading. The Pennsylvania Journal printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-orders-to-stop-provisions-for-the-transports-march-1776",
+      "kind": "message_group",
+      "label": "London, 29 March 1776: 'Orders are said to be given from the War-office, and also from the Victualling office, to stop all provisions from being put on board the transport ships'",
+      "definition": "Printings of a paragraph of the London news of 29 March 1776: 'Orders are said to be given from the War-office, and also from the Victualling office, to stop all provisions from being put on board the transport ships, and for the soldiers laying at Portsmouth, Chatham, &c. from embarking, and to stop all other proceedings for 20 days.' A London report ('are said'), as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own. Several papers spell it 'Victualing'.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-evening-paper-the-hogs-sent-to-boston-march-1776",
+      "kind": "message_group",
+      "label": "London, 29 March 1776: 'An evening paper of last night says, out of the provision article of hogs lately sent to Boston ... only four hogs were landed'",
+      "definition": "Printings of a paragraph of the London news of 29 March 1776 that quotes an evening paper: out of the hogs lately sent to Boston as provisions, 'only four hogs were landed, which after paying every expence, stood government in the very moderate sum of eleven hundred pounds per hog'; it asks whether an army of fifty thousand men at three thousand miles, fed at this expense, is 'not paying too dear for such a conquest'. A London paper's account and comment, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-the-spaniards-recruiting-four-camps-forming-1776",
+      "kind": "message_group",
+      "label": "London, March 1776: 'Notwithstanding the pacific notion of the Spaniards ... they have no less than four formidable camps at present forming'",
+      "definition": "Printings of a paragraph of the London news of March 1776: 'Notwithstanding the pacific notion of the Spaniards, as we have been hitherto amused with, we are credibly informed they have been a long time both recruiting their infantry and marine, that they have no less than four formidable camps at present forming, the principal of which is not far from the lines of Gibraltar, and that there is in every department, both civil and military, a great alacrity for war.' A London report ('we are credibly informed'), as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own. Three papers print 'the pacific notions'.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-money-sent-from-the-bank-to-portsmouth-1776",
+      "kind": "message_group",
+      "label": "London, March 1776: 'Yesterday morning four waggons laden with money was sent off from the Bank, under a proper escort, to Portsmouth'",
+      "definition": "Printings of a paragraph of the London news of late March 1776: 'Yesterday morning four waggons laden with money was sent off from the Bank, under a proper escort, to Portsmouth, for payment of his Majesty's ships and the transports lying there bound to America.' A London report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own, under 29 March in most papers and under other dates in others. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776",
+      "kind": "message_group",
+      "label": "Halifax, 14 May 1776: 'Sunday last the Glasgow man of war, Capt. Howe, with four vessels under her convoy ... sailed for England'",
+      "definition": "Printings of a paragraph of the Halifax news of 14 May 1776: 'Sunday last the Glasgow man of war, Capt. Howe, with four vessels under her convoy, sailed for England. In this fleet went passengers, many Gentlemen of distinction, viz. Francis Legge, Esq; Governor, and James Monk, Esq; Solicitor-General of this province, Governor Wright of Georgia, Thomas Oliver, Esq; Lieutenant-Governor of Massachusetts Bay ...', with a list of the other passengers, 'all of them of Boston, and most of them with families'. A Halifax paper's report, as the American papers reprinted it in June and July 1776; the two New York papers add '(laden chiefly with Boston Tories)'. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776",
+      "kind": "message_group",
+      "label": "London, 30 March 1776: 'Previous to the departure of the foreign mercenaries to America, the sums stipulated for their hire and pay is to be advanced by Great-Britain'",
+      "definition": "Printings of a paragraph of the London news of 30 March 1776: 'Previous to the departure of the foreign mercenaries to America, the sums stipulated for their hire and pay is to be advanced by Great-Britain. The Prince of Waldeck, and several of the German Princes, who have engaged to furnish troops, are expected in England. These Princes have a juster notion of the finances of England than to permit their subjects to embark before they are paid for their hire.' A London report and comment, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; one paragraph under 'March 30.'",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-paragraph-sending-cavalry-to-america-1776",
+      "kind": "message_group",
+      "label": "London, March 1776: 'It is astonishing how any man could ever dream of sending cavalry to America'",
+      "definition": "Printings of a paragraph of the London news of March 1776: 'It is astonishing how any man could ever dream of sending cavalry to America. Only let us for a moment conceive, a dragoon with his bags, his bucket, his boots, his belt, his havre-sack, cloak, his canteen, his broad-sword and his carbine, galloping round a tree to catch a rifleman or an Indian! It is a cow catching a hare. The idea is laughable if the consequences were not serious.' A London writer's comment, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776",
+      "kind": "message_group",
+      "label": "London, 13 April 1776: 'General Burgoyne carried with him 1200 flat bottomed boats (all ready framed) to carry his army across the Lakes'",
+      "definition": "Printings of a paragraph of the London news of 13 April 1776: 'General Burgoyne carried with him 1200 flat bottomed boats (all ready framed) to carry his army across the Lakes, to penetrate into the back settlements of New-England.' A London report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own. The Pennsylvania Gazette prints '1300'; the New-York Gazette quotes it from the Boston Gazette of 24 June, 'under the London Head of April 13'. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "bristol-letter-the-fleet-sailed-from-cork-april-1776",
+      "kind": "message_group",
+      "label": "Bristol, 13 April 1776: 'This morning arrived here the Hibernia ... the men of war, with upwards of forty sail of transports under their convoy, sailed the 8th from the Cove'",
+      "definition": "Printings of an extract of a letter from Bristol of 13 April 1776: 'This morning arrived here the Hibernia, Capt. Knethell from Cork, who sailed from thence the 9th instant, and informs, the men of war, with upwards of forty sail of transports under their convoy, sailed the 8th from the Cove, and as the wind blew fresh at N. E., and continued so for some days, it is imagined they must be got quite clear.' The letter adds that two vessels with volunteers had sailed from Bristol for Cork and America. A letter-writer's report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own under its heading. Five papers print 'for many days'. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-letters-from-stockholm-on-swedens-preparations-april-1776",
+      "kind": "message_group",
+      "label": "London, 16 April 1776: 'Letters from Stockholm advise, that the great activity shewn in putting the army, fleet and fortresses in the best state of defence, causes much talk'",
+      "definition": "Printings of a paragraph of the London news of 16 April 1776: 'Letters from Stockholm advise, that the great activity shewn in putting the army, fleet and fortresses in the best state of defence, causes much talk; which, added to the like activity in the Prussian ports, make some think all things are not right between the two powers: Time, however, will clear up this matter.' A London report of letters, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own under 'April 16.' The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-the-spaniards-augmenting-their-garrisons-april-1776",
+      "kind": "message_group",
+      "label": "London, April 1776: 'The Spaniards are augmenting every garrison of the least consequence in the Straights. At Barcelona, an entire new battery is raised'",
+      "definition": "Printings of a paragraph of the London news of April 1776: 'The Spaniards are augmenting every garrison of the least consequence in the Straights. At Barcelona, an entire new battery is raised of 18 pounders, all brass.' A London report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; one paragraph in every printing. The New England papers print 'eighteen pounders'. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-new-regulations-in-the-naval-departments-april-1776",
+      "kind": "message_group",
+      "label": "London, April 1776: 'Some new regulations are to be made in the naval departments'",
+      "definition": "Printings of a paragraph of the London news of April 1776: 'Some new regulations are to be made in the naval departments; for which orders are sent to the Commissioners of the several dock yards to attend the Admiralty board the second of next month.' A London report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own. The two New York papers print 'navy departments'. The American Gazette printed it three times, the third (2 July) in another run of London news, under 'April 16.'",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-a-french-fleet-equipped-at-toulon-april-1776",
+      "kind": "message_group",
+      "label": "London, April 1776: 'The last French mail brought certain accounts that there was a fleet equipped at Toulon'",
+      "definition": "Printings of a paragraph of the London news of April 1776: 'The last French mail brought certain accounts that there was a fleet equipped at Toulon, and ready to put to sea upon three days notice, consisting of twelve ships of the line of battle, three frigates and a bomb.' A London report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own. Purdie's Virginia Gazette prints '12 ships' and '3 frigates'. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "london-report-an-express-from-governor-tryon-april-1776",
+      "kind": "message_group",
+      "label": "London, 19 April 1776: 'Yesterday an express arrived at Lord Germaine's office from Governor Tryon at New-York, which was immediately sent to the King'",
+      "definition": "Printings of a paragraph of the London news of 19 April 1776: 'Yesterday an express arrived at Lord Germaine's office from Governor Tryon at New-York, which was immediately sent to the King at Buckingham house.' A London report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; a paragraph of its own under 'April 19.' The American Gazette printed it twice, the second time with 'Lord George Germaine's'.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "gosport-letter-ten-transports-at-spithead-april-1776",
+      "kind": "message_group",
+      "label": "Gosport, 15 April 1776: 'Since my last arrived at Spithead ten transports, to take on board the guards, &c. going to America'",
+      "definition": "Printings of the first paragraph of an extract of a letter from Gosport of 15 April 1776: 'Since my last arrived at Spithead ten transports, to take on board the guards, &c. going to America.' A letter-writer's report, as the London papers gave it and the American papers reprinted it in June and July 1776 from Halifax papers of May; in most papers it opens the letter under its heading, and the letter's next paragraph is on the frigate Garland; the American Gazette and the Freeman's Journal print it before the heading, and the New-York Packet prints it alone. The American Gazette printed it twice.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    },
+    {
+      "id": "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776",
+      "kind": "message_group",
+      "label": "Halifax, 28 May 1776: 'By the above vessels, we hear, that a number of transports with German troops ... were seen going up the English Channel'",
+      "definition": "Printings of two short paragraphs of the Halifax news of 28 May 1776: 'Since our last several transports and victuallers arrived here.' and 'By the above vessels, we hear, that a number of transports with German troops, in his Majesty's service, on board, were seen going up the English Channel', late in April, 'to join Admiral Howe, who was expected to sail for America, about the middle of this month.' A Halifax paper's report of what the arriving vessels told, as the American papers reprinted it in June and July 1776; the second paragraph refers to the first. The Pennsylvania Evening Post sets it under the news of 14 May.",
+      "admission_rule": "Reviewed 1776 printings, checked against the scan (round four: a paragraph of the London and Halifax column of June and July 1776, printed by 9 or more newspapers counted by its own words, C-09; found by the widely printed check of 2-3 December 2026 and admitted at the owner's word)."
+    }
+  ],
+  "new_hierarchy": [],
+  "added_memberships": [],
+  "new_relations": [],
+  "dispositions_summary": {
+    "method": "Round four of 1776. The widely printed check of 2-3 December 2026 (outputs/story_discovery_all/widely_printed_check/README.md) found that round one's 'digest of London and Halifax news, printed in pieces' (matched family R1776-0003), set aside as a whole, holds single paragraphs printed by 9 or more newspapers. Every sentence of the column, as the New-York Packet of 27 June prints it, was counted by its own words over the 1776 pages from June to September in both transcriptions (scan_read/count_column.py, column_counts.json); every paragraph that reached 9 was read on the page scans, printing by printing, by AI reviewers on the session's own model.",
+    "selection_rule": "R-01 with C-09: every single paragraph printed by 9 or more newspapers, counted by its own words, is admitted, each as a story of its own; a paper that printed it in two issues has two printings, and two copies of one setting of type are one printing. Paragraphs in 7 or 8 papers are chosen to cover the months and the kinds of news; June and July 1776 are covered by many stories, so none is chosen. At the owner's word of 3 December 2026 ('核读后收录').",
+    "items_admitted": {
+      "london-evening-paper-the-hogs-sent-to-boston-march-1776": "9 papers, 10 printings",
+      "london-paragraph-sending-cavalry-to-america-1776": "11 papers, 12 printings",
+      "london-report-money-sent-from-the-bank-to-portsmouth-1776": "10 papers, 11 printings",
+      "london-report-orders-to-stop-provisions-for-the-transports-march-1776": "10 papers, 10 printings",
+      "london-report-the-foreign-mercenaries-to-be-paid-before-they-embark-march-1776": "9 papers, 9 printings",
+      "london-report-the-spaniards-recruiting-four-camps-forming-1776": "9 papers, 9 printings",
+      "bristol-letter-the-fleet-sailed-from-cork-april-1776": "9 papers, 10 printings",
+      "gosport-letter-ten-transports-at-spithead-april-1776": "9 papers, 10 printings",
+      "halifax-report-the-glasgow-sails-for-england-with-boston-loyalists-may-1776": "9 papers, 10 printings",
+      "halifax-report-transports-with-german-troops-to-join-admiral-howe-may-1776": "9 papers, 9 printings",
+      "london-report-a-french-fleet-equipped-at-toulon-april-1776": "9 papers, 10 printings",
+      "london-report-an-express-from-governor-tryon-april-1776": "10 papers, 11 printings",
+      "london-report-general-burgoyne-carried-1200-flat-bottomed-boats-april-1776": "11 papers, 12 printings",
+      "london-report-letters-from-stockholm-on-swedens-preparations-april-1776": "9 papers, 10 printings",
+      "london-report-new-regulations-in-the-naval-departments-april-1776": "9 papers, 11 printings",
+      "london-report-the-spaniards-augmenting-their-garrisons-april-1776": "9 papers, 10 printings",
+      "madrid-letter-the-expedition-against-algiers-given-up-march-1776": "10 papers, 12 printings"
+    },
+    "not_admitted": {
+      "London, March 1776: Colonel St. Paul appointed Minister Plenipotentiary to the Court of France": "7 papers by its own words; not chosen: June and July 1776 are covered.",
+      "London, 2 April 1776: Mr. Hartley's motion in the Commons for an account of the cost of the war": "8 papers; a report of proceedings in the Commons; not chosen.",
+      "London, April 1776: letters from Warsaw on Prince Henry of Prussia's journey to Petersburg": "8 papers; not chosen: June and July 1776 are covered.",
+      "London, April 1776: private letters from Lord Percy at Boston received at Northumberland House": "8 papers; not chosen: June and July 1776 are covered.",
+      "London, April 1776: the two French ships seen up the Delaware with ammunition": "6 papers; below the rule.",
+      "Halifax, 14 May 1776: a fleet of transports seen off Canso, supposed bound for Quebec": "8 papers; not chosen: June and July 1776 are covered.",
+      "Halifax, May 1776: a packet from England for Admiral Shuldham and General Howe": "7 papers; not chosen: June and July 1776 are covered.",
+      "Halifax, 28 May 1776: a French schooner sent in by the Orpheus frigate": "7 papers; not chosen: June and July 1776 are covered.",
+      "Halifax, May 1776: the brig Elliot arrived from London": "5 or 6 papers; below the rule.",
+      "Delaware's instructions to its deputies in Congress, June 1776": "3 or 4 papers by their own words (the Pennsylvania Journal of 19 June, Dixon and Hunter's Virginia Gazette of 13 July, the Pennsylvania Gazette of 31 July); below the rule. Found by the widely printed check as a passage that shares a clause ('reserving to the people of this colony the sole and exclusive right of regulating the internal government') with Pennsylvania's instructions, which round one admitted."
+    }
+  }
+}
