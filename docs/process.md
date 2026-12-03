@@ -689,6 +689,37 @@ The owner's rule of 24 November: a mark, a colour or a word means one thing on a
   - *Not checked:* a real large monitor, touch, a screen reader, and how the two tier colours read on a projector.
 - **Left as it was:** gold small headings, the current page's underline, the years in the list of threads and Listen's Play button, which are text and controls; gold in Findings' other charts; the colours of regions and of compared searches.
 
+### Home on a phone: a fade in place of the line (2 December 2026)
+
+After the publish the owner looked at Home on a phone. The edge between the sky and the words was too sharp; a fade would be better, "and more artistic".
+
+- On a phone the sky is a band that stays at the top of the screen, and the words pass under it. The band ended in a line, each block of words began with another, and moving words were cut off at the band's edge.
+- Both lines are gone. Under the band a strip stays with it: the band's own dark ground, thinning to nothing. Words dim as they come up to the band and are gone when they reach it.
+- The words rest just below the strip, so nothing is dimmed while the page stands still.
+- The strip's height follows the screen's: 45 px on a screen 844 px high, 22 px at 640, 48 px at most. A taller strip on a small phone pushed the first screen's button further off the screen.
+- Nothing changes in a window wider than 720 px, where the sky lies behind the words.
+- *Checked* at three phone sizes, standing and moving, at the breakpoint (720 and 721 px), and Home at five window sizes; all links arrive. *Not checked:* touch on a real phone, and Safari on an iPhone.
+
+### Four more notes on the published site: the tour and one card of Home (2 December 2026)
+
+- **The tour names what the ring writes.** Its Topic step said the story was "now under Federal government", the topic's name; at a phone's size the ring writes only the seven families. It now says "under Politics".
+- **The Orbit step is seen a little from the side.** The owner wanted the view turned "after a second or longer", to suggest that the sky has depth, without inviting the visitor to stop the tour and play. The stars go to their places first; then the view turns, by a little over half the angle of the Side view, with no word about it. It stays while the story is open, and returns to the front on Back and at the tour's end. A visitor who has turned the sky is left alone; with reduced motion the view is turned at once.
+- **Home's card of the two kinds of evidence.** The machine's misreading, "slaves", was gold, which by the rule of the same day is a search's colour, not an error's. The owner also proposed a third word. The card now shows one word three times: as printed ("ſtaves"), as the machine read it (in the grey of what is not reviewed, with the wavy line of a misspelling) and as the review read it on the scan ("staves", warm white).
+- **The tour ends with something to do.** Its last card, on the Threads page, offered to read the thread or to explore the sky. The owner asked whether to offer a search or the way back to Home. The main button is now "Try a search": it opens the sky with its search open and its ideas to try (`telescope.html#search`, a new address). "Read the thread" stays, quieter. Home is one tap away at the site's name, and is where the visitor came from.
+- *Found on the way:* with the view turned, the star's name ran under the camera's buttons on a phone; it now stops at them.
+- *Checked* at four window sizes, with the keys for Back, Next and End, and by the whole check (176 states, no page error). *Not checked:* the reduced-motion path, and the keyboard staying down on a real phone.
+
+### A story on a phone, and reading it aloud (2 December 2026)
+
+With a matched story open on a phone, the owner found three things wrong: the story "takes the full screen like jumping to a new page", with its close button "hidden among many other buttons"; Hear was easy to take for Play and hard to find; and Hear gave "the year and then ... background noise", with nothing read.
+
+- **Why nothing was read.** Only the printings of AI-reviewed stories have recordings of their words. For any other story the announcer gave the town and the date and the words were shown on the sky, over the town's sound. On a phone the open story covered the sky.
+- **A sheet, not a page.** On a narrow screen the story now comes up as a sheet and leaves a strip of sky above it. The page moves so that the chosen star stands in that strip, and moves back when the story closes. A tap on that sky closes the story.
+- **Close has its own corner:** a round button at the story's top right, which stays there while the story is scrolled, on every screen.
+- **Two buttons, named by what they do.** The picture's button is "Day by day": the days pass, and each printing appears on its day. "Read aloud", with a speaker, stands beside the words of the printing shown and reads that printing.
+- **Every story can be heard.** A printing of an AI-reviewed story has its own recording, introduced by the announcer; until now only a story's first printing could be heard. A matched story is read by the browser's own voice, as the radio once read a passage without a recording. Where a browser has no voice, the button is not there.
+- *Checked* at four window sizes by script: where the sheet stands, that Close is on top, what the buttons say, and what was handed to the browser's speech (recorded, not spoken). *Not checked:* sound on a real iPhone, touch on the strip of sky, and the system's Back gesture, which still leaves the page.
+
 ## The website
 
 Since 1 December 2026 (the simplification, above) the site has four pages in its menu and a shared header:

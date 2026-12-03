@@ -130,7 +130,8 @@ a.tour-dot .hc-star{stroke:#edf2ff;stroke-width:2.6}
   // The thread opens at its top; then the page glides to that row (no further than it must: see below), which is framed
   // and named, the other rows fainter,
   // and the same story's dot in the thread's chart pings. The guide is the tour's card (site.css): Back returns to the
-  // story in the sky (tour=5), "Read the thread" ends the tour here.
+  // story in the sky (tour=5), "Read the thread" ends the tour here, and "Try a search" opens the sky with its search
+  // open (the owner, 2 December 2026: the tour should end with something to do next).
   const asked = new URLSearchParams(location.search);
   if (asked.get('tour') === '1') {
     const row = asked.get('row') && document.getElementById(asked.get('row')), body = row && row.querySelector('.pbody'), story = body && body.dataset.story ? JSON.parse(body.dataset.story).story : '';
@@ -139,20 +140,20 @@ a.tour-dot .hc-star{stroke:#edf2ff;stroke-width:2.6}
     const ping = star ? document.createElementNS('http://www.w3.org/2000/svg', 'circle') : null;
     const card = document.createElement('div'); card.className = 'tour-card'; card.setAttribute('role', 'group'); card.setAttribute('aria-label', 'Guided tour');
     const say = Object.assign(document.createElement('p'), {className: 'tc-say'}); say.setAttribute('aria-live', 'polite');
-    say.textContent = `This is its thread: ${n ? n + ' AI-reviewed stories' : 'its stories'}, in the order the papers printed them.${row ? ' The framed row is the story you followed.' : ''} That is the whole site: the sky, a story, a thread.`;
+    say.textContent = `This is its thread: ${n ? n + ' AI-reviewed stories' : 'its stories'}, in the order the papers printed them.${row ? ' The framed row is the story you followed.' : ''} That is the whole site: the sky, a story, a thread. Now search it for any word or name.`;
     const tools = Object.assign(document.createElement('div'), {className: 'tc-row'});
     tools.innerHTML = '<span class="tc-step"><span class="tc-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></span><span>Step 6 of 6</span></span>';
     const backTo = story ? 'telescope.html?story=' + encodeURIComponent(story) + '&tour=5' : '';
-    const sky = Object.assign(document.createElement('a'), {className: 'tc-btn tc-end', href: story ? 'telescope.html?story=' + encodeURIComponent(story) : 'telescope.html', textContent: 'Explore the sky'});
+    const stay = Object.assign(document.createElement('button'), {type: 'button', className: 'tc-end', textContent: 'Read the thread'});
     const back = Object.assign(document.createElement('a'), {className: 'tc-btn tc-back', href: backTo, textContent: '‹ Back'});
-    const on = Object.assign(document.createElement('button'), {type: 'button', className: 'tc-next', textContent: 'Read the thread'});
-    const keys = e => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'Escape') done(); else if (e.key === 'ArrowLeft' && backTo) location.href = backTo; else return; e.preventDefault(); };
+    const on = Object.assign(document.createElement('a'), {className: 'tc-btn tc-next', href: 'telescope.html#search', textContent: 'Try a search ›'});
+    const keys = e => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'Escape') done(); else if (e.key === 'ArrowLeft' && backTo) location.href = backTo; else if (e.key === 'ArrowRight') location.href = on.href; else return; e.preventDefault(); };
     const done = () => {   // the visitor reads on: the thread as it always is
       card.remove(); B.remove('touring'); if (row) row.classList.remove('tour-row'); if (dot) dot.classList.remove('tour-dot'); if (ping) ping.remove();
       document.removeEventListener('keydown', keys, true);
     };
-    on.addEventListener('click', done); document.addEventListener('keydown', keys, true);
-    tools.append(sky, ...(backTo ? [back] : []), on); card.append(say, tools); document.body.append(card); B.add('touring');
+    stay.addEventListener('click', done); document.addEventListener('keydown', keys, true);
+    tools.append(stay, ...(backTo ? [back] : []), on); card.append(say, tools); document.body.append(card); B.add('touring');
     document.documentElement.style.setProperty('--tour-h', card.offsetHeight + 'px');
     if (ping) { for (const a of ['cx', 'cy', 'r']) ping.setAttribute(a, star.getAttribute(a)); ping.setAttribute('class', 'hc-ping'); dot.parentNode.insertBefore(ping, dot); dot.classList.add('tour-dot'); }
     if (row) {

@@ -93,10 +93,17 @@ body.story-open .viewport,body.story-open .dock{margin-right:var(--story-w)}
 body.story-open .stage>.caption{right:calc(var(--story-w) + .75rem)}
 body.story-open .dock{flex-wrap:wrap;gap:.375rem .5rem}body.story-open .dock .timeline-wrap{order:-1;flex-basis:100%}   /* the narrower dock keeps every control: the timeline takes a row of its own */
 .story-pane .trace{display:flex;flex-wrap:wrap;gap:.375rem;align-items:center;flex-basis:100%}.story-pane .trace .label,.story-pane .trace .none{font-size:.78125rem;color:var(--muted)}
+/* A narrow screen: the story is a sheet that comes up over the page and leaves a strip of sky above it (--peek, and the
+   header's height while the header is in view). The page goes to where the chosen star stands in that strip (sheetStar,
+   in the script) and comes back when the story is closed, so the story is seen to lie over the sky and is not taken for
+   another page (the owner, 2 December 2026). A tap on that sky closes it, as a click on empty sky does everywhere. */
 @media(max-width:900px){
-  .story-pane{position:fixed;z-index:30;inset:var(--hdr,3.3125rem) 0 0 0;width:auto;border-left:0;padding:.75rem .875rem 1.125rem}
+  .stage{--peek:clamp(5.5rem,17svh,9rem)}
+  .story-pane{position:fixed;z-index:30;inset:calc(var(--hdr,3.3125rem) + var(--peek)) 0 0 0;width:auto;border-left:0;border-top:1px solid #3a4866;border-radius:1rem 1rem 0 0;padding:.875rem .875rem 1.125rem;box-shadow:0 -.75rem 2.25rem #000c;animation:sheet-up .28s cubic-bezier(.2,.7,.2,1)}
   body.story-open .viewport,body.story-open .dock{margin-right:0}body.story-open .stage>.caption{right:.75rem}
 }
+@keyframes sheet-up{from{transform:translateY(2rem);opacity:0}}
+@media(prefers-reduced-motion:reduce){.story-pane{animation:none}}
 body.watching .story-pane{display:none}
 /* The tour (1 December 2026; redrawn the same evening after the owner's notes on a 27-inch screen). Its guide is the card
    of site.css (.tour-card), low in the middle; the sky ends above the card, so nothing lies over the stars. The star it
@@ -128,7 +135,7 @@ body.tour.story-open .tour-card{left:calc((100vw - var(--story-w))/2);width:min(
 @media(prefers-reduced-motion:reduce){.tour-mark .tm-ping,.tour-mark.lock .tm-lock,.views.tour-pulse .seg{animation:none}.tour-mark .tm-ring{stroke-width:.2rem}}
 /* In the exhibition a scene may name a story: it stands beside the sky, larger, with no buttons, and its days play again and again. */
 body.exhibit .stage{--story-w:44vw}body.exhibit .story-pane{zoom:1.45;width:calc(var(--story-w) / 1.45);overflow:hidden;padding:1rem 1.375rem}
-body.exhibit .story-pane .sv-tools,body.exhibit .story-pane .sv-fold,body.exhibit .story-pane .sv-foot,body.exhibit .story-pane .sv-main,body.exhibit .story-pane .sv-step,body.exhibit .story-pane .sv-count{display:none}
+body.exhibit .story-pane .sv-tools,body.exhibit .story-pane .sv-closebar,body.exhibit .story-pane .sv-listen,body.exhibit .story-pane .sv-fold,body.exhibit .story-pane .sv-foot,body.exhibit .story-pane .sv-main,body.exhibit .story-pane .sv-step,body.exhibit .story-pane .sv-count{display:none}
 .view .first-hint{top:auto;bottom:15%}   /* below the middle of the sky, clear of "Now" */
 .message{position:absolute;inset:0;display:grid;place-items:center;padding:1.5rem;text-align:center;color:var(--muted);z-index:2}.message[hidden]{display:none}
 /* Colour key inside the view, shown while a colour is on (the full legend opens with Key). */
@@ -388,7 +395,9 @@ const bigScreen = () => EXHIBIT || WATCH, bigScale = () => bigScreen() ? Math.ma
 // it, whatever this browser remembers (the owner, 1 December 2026: after a look at Orbit it opened on Orbit, and its
 // steps made no sense). Only the star size, which is this screen's, is kept; while the tour runs nothing is saved.
 const TOUR_ASKED = /^[1-5]$/.test(params.get('tour') || '') && !EXHIBIT;
-let touring = false, tourFrame = null, tourNudge = null;
+const SEARCH_ASKED = location.hash === '#search';   // the tour's last step, on the Threads page, ends with "Try a search": the search opens (where the line of words is built)
+let reading = null;   // what Read aloud is reading: {i: the star, key: the printing, how: 'recorded' | 'voice'} (the story's part of the script, below)
+let touring = false, tourFrame = null, tourNudge = null, tourTilt = false;   // tourTilt: the tour's Orbit steps see the sky a little from the side
 if (!EXHIBIT) try {
   const s = JSON.parse(localStorage.getItem(STORE));
   if (s && s.span > 0) { if (TOUR_ASKED) for (const k of Object.keys(s)) if (k !== 'size') delete s[k]; if (!s.colourPicked) delete s.colour; delete s.tint; Object.assign(state, {...s, show: {...state.show, ...s.show, reviewed: true}, q: ''}); }
@@ -560,7 +569,7 @@ applyTint();
 // ---- Camera: an orbit camera around a target. Front, Side and Reset give a fitted view in which nothing is clipped; ----
 // ---- drag turns it, right-drag (or Shift-drag, or two fingers) moves it, scroll or pinch zooms toward the pointer.  ----
 let W = 0, H = 0, aspect = 1;
-const ANGLES = {front: [0, 0], side: [.62, .2]};
+const ANGLES = {front: [0, 0], side: [.62, .2]}, TOUR_TILT = [.34, .11];
 const PIVOT = new THREE.Vector3(0, 0, -LZ * .42), VP = new THREE.Matrix4(), TGT = new THREE.Vector3();
 const cam = {yaw: 0, pitch: 0, dist: 8, tx: PIVOT.x, ty: PIVOT.y, tz: PIVOT.z, swayX: 0, swayY: 0};
 const camTarget = {yaw: 0, pitch: 0, dist: 8, tx: PIVOT.x, ty: PIVOT.y, tz: PIVOT.z};
@@ -590,9 +599,11 @@ function fitDistance(yaw, pitch) {
 }
 function ndc(x, y, z) { const e = VP.elements, w = e[3] * x + e[7] * y + e[11] * z + e[15]; return [(e[0] * x + e[4] * y + e[8] * z + e[12]) / w, (e[1] * x + e[5] * y + e[9] * z + e[13]) / w, w]; }
 function project(x, y, z) { const p = ndc(x, y, z); return [(p[0] * .5 + .5) * W, (1 - (p[1] * .5 + .5)) * H, p[2]]; }
+// The angle the fitted view is seen from: Front or Side; in the tour's Orbit steps, a little further round (tourTilt).
+const viewAngle = () => { const [yaw, pitch] = ANGLES[state.angle]; return tourTilt ? [yaw + TOUR_TILT[0], pitch + TOUR_TILT[1]] : [yaw, pitch]; };
 // Front, Side and Reset view: the fitted view for that angle (eased into).
 function aimCamera() {
-  const [yaw, pitch] = ANGLES[state.angle]; fitDist = fitDistance(yaw, pitch); uniforms.uRef.value = fitDist - LZ * .42;
+  const [yaw, pitch] = viewAngle(); fitDist = fitDistance(yaw, pitch); uniforms.uRef.value = fitDist - LZ * .42;
   Object.assign(camTarget, {yaw, pitch, dist: fitDist, tx: PIVOT.x, ty: PIVOT.y, tz: PIVOT.z}); applyCamera();
 }
 const zOf = day => -(state.now - day) / state.span * LZ;
@@ -609,7 +620,7 @@ function resize() {
   tl.width = tl.clientWidth * dpr; tl.height = tl.clientHeight * dpr; tctx.setTransform(dpr * ui, 0, 0, dpr * ui, 0, 0);
   // Keep a zoom the reader chose (scaled to the new size); otherwise show the fitted view.
   const oldFit = fitDist, ratio = cam.dist / oldFit;
-  if (userCam) { const [yaw, pitch] = ANGLES[state.angle]; fitDist = fitDistance(yaw, pitch); uniforms.uRef.value = fitDist - LZ * .42; cam.dist = camTarget.dist = fitDist * ratio; applyCamera(); }
+  if (userCam) { const [yaw, pitch] = viewAngle(); fitDist = fitDistance(yaw, pitch); uniforms.uRef.value = fitDist - LZ * .42; cam.dist = camTarget.dist = fitDist * ratio; applyCamera(); }
   else { aimCamera(); for (const k of CAMKEYS) cam[k] = camTarget[k]; }
   refresh();
 }
@@ -701,7 +712,7 @@ function drawAxes() {
     const [x, y, z] = world(hover), p = project(x, y, z), r = Math.max(7, size[hover] * uniforms.uScale.value * persp(p[2]) / 2 + 5);
     actx.strokeStyle = '#edf2ff'; actx.lineWidth = 1.2; actx.beginPath(); actx.arc(p[0], p[1], r, 0, TAU); actx.stroke(); actx.lineWidth = 1;
   }
-  for (const i of speakingStars) {   // the star being read aloud: a dashed ring in the ink of the chosen star's rings (gold is the search's)
+  for (const i of (reading && !speakingStars.has(reading.i) ? [...speakingStars, reading.i] : speakingStars)) {   // the star being read aloud: a dashed ring in the ink of the chosen star's rings (gold is the search's)
     if (fade(state.now - D.first[i]) < .05) continue;
     const [x, y, z] = world(i), p = project(x, y, z), r = Math.max(12, size[i] * uniforms.uScale.value * persp(p[2]) / 2 + 10);
     actx.strokeStyle = '#edf2ff'; actx.lineWidth = 1.5; actx.setLineDash([5, 4]); actx.beginPath(); actx.arc(p[0], p[1], r, 0, TAU); actx.stroke(); actx.setLineDash([]); actx.lineWidth = 1;
@@ -710,7 +721,7 @@ function drawAxes() {
     const [x, y, z] = world(sel), p = project(x, y, z), r = Math.max(8, size[sel] * uniforms.uScale.value * persp(p[2]) / 2 + 6);
     actx.strokeStyle = '#edf2ff'; actx.lineWidth = 1.8; actx.beginPath(); actx.arc(p[0], p[1], r, 0, TAU); actx.stroke();
     actx.lineWidth = 1;   // the faint outer ring; while the star is read aloud its dashed ring stands there instead
-    if (!speakingStars.has(sel)) { actx.globalAlpha = .45; actx.beginPath(); actx.arc(p[0], p[1], r + 4, 0, TAU); actx.stroke(); actx.globalAlpha = 1; }
+    if (!speakingStars.has(sel) && !(reading && reading.i === sel)) { actx.globalAlpha = .45; actx.beginPath(); actx.arc(p[0], p[1], r + 4, 0, TAU); actx.stroke(); actx.globalAlpha = 1; }
   }
   starStays();
 }
@@ -1349,7 +1360,7 @@ function syncButtons() {
     + ' Bigger, brighter stars were printed in more newspapers. Star size, with the colour on the line above the sky, makes them all larger or smaller for your screen; they keep their proportions. ' + COLOUR_HOW[mode]
     + ' <b>Search and compare:</b> a search draws the matching stories a little larger and makes the others faint, and Colour switches to Search. Put “vs” between up to three searches (fever vs ice), or use “Compare with…” after a search: each search gets its own colour, and a white star mentions more than one. The timeline compares their yearly shares, and Orbit their months. Choose Region or Off to keep those colours; the searches are then shown together, as the bright stars. Point at a search or a region in the legend, or tap it, to lift its stars.'
     + ' <b>Moving around:</b> drag to turn the view, right-drag (or Shift-drag, or two fingers) to move it, and Ctrl + scroll (⌘ + scroll on a Mac) or pinch to zoom; a plain scroll moves the page. Place, Topic and Orbit are also on the sky, top right. “Reset view” brings back the whole picture.'
-    + ' <b>Moving through time:</b> use the timeline bar, “Earlier” and “Later”, or the ↑ ↓ keys; “Look back” sets how many years deep you see, and “All” shows the whole archive. The timeline has two rows: above, the stories in the sky by month; below, how many newspapers survive each year (warm white dots: the years that have AI-reviewed stories). Where the lower row is thin, the sky is thin because little survives, not because little was printed. <b>A star:</b> point at it to preview it; click it to open its story beside the sky: where and when it was printed, its words beside the scan, every printing, with Hear and a few words of its title to trace through the years. ✕, Esc or a click on empty sky closes it. The list under the sky opens a story the same way.'
+    + ' <b>Moving through time:</b> use the timeline bar, “Earlier” and “Later”, or the ↑ ↓ keys; “Look back” sets how many years deep you see, and “All” shows the whole archive. The timeline has two rows: above, the stories in the sky by month; below, how many newspapers survive each year (warm white dots: the years that have AI-reviewed stories). Where the lower row is thin, the sky is thin because little survives, not because little was printed. <b>A star:</b> point at it to preview it; click it to open its story beside the sky: where and when it was printed, its words beside the scan with Read aloud, every printing, and a few words of its title to trace through the years. ✕, Esc or a click on empty sky closes it. The list under the sky opens a story the same way.'
     + (reduced ? '' : ' Drift lets time pass slowly: new stories arrive at the front and older ones recede. It pauses while you explore.');
 }
 function setLayout(name) {
@@ -1434,7 +1445,7 @@ let tourHold = false;   // the tour chooses its star two beats before it opens t
 function choose(i, quiet = false, focus = false) {
   if (i < 0) { letGo(); for (const k of pinned) Radio.live.stop('star:' + k); pinned.clear(); return; }   // empty sky: every voice a click or an area started goes
   if (i !== sel) {
-    if (sel >= 0) { if (Radio.live.has('star:' + sel)) Radio.live.stop('star:' + sel); pinned.delete(sel); litText = ''; }
+    if (sel >= 0) { stopReading(); if (Radio.live.has('star:' + sel)) Radio.live.stop('star:' + sel); pinned.delete(sel); litText = ''; }
     sel = i; $('tip').hidden = true; if (!tourHold) openStory(focus); storyParam(D.id[i]); drawAxes();
   }
   if (radioOn && !quiet) hear(i);
@@ -1442,7 +1453,7 @@ function choose(i, quiet = false, focus = false) {
 function letGo(stopVoice = true) {
   if (sel < 0) return;
   const i = sel; sel = -1; litText = ''; pane.hidden = true; document.body.classList.remove('story-open'); if (paneView._story) paneView._story.stop();
-  storyParam(''); drawAxes();
+  stopReading(); sheetBack(); storyParam(''); drawAxes();
   if (stopVoice && Radio.live.has('star:' + i)) Radio.live.stop('star:' + i);
   pinned.delete(i);
 }
@@ -1460,18 +1471,63 @@ function openStory(focus) {
   const i = sel, told = D.kind[i] ? (BOOT.storylines || {})[D.id[i]] : null;   // a reviewed story that a thread tells
   const facts = starInfo(i).slice(3).map(e => Object.assign(document.createElement('span'), {className: 'sv-wide', textContent: e.textContent}));   // where first printed, its topic
   const trace = Object.assign(document.createElement('div'), {id: 'story-trace', className: 'trace'}); trace.setAttribute('role', 'group'); trace.setAttribute('aria-label', 'Trace a word');
-  pane.hidden = false; document.body.classList.add('story-open'); pane.scrollTop = 0;
+  pane.hidden = false; document.body.classList.add('story-open'); pane.scrollTop = 0; sheetStar(i);
   const made = Story.open(paneView, D.id[i], {year: D.year[i], stamps: {reviewed: BOOT.reviewed_stamp, years: BOOT.year_stamp},
     lit: litText, onText: id => { if (sel === i) { litText = id; syncReceipt(); } },
     thread: told ? {href: told[0], title: 'Read it as a thread: ' + told[1]} : null,
-    hear: {on: () => Radio.live.has('star:' + i), toggle: () => { if (Radio.live.has('star:' + i)) Radio.live.stop('star:' + i); else hear(i); },
-           title: on => on ? 'Stop reading' : recorded(i) ? 'Hear it: the town and the date, then a recorded voice reads it' : 'Hear the town and the date; its words show on air (this story has no recording)'},
+    listen: {can: p => canRead(i, p), on: p => !!reading && reading.i === i && (!p || reading.key === p.oid), stop: stopReading,
+             toggle: (p, paper) => { if (reading && reading.i === i && reading.key === p.oid) stopReading(); else readAloud(i, p, paper); }},
     onClose: () => { letGo(); view.focus({preventScroll: true}); }, foot: [...facts, trace]})
     .then(v => { if (!v || sel !== i) return null; if (focus) v.focus(); if (EXHIBIT) { v.start(); setInterval(() => { if (sel === i) v.start(); }, 16000); } return v; });   // in the exhibition its days play again and again
-  traceChips(i, trace); Radio.live.clips.load().then(syncStory);   // whether it has a recording, for Hear's label
+  traceChips(i, trace); Radio.live.clips.load().then(syncStory);   // whether the printing shown has a recording, for Read aloud
   return made;
 }
-function syncStory() { if (sel >= 0 && paneView._story) paneView._story.syncHear(); }
+function syncStory() { if (sel >= 0 && paneView._story) paneView._story.syncListen(); }
+Radio.onVoices(syncStory);   // the browser's voices arrive after the page: Read aloud appears with them
+// Read aloud (the story's button, at the printing it shows). An AI-reviewed printing has its own recording: the
+// announcer gives its town, month and year, then a recorded voice reads the passage. A matched story has no recording
+// of its words, so the browser's own voice reads the passage shown (Radio.say), as the radio did for a passage without
+// a recording; where the browser has no voice there is no button. One reading at a time: it ends when the reader
+// moves to another printing, closes the story or presses the button again. (Until 2 December 2026 the button was
+// "Hear", at the story's top, and read a story's first printing; a story without a recording got the announcer's
+// lines and its words on the sky, which a phone does not show: the owner heard a town's sound and nothing read.)
+const canRead = (i, p) => D.kind[i] && Radio.live.clips.has('p:' + p.oid) ? 'recorded' : Radio.supported && Radio.hasVoice ? 'voice' : '';
+function stopReading() {
+  if (!reading) return;
+  const r = reading; reading = null;
+  if (r.how === 'recorded') Radio.live.stop('star:' + r.i); else Radio.stop();
+  if (!radioOn) Radio.stop(true);   // and the town's sound under it
+  syncStory(); drawAxes();
+}
+async function readAloud(i, p, paper) {
+  stopReading();
+  Radio.unlock(); Radio.live.preload();   // inside the visitor's own tap: a phone lets sound and speech start only there
+  relayRun++; clearTimeout(dwell); autoStop(i);
+  const mine = (reading = {i, key: p.oid, how: 'voice'}), town = Radio.town(paper.place), dt = new Date(p.date + 'T00:00:00Z');
+  syncStory(); drawAxes();
+  await Radio.live.clips.load(); if (reading !== mine) return;
+  if (canRead(i, p) === 'recorded') {
+    mine.how = 'recorded';
+    const host = [...(town ? ['a:town:' + town] : []), 'a:month:' + (dt.getUTCMonth() + 1), 'a:year:' + dt.getUTCFullYear()];
+    const said = `${town || 'Unknown town'} · ${dt.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'})} — ${paper.name}`;
+    await Radio.live.play('star:' + i, p.excerpt, {label: said, words: said, clips: [...host, 'p:' + p.oid], host, town, war: isWar(i), lead: '', cut: 0});
+  } else await Radio.say({place: paper.place, date: p.date, paper: paper.name, lccn: p.lccn, title: D.title[i], text: p.excerpt}, {mode: 'full'});
+  if (reading === mine) { reading = null; if (!radioOn && !Radio.live.count) Radio.stop(true); syncStory(); drawAxes(); }
+}
+// A narrow screen: the story is a sheet with a strip of sky above it (the styles' --peek). The page goes to where the
+// chosen star stands in that strip, a little below its middle, and comes back when the story is closed.
+const sheetLike = matchMedia('(max-width:900px)');
+let sheetFrom = null;
+function sheetStar(i) {
+  if (!sheetLike.matches || !W) return;
+  requestAnimationFrame(() => {
+    if (sel !== i || pane.hidden) return;
+    const [x, y, z] = world(i), p = project(x, y, z), top = pane.getBoundingClientRect().top, at = view.getBoundingClientRect().top + p[1] * ui;
+    if (sheetFrom === null) sheetFrom = scrollY;
+    scrollBy({top: at - top * .56, behavior: reduced ? 'auto' : 'smooth'});
+  });
+}
+function sheetBack() { if (sheetFrom === null) return; const y = sheetFrom; sheetFrom = null; if (sheetLike.matches) scrollTo({top: y, behavior: reduced ? 'auto' : 'smooth'}); }
 // The story closes when its star has left the view (time travelled, a filter).
 function starStays() { if (sel >= 0 && W && (!visible(sel) || fade(state.now - D.first[sel]) < .05)) letGo(false); }
 // Trace a word: up to three words of the title whose stories are spread over the years or the months unlike the archive's
@@ -1662,6 +1718,9 @@ function syncReceipt() {
   if (!EXHIBIT && !WATCH && cfg.link !== lastLink) { lastLink = cfg.link; try { history.replaceState(null, '', cfg.link); } catch {} }
 }
 Receipt.mount($('receipt'), receiptCfg(false)); Receipt.mount($('receipt-cap'), receiptCfg(true)); receiptReady = true;
+// "#search" in the address: the line's "which stories" step opens, with the search box and its ideas to try. The box takes
+// the keyboard only where there is a pointer: on a phone the keyboard would cover the ideas.
+if (SEARCH_ASKED && !TOUR && !EXHIBIT && !WATCH) { Receipt.open($('receipt'), 'stories'); if (matchMedia('(pointer:fine)').matches) $('q').focus({preventScroll: true}); }
 $('select-area').addEventListener('click', () => { selectMode = !selectMode; syncRadio(); });
 $('select-area').hidden = !RADIO_SWITCH;
 // ?radio=on turns the radio on (sound starts at the first touch, click or key); ?exhibit=1 is the exhibition mode: the sky,
@@ -1854,7 +1913,7 @@ $('loading').classList.add('done'); setTimeout(() => { $('loading').hidden = tru
 function firstHint(key) {
   const el = $('first-hint'); let seen = false;
   try { seen = !!localStorage.getItem(key); } catch {}
-  if (seen || sel >= 0 || TOUR || document.body.classList.contains('exhibit')) return;   // a link that opens a story shows the story, not the hint
+  if (seen || sel >= 0 || TOUR || SEARCH_ASKED || document.body.classList.contains('exhibit')) return;   // a link that opens a story shows the story, not the hint
   el.hidden = false;
   const done = () => { el.hidden = true; try { localStorage.setItem(key, '1'); } catch {} for (const t of ['pointerdown', 'keydown', 'wheel']) document.removeEventListener(t, done, true); };
   for (const t of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(t, done, {capture: true, passive: true});
@@ -1875,18 +1934,18 @@ if (params.get('q')) runSearch(params.get('q'), true);   // colour as the link s
 //   - A click on the sky chooses nothing while the tour runs (turning and zooming still work): End tour gives the sky back.
 function startTour(i, first = 0) {
   const card = $('tour'), say = $('tour-say'), dots = $('tour-dots'), count = $('tour-count'), next = $('tour-next'), back = $('tour-back'), skip = $('tour-skip');
-  const mark = $('tour-mark'), trail = $('tour-trail'), trailLine = $('tour-trail-line'), views = $('views');
-  const thread = D.kind[i] ? (BOOT.storylines || {})[D.id[i]] : null, ys = yearSpan(), days = D.last[i] - D.first[i] + 1, T = D.topic[i] >= 0 ? D.topics[D.topic[i]] : null;
+  const mark = $('tour-mark'), trail = $('tour-trail'), trailLine = $('tour-trail-line'), views = $('views'), camEl = document.querySelector('.cam');
+  const thread = D.kind[i] ? (BOOT.storylines || {})[D.id[i]] : null, ys = yearSpan(), days = D.last[i] - D.first[i] + 1, T = D.topic[i] >= 0 ? D.topics[D.topic[i]] : null, F = T ? FAMS[T.family] : null;
   const b = text => Object.assign(document.createElement('b'), {textContent: text});
   const steps = [
     {layout: 'place', say: ['Every star is a story that two or more newspapers printed.' + (ys ? ` These are the stories of ${ys[0] === ys[1] ? ys[0] : ys[0] + ' and ' + ys[1]}.` : '')]},
     {layout: 'place', star: true, say: ['Here is one of them: ', b(D.title[i]), '. Keep an eye on it.']},
-    {layout: 'topic', star: true, say: ['The same stars by ', b('Topic'), ': what each story is about.' + (T ? ` Ours is now under ${T.label}.` : '') + ' The buttons at the top right change the arrangement.']},
-    {layout: 'orbit', star: true, say: ['And by ', b('Orbit'), `: the year as a circle, each story at the time of year it was first printed. Ours sits in ${fmt(D.first[i], {month: 'long'})}.`]},
-    {layout: 'orbit', star: true, open: true, say: [D.kind[i] ? `Now its story is open beside the sky. ${D.papers[i]} newspapers printed it in ${days} days; each dot is a printing, and each has its page scan.`
+    {layout: 'topic', star: true, say: ['The same stars by ', b('Topic'), ': what each story is about.' + (T ? ` Ours is now under ${F ? F.short : T.label}.` : '') + ' The buttons at the top right change the arrangement.']},
+    {layout: 'orbit', star: true, tilt: true, say: ['And by ', b('Orbit'), `: the year as a circle, each story at the time of year it was first printed. Ours sits in ${fmt(D.first[i], {month: 'long'})}.`]},
+    {layout: 'orbit', star: true, open: true, tilt: true, say: [D.kind[i] ? `Now its story is open beside the sky. ${D.papers[i]} newspapers printed it in ${days} days; each dot is a printing, and each has its page scan.`
       : `Now its story is open beside the sky. The algorithm found its wording in ${D.papers[i]} newspapers over ${days} days; it is not reviewed.`]}];
   const total = steps.length + (thread ? 1 : 0), driftWas = state.drift;
-  let at = -1, over = false, marked = false, left = false, trailPts = null, cardH = 0, tagW = 0, tagH = 0, tagHow = null, tagX = null;
+  let at = -1, over = false, marked = false, left = false, trailPts = null, cardH = 0, tagW = 0, tagH = 0, tagHow = null, tagX = null, tiltTimer = 0;
   dots.replaceChildren(...Array.from({length: total}, () => document.createElement('i')));
   const tag = $('tour-tag'); tag.textContent = D.title[i];
   const fill = k => say.replaceChildren(...steps[k].say.map(x => typeof x === 'string' ? x : x.cloneNode(true)));
@@ -1901,6 +1960,7 @@ function startTour(i, first = 0) {
     if (k >= steps.length) {   // the last step is the thread itself, on its own page, with this story's row marked
       if (!thread) return end();
       const row = thread[0].split('#')[1] || '';
+      try { localStorage.setItem('nns-hint-telescope', '1'); } catch {}   // the tour said more than the first-visit hint does
       location.href = 'stories.html?tour=1' + (row ? '&row=' + encodeURIComponent(row) + '#' + row.replace(/-(?:[A-Z]|act-[IVX]+)$/, '') : ''); return;
     }
     k = Math.max(0, k); const s = steps[k], onward = k > at; at = k;
@@ -1908,6 +1968,14 @@ function startTour(i, first = 0) {
     [...dots.children].forEach((d, j) => { d.classList.toggle('on', j < k); d.classList.toggle('now', j === k); });
     back.disabled = k === 0; next.textContent = k < steps.length - 1 ? 'Next ›' : thread ? 'Its thread ›' : 'Explore the sky';
     if (userCam) resetCamera();
+    // The Orbit steps are seen a little from the side, so that the ring is seen to have depth, without a word that
+    // would ask the visitor to stop and play (the owner, 2 December 2026). Arriving at Orbit, the stars go to their
+    // places first and the view turns after; Back to Topic turns it to the front again.
+    clearTimeout(tiltTimer);
+    if (!!s.tilt !== tourTilt) {
+      const turn = () => { if (over || at !== k || userCam) return; tourTilt = !!s.tilt; aimCamera(); if (reduced) for (const c of CAMKEYS) cam[c] = camTarget[c]; dirty = true; };
+      if (s.tilt && !s.open && !reduced && state.layout !== s.layout) tiltTimer = setTimeout(turn, 1600); else turn();
+    }
     if (s.star) { tourHold = true; if (sel !== i) choose(i, true); tourHold = !s.open; } else if (sel >= 0) letGo();
     if (state.layout !== s.layout) {
       if (marked && s.star && !reduced) { trailPts = []; trailLine.setAttribute('points', ''); trail.classList.remove('fade'); }
@@ -1928,7 +1996,7 @@ function startTour(i, first = 0) {
   };
   function end() {   // the visitor takes over, where the tour was
     if (over) return;
-    over = true; touring = false; tourHold = false; tourFrame = tourNudge = null; card.hidden = true; mark.hidden = true; trail.classList.add('fade'); views.classList.remove('tour-pulse');
+    over = true; touring = false; tourHold = false; tourFrame = tourNudge = null; clearTimeout(tiltTimer); if (tourTilt) { tourTilt = false; aimCamera(); } card.hidden = true; mark.hidden = true; trail.classList.add('fade'); views.classList.remove('tour-pulse');
     document.body.classList.remove('tour'); state.drift = driftWas; syncButtons(); dirty = true;
     try { localStorage.setItem('nns-hint-telescope', '1'); } catch {}   // the tour said more than the first-visit hint does
     document.removeEventListener('keydown', keys, true); removeEventListener('resize', measure);
@@ -1943,8 +2011,11 @@ function startTour(i, first = 0) {
     mark.style.transform = `translate(${(p[0] * ui).toFixed(1)}px,${(p[1] * ui).toFixed(1)}px)`;
     // The name stands to the right of the star until the star is well to the right, and keeps its side while the star
     // travels unless the room there runs out. Where neither side has room for the whole name (a phone), it stands over
-    // the star (under it near the top of the sky), kept inside the sky.
-    const gap = Math.max(15, Math.min(30, .011 * Math.min(innerWidth, innerHeight) / ui + 7)) + 16, room = s => (s ? p[0] : W - p[0]) - gap - 8;
+    // the star (under it near the top of the sky), kept inside the sky. Where it is level with the camera's buttons, at
+    // the sky's right edge, its room ends at them (edge).
+    const gap = Math.max(15, Math.min(30, .011 * Math.min(innerWidth, innerHeight) / ui + 7)) + 16;
+    const camNow = camEl && camEl.getClientRects().length ? camEl.getBoundingClientRect() : null, viewNow = camNow && view.getBoundingClientRect(), py = camNow ? p[1] * ui + viewNow.top : 0, band = (gap + tagH + 6) * ui;
+    const edge = camNow && py > camNow.top - band && py < camNow.bottom + band ? (camNow.left - viewNow.left) / ui - 4 : W, room = s => (s ? p[0] : edge - p[0]) - gap - 8;
     if (!tagW) { tag.style.maxWidth = ''; tag.style.left = ''; tagX = null; tagW = tag.offsetWidth / ui; tagH = tag.offsetHeight / ui; tag.style.maxWidth = Math.min(tagW + 2, W - 16) * ui + 'px'; }
     const beside = Math.max(room(true), room(false)) >= tagW;
     if (beside) {
@@ -1954,7 +2025,7 @@ function startTour(i, first = 0) {
     const how = beside ? (left ? 'left' : '') : p[1] > gap + tagH + 4 ? 'over' : 'under';
     if (how !== tagHow) { tagHow = how; for (const c of ['left', 'over', 'under']) mark.classList.toggle(c, how === c); }
     if (beside) { if (tagX !== null) { tagX = null; tag.style.left = ''; } }
-    else { const w = Math.min(tagW, W - 16), tx = Math.round(Math.max(8 - p[0], Math.min(W - 8 - w - p[0], -w / 2))); if (tx !== tagX) { tagX = tx; tag.style.left = tx * ui + 'px'; } }
+    else { const w = Math.min(tagW, W - 16), tx = Math.round(Math.max(8 - p[0], Math.min(edge - 8 - w - p[0], -w / 2))); if (tx !== tagX) { tagX = tx; tag.style.left = tx * ui + 'px'; } }
     if (trailPts) {
       const q = trailPts[trailPts.length - 1];
       if (!q || Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) > 3) { trailPts.push([p[0], p[1]]); trailLine.setAttribute('points', trailPts.map(a => (a[0] * ui).toFixed(1) + ',' + (a[1] * ui).toFixed(1)).join(' ')); }

@@ -10,7 +10,7 @@
 //
 // Data: reviewed/YEAR.json for a reviewed story (each printing with the scan check's grade), years/YEAR.json for a
 // matched one (matched by algorithm, not reviewed). One file is fetched when a story of that year is first opened.
-// Styles: site.css (.sv). No sound is made here; a page that can read a story aloud passes its own control (hear).
+// Styles: site.css (.sv). No sound is made here; a page that can read a printing aloud passes its own control (listen).
 (() => {
   if (window.Story) return;
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -34,6 +34,9 @@
                  minor_errors: ['small misreadings', 'The transcription has small misreadings; the scan is right.'],
                  major_problem: ['changes the text', 'The transcription changes the text here: read the scan.']};
   const SAME = /^Same item as the other printings\.?$/;     // a note that says nothing of this page
+  const PLAY = '▶ Day by day';   // the picture's own button: the days pass, and each printing appears on its day ("Play" until 2 December 2026, which was taken for the reading aloud)
+  const speaker = () => { const v = S('svg', {class: 'sv-ico', viewBox: '0 0 20 20', 'aria-hidden': 'true', focusable: 'false'});
+    v.append(S('path', {d: 'M3 7.6h3.1l4.1-3.3v11.4l-4.1-3.3H3z', fill: 'currentColor'}), S('path', {d: 'M12.8 7.3a3.9 3.9 0 0 1 0 5.4M15 5.2a7 7 0 0 1 0 9.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round'})); return v; };
 
   // ---- The data ----------------------------------------------------------------------------------------------
   const files = new Map();
@@ -79,7 +82,8 @@
   // reader may light another or all of them: a link to one text) · onText (id or '': the reader lit a text) · first (the legacy id of the
   // printing to show first: the one a thread's ledger quotes) · notes {legacy id: html} (the ledger's notes on single
   // printings) · says (html: a thread's sentence on what the text says) · thread {href, title} · sky (href) ·
-  // hear {on(), toggle(), title} (a page's own reading aloud) · onClose · foot (nodes for the foot)
+  // listen {can(p): 'recorded' | 'voice' | '', on(p), toggle(p, paper), stop()} (a page's own reading aloud of the
+  // printing shown) · onClose · foot (nodes for the foot)
   function render(el, s, opts = {}) {
     const rev = s.tier === 'reviewed', N = s.printings.length, P = s.papers.length;
     const state = {sel: 0, text: Math.max(-1, s.texts.findIndex(t => t.id === (opts.text || opts.lit))), timer: 0};
@@ -91,19 +95,18 @@
     const from = Math.min(day(s.first), ...origins.map(o => day(o.date))) - pad, to = day(s.last) + pad;
     el.replaceChildren(); el.classList.add('sv'); el.classList.toggle('sv-matched', !rev);
 
-    // 1. Which tier, and what it is
-    const hearBtn = opts.hear && h('button', {type: 'button', class: 'sv-btn', onclick: () => { opts.hear.toggle(); syncHear(); }});
-    const syncHear = () => { if (!hearBtn) return; const on = opts.hear.on(); hearBtn.textContent = on ? 'Stop' : 'Hear'; hearBtn.setAttribute('aria-pressed', String(on)); hearBtn.title = opts.hear.title ? opts.hear.title(on) : ''; };
+    // 1. Which tier, and what it is. Close has a corner of its own and stays there while the story is scrolled (the
+    // owner, 2 December 2026: on a phone it was "hidden among many other buttons on top").
     const copy = h('button', {type: 'button', class: 'sv-btn', title: 'Copy a link that opens this story', onclick: () => {
       const url = new URL('telescope.html?story=' + encodeURIComponent(s.id), location.href).href;
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy link', 1600); }, () => prompt('Copy this link', url));
     }}, 'Copy link');
-    const close = opts.onClose && h('button', {type: 'button', class: 'sv-btn sv-close', 'aria-label': 'Close', title: 'Close (Esc)', onclick: opts.onClose}, '✕');
+    const close = opts.onClose && h('div', {class: 'sv-closebar'}, h('button', {type: 'button', class: 'sv-close', 'aria-label': 'Close this story', title: 'Close (Esc)', onclick: opts.onClose}, '✕'));
     const head = h('div', {class: 'sv-head'},
       h('div', {class: 'sv-top'},
         h('p', {class: 'sv-tier'}, h('i', {class: 'sv-dot'}), h('a', {href: 'method.html#' + (rev ? 'reviewed' : 'matched'), title: 'How we know'}, h('b', {}, rev ? 'AI-reviewed' : 'Matched by algorithm')),
           rev ? '· every printing compared with its page scan' : '· not reviewed'),
-        h('div', {class: 'sv-tools'}, hearBtn, copy, close)),
+        h('div', {class: 'sv-tools'}, copy)),
       h('h3', {class: 'sv-title', tabindex: '-1'}, s.title.replace(/ …$/, '\u00a0…')),   // a cut title keeps its ellipsis with its last word
       h('p', {class: 'sv-facts'}, ...(rev
         ? [h('b', {}, `${P} newspapers`), ` printed it${N > P ? ` ${N} times` : ''} in `, h('b', {}, s.days === 1 ? 'one day' : `${s.days} days`), `, ${span(s.first, s.last)}.`]
@@ -112,7 +115,7 @@
 
     // 2. Where and when it was printed
     const RH = P > 10 ? 14 : P > 6 ? 17 : 20, AX = 22, H = P * RH + AX;
-    const play = !still.matches && h('button', {type: 'button', class: 'sv-btn sv-main', onclick: () => state.timer ? stop() : start()}, '▶ Play');
+    const play = !still.matches && h('button', {type: 'button', class: 'sv-btn sv-main', title: 'The days pass, and each printing appears on the day it was printed', onclick: () => state.timer ? stop() : start()}, PLAY);
     const dateOut = h('span', {class: 'sv-date'});
     const labs = h('div', {class: 'sv-labs', 'aria-hidden': 'true'}, s.papers.map(p => h('div', {class: 'sv-lab', style: `height:${RH / 16}rem`, title: `${p.name}, ${p.place}`}, h('b', {}, town(p.place)), h('span', {}, p.name))));
     const svg = S('svg', {class: 'sv-strip', role: 'group', 'aria-label': `Where and when it was printed: ${P} newspapers from north to south, ${span(s.first, s.last)}. The table of every printing below says the same in words.`});
@@ -140,7 +143,7 @@
       opts.sky && h('a', {href: opts.sky}, 'See it in the sky →'),
       s.category && h('span', {}, `${s.year} · ${s.category}`),
       ...(opts.foot || []));
-    el.append(head, travel, words, all, others, foot.childNodes.length ? foot : '');
+    el.classList.toggle('sv-closable', !!close); el.append(close || '', head, travel, words, all, others, foot.childNodes.length ? foot : '');
 
     // The strip is drawn in design pixels, one unit each, and shown at the page's scale (1 on a laptop, more on a large
     // screen: the root font size in sixteenths), so its rows keep step with the names beside them, which are set in rem.
@@ -173,9 +176,21 @@
     // The printing shown first: the earliest whose transcription the scan check found faithful, else the earliest.
     const best = () => { const q = opts.first ? s.printings.findIndex(p => p.lid === opts.first && lit(p)) : -1, k = q >= 0 ? q : s.printings.findIndex(p => lit(p) && p.check === 'faithful'); return k >= 0 ? k : s.printings.findIndex(lit); };
 
+    // Read aloud stands at the printing shown, since it is that printing's words that are read (the owner, 2 December
+    // 2026: "Hear", at the top beside Copy link, was hard to find and easy to take for Play). The page says whether it
+    // can read this printing ('recorded': its own recording; 'voice': the browser's own voice) and does the reading.
+    let readBtn = null, readP = null, readKind = '';
+    const syncListen = () => {
+      if (!opts.listen || !readP) return;
+      if ((opts.listen.can(readP) || '') !== readKind) return show(state.sel);   // a recording or a voice has turned up since
+      if (!readBtn) return;
+      const on = opts.listen.on(readP); readBtn.lastChild.textContent = on ? 'Stop reading' : 'Read aloud'; readBtn.setAttribute('aria-pressed', String(on));
+    };
     function show(k, byHand) {
       if (k < 0) return; state.sel = k;
       const p = s.printings[k], paper = s.paper(p.lccn), shown = s.printings.filter(lit), at = shown.indexOf(p);
+      if (opts.listen && opts.listen.on() && !opts.listen.on(p)) opts.listen.stop();   // the reading of another printing ends when the reader moves on
+      readP = p; readKind = opts.listen ? opts.listen.can(p) || '' : ''; readBtn = null;
       const near = d => { let j = k; do { j = (j + d + N) % N; } while (!lit(s.printings[j]) && j !== k); return j; };
       ring.setAttribute('cx', dots[k].getAttribute('cx')); ring.setAttribute('cy', dots[k].getAttribute('cy'));
       const grade = CHECK[p.check];
@@ -185,6 +200,9 @@
           h('span', {class: 'sv-count'}, `${at + 1} of ${shown.length}`),
           h('button', {type: 'button', class: 'sv-step', 'aria-label': 'The next printing', onclick: () => show(near(1))}, '›'),
           h('b', {}, paper.name), `· ${town(paper.place)} · ${fmt(p.date, 1)} · page ${p.page}`, p.part && h('span', {class: 'sv-pill'}, 'part or summary')),
+        readKind && h('div', {class: 'sv-listen'},
+          (readBtn = h('button', {type: 'button', class: 'sv-btn sv-read', 'aria-pressed': 'false', onclick: () => { opts.listen.toggle(p, paper); syncListen(); }}, speaker(), h('span', {}, 'Read aloud'))),
+          h('span', {}, readKind === 'recorded' ? 'A recorded voice reads this passage.' : 'Your browser’s own voice reads this passage: it has no recording.')),
         h('div', {class: 'sv-ev'},
           h('blockquote', {}, p.excerpt + (/[.!?…”"’']$/.test(p.excerpt.trim()) ? '' : ' …'),
             h('cite', {}, rev ? 'The opening, as transcribed. ' + (grade ? grade[1] : 'Compared with the scan beside it.') : 'The passage the algorithm matched in this newspaper, from its machine transcription. Not reviewed.')),
@@ -193,6 +211,7 @@
         p.errors.length ? h('p', {class: 'sv-note'}, h('b', {}, 'Misread'), p.errors.slice(0, 3).join(' · ') + (p.errors.length > 3 ? ` · and ${p.errors.length - 3} more` : '')) : null,
         (opts.notes || {})[p.lid] ? html('p', 'sv-note', '<b>On the page</b>' + opts.notes[p.lid]) : p.note && h('p', {class: 'sv-note'}, h('b', {}, 'On the page'), p.note)].filter(Boolean));
       for (const r of rowsOut.children) r.setAttribute('aria-selected', r._k === k ? 'true' : 'false');
+      syncListen();
       if (byHand) words.scrollIntoView({block: 'nearest', behavior: still.matches ? 'auto' : 'smooth'});   // a printing chosen by hand brings its words and scan into view
     }
     s.printings.forEach((p, k) => {
@@ -207,9 +226,9 @@
       dots.forEach(c => { const on = c._d <= d; if (on && !c.classList.contains('on')) { c.classList.add('on', 'flash'); setTimeout(() => c.classList.remove('flash'), 650); } else if (!on) c.classList.remove('on'); });
     }
     function start() { if (!play) return; const T = Math.min(12000, Math.max(6000, 4000 + 450 * N)), t0 = Date.now(); play.textContent = '■ Stop'; dots.forEach(c => c.classList.remove('on')); state.timer = setInterval(() => { const f = (Date.now() - t0) / T; setNow(Math.min(1, f)); if (f >= 1) stop(); }, 40); }
-    function stop() { clearInterval(state.timer); state.timer = 0; if (play) play.textContent = '▶ Play'; el.classList.remove('sv-playing'); now.setAttribute('visibility', 'hidden'); dateOut.textContent = ''; dots.forEach(c => c.classList.add('on')); }
-    mood(); show(best()); syncHear();
-    return (el._story = {story: s, show, start, stop, setNow, syncHear, focus: () => head.querySelector('.sv-title').focus({preventScroll: true})});
+    function stop() { clearInterval(state.timer); state.timer = 0; if (play) play.textContent = PLAY; el.classList.remove('sv-playing'); now.setAttribute('visibility', 'hidden'); dateOut.textContent = ''; dots.forEach(c => c.classList.add('on')); }
+    mood(); show(best());
+    return (el._story = {story: s, show, start, stop, setNow, syncListen, focus: () => head.querySelector('.sv-title').focus({preventScroll: true})});
   }
 
   // Open a story in an element: a line while its year loads, then the view (or a plain word if it cannot be read).

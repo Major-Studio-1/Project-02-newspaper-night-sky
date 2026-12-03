@@ -24,6 +24,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:.125rem solid v
 html{scroll-snap-type:y proximity;scroll-padding-top:3.3125rem}
 .skyzone{position:relative;background:radial-gradient(ellipse at 66% 30%,#0f1a30 0,transparent 55%),var(--bg);border-bottom:1px solid #1c2640}
 #sky{position:sticky;top:3.3125rem;width:100%;height:calc(100dvh - 3.3125rem);display:block}
+.skyfade{display:none}
 .over{position:relative;margin-top:calc(3.3125rem - 100dvh);max-width:92.5rem;margin-left:auto;margin-right:auto;padding:0 1.5rem}
 .hero,.blk{min-height:calc(100dvh - 3.3125rem);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;position:relative}
 .hero-text{max-width:min(calc(var(--t)*37.5),46vw)}
@@ -83,18 +84,26 @@ html{scroll-snap-type:y proximity;scroll-padding-top:3.3125rem}
 .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:.125rem 1.125rem;color:var(--muted)!important;margin-bottom:.75rem}.big span{white-space:nowrap}
 .big b{font-size:calc(var(--t)*1.75);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:.25rem}
 .mini{max-width:calc(var(--t)*32.5)}.mini svg{width:100%;height:auto;display:block;margin:-.375rem 0 .5rem}
-.misread{display:flex;gap:1.75rem;margin-bottom:.75rem}.misread span{display:flex;flex-direction:column}.misread i{font-style:normal;font-size:calc(var(--t)*0.75);color:var(--muted)}
-.misread b{font:400 calc(var(--t)*2)/1.2 Georgia,"Times New Roman",serif;color:var(--ink)}.misread b.wrong{color:var(--gold)}
+/* One word, three times: as printed, as the machine read it (the grey of what is not reviewed, with the wavy line of a
+   misspelling: gold is a search's colour, not an error's) and as the review read it on the scan (warm white). */
+.misread{display:flex;align-items:flex-end;gap:1.375rem;margin-bottom:.75rem}.misread span{display:flex;flex-direction:column}.misread i{font-style:normal;font-size:calc(var(--t)*0.75);line-height:1.3;color:var(--muted)}
+.misread b{font:400 clamp(1.5rem,7.2vw,calc(var(--t)*2))/1.2 Georgia,"Times New Roman",serif;color:var(--ink)}
+.misread b.wrong{color:#aab6cf;-webkit-text-decoration:underline wavy #aab6cfb3;text-decoration:underline wavy #aab6cfb3;text-decoration-thickness:1px;text-underline-offset:.16em}.misread b.right{color:#ffe9c2}
 @media(max-width:1050px){.facts3{grid-template-columns:1fr}}
-/* A phone: the sky is a band that stays at the top of the screen, and the words pass under it, one block at a time. */
+/* A phone: the sky is a band that stays at the top of the screen, and the words pass under it, one block at a time.
+   No line divides them (the owner, 2 December 2026: the edge was too sharp, a fade is better). Under the band a strip
+   as high as --fade stays with it: the band's own dark ground, thinning to nothing, so the words dim as they come up to
+   the band. The band's ground is var(--bg) along its lower edge (its glow ends before it), so the strip joins it with
+   no seam. The words rest just under the strip: their blocks' top padding grows with --fade. */
 @media(max-width:720px){
-  html{scroll-snap-type:none;scroll-padding-top:var(--band);--band:clamp(13.125rem,36svh,18.75rem)}
+  html{scroll-snap-type:none;scroll-padding-top:var(--band);--band:clamp(13.125rem,36svh,18.75rem);--fade:clamp(1.375rem,11svh - 3rem,3rem)}
   .hero-text,.blk h2,.blk .s,.blk .cap{max-width:none}
-  #sky{top:0;height:var(--band);z-index:2;background:radial-gradient(ellipse at 50% 30%,#0f1a30 0,transparent 70%),var(--bg);border-bottom:1px solid #1c2640}
+  #sky{top:0;height:var(--band);z-index:2;background:radial-gradient(ellipse at 50% 30%,#0f1a30 0,transparent 70%),var(--bg)}
+  .skyfade{display:block;position:sticky;top:var(--band);z-index:2;height:var(--fade);margin-bottom:calc(-1*var(--fade));pointer-events:none;background:linear-gradient(#050711,#050711d9 22%,#05071199 45%,#0507114d 70%,#05071100)}
   .over{margin-top:0;padding:0 1rem}
-  .hero{min-height:0;display:block;padding:1.375rem 0 1.875rem}
-  .blk{min-height:calc(100svh - var(--band));justify-content:flex-start;padding:1.625rem 0 1.875rem;border-top:1px solid #1c2640}
-  .sky3{min-height:0;padding:0}.sky3 .pin{top:var(--band);height:auto;display:block;padding:1.625rem 0 1.375rem}.sky3 .stop{height:56svh}
+  .hero{min-height:0;display:block;padding:calc(var(--fade) + .25rem) 0 1.875rem}
+  .blk{min-height:calc(100svh - var(--band));justify-content:flex-start;padding:calc(var(--fade) + .375rem) 0 1.875rem}
+  .sky3{min-height:0;padding:0}.sky3 .pin{top:var(--band);height:auto;display:block;padding:calc(var(--fade) + .375rem) 0 1.375rem}.sky3 .stop{height:56svh}
   .now,.down{display:none}.shell{padding:0 1rem .5rem}.blk .cap{min-height:4.7em}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}.js .blk:not(.sky3)>*,.js .pin>*{opacity:1;transform:none;transition:none}.down i{animation:none}.cta .tour{transition:none}}
@@ -105,6 +114,7 @@ __SITE_HEADER__
 <main>
 <div class="skyzone">
 <canvas id="sky" aria-hidden="true"></canvas>
+<div class="skyfade" aria-hidden="true"></div>
 <div class="over">
 <section class="hero" data-scene="0" aria-labelledby="hero-title"><div class="hero-text">
 <p class="eyebrow">American newspapers · 1770–1810</p>

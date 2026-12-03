@@ -132,7 +132,7 @@ def render(*, years, thin, newspapers, pages, stories, reviewed, reviewed_years,
          'a year after 1800. A thin year is a gap in the archive, not silence in the towns.',
          [('The finding', 'findings.html#f1')]),
         ('Two kinds of evidence',
-         '<p class="misread"><span><i>Printed</i><b>ſtaves</b></span><span><i>Read by the machine</i><b class="wrong">slaves</b></span></p>',
+         '<p class="misread"><span><i>Printed</i><b>ſtaves</b></span><span><i>Read by the machine</i><b class="wrong">slaves</b></span><span><i>AI-reviewed</i><b class="right">staves</b></span></p>',
          f'{reviewed} stories were reviewed by AI, every printing compared with its page scan, in {ry}. The other {stories - reviewed:,} were matched by '
          f'algorithm, by the wording their printings share in the machine transcriptions, and are not reviewed. The machine’s reading changes a fact in '
          f'about one passage in {WORDS[one_in]}, so the scans have the last word.',

@@ -195,6 +195,16 @@ body.exhibit .first-hint{display:none!important}
 .sv-btn:hover{border-color:#8ccfff88;color:#edf2ff}.sv-btn:focus-visible,.sv-step:focus-visible{outline:.125rem solid #8ccfff;outline-offset:.125rem}
 .sv-btn.sv-main{color:#edf2ff;border-color:#56627d;padding:.1875rem .875rem}
 .sv-btn[aria-pressed="true"]{border-color:#8ccfff;color:#edf2ff}
+/* Close: a round button in the story's own corner, which stays there while the story is scrolled. */
+.sv-closebar{position:sticky;top:.625rem;z-index:3;height:0;display:flex;justify-content:flex-end;pointer-events:none}
+.sv-close{pointer-events:auto;width:2.25rem;height:2.25rem;margin:-.25rem -.375rem 0 0;padding:0;display:grid;place-items:center;font:inherit;font-size:1rem;line-height:1;color:#edf2ff;background:#0e1830f2;border:1px solid #56627d;border-radius:50%;cursor:pointer;box-shadow:0 .125rem .625rem #0009}
+.sv-close:hover{border-color:#8ccfff;background:#142039}.sv-close:focus-visible{outline:.125rem solid #8ccfff;outline-offset:.125rem}
+.sv.sv-closable .sv-top{padding-right:2.375rem}
+/* Read aloud, at the printing shown: a speaker and the words, and beside it whose voice reads. */
+.sv-listen{display:flex;align-items:center;flex-wrap:wrap;gap:.3125rem .625rem;margin:0 0 .5625rem;font-size:.78125rem;line-height:1.35;color:#a2afc8}
+.sv-btn.sv-read{display:inline-flex;align-items:center;gap:.4375rem;flex:none;color:#edf2ff;border-color:#56627d;padding:.25rem .875rem .25rem .6875rem;font-size:.84375rem}
+.sv-read .sv-ico{width:1.0625rem;height:1.0625rem;flex:none}
+.sv-btn.sv-read[aria-pressed="true"]{border-color:#edf2ff;background:#16223c}
 .sv h3.sv-title{margin:.375rem 0 1px;font-size:1.3125rem;line-height:1.25;font-weight:600;letter-spacing:0;text-transform:none;color:#edf2ff;max-width:none;outline:none}
 .sv.sv-matched h3.sv-title{font-size:1.0625rem;font-weight:500}
 .sv .sv-facts{margin:0;font-size:.9375rem;color:#d9dfec;max-width:none}.sv-facts b{font-weight:600;color:#edf2ff}
@@ -243,7 +253,7 @@ body.exhibit .first-hint{display:none!important}
 .sv thead th{color:#a2afc8;font-size:.71875rem}.sv tbody tr{cursor:pointer}.sv tbody tr:hover{background:#8ccfff0d}.sv tbody tr[aria-selected="true"]{background:#0e1830}
 .sv-foot{margin-top:.625rem;padding-top:.5rem;border-top:1px solid #1d2740;font-size:.8125rem;color:#a2afc8;display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center}
 .sv-foot .sv-wide{flex-basis:100%}
-@media(max-width:560px){.sv-ev{grid-template-columns:1fr}.sv-grid{grid-template-columns:minmax(6rem,38%) minmax(0,1fr)}.sv-top{flex-wrap:wrap}}
+@media(max-width:560px){.sv-ev{grid-template-columns:1fr}.sv-grid{grid-template-columns:minmax(6rem,38%) minmax(0,1fr)}.sv-top{flex-wrap:wrap}.sv-close{width:2.5rem;height:2.5rem;font-size:1.0625rem}.sv.sv-closable .sv-top{padding-right:2.625rem}}
 @media(prefers-reduced-motion:reduce){.sv-p.flash{animation:none}}
 /* The tour's guide (1 December 2026; redrawn the same evening after the owner's notes on a 27-inch screen: the first was a
    thin strip along the bottom with a small pale button, hard to find). One card, low in the middle of the screen, that
@@ -264,6 +274,7 @@ body.exhibit .first-hint{display:none!important}
 .tour-card .tc-back:disabled{opacity:.35;cursor:default;border-color:#56627d}
 .tour-card .tc-next{color:#050711;background:#edf2ff;border:1px solid #edf2ff;font-weight:650;padding:.52em 1.6em}
 .tour-card .tc-next:hover{background:#edf2ff;box-shadow:0 0 0 .2em #edf2ff40}
+.tour-card a.tc-next{font-weight:650}   /* a link as the main button (the tour's last card): a.tc-btn inherits the card's font whole */
 .tour-card .tc-next.breathe{animation:tc-breathe 1.9s ease-out infinite}
 .tour-card .tc-end{color:#a2afc8;background:none;border:0;padding:.52em .4em;text-decoration:underline;text-decoration-color:#56627d;text-underline-offset:.22em}
 .tour-card .tc-end:hover{color:#edf2ff;background:none}.tour-card .tc-end.nudge{animation:tc-nudge .5s ease 3}
