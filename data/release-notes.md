@@ -2,6 +2,25 @@
 
 This is a reusable, versioned data release underneath the visualizations. It joins the archive inventory, existing inspected passages, grouping decisions, evidence records, and frozen topic-model outputs. It does not add a new historical event census.
 
+## Changes in v0.11.48 (2026-12-03)
+
+A correction release for scan crops (`ledgers/corrections_crops_2026-12-03.json`, made by
+`outputs/crop_check_2026-12-03/make_ledger.py`). The crop check of 3 December 2026 (`outputs/crop_check_2026-12-03/README.md`)
+looked at every AI-reviewed printing that has two or more crops cut by the text layer. The owner decided "Fix in next release" for the
+eleven of 1776 round four and "修" for the 137 of other years. So 148 printings are corrected:
+
+- **92 printings lose 98 crops** that show none of their own text: a neighbouring paragraph, an advertisement or a notice, the
+  masthead, the issue number or a column rule. Each keeps its other crops.
+- **56 printings have every crop cut again**, column by column, from boxes a reviewer checked on the page scan. Their crops spanned
+  columns, ran far past the excerpt, or showed nothing of the excerpt's last lines. 154 old crops give way to 69 new ones, in
+  `outputs/crop_check_2026-12-03/crops/`.
+- **How a release records it:** `apply_corrections.py` takes `asset_corrections`.
+  - A withdrawn crop stays in the release with its bytes, as an asset of kind `withdrawn_scan_crop`.
+  - Only `inspected_scan_crop` assets are shown, in the order of their file names.
+  - Every observation must keep at least one current crop.
+  - The metadata key `asset_corrections` records each change with its reason.
+- **What does not change:** no excerpt, date, story or count.
+
 ## Changes in v0.11.47 (2026-12-03)
 
 1776 round four (`ledgers/stories_1776_round4.json`, made by `make_stories_1776_round4.py`; register X-1776-02). In June and July 1776

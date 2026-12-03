@@ -734,6 +734,23 @@ The Findings page states seven things this archive shows, each tested. A visitor
 - *Found on the way:* the Findings page counted the embargo's waves from the data and then described them in words typed earlier ("three European crises between"); with today's data one wave stands between the two American embargoes. The words now follow the data, here and in How it works.
 - *Checked* by script at three window sizes: each finding opened by its address and reached from the one before gives the same view; what leaves a finding and what does not; the phone's Back with a story finding open. *Not checked:* a real phone, a screen reader, a real large monitor.
 
+### Read aloud on Threads (3 December 2026)
+
+A row of a thread opens the same story view as a star does, and every printing it shows belongs to an AI-reviewed story, so each has its own recording. Until now only the story opened in the Telescope could be heard. The owner agreed to add the button here.
+
+- **The same button and the same recordings.** "Read aloud" stands beside the words of the printing a row shows: the announcer says its town, month and year, then a recorded voice reads the passage.
+- **One reading at a time on the page.** It ends when the reader moves to another printing, closes the row, opens another thread, starts another row's reading or presses the button again.
+- **Nothing before a row is opened.** The page loads the script of the voices (49 KB) and no sound. Opening a first row fetches the list of recordings, and the button appears once that list is in.
+- *Checked* by script, silent (what a press hands to the voices is recorded, not played): the press and the page's width at three window sizes, and what stops a reading at one. *Not checked:* sound on a real phone.
+
+### The public repository's own documents (3 December 2026)
+
+Three documents of the public repository still spoke as the project did weeks earlier. The data's README gave the numbers of release v0.6.0 ("the reviewed stories of 1776 and 1797", 449 checks). The pipeline's README called the tier "Reviewed stories" and the story's button "Hear". The list of items read and not admitted said "counted by machine ... Not checked against the scans" in about 650 of its items.
+
+- **No count is typed.** Every count that a release changes is a placeholder in those READMEs' sources, and `pipeline/export_public_repo.py` fills it from the release (its manifest, its checks, its metadata) and from the build's receipt. The export stops on a placeholder it does not know. The public README's story count is filled the same way: on 3 December it was one release behind for six minutes.
+- **The tiers by their names**, as on the site: "AI-reviewed" and "matched by algorithm, not reviewed", with one verb for the comparison with the page scans (review).
+- **The not-admitted list.** Its own sentences and its items' reasons say "by a script" where they said "by machine" (those counts are made by AI-written scripts with a fixed rule), and "not reviewed against the page scans" where they said "not checked against the scans". The ledgers keep their own words: they are the reviews' records.
+
 ## The website
 
 Since 1 December 2026 (the simplification, above) the site has four pages in its menu and a shared header:
@@ -865,5 +882,5 @@ How it works:
 | Errors found in the archive itself | `pipeline/archive_errata.py`, with every case in [archive-errata/](archive-errata/) |
 | Checks of the matched stories | `pipeline/transcription_check.py` (every printing against the page's other transcription), `pipeline/audit_matched.py` (the 200-story audit); added to the release, one printing per page, by `pipeline/archive_data/add_checks_layer.py` with `merge_printings.py` |
 | Review decisions and corrections | `pipeline/archive_data/ledgers/`, applied by `pipeline/archive_data/apply_ledger.py`; scan crops made by `pipeline/scan_ledger.py` |
-| Data release | [`data/`](../data) (v0.11.47) |
+| Data release | [`data/`](../data) (v0.11.48) |
 | Website | [`site/`](../site), built by `pipeline/build_pulse_explorer.py` from the templates beside it |

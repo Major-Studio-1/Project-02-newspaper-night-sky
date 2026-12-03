@@ -555,6 +555,9 @@ def name_papers(papers):
 observations={};stories=[];reviewed_data={}
 with sqlite3.connect(verified_file('research.sqlite',release).as_uri()+'?mode=ro',uri=True) as db:
     db.row_factory=sqlite3.Row
+    # A correction release can withdraw a crop (kind withdrawn_scan_crop): the built site no longer carries its file.
+    for r in db.execute("SELECT path FROM assets WHERE kind='withdrawn_scan_crop'"):
+        (OUT/r['path']).unlink(missing_ok=True)
     titles={r['lccn']:(r['id'],json.loads(r['titles_json'])[0]) for r in db.execute('SELECT * FROM newspapers')}
     towns={r['lccn']:town(r['places_json']) for r in db.execute('SELECT lccn,places_json FROM newspapers')}
     # Newspaper names, distinct over all years: the same names as in the all-years index below.
@@ -581,7 +584,8 @@ with sqlite3.connect(verified_file('research.sqlite',release).as_uri()+'?mode=ro
                 oid=r['observation_id'];g['members'].append({'id':oid,'roles':json.loads(r['roles_json'])})
                 if oid in year_obs:continue
                 assets=[]
-                for a in db.execute('SELECT path FROM assets WHERE object_id=? ORDER BY path',(oid,)):
+                # Current crops only (a correction release can withdraw a stray crop), in the order of their file names.
+                for a in sorted(db.execute("SELECT path FROM assets WHERE object_id=? AND kind='inspected_scan_crop'",(oid,)),key=lambda r:(r['path'].rsplit('__',1)[-1],r['path'])):
                     path=verified_file(a['path'],release);copy_if_changed(path,OUT/a['path']);assets.append(a['path'])
                 o=dict(r);legacy=o['legacy_id'];prior=old.get(oid,{})
                 # Selections added after v0.1.0 carry their summary and note in an observation_review annotation.

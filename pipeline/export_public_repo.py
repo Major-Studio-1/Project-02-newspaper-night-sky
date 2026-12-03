@@ -11,7 +11,8 @@ the intermediate outputs. The public repository keeps what a reader needs, in fi
 
 The files written for the public repository (not generated) live in work/public/, in their final places.
 This script fills the placeholders in their Markdown (__REPO__, __PAGES_URL__, __PROPOSAL_URL__,
-__RELEASE__, __N_STORIES__, __N_MATCHED__, __N_PRINTINGS__).
+__RELEASE__, __N_STORIES__, __N_MATCHED__, __N_PRINTINGS__, and the counts the READMEs state: see FILL),
+so that no count a release changes is typed in them.
 
 Usage, from the project root (Python 3.12, like the other scripts):
     python work/export_public_repo.py [target]
@@ -62,12 +63,33 @@ REUSE = METADATA.get('reuse_layer') or MANIFEST['reuse_layer']
 FILL = {'__REPO__': REPO, '__PAGES_URL__': PAGES, '__PROPOSAL_URL__': PROPOSAL, '__RELEASE__': VERSION,
         '__N_STORIES__': f"{receipt['telescope_stars']:,}", '__N_MATCHED__': f"{REUSE['families']:,}",
         '__N_PRINTINGS__': f"{REUSE['family_appearances']:,}"}
+# The counts the public READMEs state come from the release and from the build's receipt, never from typing: on
+# 3 December 2026 data/README.md still gave the counts of v0.6.0, and the top README a count one release old.
+VALIDATION = json.loads((RELEASE / 'validation.json').read_text(encoding='utf8'))
+assert VALIDATION['passed'], 'the release does not pass its own checks'
+COUNTS = MANIFEST['counts']
+ADDED = len(METADATA.get('issues_added') or [])
+assert COUNTS['issues'] == 19445 + ADDED, 'data/README.md: the issues are no longer the 19,445 of the dataset and those a release added'
+SPANS = []   # the AI-reviewed years as ranges: 1770–1783 and 1787–1810
+for year in sorted(row['year'] for row in receipt['reviewed_years']):
+    if SPANS and year == SPANS[-1][1] + 1:
+        SPANS[-1][1] = year
+    else:
+        SPANS.append([year, year])
+SPANS = [str(a) if a == b else f'{a}–{b}' for a, b in SPANS]
+FILL.update({'__N_CHECKS__': f"{len(VALIDATION['checks']):,}",
+             '__N_REVIEWED_STORIES__': f"{receipt['stories_in_overview']:,}", '__N_REVIEWED_PRINTINGS__': f"{receipt['curated_passages']:,}",
+             '__N_REVIEWED_YEARS__': str(len(receipt['reviewed_years'])), '__YEARS_REVIEWED__': ' and '.join(filter(None, [', '.join(SPANS[:-1]), SPANS[-1]])),
+             '__N_OBSERVATIONS__': f"{COUNTS['observations']:,}", '__N_GROUPS__': f"{COUNTS['groups']:,}",
+             '__N_ISSUES__': f"{COUNTS['issues']:,}", '__N_ISSUES_ADDED__': str(ADDED), '__N_USABLE__': f"{COUNTS['eligible_pages']:,}",
+             '__N_MATCHES__': f"{REUSE['matches_broad']:,}", '__N_MATCHES_MAIN__': f"{REUSE['matches_main']:,}",
+             '__SQLITE_MB__': str(round(next(entry['bytes'] for entry in MANIFEST['files'] if entry['path'] == 'research.sqlite') / 1e6))})
 
 
 def fill(text, where):
     for key, value in FILL.items():
         text = text.replace(key, value)
-    left = [key for key in FILL if key in text]
+    left = sorted(set(re.findall(r'__[A-Z][A-Z_]*__', text)))   # a placeholder left over, also one this script does not know
     assert not left, f'{where}: unfilled {left}'
     return text
 

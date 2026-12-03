@@ -94,24 +94,60 @@ __STORIES__
 <details class="numbers about"><summary>What a thread says, and what it does not</summary><ul class="rules">
 <li>It says what was printed, where and when, and how each paper set it: its headings, its lead-ins, the words it changed.</li>
 <li>It does not say who copied whom, unless a paper names its source.</li>
-<li>Each row is one printed text. Opened, it shows the text's opening beside its scan, every newspaper that printed it, and what the scan check found.</li></ul></details>
+<li>Each row is one printed text. Opened, it shows the text's opening beside its scan, every newspaper that printed it, and what the scan check found. <b>Read aloud</b> plays a recording of the printing shown.</li></ul></details>
 <p class="end">More threads will follow as they are read. Every story here is also a star of the <a href="telescope.html">Telescope</a>; how a thread is checked is in <a href="method.html#stories">How it works</a>.</p>
 </main>
 <button type="button" id="to-top" class="to-top glass" title="Back to the top">__ICON_up__<span>Top</span></button>
+<script src="radio.js"></script>
 <script src="story.js"></script>
 <script>(() => {   // One thread at a time, each at its own address; a row opens its story (work/story.js).
   const threads = [...document.querySelectorAll('section.story')], B = document.body.classList, STAMPS = {reviewed: '__REVIEWED_STAMP__'};
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Read aloud, as in the sky (work/telescope.html; the owner, 3 December 2026): at the printing a row shows, the
+  // announcer says its town, month and year, then a recorded voice reads its passage (work/radio.js). Every printing
+  // here belongs to an AI-reviewed story and has its own recording; where one is missing, the browser's own voice reads.
+  // One reading at a time on the page: it ends when the reader moves to another printing, closes the row, opens another
+  // thread or presses the button again. Nothing is fetched or sounds before a row is opened, and the button appears once
+  // the list of recordings is in, so that it never says of a recorded passage that it has none.
+  const RADIO = window.Radio, views = new Set();
+  let reading = null, clipsIn = false;   // reading: {view, key: the printing, how: 'recorded' | 'voice', id: its name on air}
+  const canRead = p => !RADIO || !clipsIn ? '' : RADIO.live.clips.has('p:' + p.oid) ? 'recorded' : RADIO.supported && RADIO.hasVoice ? 'voice' : '';
+  const syncReading = () => { for (const v of views) if (v._story) v._story.syncListen(); };
+  function stopReading() {
+    if (!reading) return;
+    const r = reading; reading = null;
+    if (r.how === 'recorded') RADIO.live.stop(r.id); else RADIO.stop();
+    RADIO.stop(true); syncReading();   // and the town's sound under it
+  }
+  async function readAloud(view, p, paper) {
+    stopReading();
+    RADIO.unlock(); RADIO.live.preload();   // inside the visitor's own tap: a phone lets sound and speech start only there
+    const s = view._story.story, mine = (reading = {view, key: p.oid, how: 'voice', id: 'thread:' + p.oid}), town = RADIO.town(paper.place), dt = new Date(p.date + 'T00:00:00Z');
+    syncReading();
+    await RADIO.live.clips.load(); if (reading !== mine) return;
+    if (canRead(p) === 'recorded') {
+      mine.how = 'recorded';
+      const host = [...(town ? ['a:town:' + town] : []), 'a:month:' + (dt.getUTCMonth() + 1), 'a:year:' + dt.getUTCFullYear()];
+      const said = `${town || 'Unknown town'} · ${dt.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'})} — ${paper.name}`;
+      await RADIO.live.play(mine.id, p.excerpt, {label: said, words: said, clips: [...host, 'p:' + p.oid], host, town, war: /\bwar\b/i.test(s.category), lead: '', cut: 0});
+    } else await RADIO.say({place: paper.place, date: p.date, paper: paper.name, lccn: p.lccn, title: s.title, text: p.excerpt}, {mode: 'full'});
+    if (reading === mine) { reading = null; if (!RADIO.live.count) RADIO.stop(true); syncReading(); }
+  }
+  const listenFor = view => RADIO && {can: canRead, on: p => !!reading && reading.view === view && (!p || reading.key === p.oid), stop: stopReading,
+                                      toggle: (p, paper) => { if (reading && reading.view === view && reading.key === p.oid) stopReading(); else readAloud(view, p, paper); }};
+  if (RADIO) RADIO.onVoices(syncReading);   // the browser's voices arrive after the page
   function open(piece, on) {
     const row = piece.querySelector('.prow'), body = piece.querySelector('.pbody, .machine');
     if (on == null) on = body.hidden;
     body.hidden = !on; row.setAttribute('aria-expanded', String(on)); piece.classList.toggle('open', on);
+    if (!on && reading && body.contains(reading.view)) stopReading();   // a closed row reads no more
     if (on && body.dataset.story && !body._made && window.Story) {   // the story view takes the place of the sentence and the link
       body._made = true;
       const d = JSON.parse(body.dataset.story), says = body.querySelector('.says'), view = document.createElement('div');
-      const opts = {year: d.year, text: d.text, first: d.first, notes: d.notes, says: says ? says.innerHTML : '', sky: 'telescope.html?story=' + encodeURIComponent(d.story), stamps: STAMPS};
-      body.replaceChildren(view); Story.open(view, d.story, opts);
+      const opts = {year: d.year, text: d.text, first: d.first, notes: d.notes, says: says ? says.innerHTML : '', sky: 'telescope.html?story=' + encodeURIComponent(d.story), stamps: STAMPS, listen: listenFor(view)};
+      views.add(view); body.replaceChildren(view); Story.open(view, d.story, opts);
     }
+    if (on && RADIO && !clipsIn) RADIO.live.clips.load().then(() => { clipsIn = true; syncReading(); });   // which printings have a recording, for Read aloud
   }
   for (const piece of document.querySelectorAll('.piece')) { open(piece, false); piece.querySelector('.prow').addEventListener('click', () => open(piece)); }
   B.add('folds');
@@ -119,6 +155,7 @@ __STORIES__
   function route() {
     const id = decodeURIComponent(location.hash.slice(1)), target = id && document.getElementById(id), thread = target && target.closest('section.story');
     B.toggle('one-thread', !!thread); threads.forEach(t => t.classList.toggle('open', t === thread));
+    if (reading && !reading.view.closest('section.story.open')) stopReading();   // a thread's reading ends when another thread opens
     if (!thread) { scrollTo(0, 0); return; }
     const piece = target.closest('.piece'), act = target.closest('.act');
     if (piece) { open(piece, true); piece.scrollIntoView({block: 'start'}); }

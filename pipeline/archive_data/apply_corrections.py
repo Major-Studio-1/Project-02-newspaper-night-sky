@@ -10,6 +10,13 @@ A ledger may also carry "table_corrections" for text fields of plain tables that
 those listed in TABLE_FIELDS). Each names the current value ("from") and the new one ("to"); the release changes the
 field, and the metadata key table_corrections keeps every old value with its ledger and reason. With
 "update_readme": true the release gets the current work/archive_data/README.md.
+
+A ledger may also carry "asset_corrections" for scan crops (added 3 December 2026 for the crop check of that day). Each
+names an observation, the crops it "withdraw"s (asset paths of its current crops) and the new crops it "add"s (a file in
+an evidence folder with its crop_manifest.json). A withdrawn crop stays in the release with its bytes, as kind
+'withdrawn_scan_crop', so the record of what was shown is kept; only 'inspected_scan_crop' assets are shown. Every
+observation must keep at least one current crop, and the metadata key asset_corrections keeps each change with its
+ledger and reason.
 """
 from pathlib import Path
 import hashlib
@@ -74,9 +81,12 @@ def main(ledger_path):
             db.execute('INSERT INTO sources VALUES (?,?,?,?,?,?,?)', (code_sid, code_path, code_digest, code.stat().st_size, kind, None, 'sha256_verified_at_build'))
     run = 'run:'+ledger['ledger_id'].split(':', 1)[1]
     table_fixes = ledger.get('table_corrections', [])
+    asset_fixes = ledger.get('asset_corrections', [])
     params = {'release': ledger['target_release'], 'corrections': len(ledger['corrections'])}
     if table_fixes:
         params['table_corrections'] = len(table_fixes)
+    if asset_fixes:
+        params['asset_corrections'] = len(asset_fixes)
     db.execute('INSERT INTO runs VALUES (?,?,?,?,?,?,?)', (run, 'Correction of recorded annotations', J(params),
                                                           sid, ledger['recorded_date'], 'ai_assistant', 0))
     for i, c in enumerate(ledger['corrections']):
@@ -99,6 +109,40 @@ def main(ledger_path):
     if log:
         old = db.execute("SELECT value_json FROM metadata WHERE key='table_corrections'").fetchone()
         db.execute('INSERT OR REPLACE INTO metadata VALUES (?,?)', ('table_corrections', J((json.loads(old[0]) if old else []) + log)))
+    crop_sources, alog = {}, []
+    for i, c in enumerate(asset_fixes):
+        obj = c['object_id']
+        for path in c.get('withdraw', []):
+            row = db.execute('SELECT id, kind FROM assets WHERE object_id=? AND path=?', (obj, path)).fetchone()
+            if row is None or row['kind'] != 'inspected_scan_crop':
+                raise ValueError('Only a current scan crop of the observation can be withdrawn: '+path)
+            db.execute("UPDATE assets SET kind='withdrawn_scan_crop' WHERE id=?", (row['id'],))
+        added = []
+        for a in c.get('add', []):
+            folder = PROJECT/a['evidence_dir']
+            crop, crop_manifest = folder/a['file'], folder/'crop_manifest.json'
+            if a['evidence_dir'] not in crop_sources:
+                rel, dig = crop_manifest.relative_to(PROJECT).as_posix(), file_sha(crop_manifest)
+                csid = 'source:'+sha(rel+'@'+dig)[:24]
+                if not db.execute('SELECT 1 FROM sources WHERE id=?', (csid,)).fetchone():
+                    cpath = f'sources/v{ledger["target_release"]}__'+rel.replace('/', '__')
+                    shutil.copyfile(crop_manifest, target/cpath)
+                    db.execute('INSERT INTO sources VALUES (?,?,?,?,?,?,?)', (csid, cpath, dig, crop_manifest.stat().st_size, 'scan_crop_manifest', None, 'sha256_verified_at_build'))
+                crop_sources[a['evidence_dir']] = csid
+            asset_path = 'assets/'+a['evidence_dir'].split('outputs/', 1)[-1].replace('/', '__')+'__'+a['file']
+            if (target/asset_path).exists() or db.execute('SELECT 1 FROM assets WHERE path=?', (asset_path,)).fetchone():
+                raise ValueError('Asset path already in use: '+asset_path)
+            shutil.copyfile(crop, target/asset_path)
+            db.execute('INSERT INTO assets (id, object_id, path, sha256, kind, original_source_id) VALUES (?,?,?,?,?,?)',
+                       ('asset:'+sha(obj+'|'+asset_path)[:24], obj, asset_path, file_sha(crop), 'inspected_scan_crop', crop_sources[a['evidence_dir']]))
+            added.append(asset_path)
+        if not db.execute("SELECT COUNT(*) FROM assets WHERE object_id=? AND kind='inspected_scan_crop'", (obj,)).fetchone()[0]:
+            raise ValueError('An observation must keep at least one scan crop: '+obj)
+        alog.append({'release': ledger['target_release'], 'ledger': ledger['ledger_id'], 'pointer': f'/asset_corrections/{i}', 'run_id': run,
+                     'object_id': obj, 'withdrawn': c.get('withdraw', []), 'added': added, 'reason': c['reason']})
+    if alog:
+        old = db.execute("SELECT value_json FROM metadata WHERE key='asset_corrections'").fetchone()
+        db.execute('INSERT OR REPLACE INTO metadata VALUES (?,?)', ('asset_corrections', J((json.loads(old[0]) if old else []) + alog)))
     release_meta = json.loads(db.execute("SELECT value_json FROM metadata WHERE key='release'").fetchone()[0])
     release_meta.update(version=ledger['target_release'], date=ledger['recorded_date'], previous_release=ledger['base_release'])
     db.execute("UPDATE metadata SET value_json=? WHERE key='release'", (J(release_meta),))
@@ -134,10 +178,12 @@ def main(ledger_path):
              for p in sorted(target.rglob('*')) if p.is_file() and p.name != 'manifest.json']
     out = dict(manifest, version=ledger['target_release'], status='released', created_date=ledger['recorded_date'], previous_release=ledger['base_release'],
                build_command='python work/archive_data/apply_corrections.py '+relative, counts=results['counts'], files=files,
-               corrections_applied=len(ledger['corrections']), **({'table_corrections_applied': len(table_fixes)} if table_fixes else {}))
+               corrections_applied=len(ledger['corrections']), **({'table_corrections_applied': len(table_fixes)} if table_fixes else {}),
+               **({'asset_corrections_applied': len(asset_fixes)} if asset_fixes else {}))
     (target/'manifest.json').write_text(json.dumps(out, indent=2), encoding='utf8')
     (FOUNDATION/'CURRENT.json').write_text(json.dumps({'version': ledger['target_release'], 'path': 'v'+ledger['target_release'], 'manifest_sha256': file_sha(target/'manifest.json')}, indent=2), encoding='utf8')
-    print(json.dumps({'release': str(target), 'checks': len(results['checks']), 'corrections': len(ledger['corrections'])}), flush=True)
+    print(json.dumps({'release': str(target), 'checks': len(results['checks']), 'corrections': len(ledger['corrections']),
+                      'asset_corrections': len(asset_fixes)}), flush=True)
 
 
 if __name__ == '__main__':

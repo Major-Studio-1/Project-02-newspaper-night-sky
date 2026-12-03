@@ -110,7 +110,7 @@ def check(ledger, reviewed, children, root):
             return [norm(verdict_text(V.get(oid))), norm(o.get('note', '')), norm(o.get('summary', '')), norm(o['excerpt'])]
 
         def crop_ok(oid, crop, where):
-            assert f'assets/story_discovery_{obs[oid]["_year"]}__evidence__{crop}.jpg' in obs[oid]['scans'], f'{sid} {where}: {crop} is not an evidence crop of {oid}'
+            assert scan_of(obs[oid], crop), f'{sid} {where}: {crop} is not a current evidence crop of {oid}'
 
         def phrases_in(text, sources, where):
             for q in quoted(text):
@@ -215,10 +215,18 @@ def _img(src, alt, sizes):
     return f'<img src="{esc(src)}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(alt)}">'
 
 
+def scan_of(o, crop):
+    """The printing's current crop whose file is <crop>.jpg. A correction release may hold a crop cut again in another
+    folder (release v0.11.48: outputs/crop_check_2026-12-03/crops/), so the crop is found among the printing's scans."""
+    hits = [path for path in o['scans'] if path.rsplit('__', 1)[-1] == f'{crop}.jpg']
+    return hits[0] if len(hits) == 1 else None
+
+
 def _figure(s, oid, crop, sizes, note=''):
     o = s['obs'][oid]
     p = s['papers'][o['node']]
-    src = f'assets/story_discovery_{o["_year"]}__evidence__{crop}.jpg'
+    src = scan_of(o, crop)
+    assert src, f'{oid}: no current crop {crop}'
     return (f'<figure class="scan">{_img(src, f"Scan of the {p["name"]}, {day(o["date"], True)}, page {o["page"]}", sizes)}'
             f'<figcaption>Scan · <i>{esc(p["name"])}</i>, {esc(p["place"])}, {day(o["date"], True)}, page {o["page"]}'
             f'{(" · " + esc(note)) if note else ""} · <a href="{esc(o["source_url"])}">the whole page (PDF)</a></figcaption></figure>')

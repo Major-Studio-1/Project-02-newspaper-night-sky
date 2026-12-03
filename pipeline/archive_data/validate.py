@@ -58,6 +58,8 @@ def validate(release):
     for row in db.execute('SELECT * FROM assets'):
         path=(release/row['path']).resolve()
         check('Asset present with preserved bytes: '+row['id'],path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==row['sha256'])
+    check('Every observation with scan crops keeps at least one current crop',db.execute("SELECT COUNT(*) FROM (SELECT object_id FROM assets GROUP BY object_id HAVING SUM(kind='inspected_scan_crop')=0)").fetchone()[0]==0)
+    check('Scan crops are current or withdrawn',db.execute("SELECT COUNT(*) FROM assets WHERE kind NOT IN ('inspected_scan_crop','withdrawn_scan_crop')").fetchone()[0]==0)
     seed=json.loads((release/source_map[next(r['id'] for r in source_map.values() if r['kind']=='prototype_seed')]['path']).read_text(encoding='utf8'))
     pulse=json.loads((release/'views/pulse_boyd.json').read_text(encoding='utf8'))
     projected={r['id']:r for r in pulse['observations']}

@@ -19,7 +19,7 @@ The project answers with **observed facts, not big claims**: *newspaper X printe
 |---|---|
 | **[Telescope](https://newspapers.icare.love/telescope.html)** | All 48,406 stories as stars. Time runs into the depth: the front is "now", and the further away a star is, the earlier the story. You can arrange the stars by **place** (town of first printing), **topic** (24 topics in seven families), or **orbit** (time of year), and colour them by **region**. You can search any word, **compare** up to three searches in colour (for example France · Britain · Congress), turn and zoom the view, and let time drift. **Click a star and its story opens beside the sky:** whether it is AI-reviewed or matched by algorithm, a row for each newspaper with the days it printed the story (and the days its issues survive), the words beside the page scan, and every printing as a table. |
 | **[Threads](https://newspapers.icare.love/stories.html)** | Eight affairs followed from story to story, in the order the papers printed them: Boston and the Congress in 1774, the King and Congress in 1776, the embargo of 1808 and five more. Each thread is one sentence, a chart and a numbered list of its printed pieces; a row opens the story, with its words beside the scan. |
-| **[Listen](https://newspapers.icare.love/radio.html)** | A year of the archive, or one of its stories, as music: every note is a surviving issue or a printing. In the telescope, the printing a story shows can also be read aloud (Read aloud): by a recorded voice where the story is AI-reviewed, otherwise by your browser's own voice. The site sends nothing anywhere and generates nothing as you listen. |
+| **[Listen](https://newspapers.icare.love/radio.html)** | A year of the archive, or one of its stories, as music: every note is a surviving issue or a printing. In the telescope and on Threads, the printing a story shows can also be read aloud (Read aloud): by a recorded voice where the story is AI-reviewed, otherwise by your browser's own voice. The site sends nothing anywhere and generates nothing as you listen. |
 | **[How it works](https://newspapers.icare.love/method.html)** | The method in plain language, and what the site cannot tell you. |
 | **[Exhibition](https://newspapers.icare.love/exhibit.html)** | A self-running loop of seven scenes for a large screen, with captions, QR codes and touch to explore. |
 
@@ -59,7 +59,7 @@ The reading and scan checks were done with AI assistants. An independent human s
 | Folder | What is in it |
 |---|---|
 | [`site/`](site) | The website, ready to serve: its pages and an exhibition loop, with the data they load. The first telescope is kept as `telescope-v1.html`. |
-| [`data/`](data) | The current data release (v0.11.47): tables, the matched-story data, the schema and the validation |
+| [`data/`](data) | The current data release (v0.11.48): tables, the matched-story data, the schema and the validation |
 | [`pipeline/`](pipeline) | The code, in the order it runs: audit, topics, finding stories, data releases, the site |
 | [`docs/`](docs) | The full process, the seasons and waves checks, the errors found in the archive, the items the reviews read and did not admit, and the site plan |
 | [`process/`](process) | How the three original proposals and their sketches became this site |

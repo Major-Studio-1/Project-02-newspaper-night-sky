@@ -61,7 +61,7 @@ RULES = {
            "some were chosen, and its stories reach 2 to 5 papers. Read again by the one rule on 22 November 2026 "
            "(round three): no item of 1797 reaches 7 papers, or 6, so 1797 uses a threshold of 4 papers, adopted "
            "on 23 November 2026 because fewer papers survive; the stories of the first reading that do not "
-           "reach it stay reviewed, an exception kept that day. Its list holds the pages set aside while counting the "
+           "reach it stay AI-reviewed, an exception kept that day. Its list holds the pages set aside while counting the "
            "stories of the first two rounds, the candidate families read on 6 November and not chosen, and the "
            "items round three read and did not admit."),
 }
@@ -72,7 +72,7 @@ RULE_THIN = ("Read by the thin-year rule (register Y-THIN, chosen by the owner o
              "the papers that survive for its weeks, and by at least 4, except digests; items printed by every paper that "
              "survives for their weeks are admitted, and the other eligible items are chosen to cover the months and the "
              "kinds of news, about as many stories as a standard year. The eligible items not chosen are listed with "
-             "their counts, made by machine on their openings and not checked on the scans.")
+             "their counts, made by a script on their openings and not reviewed against the page scans.")
 THIN_OWN = {
     1770: "With four papers, an item reaches the bar only when all four print it.",
     1771: "Four papers survive only in some weeks, so an item reaches the bar only when all four print it in those weeks.",
@@ -330,12 +330,12 @@ def write_readme(entries, accounted):
     out = [
         '# Items read and not admitted',
         '',
-        "The reviews read the widely printed items of each reviewed year and admitted those that meet the "
+        "The reviews read the widely printed items of each AI-reviewed year and admitted those that meet the "
         "year's rule. This list holds every item a review read and did not admit, each with its reason, so "
         'that no part of the archive drops out of view.',
         '',
         '- The candidates came from the automatic families, so most of these items stay in the sky as matched '
-        'stars; only the reviewed label is withheld.',
+        'stars; only the AI-reviewed label is withheld.',
         '- 1797 was read on 6 November 2026, before the one rule existed, so its stories reach 2 to 5 papers; '
         'it was read again by the one rule on 22 November, at a threshold of 4 papers adopted on 23 November '
         'because fewer papers survive (see 1797 below).',

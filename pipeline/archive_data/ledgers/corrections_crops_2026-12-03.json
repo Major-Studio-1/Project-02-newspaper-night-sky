@@ -1,0 +1,1541 @@
+{
+ "ledger_id": "ledger:corrections-crops-2026-12-03",
+ "ledger_version": 1,
+ "base_release": "0.11.47",
+ "target_release": "0.11.48",
+ "recorded_date": "2026-12-03",
+ "reviewer": "Claude Code (AI assistant). Not an independent human review.",
+ "about": "Scan crops corrected at the owner's word of 3 December 2026 ('Fix in next release' for the eleven of 1776 round four, '修' for the 137 printings of other years found by the crop check of that day). See outputs/crop_check_2026-12-03/README.md and outputs/story_discovery_1776/round4_crop_fixes.json.",
+ "update_readme": true,
+ "corrections": [],
+ "asset_corrections": [
+  {
+   "object_id": "obs:expansion-1800:S00-006",
+   "withdraw": [
+    "assets/story_discovery_1800__evidence__S00-006-1.jpg",
+    "assets/story_discovery_1800__evidence__S00-006-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S00-006.jpg"
+    }
+   ],
+   "reason": "S00-006: the crops cut by the text layer were crop 1: end of the next column's Vienna/Korsakow paragraph; crop 2 two columns wide; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1800:S00-173",
+   "withdraw": [
+    "assets/story_discovery_1800__evidence__S00-173-2.jpg"
+   ],
+   "reason": "S00-173: this crop shows none of the printing's own text (a dark sliver (\"ng\") from the next column); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1801:S01-077",
+   "withdraw": [
+    "assets/story_discovery_1801__evidence__S01-077-2.jpg"
+   ],
+   "reason": "S01-077: this crop shows none of the printing's own text (\"LONDON, JUNE 17.\" heading of another item); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1801:S01-138",
+   "withdraw": [
+    "assets/story_discovery_1801__evidence__S01-138-2.jpg"
+   ],
+   "reason": "S01-138: this crop shows none of the printing's own text (the signature \"ISAAC TICHENOR.\" of another item); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1801:S01-155",
+   "withdraw": [
+    "assets/story_discovery_1801__evidence__S01-155-1.jpg"
+   ],
+   "reason": "S01-155: this crop shows none of the printing's own text (a sliver of another item (\"of 5 appoint-\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1802:S02-022",
+   "withdraw": [
+    "assets/story_discovery_1802__evidence__S02-022-2.jpg"
+   ],
+   "reason": "S02-022: this crop shows none of the printing's own text (a notice (\"WE shall attend with the commissioners ... Fleming county\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1802:S02-023",
+   "withdraw": [
+    "assets/story_discovery_1802__evidence__S02-023-1.jpg"
+   ],
+   "reason": "S02-023: this crop shows none of the printing's own text (a sliver of the neighbouring column (\"9,282 ... arti- ... eceiv-\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1803:S03-009",
+   "withdraw": [
+    "assets/story_discovery_1803__evidence__S03-009-2.jpg"
+   ],
+   "reason": "S03-009: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1803:S03-023",
+   "withdraw": [
+    "assets/story_discovery_1803__evidence__S03-023-1.jpg",
+    "assets/story_discovery_1803__evidence__S03-023-2.jpg"
+   ],
+   "reason": "S03-023: these crops show none of the printing's own text (two columns each: the letter's columns with another text and the House proceedings (Kentucky Gazette, small scan)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1803:S03-160",
+   "withdraw": [
+    "assets/story_discovery_1803__evidence__S03-160-1.jpg",
+    "assets/story_discovery_1803__evidence__S03-160-2.jpg",
+    "assets/story_discovery_1803__evidence__S03-160-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S03-160.jpg"
+    }
+   ],
+   "reason": "S03-160: the crops cut by the text layer were crops 1 and 3 four columns wide; crop 2 an essay on the mercantile class (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1803:S03-172",
+   "withdraw": [
+    "assets/story_discovery_1803__evidence__S03-172-1.jpg",
+    "assets/story_discovery_1803__evidence__S03-172-2.jpg",
+    "assets/story_discovery_1803__evidence__S03-172-3.jpg",
+    "assets/story_discovery_1803__evidence__S03-172-4.jpg",
+    "assets/story_discovery_1803__evidence__S03-172-5.jpg",
+    "assets/story_discovery_1803__evidence__S03-172-6.jpg",
+    "assets/story_discovery_1803__evidence__S03-172-7.jpg",
+    "assets/story_discovery_1803__evidence__S03-172-8.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S03-172.jpg"
+    }
+   ],
+   "reason": "S03-172: the crops cut by the text layer were name lists from a neighbouring column (private persons) and strips five columns wide (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1803:S03-215",
+   "withdraw": [
+    "assets/story_discovery_1803__evidence__S03-215-2.jpg"
+   ],
+   "reason": "S03-215: this crop shows none of the printing's own text (a strip six columns wide; crop 1 holds the excerpt (Kentucky Gazette, small scan)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-036",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-036-1.jpg",
+    "assets/story_discovery_1804__evidence__S04-036-2.jpg",
+    "assets/story_discovery_1804__evidence__S04-036-3.jpg",
+    "assets/story_discovery_1804__evidence__S04-036-4.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S04-036.jpg"
+    }
+   ],
+   "reason": "S04-036: the crops cut by the text layer were an estate-sale notice, a name list (private persons), strips three columns wide (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-051",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-051-1.jpg"
+   ],
+   "reason": "S04-051: this crop shows none of the printing's own text (a sliver \"1804.\" from the next column); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-108",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-108-2.jpg"
+   ],
+   "reason": "S04-108: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-193",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-193-1.jpg",
+    "assets/story_discovery_1804__evidence__S04-193-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S04-193.jpg"
+    }
+   ],
+   "reason": "S04-193: the crops cut by the text layer were strips three to five columns wide (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-195",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-195-1.jpg",
+    "assets/story_discovery_1804__evidence__S04-195-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S04-195.jpg"
+    }
+   ],
+   "reason": "S04-195: the crops cut by the text layer were a strip six columns wide; a sliver of another paragraph (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-238",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-238-2.jpg"
+   ],
+   "reason": "S04-238: this crop shows none of the printing's own text (a report on Captain Lewis and the Louisiana nations (Kentucky Gazette, small scan)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-241",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-241-1.jpg"
+   ],
+   "reason": "S04-241: this crop shows none of the printing's own text (the end of the previous item (Spanish soldiers, Nacogdoches); its last lines repeat crop 2's heading); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-242",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-242-1.jpg",
+    "assets/story_discovery_1804__evidence__S04-242-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S04-242.jpg"
+    }
+   ],
+   "reason": "S04-242: the crops cut by the text layer were strips three to six columns wide, with a marriage notice naming private persons (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-246",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-246-1.jpg"
+   ],
+   "reason": "S04-246: this crop shows none of the printing's own text (a sliver of another column); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1804:S04-247",
+   "withdraw": [
+    "assets/story_discovery_1804__evidence__S04-247-2.jpg",
+    "assets/story_discovery_1804__evidence__S04-247-4.jpg"
+   ],
+   "reason": "S04-247: these crops show none of the printing's own text (the King's speech item and an Ohio chancery notice naming private persons; a column rule); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1805:S05-032",
+   "withdraw": [
+    "assets/story_discovery_1805__evidence__S05-032-2.jpg"
+   ],
+   "reason": "S05-032: this crop shows none of the printing's own text (\"IN COMMON COUNCIL, 2d March, 1805\" (another item)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1805:S05-088",
+   "withdraw": [
+    "assets/story_discovery_1805__evidence__S05-088-1.jpg"
+   ],
+   "reason": "S05-088: this crop shows none of the printing's own text (a sliver of an advertisement (\"contrary ... 2aw3m\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1805:S05-119",
+   "withdraw": [
+    "assets/story_discovery_1805__evidence__S05-119-1.jpg",
+    "assets/story_discovery_1805__evidence__S05-119-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S05-119-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S05-119-2.jpg"
+    }
+   ],
+   "reason": "S05-119: the crops cut by the text layer were \"WARREN, SATURDAY, AUG. 31.\" two more frigates; William Lattimore elected; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1805:S05-146",
+   "withdraw": [
+    "assets/story_discovery_1805__evidence__S05-146-2.jpg"
+   ],
+   "reason": "S05-146: this crop shows none of the printing's own text (the end of the item before (the battle letter) and a repeat of crop 1); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-003",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-003-1.jpg"
+   ],
+   "reason": "S06-003: this crop shows none of the printing's own text (a tiny sliver of another column); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-004",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-004-2.jpg"
+   ],
+   "reason": "S06-004: this crop shows none of the printing's own text (a sliver from the head of the next column); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-097",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-097-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-097-2.jpg",
+    "assets/story_discovery_1806__evidence__S06-097-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-097.jpg"
+    }
+   ],
+   "reason": "S06-097: the crops cut by the text layer were crop 2 and the top of crop 3 are a commentary on the Marquis and Mr. Madison, another item; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-112",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-112-1.jpg"
+   ],
+   "reason": "S06-112: this crop shows none of the printing's own text (an advertisement heading \"BRITISH DOCTRINE, WHICH SUBJECTS TO CAPTURE A NEUTRAL TRADE ... January 17.\"); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-128",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-128-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-128-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-128.jpg"
+    }
+   ],
+   "reason": "S06-128: the crops cut by the text layer were two columns, the right one a stud-horse advertisement (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-138",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-138-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-138-2.jpg",
+    "assets/story_discovery_1806__evidence__S06-138-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-138.jpg"
+    }
+   ],
+   "reason": "S06-138: the crops cut by the text layer were strips three columns wide; crop 2 a column of Hamet's letter, another item (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-186",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-186-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-186-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-186.jpg"
+    }
+   ],
+   "reason": "S06-186: the crops cut by the text layer were a later passage of the bulletin (\"This day will cost tears of blood to St. Petersburgh\"), not the excerpt (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-192",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-192-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-192-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-192.jpg"
+    }
+   ],
+   "reason": "S06-192: the crops cut by the text layer were a strip three columns wide with advertisements; a name list of private persons (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-232",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-232-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-232-2.jpg",
+    "assets/story_discovery_1806__evidence__S06-232-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-232.jpg"
+    }
+   ],
+   "reason": "S06-232: the crops cut by the text layer were a stud-horse pedigree advertisement; another column's text (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-237",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-237-1.jpg"
+   ],
+   "reason": "S06-237: this crop shows none of the printing's own text (a sliver of another column); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-258",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-258-1.jpg"
+   ],
+   "reason": "S06-258: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-282",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-282-2.jpg"
+   ],
+   "reason": "S06-282: this crop shows none of the printing's own text (advertisements (a horse, a merchant's notice) (Kentucky Gazette, small scan)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-327",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-327-1.jpg"
+   ],
+   "reason": "S06-327: this crop shows none of the printing's own text (a tiny sliver (\"...Croix.]\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-359",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-359-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-359-2.jpg"
+   ],
+   "reason": "S06-359: these crops show none of the printing's own text (the item before: the bills against Judge Reeve and Thaddeus Osgood, \"NEWSPAPERS.\"); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-361",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-361-1.jpg"
+   ],
+   "reason": "S06-361: this crop shows none of the printing's own text (the end of another item (a dinner: \"Mr. Wilson, the Lord Chancellor's Solicitor. After dinner the following toasts\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-380",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-380-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-380-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-380-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-380-2.jpg"
+    }
+   ],
+   "reason": "S06-380: the crops cut by the text layer were general orders on arms for the militia, another item (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-460",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-460-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-460-2.jpg",
+    "assets/story_discovery_1806__evidence__S06-460-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-460.jpg"
+    }
+   ],
+   "reason": "S06-460: the crops cut by the text layer were a sliver; a later passage of the message on imposts, not the excerpt (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1806:S06-461",
+   "withdraw": [
+    "assets/story_discovery_1806__evidence__S06-461-1.jpg",
+    "assets/story_discovery_1806__evidence__S06-461-2.jpg",
+    "assets/story_discovery_1806__evidence__S06-461-3.jpg",
+    "assets/story_discovery_1806__evidence__S06-461-4.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S06-461.jpg"
+    }
+   ],
+   "reason": "S06-461: the crops cut by the text layer were a sliver; strips four and five columns wide (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1807:S07-018",
+   "withdraw": [
+    "assets/story_discovery_1807__evidence__S07-018-1.jpg",
+    "assets/story_discovery_1807__evidence__S07-018-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S07-018.jpg"
+    }
+   ],
+   "reason": "S07-018: the crops cut by the text layer were crop 2's upper part is the Haitian constitution, another item; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1807:S07-034",
+   "withdraw": [
+    "assets/story_discovery_1807__evidence__S07-034-1.jpg",
+    "assets/story_discovery_1807__evidence__S07-034-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S07-034-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S07-034-2.jpg"
+    }
+   ],
+   "reason": "S07-034: the crops cut by the text layer were crop 2 runs 1,470 px down through two later news items; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1807:S07-050",
+   "withdraw": [
+    "assets/story_discovery_1807__evidence__S07-050-1.jpg"
+   ],
+   "reason": "S07-050: this crop shows none of the printing's own text (a sliver of another item (\"...s from France.\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1807:S07-113",
+   "withdraw": [
+    "assets/story_discovery_1807__evidence__S07-113-1.jpg"
+   ],
+   "reason": "S07-113: this crop shows none of the printing's own text (a sliver of the neighbouring column); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1807:S07-152",
+   "withdraw": [
+    "assets/story_discovery_1807__evidence__S07-152-1.jpg",
+    "assets/story_discovery_1807__evidence__S07-152-2.jpg",
+    "assets/story_discovery_1807__evidence__S07-152-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S07-152.jpg"
+    }
+   ],
+   "reason": "S07-152: the crops cut by the text layer were an Orphans Court notice naming private persons (James Forrest, St. Mary's county) and a stud-horse advertisement (Clifden); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1807:S07-166",
+   "withdraw": [
+    "assets/story_discovery_1807__evidence__S07-166-1.jpg"
+   ],
+   "reason": "S07-166: this crop shows none of the printing's own text (an advertisement for David Ramsay's life of Washington); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1808:S08-005",
+   "withdraw": [
+    "assets/story_discovery_1808__evidence__S08-005-2.jpg"
+   ],
+   "reason": "S08-005: this crop shows none of the printing's own text (a tiny sliver); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1808:S08-144",
+   "withdraw": [
+    "assets/story_discovery_1808__evidence__S08-144-2.jpg"
+   ],
+   "reason": "S08-144: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1808:S08-204",
+   "withdraw": [
+    "assets/story_discovery_1808__evidence__S08-204-1.jpg"
+   ],
+   "reason": "S08-204: this crop shows none of the printing's own text (the signature \"LANGDON\" ending the address before it); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1808:S08-263",
+   "withdraw": [
+    "assets/story_discovery_1808__evidence__S08-263-2.jpg"
+   ],
+   "reason": "S08-263: this crop shows none of the printing's own text (the page's running head and the tops of three columns); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-017",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-017-1.jpg"
+   ],
+   "reason": "S09-017: this crop shows none of the printing's own text (a sliver of another column (Kentucky Gazette, small scan)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-138",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-138-1.jpg"
+   ],
+   "reason": "S09-138: this crop shows none of the printing's own text (the end of the item before (\"JOHN TYLER ... GENERAL\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-150",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-150-2.jpg"
+   ],
+   "reason": "S09-150: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-163",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-163-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-163-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-163.jpg"
+    }
+   ],
+   "reason": "S09-163: the crops cut by the text layer were each two columns wide: the message beside a Philadelphia Gazette extract and an account of a widow's burning; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-253",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-253-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-253-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-253.jpg"
+    }
+   ],
+   "reason": "S09-253: the crops cut by the text layer were crop 2's foot is another item; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-264",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-264-1.jpg"
+   ],
+   "reason": "S09-264: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-279",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-279-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-279-2.jpg",
+    "assets/story_discovery_1809__evidence__S09-279-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-279-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-279-2.jpg"
+    }
+   ],
+   "reason": "S09-279: the crops cut by the text layer were crop 1 and the top of crop 2 are a commentary on the French army, another item; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-282",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-282-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-282-2.jpg",
+    "assets/story_discovery_1809__evidence__S09-282-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-282.jpg"
+    }
+   ],
+   "reason": "S09-282: the crops cut by the text layer were crop 2 is two columns of other items (the King's message on Austria, Boston news, a commentary); crop 3 three columns wide; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-330",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-330-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-330-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-330.jpg"
+    }
+   ],
+   "reason": "S09-330: the crops cut by the text layer were crop 2 is the articles of a domestic-manufactures association, another item; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-337",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-337-2.jpg"
+   ],
+   "reason": "S09-337: this crop shows none of the printing's own text (a sliver of another column); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-362",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-362-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-362-2.jpg",
+    "assets/story_discovery_1809__evidence__S09-362-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-362.jpg"
+    }
+   ],
+   "reason": "S09-362: the crops cut by the text layer were an Exchange Bank note text (Andrew Dexter); the Pope's protest, another item; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-422",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-422-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-422-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-422.jpg"
+    }
+   ],
+   "reason": "S09-422: the crops cut by the text layer were crop 2's upper half is other London news (Talavera, prices of stock); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-439",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-439-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-439-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-439.jpg"
+    }
+   ],
+   "reason": "S09-439: the crops cut by the text layer were strips four and five columns wide (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-471",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-471-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-471-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-471.jpg"
+    }
+   ],
+   "reason": "S09-471: the crops cut by the text layer were strips six columns wide; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-472",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-472-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-472-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-472.jpg"
+    }
+   ],
+   "reason": "S09-472: the crops cut by the text layer were a sliver at a column's edge; a strip four columns wide; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-474",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-474-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-474-2.jpg"
+   ],
+   "reason": "S09-474: these crops show none of the printing's own text (a sloop's advertisement \"FOR CHARLESTON\" and a strip four columns wide with advertisements); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-480",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-480-1.jpg",
+    "assets/story_discovery_1809__evidence__S09-480-2.jpg",
+    "assets/story_discovery_1809__evidence__S09-480-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S09-480.jpg"
+    }
+   ],
+   "reason": "S09-480: the crops cut by the text layer were crop 2 is General Armstrong's letter to Mr. Smith, another item; crop 3 a strip five columns wide; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-483",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-483-2.jpg"
+   ],
+   "reason": "S09-483: this crop shows none of the printing's own text (a petition for a lighthouse (Salisbury and Boston), another item); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1809:S09-484",
+   "withdraw": [
+    "assets/story_discovery_1809__evidence__S09-484-2.jpg"
+   ],
+   "reason": "S09-484: this crop shows none of the printing's own text (two columns of other items (the Treasury, Bayonne, \"LATEST FROM ENGLAND\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1810:S10-017",
+   "withdraw": [
+    "assets/story_discovery_1810__evidence__S10-017-1.jpg",
+    "assets/story_discovery_1810__evidence__S10-017-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S10-017.jpg"
+    }
+   ],
+   "reason": "S10-017: the crops cut by the text layer were a strip five columns wide; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1810:S10-039",
+   "withdraw": [
+    "assets/story_discovery_1810__evidence__S10-039-1.jpg",
+    "assets/story_discovery_1810__evidence__S10-039-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S10-039.jpg"
+    }
+   ],
+   "reason": "S10-039: the crops cut by the text layer were strips two to four columns wide (the post-roads act, a signature); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1810:S10-190",
+   "withdraw": [
+    "assets/story_discovery_1810__evidence__S10-190-2.jpg"
+   ],
+   "reason": "S10-190: this crop shows none of the printing's own text (a sliver from the top of another column (\"would have ... in Arabia\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1773:S73-023",
+   "withdraw": [
+    "assets/story_discovery_1773__evidence__S73-023-2.jpg"
+   ],
+   "reason": "S73-023: this crop shows none of the printing's own text (a sliver of the next heading (\"PHI...\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1773:S73-065",
+   "withdraw": [
+    "assets/story_discovery_1773__evidence__S73-065-2.jpg"
+   ],
+   "reason": "S73-065: this crop shows none of the printing's own text (an obituary of a private person (Williamsburg, April 8: the Reverend Josiah Johnson)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1773:S73-068",
+   "withdraw": [
+    "assets/story_discovery_1773__evidence__S73-068-2.jpg"
+   ],
+   "reason": "S73-068: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1773:S73-190",
+   "withdraw": [
+    "assets/story_discovery_1773__evidence__S73-190-1.jpg"
+   ],
+   "reason": "S73-190: this crop shows none of the printing's own text (the end of the item before (\"...Toulon.\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1773:S73-203",
+   "withdraw": [
+    "assets/story_discovery_1773__evidence__S73-203-1.jpg"
+   ],
+   "reason": "S73-203: this crop shows none of the printing's own text (a sliver (\"?\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1774:S74-148",
+   "withdraw": [
+    "assets/story_discovery_1774__evidence__S74-148-1.jpg",
+    "assets/story_discovery_1774__evidence__S74-148-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S74-148-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S74-148-2.jpg"
+    }
+   ],
+   "reason": "S74-148: the crops cut by the text layer were the masthead's motto and three columns (the General Court of Connecticut, an advertisement for stolen goods); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1775:S75-053",
+   "withdraw": [
+    "assets/story_discovery_1775__evidence__S75-053-1.jpg"
+   ],
+   "reason": "S75-053: this crop shows none of the printing's own text (the printer's colophon (John Dunlap) and a list of names above it); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1775:S75-140",
+   "withdraw": [
+    "assets/story_discovery_1775__evidence__S75-140-1.jpg",
+    "assets/story_discovery_1775__evidence__S75-140-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S75-140.jpg"
+    }
+   ],
+   "reason": "S75-140: the crops cut by the text layer were crop 2's upper half is the address to General Washington and his answer, another item; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-004",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-004-1.jpg",
+    "assets/story_discovery_1776__evidence__S76-004-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S76-004-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S76-004-2.jpg"
+    }
+   ],
+   "reason": "S76-004: the crops cut by the text layer were the masthead \"GAZETTE\" and a sliver of another column; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-025",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-025-2.jpg"
+   ],
+   "reason": "S76-025: this crop shows none of the printing's own text (the issue number \"[Num. 184.\"); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-051",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-051-1.jpg",
+    "assets/story_discovery_1776__evidence__S76-051-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S76-051.jpg"
+    }
+   ],
+   "reason": "S76-051: the crops cut by the text layer were crop 1 is the Portsmouth letter (the Carcass bomb); crop 2's top is its continuation and an Edinburgh letter; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-175",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-175-1.jpg",
+    "assets/story_discovery_1776__evidence__S76-175-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S76-175.jpg"
+    }
+   ],
+   "reason": "S76-175: the crops cut by the text layer were crop 1 is the resolve of 22 July on Ethan Allen; crop 2 starts with the almanac and prices current and takes in another column; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1777:S77-002",
+   "withdraw": [
+    "assets/story_discovery_1777__evidence__S77-002-1.jpg"
+   ],
+   "reason": "S77-002: this crop shows none of the printing's own text (a tiny sliver); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1778:S78-119",
+   "withdraw": [
+    "assets/story_discovery_1778__evidence__S78-119-2.jpg"
+   ],
+   "reason": "S78-119: this crop shows none of the printing's own text (the issue number \"No. 32\"); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1780:S80-003",
+   "withdraw": [
+    "assets/story_discovery_1780__evidence__S80-003-1.jpg"
+   ],
+   "reason": "S80-003: this crop shows none of the printing's own text (the end of the item before (\"I SHALL SOON ... OF THE REMAINING INCUMBERANCE.\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1780:S80-049",
+   "withdraw": [
+    "assets/story_discovery_1780__evidence__S80-049-1.jpg"
+   ],
+   "reason": "S80-049: this crop shows none of the printing's own text (a sliver (\"the W\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1781:S81-081",
+   "withdraw": [
+    "assets/story_discovery_1781__evidence__S81-081-1.jpg",
+    "assets/story_discovery_1781__evidence__S81-081-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S81-081-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S81-081-2.jpg"
+    }
+   ],
+   "reason": "S81-081: the crops cut by the text layer were the masthead \"New-Hampshire Gazette\" and three columns; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1783:S83-013",
+   "withdraw": [
+    "assets/story_discovery_1783__evidence__S83-013-1.jpg",
+    "assets/story_discovery_1783__evidence__S83-013-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S83-013-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S83-013-2.jpg"
+    }
+   ],
+   "reason": "S83-013: the crops cut by the text layer were the date line \"WEDNESDAY, JANUARY 29, 1783.\" and three columns; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1783:S83-053",
+   "withdraw": [
+    "assets/story_discovery_1783__evidence__S83-053-1.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-10.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-11.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-12.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-13.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-2.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-3.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-4.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-5.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-6.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-7.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-8.jpg",
+    "assets/story_discovery_1783__evidence__S83-053-9.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S83-053.jpg"
+    }
+   ],
+   "reason": "S83-053: the crops cut by the text layer were thirteen overlapping crops of one column, two cut narrow; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1783:S83-065",
+   "withdraw": [
+    "assets/story_discovery_1783__evidence__S83-065-1.jpg",
+    "assets/story_discovery_1783__evidence__S83-065-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S83-065.jpg"
+    }
+   ],
+   "reason": "S83-065: the crops cut by the text layer were a sliver (\"1783.\"); the date line, the printers' line and an advertisement's edge; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1783:S83-091",
+   "withdraw": [
+    "assets/story_discovery_1783__evidence__S83-091-1.jpg"
+   ],
+   "reason": "S83-091: this crop shows none of the printing's own text (a tiny sliver); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1787:S87-014",
+   "withdraw": [
+    "assets/story_discovery_1787__evidence__S87-014-1.jpg"
+   ],
+   "reason": "S87-014: this crop shows none of the printing's own text (a sliver (\"Edenton,\") of another item); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1787:S87-032",
+   "withdraw": [
+    "assets/story_discovery_1787__evidence__S87-032-1.jpg"
+   ],
+   "reason": "S87-032: this crop shows none of the printing's own text (a sliver of another item (\"...unty 35\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1787:S87-035",
+   "withdraw": [
+    "assets/story_discovery_1787__evidence__S87-035-1.jpg",
+    "assets/story_discovery_1787__evidence__S87-035-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S87-035.jpg"
+    }
+   ],
+   "reason": "S87-035: the crops cut by the text layer were a sliver of the date line (\"1787. 35\"); crop 2's foot is a marriage notice naming private persons; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1787:S87-039",
+   "withdraw": [
+    "assets/story_discovery_1787__evidence__S87-039-1.jpg"
+   ],
+   "reason": "S87-039: this crop shows none of the printing's own text (the end of another item (\"...in the Kentucke gazette for three weeks successively. JOHN CAMPBELL, Chairman.\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1788:S88-018",
+   "withdraw": [
+    "assets/story_discovery_1788__evidence__S88-018-1.jpg",
+    "assets/story_discovery_1788__evidence__S88-018-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S88-018.jpg"
+    }
+   ],
+   "reason": "S88-018: the crops cut by the text layer were strips two and three columns wide; the left column is a notice of the commissioners for militia claims (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1791:S91-013",
+   "withdraw": [
+    "assets/story_discovery_1791__evidence__S91-013-1.jpg",
+    "assets/story_discovery_1791__evidence__S91-013-2.jpg",
+    "assets/story_discovery_1791__evidence__S91-013-3.jpg",
+    "assets/story_discovery_1791__evidence__S91-013-4.jpg",
+    "assets/story_discovery_1791__evidence__S91-013-5.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S91-013.jpg"
+    }
+   ],
+   "reason": "S91-013: the crops cut by the text layer were strips three columns wide, the session's heading, and a letter of the militia's paymaster (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1791:S91-019",
+   "withdraw": [
+    "assets/story_discovery_1791__evidence__S91-019-2.jpg",
+    "assets/story_discovery_1791__evidence__S91-019-4.jpg"
+   ],
+   "reason": "S91-019: these crops show none of the printing's own text (a blank column-rule strip; the opening of an advertisement (\"WHereas an advertisement appeared in the Kentucky\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1791:S91-028",
+   "withdraw": [
+    "assets/story_discovery_1791__evidence__S91-028-1.jpg",
+    "assets/story_discovery_1791__evidence__S91-028-2.jpg",
+    "assets/story_discovery_1791__evidence__S91-028-3.jpg",
+    "assets/story_discovery_1791__evidence__S91-028-4.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S91-028.jpg"
+    }
+   ],
+   "reason": "S91-028: the crops cut by the text layer were an essay, a French proposal on duelling, a strip four columns wide (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1791:S91-080",
+   "withdraw": [
+    "assets/story_discovery_1791__evidence__S91-080-1.jpg",
+    "assets/story_discovery_1791__evidence__S91-080-2.jpg"
+   ],
+   "reason": "S91-080: these crops show none of the printing's own text (another letter from the Cape; an estray notice naming a private person (Kentucky Gazette, small scan)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1792:S92-036",
+   "withdraw": [
+    "assets/story_discovery_1792__evidence__S92-036-1.jpg",
+    "assets/story_discovery_1792__evidence__S92-036-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S92-036-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S92-036-2.jpg"
+    }
+   ],
+   "reason": "S92-036: the crops cut by the text layer were the masthead \"Gazetteer.\" and a sliver of another item; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1792:S92-039",
+   "withdraw": [
+    "assets/story_discovery_1792__evidence__S92-039-2.jpg"
+   ],
+   "reason": "S92-039: this crop shows none of the printing's own text (the next item's heading (\"MARCH 28. ...f a letter from\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1792:S92-045",
+   "withdraw": [
+    "assets/story_discovery_1792__evidence__S92-045-1.jpg",
+    "assets/story_discovery_1792__evidence__S92-045-2.jpg",
+    "assets/story_discovery_1792__evidence__S92-045-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S92-045.jpg"
+    }
+   ],
+   "reason": "S92-045: the crops cut by the text layer were a captivity narrative (Detroit) and a Knoxville report, other items (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1792:S92-058",
+   "withdraw": [
+    "assets/story_discovery_1792__evidence__S92-058-1.jpg",
+    "assets/story_discovery_1792__evidence__S92-058-2.jpg",
+    "assets/story_discovery_1792__evidence__S92-058-3.jpg",
+    "assets/story_discovery_1792__evidence__S92-058-4.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S92-058.jpg"
+    }
+   ],
+   "reason": "S92-058: the crops cut by the text layer were an advertisement for waggons (Robert Wood), a distillery to let, a sliver (\"FOUR\") (Kentucky Gazette, small scan); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1792:S92-066",
+   "withdraw": [
+    "assets/story_discovery_1792__evidence__S92-066-1.jpg",
+    "assets/story_discovery_1792__evidence__S92-066-2.jpg",
+    "assets/story_discovery_1792__evidence__S92-066-3.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S92-066.jpg"
+    }
+   ],
+   "reason": "S92-066: the crops cut by the text layer were crops about 2,000 and 4,000 px tall: Paris news, a Charleston committee naming private persons; a sliver; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1792:S92-068",
+   "withdraw": [
+    "assets/story_discovery_1792__evidence__S92-068-2.jpg"
+   ],
+   "reason": "S92-068: this crop shows none of the printing's own text (the heading \"United States.\" and \"BOSTON, May 5. MODERN LOGICK\", another item); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1792:S92-121",
+   "withdraw": [
+    "assets/story_discovery_1792__evidence__S92-121-1.jpg",
+    "assets/story_discovery_1792__evidence__S92-121-2.jpg",
+    "assets/story_discovery_1792__evidence__S92-121-3.jpg",
+    "assets/story_discovery_1792__evidence__S92-121-4.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S92-121-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S92-121-2.jpg"
+    }
+   ],
+   "reason": "S92-121: the crops cut by the text layer were a narrow cut of two items; the page's running head and five columns; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1793:S93-084",
+   "withdraw": [
+    "assets/story_discovery_1793__evidence__S93-084-2.jpg"
+   ],
+   "reason": "S93-084: this crop shows none of the printing's own text (the next item's heading (\"NAPLES,\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1794:S94-018",
+   "withdraw": [
+    "assets/story_discovery_1794__evidence__S94-018-2.jpg"
+   ],
+   "reason": "S94-018: this crop shows none of the printing's own text (the next item's heading (\"PHILADELPHIA, Feb.\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1795:S95-030",
+   "withdraw": [
+    "assets/story_discovery_1795__evidence__S95-030-1.jpg",
+    "assets/story_discovery_1795__evidence__S95-030-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S95-030-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S95-030-2.jpg"
+    }
+   ],
+   "reason": "S95-030: the crops cut by the text layer were the masthead \"American Herald of Liberty\", a vendue notice and another article; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1794:S94-060",
+   "withdraw": [
+    "assets/story_discovery_1794__evidence__S94-060-2.jpg"
+   ],
+   "reason": "S94-060: this crop shows none of the printing's own text (later paragraphs (Russian vessels, the St. Domingo fleet), not the excerpt); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1796:S96-108",
+   "withdraw": [
+    "assets/story_discovery_1796__evidence__S96-108-2.jpg"
+   ],
+   "reason": "S96-108: this crop shows none of the printing's own text (a notice of depositions (\"...frederick's mill ... depositions and perpetuate\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1798:S98-016",
+   "withdraw": [
+    "assets/story_discovery_1798__evidence__S98-016-1.jpg"
+   ],
+   "reason": "S98-016: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1798:S98-040",
+   "withdraw": [
+    "assets/story_discovery_1798__evidence__S98-040-1.jpg"
+   ],
+   "reason": "S98-040: this crop shows none of the printing's own text (the end of the item before (\"decision.\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1798:S98-048",
+   "withdraw": [
+    "assets/story_discovery_1798__evidence__S98-048-1.jpg"
+   ],
+   "reason": "S98-048: this crop shows none of the printing's own text (a sliver (\"CUSTOMES\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1798:S98-075",
+   "withdraw": [
+    "assets/story_discovery_1798__evidence__S98-075-1.jpg"
+   ],
+   "reason": "S98-075: this crop shows none of the printing's own text (a tiny sliver); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1798:S98-098",
+   "withdraw": [
+    "assets/story_discovery_1798__evidence__S98-098-3.jpg"
+   ],
+   "reason": "S98-098: this crop shows none of the printing's own text (a Lexington report of a treaty with the Cherokees at Tellico); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-025",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-025-1.jpg"
+   ],
+   "reason": "S99-025: this crop shows none of the printing's own text (a column rule only); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-037",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-037-2.jpg"
+   ],
+   "reason": "S99-037: this crop shows none of the printing's own text (a tiny dark sliver); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-065",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-065-1.jpg"
+   ],
+   "reason": "S99-065: this crop shows none of the printing's own text (a sliver (\"rig.\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-075",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-075-2.jpg"
+   ],
+   "reason": "S99-075: this crop shows none of the printing's own text (a repeat of crop 1 beside a college commencement program naming students); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-079",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-079-2.jpg"
+   ],
+   "reason": "S99-079: this crop shows none of the printing's own text (the masthead \"Portland, MONDAY, AUGUST 12, 1799.\"); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-110",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-110-2.jpg"
+   ],
+   "reason": "S99-110: this crop shows none of the printing's own text (a sliver (\"In\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1798:S98-042",
+   "withdraw": [
+    "assets/story_discovery_1798__evidence__S98-042-2.jpg"
+   ],
+   "reason": "S98-042: this crop shows none of the printing's own text (other items: \"BASLE, MARCH 3\" and \"BRUSSELS, MARCH 11\"); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-017",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-017-1.jpg"
+   ],
+   "reason": "S99-017: this crop shows none of the printing's own text (a commentary on the insurgents before the proclamation, 1,460 px tall); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-117",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-117-1.jpg",
+    "assets/story_discovery_1799__evidence__S99-117-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S99-117.jpg"
+    }
+   ],
+   "reason": "S99-117: the crops cut by the text layer were crop 1's left column is advertisements (Wignell & Reinagle; a cook wanting a situation); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-137",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-137-2.jpg"
+   ],
+   "reason": "S99-137: this crop shows none of the printing's own text (the masthead's date line (\"TUESDAY, AUGUST\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-143",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-143-2.jpg"
+   ],
+   "reason": "S99-143: this crop shows none of the printing's own text (an advertisement (\"Twenty Dollars Bounty ... FIFER\")); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-146",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-146-2.jpg"
+   ],
+   "reason": "S99-146: this crop shows none of the printing's own text (advertisements (the fifer's bounty; a patent medicine)); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-198",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-198-1.jpg",
+    "assets/story_discovery_1799__evidence__S99-198-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S99-198-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S99-198-2.jpg"
+    }
+   ],
+   "reason": "S99-198: the crops cut by the text layer were the masthead \"New Hampshire Gazette\" and five columns; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1799:S99-171",
+   "withdraw": [
+    "assets/story_discovery_1799__evidence__S99-171-1.jpg",
+    "assets/story_discovery_1799__evidence__S99-171-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S99-171.jpg"
+    }
+   ],
+   "reason": "S99-171: the crops cut by the text layer were both crops two columns wide and 1,700-2,000 px tall (Lindau, Brussels); every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-366",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-366-1.jpg",
+    "assets/story_discovery_1776__evidence__S76-366-2.jpg"
+   ],
+   "add": [
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S76-366-1.jpg"
+    },
+    {
+     "evidence_dir": "outputs/crop_check_2026-12-03/crops",
+     "file": "S76-366-2.jpg"
+    }
+   ],
+   "reason": "S76-366: the crops cut by the text layer were three columns wide; every crop of the printing is withdrawn and its excerpt is cut again, column by column, from boxes a reviewer checked on the scan (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-402",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-402-2.jpg"
+   ],
+   "reason": "S76-402: this crop shows none of the printing's own text (the issue number '(NUMB. 410.)' at the head of the page); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-417",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-417-2.jpg"
+   ],
+   "reason": "S76-417: this crop shows none of the printing's own text (an advertisement, 'Now in the Press, and very soon ...'); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-440",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-440-2.jpg"
+   ],
+   "reason": "S76-440: this crop shows none of the printing's own text (the Madrid and Bristol letters, the next paragraphs); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-467",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-467-2.jpg"
+   ],
+   "reason": "S76-467: this crop shows none of the printing's own text (the opening of the Warsaw paragraph); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-481",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-481-2.jpg"
+   ],
+   "reason": "S76-481: this crop shows none of the printing's own text (the opening of the Toulon paragraph); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-490",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-490-1.jpg"
+   ],
+   "reason": "S76-490: this crop shows none of the printing's own text (the end of the paragraph on the orders to stop provisions); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-495",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-495-2.jpg"
+   ],
+   "reason": "S76-495: this crop shows none of the printing's own text (the opening of the cavalry paragraph); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-505",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-505-2.jpg"
+   ],
+   "reason": "S76-505: this crop shows none of the printing's own text (a sliver of the next item's heading ('Extract of a ... Our co...')); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-517",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-517-2.jpg"
+   ],
+   "reason": "S76-517: this crop shows none of the printing's own text (the opening of the Stockholm paragraph); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  },
+  {
+   "object_id": "obs:expansion-1776:S76-518",
+   "withdraw": [
+    "assets/story_discovery_1776__evidence__S76-518-1.jpg"
+   ],
+   "reason": "S76-518: this crop shows none of the printing's own text (the end of the Burgoyne paragraph); the printing keeps its other crops (outputs/crop_check_2026-12-03/)."
+  }
+ ]
+}
