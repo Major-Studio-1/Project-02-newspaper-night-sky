@@ -893,6 +893,8 @@ ear_towns={(la,lo):n.split(',')[0] for n,_,la,lo in TOWNS}
 ear_view=[s for s in stars if ear_y0<=s['year']<=ear_y1 and s['papers']>=ear_min and (s['kind'] or not s.get('long'))]
 ear_best=max((s for s in ear_view if ear_towns.get((s['flat'],s['flon']))==ear_src['ask']),key=lambda s:(s['papers'],s['kind'],-s['first']),default=None)
 assert ear_best and ear_src['ask'] in ear_text('tour7','say'), "the town the Audio guide asks has stars in the guide's view, and its sentence names it"
+assert all(f'papers{n}' in ear_src['lines'] and ear_text(f'papers{n}','say')==_num(n).capitalize()+' newspapers.' for n in {s['papers'] for s in stars}), \
+    "the Audio guide can say every number of newspapers a star has (work/ear_lines.json: papers2, papers3, ...)"
 _scale=lambda name:re.search(r'const STEPS = (\[[^\]]+\]), D3 = ([\d.]+), LAT0 = ([\d.]+), LAT1 = ([\d.]+)',(ROOT/name).read_text(encoding='utf8')).groups()
 assert _scale('ear.js')==_scale('music.js'), "the Audio guide's notes are on the music's scale (work/ear.js, work/music.js)"
 ear_boot={'view':ear_src['view'],'ask':ear_src['ask'],'lines':{k:(v if isinstance(v,str) else {'say':v['say'],'show':v.get('show',v['say'])}) for k,v in ear_src['lines'].items()}}

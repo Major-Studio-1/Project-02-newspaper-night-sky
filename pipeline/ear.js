@@ -305,7 +305,8 @@ function mount(sky) {
 
   // ---- What the visitor can do
   // The brightest star here: on the map, of the town under the lens; in a ring, of the stars under the lens. The voice
-  // gives its month and year, says which tier it belongs to, then reads: an AI-reviewed story's first printing (its
+  // gives its month and year and the number of its newspapers (the owner, 4 December 2026: the answer may say it; the
+  // page already writes it), says which tier it belongs to, then reads: an AI-reviewed story's first printing (its
   // opening), a matched story's title.
   async function ask(cut = 12) {
     stopPlay(); hush(); talking = true; const my = voiceRun, here = partAt(); let b = -1;
@@ -318,6 +319,7 @@ function mount(sky) {
     asked = b; syncAsk(); caption(here, 0);
     const d = new Date(EPOCH + D.first[b] * MS);
     if (!await say('a:month:' + (d.getUTCMonth() + 1)) || !await say('a:year:' + d.getUTCFullYear()) || my !== voiceRun) return done(false);
+    if (sky.lines['papers' + D.papers[b]] && (!await say('g:papers' + D.papers[b]) || my !== voiceRun)) return done(false);
     if (D.kind[b]) return done(await say('g:reviewed') && await say('s:' + D.id[b], cut));
     if (Radio.live.clips.has('t:' + D.id[b])) return done(await say('g:matched') && await say('t:' + D.id[b]));
     if (Radio.supported && Radio.hasVoice) return done(await say('g:matched') && await say('', 0, Radio.live.firstWords(D.title[b], 24)));

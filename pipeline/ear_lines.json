@@ -1,5 +1,5 @@
 {
- "about": "The Audio guide's sentences (work/ear.js: the night sky by ear), said by the site's first announcer. Their words live here and nowhere else: work/audio_render.py records each as the clip g:<key> (a pack of their own, audio/g.mp3), and the build gives them to the Telescope, which shows a sentence while it is said. 'say' is what the voice is given, 'show' what the page writes, where the two differ (years in words; 'AI reviewed' without its hyphen: written 'A I', the voice said the article 'a' and then 'I'). The build stops if the guide's first sentence and its view disagree, if a kind of news is not named as the sky names it, or if the town the guide asks is not in its view. The owner approves every sentence before it is published.",
+ "about": "The Audio guide's sentences (work/ear.js: the night sky by ear), said by the site's first announcer. Their words live here and nowhere else: work/audio_render.py records each as the clip g:<key> (a pack of their own, audio/g.mp3), and the build gives them to the Telescope, which shows a sentence while it is said. 'say' is what the voice is given, 'show' what the page writes, where the two differ (years in words; 'AI reviewed' without its hyphen: written 'A I', the voice said the article 'a' and then 'I'). The build stops if the guide's first sentence and its view disagree, if a kind of news is not named as the sky names it, or if the town the guide asks is not in its view. The lines papers2 to papers20 are the number of newspapers the voice gives with a star, after its month and year ('Fourteen newspapers.'): it is the same number for both tiers, so it says neither 'printed' nor 'matched'; the build stops if a star has a number that is not here. The owner approves every sentence before it is published.",
  "view": {"years": [1771, 1780], "min": 3},
  "ask": "Philadelphia",
  "lines": {
@@ -36,6 +36,25 @@
   "fam3": "Law, debt and taxes.",
   "fam4": "People sought.",
   "fam5": "Poems, anecdotes and reflections.",
-  "fam6": "Letters and mixed."
+  "fam6": "Letters and mixed.",
+  "papers2": "Two newspapers.",
+  "papers3": "Three newspapers.",
+  "papers4": "Four newspapers.",
+  "papers5": "Five newspapers.",
+  "papers6": "Six newspapers.",
+  "papers7": "Seven newspapers.",
+  "papers8": "Eight newspapers.",
+  "papers9": "Nine newspapers.",
+  "papers10": "Ten newspapers.",
+  "papers11": "Eleven newspapers.",
+  "papers12": "Twelve newspapers.",
+  "papers13": "Thirteen newspapers.",
+  "papers14": "Fourteen newspapers.",
+  "papers15": "Fifteen newspapers.",
+  "papers16": "Sixteen newspapers.",
+  "papers17": "Seventeen newspapers.",
+  "papers18": "Eighteen newspapers.",
+  "papers19": "Nineteen newspapers.",
+  "papers20": "Twenty newspapers."
  }
 }
