@@ -131,7 +131,10 @@
     const travel = h('section', {class: 'sv-travel'}, h('div', {class: 'sv-bar'}, play, h('h4', {}, 'Where and when it was printed'), dateOut), texts, h('div', {class: 'sv-grid'}, labs, svg), key);
 
     // 3. The words, beside the scan, one printing at a time; then every printing, and the newspapers without it
-    const words = h('section', {class: 'sv-words', 'aria-live': 'polite'});
+    const words = h('section', {class: 'sv-words'});
+    // What a screen reader is told when the printing changes: which printing it is, not its whole passage (the passage is
+    // there to be read, and Read aloud reads it: one voice at a time).
+    const said = h('p', {class: 'sr-only', 'aria-live': 'polite'});
     const rowsOut = h('tbody');
     const all = h('details', {class: 'sv-fold'}, h('summary', {}, `All ${N} printings, as a table`),
       h('table', {}, h('thead', {}, h('tr', {}, ['Day', 'Newspaper', 'Town', 'Page', rev ? 'The scan check' : ''].map(t => h('th', {scope: 'col'}, t)))), rowsOut));
@@ -144,7 +147,7 @@
       opts.sky && h('a', {href: opts.sky}, 'See it in the sky →'),
       s.category && h('span', {}, `${s.year} · ${s.category}`),
       ...(opts.foot || []));
-    el.classList.toggle('sv-closable', !!close); el.append(close || '', head, travel, words, all, others, foot.childNodes.length ? foot : '');
+    el.classList.toggle('sv-closable', !!close); el.append(close || '', head, travel, said, words, all, others, foot.childNodes.length ? foot : '');
 
     // The strip is drawn in design pixels, one unit each, and shown at the page's scale (1 on a laptop, more on a large
     // screen: the root font size in sixteenths), so its rows keep step with the names beside them, which are set in rem.
@@ -198,7 +201,8 @@
       readP = p; readKind = opts.listen ? opts.listen.can(p) || '' : ''; readBtn = null;
       const near = d => { let j = k; do { j = (j + d + N) % N; } while (!lit(s.printings[j]) && j !== k); return j; };
       ring.setAttribute('cx', dots[k].getAttribute('cx')); ring.setAttribute('cy', dots[k].getAttribute('cy'));
-      const grade = CHECK[p.check];
+      const grade = CHECK[p.check], had = words.contains(document.activeElement) ? document.activeElement : null;
+      const held = !had ? '' : had.classList.contains('sv-read') ? '.sv-read' : had.getAttribute('aria-label') ? '.sv-step[aria-label="' + had.getAttribute('aria-label') + '"]' : '';   // the button under the reader's hand: it is drawn again with the words
       words.replaceChildren(...[       // an empty part is left out: replaceChildren would write its null as a word
         h('div', {class: 'sv-which'},
           h('button', {type: 'button', class: 'sv-step', 'aria-label': 'The printing before', onclick: () => show(near(-1))}, '‹'),
@@ -215,6 +219,8 @@
                          : h('p', {class: 'sv-nocrop'}, 'No scan here: this story has not been reviewed. To check it yourself, open ', h('a', {href: p.pdf, target: '_blank', rel: 'noopener'}, 'the whole page (PDF)'), '.')),
         p.errors.length ? h('p', {class: 'sv-note'}, h('b', {}, 'Misread'), p.errors.slice(0, 3).join(' · ') + (p.errors.length > 3 ? ` · and ${p.errors.length - 3} more` : '')) : null,
         (opts.notes || {})[p.lid] ? html('p', 'sv-note', '<b>On the page</b>' + opts.notes[p.lid]) : p.note && h('p', {class: 'sv-note'}, h('b', {}, 'On the page'), p.note)].filter(Boolean));
+      if (held && words.querySelector(held)) words.querySelector(held).focus({preventScroll: true});
+      if (said._k !== k) { said._k = k; said.textContent = `Printing ${at + 1} of ${shown.length}: ${paper.name}, ${town(paper.place)}, ${fmt(p.date, 1)}, page ${p.page}${p.part ? ', a part or summary' : ''}.`; }
       for (const r of rowsOut.children) r.setAttribute('aria-selected', r._k === k ? 'true' : 'false');
       syncListen();
       if (byHand) words.scrollIntoView({block: 'nearest', behavior: still.matches ? 'auto' : 'smooth'});   // a printing chosen by hand brings its words and scan into view

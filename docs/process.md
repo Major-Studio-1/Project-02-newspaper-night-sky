@@ -759,6 +759,15 @@ The owner, with a phone held sideways: "What is here" lay on the tour's button.
 - **A band of their own.** The foot of the first screen now keeps a band for those two notes that the words never enter. Where the window is high enough the same room stands above the words, so they stay in the middle as before.
 - *Checked* by script at fifteen window sizes, before and after: no overlap at the four sideways sizes; nothing moves on a phone held upright or in a window 560 px high or higher. *Not checked:* a real phone. On a phone held sideways the first screen is still higher than the screen.
 
+### For a visitor who cannot see the page: the base (3 December 2026)
+
+The owner wants the whole site to be usable by ear, not a separate place to listen. A first look at what the site hands to a screen reader, and at what the keyboard alone can do, found the structure sound (headings, regions, names on every control, the tour by keyboard with its words announced, a spoken summary after a search) and three kinds of gaps. They are closed here; a sighted visitor with a mouse sees no change.
+
+- **Where am I.** After one moves in the sky (the arrow keys, Earlier and Later, the arrangement, how far back), a line is said once the movement has rested: the line the page writes of itself, years first. Not while time drifts by itself, and not in the tour or a finding, which say their own words.
+- **The reader's place.** Closing a story gives the focus back to the line that opened it; "The next printing" keeps the focus; a link inside Threads takes the focus where it takes the reader; on a phone the Menu's links take the focus when it opens. The list under the sky is drawn again whenever the view changes, and used to drop the focus each time: it now keeps it.
+- **One voice at a time.** A printing is announced once and by its name (which printing, newspaper, town, day, page), not by its whole passage, which Read aloud reads. The megabytes of a download are shown, not announced: 71 messages on opening the Telescope became 6, and 251 on a first search became 7. The Telescope's Read aloud waits for the list of recordings before it shows, as on Threads.
+- *Checked* by script: the accessibility tree the browser builds, and the same keyboard tasks before and after. *Not checked:* a real screen reader; that needs a person.
+
 ## The website
 
 Since 1 December 2026 (the simplification, above) the site has four pages in its menu and a shared header:

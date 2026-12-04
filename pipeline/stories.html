@@ -152,15 +152,18 @@ __STORIES__
   for (const piece of document.querySelectorAll('.piece')) { open(piece, false); piece.querySelector('.prow').addEventListener('click', () => open(piece)); }
   B.add('folds');
   // #thread opens a thread; #thread-A (a piece) opens it with that row open; #thread-act-II goes to that part of its list.
-  function route() {
+  function route(ev) {
     const id = decodeURIComponent(location.hash.slice(1)), target = id && document.getElementById(id), thread = target && target.closest('section.story');
     B.toggle('one-thread', !!thread); threads.forEach(t => t.classList.toggle('open', t === thread));
     if (reading && !reading.view.closest('section.story.open')) stopReading();   // a thread's reading ends when another thread opens
-    if (!thread) { scrollTo(0, 0); return; }
+    // After a link inside the page the focus goes where the reader went: left on a link that is no longer shown, it would
+    // fall to the top of the page. Not when the page is first opened.
+    const land = e => { if (!ev || !e) return; if (!e.matches('a[href], button')) e.tabIndex = -1; e.focus({preventScroll: true}); };
+    if (!thread) { scrollTo(0, 0); land(document.querySelector('main h1')); return; }
     const piece = target.closest('.piece'), act = target.closest('.act');
-    if (piece) { open(piece, true); piece.scrollIntoView({block: 'start'}); }
-    else if (act) act.scrollIntoView({block: 'start'});
-    else scrollTo(0, 0);
+    if (piece) { open(piece, true); piece.scrollIntoView({block: 'start'}); land(piece.querySelector('.prow')); }
+    else if (act) { act.scrollIntoView({block: 'start'}); land(act.querySelector('h3')); }
+    else { scrollTo(0, 0); land(thread.querySelector('h2')); }
   }
   addEventListener('hashchange', route); route();
   // The tour's last step: it arrives from the sky (work/telescope.html) with tour=1 and the row of the story it followed.

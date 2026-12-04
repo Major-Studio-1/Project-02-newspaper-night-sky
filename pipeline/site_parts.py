@@ -98,7 +98,10 @@ def header(active, stories):
             f'<button type="button" class="site-menu" aria-expanded="false" aria-controls="site-header">{icon("menu")}Menu</button>'
             f'</div></header>'
             "<script>(()=>{const h=document.getElementById('site-header'),b=h.querySelector('.site-menu');"
-            "b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});})();</script>"
+            "b.addEventListener('click',()=>{const o=h.classList.toggle('open');b.setAttribute('aria-expanded',String(o));"
+            # the menu's links stand before its button in the page: opened, they take the focus, and Esc closes them again
+            "const a=h.querySelector('.site-nav a');if(o&&a)a.focus();});"
+            "h.addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();</script>"
             '<div id="content" tabindex="-1"></div>')
 
 
