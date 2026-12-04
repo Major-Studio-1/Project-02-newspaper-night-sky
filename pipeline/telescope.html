@@ -217,6 +217,53 @@ body.exhibit.still,body.exhibit.still *{cursor:none!important}
 .views{right:.75rem;top:.625rem}.views .seg{backdrop-filter:blur(.375rem)}.stage>.caption{top:3.375rem}   /* the arrangements on the sky; the search card under them */
 @media(max-width:600px){.views .lbl{display:none}}body.exhibit .views,body.watching .views{display:none}
 .wheel-tip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:.625rem 1rem;border-radius:.625rem;background:#070b17e6;border:1px solid #33415f;color:#e8eefc;font-size:.9375rem;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}.wheel-tip.on{opacity:1}
+/* The Audio guide (4 December 2026; work/ear.js): the night sky by ear. Its panel stands between the sky and the
+   timeline, so nothing lies over the stars: its opening card, the guide's step, or the lens's few controls, large.
+   While it is on, a drag over the sky moves the lens (drawn as a tube into the distance), so the tools that turn and
+   zoom the sky, Drift and Watch are put away. */
+.ear{flex:none;padding:.625rem .75rem .6875rem;border-top:1px solid var(--line);background:#070b17}
+.ear[hidden],.ear [hidden]{display:none}
+.ear>div{display:flex;flex-direction:column;gap:.5rem}
+.ear-say{font-size:1.0625rem;line-height:1.45;max-width:72ch;text-wrap:pretty}.ear-say b{font-weight:650}
+.ear-note{font-size:.8125rem;color:var(--muted);max-width:80ch}
+.ear-where{font-size:1rem;height:3em;overflow:hidden}.ear-where b{font-weight:650}.ear-where span{color:var(--muted);font-size:.875rem}
+.ear-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4375rem .5rem}
+.ear button{font-size:.9375rem;border-radius:62.4375rem;padding:.5em 1.05em;min-height:2.5rem;white-space:nowrap}
+.ear .ear-main{color:#050711;background:var(--ink);border-color:var(--ink);font-weight:650;padding:.5em 1.4em}.ear .ear-main:hover{background:var(--ink);box-shadow:0 0 0 .1875rem #edf2ff40}
+.ear .ear-quiet{background:none;border-color:transparent;color:var(--muted);text-decoration:underline;text-decoration-color:#56627d;text-underline-offset:.22em;padding:.5em .4em}
+.ear .ear-quiet:hover{color:var(--ink);background:none}
+.ear .ear-seg{display:inline-flex;gap:.1875rem}.ear .ear-seg button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ear-count{color:var(--muted);font-size:.8125rem;font-variant-numeric:tabular-nums;margin-right:auto}
+.ear-years{color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums;align-self:center;padding:0 .25rem}.ear-gap{flex:1 1 0}
+#ear-way[aria-pressed="true"]{border-color:#edf2ff}
+/* Nothing moves when the state changes (the owner, 4 December 2026: a control that came and went moved the sky, and a
+   visitor who cannot see had to learn the layout again). The line under the sky keeps its height; the buttons whose
+   words change keep their width; a control that does not apply is switched off in place; and from the guide's first
+   step on the panel keeps one height, so the sky keeps its size and place (on a phone the sky's own height is fixed). */
+#ear-prev,#ear-on{min-width:8.2em}#ear-play{min-width:9.2em}
+@media(min-width:900px){.ear.steady{height:9.5rem;overflow:auto}}
+@media(min-width:1200px){.ear.steady{height:8.25rem}}
+@media(min-width:641px) and (max-width:899px){.ear.steady{height:14.5rem;overflow:auto}}
+body.ear #receipt{display:none}   /* the line of words over the sky gives its room to the sky: the panel names the years and the arrangement */
+body.ear #drift,body.ear #watch,body.ear .cam,body.ear #findings-way,body.ear #ear-way,body.ear .first-hint{display:none}
+/* The sky is all sky while the guide is on: the arrangement's buttons and the key that lie over its corners are put away
+   (the panel has the three arrangements), so that a finger on the north-east towns or the south-west corner touches
+   stars and never a button. */
+body.ear .views,body.ear .skykey{display:none}
+body.ear .view{cursor:crosshair}
+body.story-open .ear{margin-right:var(--story-w)}
+@media(max-width:900px){body.story-open .ear{margin-right:0}}
+@media(min-width:900px){
+  #ear-sky{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.375rem .875rem}#ear-sky .ear-where{flex:1 1 14rem;min-width:0}#ear-sky .ear-row:last-child{flex:1 1 100%}
+  #ear-tour{flex-direction:row;align-items:center;gap:.5rem 1.25rem}#ear-tour .ear-say{flex:1 1 auto;min-width:0}#ear-tour .ear-row{flex:none}#ear-tour .ear-count{margin-right:.25rem}
+}
+@media(max-height:47.5rem) and (min-width:641px){body.ear .dock{display:none}}   /* a laptop: the years are in the panel, and the sky needs the room */
+/* A phone: the main button takes a row of its own. */
+@media(max-width:640px){
+  body.ear .viewport{height:min(50dvh,118vw)}
+  .ear{padding:.5rem .625rem .5625rem}.ear>div{gap:.4375rem}.ear-say{font-size:1rem;line-height:1.4}.ear-where{font-size:.9375rem;height:4.35em}
+  .ear button{min-height:2.75rem;padding:.4em .9em}.ear .ear-main{flex:1 1 100%;order:-1}#ear-tour .ear-main{flex:1 1 auto;order:0}.ear-gap{display:none}
+}
 </style>
 </head>
 <body>
@@ -232,7 +279,7 @@ __SITE_HEADER__
 <div id="loading" class="loading indeterminate"><div class="loading-box"><p id="loading-text" role="status" aria-live="polite">Opening the telescope…</p><div class="loading-bar" aria-hidden="true"><i id="loading-fill"></i></div><p id="loading-sub"></p></div></div>
 </div>
 <div class="cam hud" role="group" aria-label="Camera and tools"><button type="button" id="select-area" class="tool" aria-pressed="false" title="Drag across the sky to hear the stories in an area (Alt-drag works too)">__ICON_select__<span class="sr-only">Select an area to hear</span></button><span id="angle" class="angle-pair" role="group" aria-label="Viewing angle"><button type="button" class="angle" data-angle="front" title="Front: look straight back through time">__ICON_front__<span class="sr-only">Front</span></button><button type="button" class="angle" data-angle="side" title="Side: see the time axis from the side">__ICON_side__<span class="sr-only">Side</span></button></span><button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="reset-view" title="Back to the whole picture">__ICON_fit__<span class="sr-only">Reset view</span></button></div>
-<div class="views hud" id="views"><span class="seg slide" data-roving id="layout-hud" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place" title="Where each story was first printed">__ICON_place__<span class="lbl">Place</span></button><button type="button" data-layout="topic" title="What each story is about">__ICON_topic__<span class="lbl">Topic</span></button><button type="button" data-layout="orbit" title="The time of year">__ICON_orbit__<span class="lbl">Orbit</span></button></span></div><div id="skykey" class="skykey hud"><div class="legend" id="legend" hidden></div><div id="key" class="key"></div><span class="key-row"><button type="button" id="key-more" class="key-more" aria-expanded="false" aria-controls="legend">Key</button><button type="button" id="findings-way" class="key-more fd-way" aria-pressed="false" hidden></button></span></div>
+<div class="views hud" id="views"><span class="seg slide" data-roving id="layout-hud" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place" title="Where each story was first printed">__ICON_place__<span class="lbl">Place</span></button><button type="button" data-layout="topic" title="What each story is about">__ICON_topic__<span class="lbl">Topic</span></button><button type="button" data-layout="orbit" title="The time of year">__ICON_orbit__<span class="lbl">Orbit</span></button></span></div><div id="skykey" class="skykey hud"><div class="legend" id="legend" hidden></div><div id="key" class="key"></div><span class="key-row"><button type="button" id="key-more" class="key-more" aria-expanded="false" aria-controls="legend">Key</button><button type="button" id="findings-way" class="key-more fd-way" aria-pressed="false" hidden></button><button type="button" id="ear-way" class="key-more" aria-pressed="false" title="The night sky by ear: every star a note, and a voice to lead you. Made for visitors who do not see the page.">Audio guide</button></span></div>
 <p id="on-air" class="on-air hud" hidden><span class="on-air-head" id="on-air-head">Radio</span><span class="on-air-text" id="on-air-text"></span><span class="on-air-chorus" id="on-air-chorus"></span></p>
 <div id="receipt-cap" class="rc-cap"></div>
 <svg id="tour-trail" class="tour-trail fade" aria-hidden="true"><polyline id="tour-trail-line" points=""/></svg>
@@ -240,6 +287,17 @@ __SITE_HEADER__
 </div>
 <div id="caption" class="caption hud idle" aria-live="polite"><span class="text" id="caption-text"></span><button type="button" id="caption-compare" hidden title="Add another search in its own colour">Compare with…</button><button type="button" id="caption-clear" hidden>Clear</button></div>
 <p id="where" class="sr-only" aria-live="polite"></p>
+<section id="ear" class="ear" aria-label="Audio guide" hidden>
+<div id="ear-start"><p class="ear-say" id="ear-intro"><b>Audio guide.</b> The night sky by ear: every star is a plucked string, and its note is the town where its story was first printed in this archive. A voice leads you through it. Headphones help.</p>
+<div class="ear-row"><button type="button" class="ear-main" id="ear-go" aria-describedby="ear-intro">Start the guide</button><button type="button" id="ear-free">Go straight to the sky</button><button type="button" class="ear-quiet" id="ear-quit0" aria-label="Leave the Audio guide">Leave</button></div>
+<p class="ear-note" id="ear-wait" role="status" hidden>Getting the sounds ready…</p>
+<p class="ear-note">With a screen reader on, the buttons under the sky do everything. With it off, the sky itself answers a finger: slide to move, tap twice to ask for the brightest star, tap with two fingers to change the arrangement.</p></div>
+<div id="ear-tour" hidden><p class="ear-say" id="ear-line"></p>
+<div class="ear-row"><span class="ear-count" id="ear-count"></span><button type="button" class="ear-quiet" id="ear-end">End the guide</button><button type="button" id="ear-back">‹ Back</button><button type="button" id="ear-again">Again</button><button type="button" class="ear-main" id="ear-next">Next ›</button></div></div>
+<div id="ear-sky" hidden><p id="ear-keys" class="sr-only">Arrow keys move the lens. Space asks for the brightest star here. Page Up and Page Down travel a year. Escape leaves the Audio guide.</p><p class="ear-where" id="ear-where"></p>
+<div class="ear-row"><button type="button" id="ear-prev">North</button><button type="button" id="ear-on">South</button><button type="button" class="ear-main" id="ear-ask">What is brightest here?</button><button type="button" id="ear-open" disabled>Open its story</button><button type="button" id="ear-play" disabled>Play the year</button><button type="button" id="ear-hush">Stop the voice</button></div>
+<div class="ear-row"><span class="ear-seg" id="ear-arr" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place">Place</button><button type="button" data-layout="topic">Topic</button><button type="button" data-layout="orbit">Orbit</button></span><span class="ear-seg"><button type="button" id="ear-earlier" aria-label="A year earlier">‹ Earlier</button><span class="ear-years" id="ear-years"></span><button type="button" id="ear-later" aria-label="A year later">Later ›</button></span><span class="ear-gap"></span><button type="button" class="ear-quiet" id="ear-guide">The guide again</button><button type="button" class="ear-quiet" id="ear-quit" aria-label="Leave the Audio guide">Leave</button></div></div>
+</section>
 <div class="dock">
 <button type="button" id="drift" class="toggle has-ico" aria-pressed="true" title="Let time pass slowly: older stories recede into the distance">__ICON_drift__Drift</button>
 <button type="button" id="earlier" class="step" title="Move 'now' earlier" aria-label="Earlier">‹</button>
@@ -292,6 +350,7 @@ __SITE_FOOTER__
 <script src="glass.js"></script>
 <script src="radio.js"></script>
 <script src="story.js"></script>
+<script src="ear.js"></script>
 <script type="module">
 const $ = id => document.getElementById(id);
 const BOOT = JSON.parse($('boot').textContent);
@@ -422,6 +481,11 @@ const bigScreen = () => EXHIBIT || WATCH, bigScale = () => bigScreen() ? Math.ma
 // it, whatever this browser remembers (the owner, 1 December 2026: after a look at Orbit it opened on Orbit, and its
 // steps made no sense). Only the star size, which is this screen's, is kept; while the tour runs nothing is saved.
 const TOUR_ASKED = /^[1-5]$/.test(params.get('tour') || '') && !EXHIBIT;
+// The Audio guide (work/ear.js; at the end of this script): the night sky by ear. ?ear=tour or ?ear=1 opens its card
+// under the sky. Like the tour it starts from the address alone, whatever this browser remembers (only the star size
+// is kept), and while it is on nothing is saved over the visitor's own settings.
+const EAR_ASKED = ['1', 'on', 'tour'].includes(params.get('ear') || '') && !EXHIBIT && !TOUR_ASKED;
+let EARON = false;   // the Audio guide is on: a drag over the sky moves its lens, and the page's own announcements are silent
 const SEARCH_ASKED = location.hash === '#search';   // the tour's last step, on the Threads page, ends with "Try a search": the search opens (where the line of words is built)
 // The findings (the Findings page's seven; work/findings_parts.py writes them into the start-up data, each with a sentence
 // and a view of this sky; at the end of this script: "The findings in the sky"). ?finding=4 opens one: the address then
@@ -430,7 +494,7 @@ const SEARCH_ASKED = location.hash === '#search';   // the tour's last step, on 
 const FINDINGS = EXHIBIT ? [] : BOOT.findings || [];
 for (const f of FINDINGS) { const v = new URLSearchParams(f.view); f.story = v.get('story') || ''; f.prefer = v.get('printing') || ''; }   // prefer: the scan grade of the printing its story opens on
 let finding = 0, findingKey = '', findingDrift = !reduced;   // the finding shown (its number) · the view it set: while the view is that one, the finding stays · the Drift to give back
-{ const f = TOUR_ASKED ? null : FINDINGS.find(x => String(x.n) === params.get('finding'));
+{ const f = TOUR_ASKED || EAR_ASKED ? null : FINDINGS.find(x => String(x.n) === params.get('finding'));
   if (f) {
     finding = f.n;
     for (const k of ['q', 'story', 'years', 'year', 'now', 'lookback', 'view', 'angle', 'colour', 'color', 'min', 'evidence', 'long', 'watch', 'radio']) params.delete(k);
@@ -441,7 +505,7 @@ let reading = null;   // what Read aloud is reading: {i: the star, key: the prin
 let touring = false, tourFrame = null, tourNudge = null, tourTilt = false;   // tourTilt: the tour's Orbit steps see the sky a little from the side
 if (!EXHIBIT) try {
   const s = JSON.parse(localStorage.getItem(STORE));
-  if (s && s.span > 0) { if (finding && s.drift === false) findingDrift = false; if (TOUR_ASKED || finding) for (const k of Object.keys(s)) if (k !== 'size') delete s[k]; if (!s.colourPicked) delete s.colour; delete s.tint; Object.assign(state, {...s, show: {...state.show, ...s.show, reviewed: true}, q: ''}); }
+  if (s && s.span > 0) { if (finding && s.drift === false) findingDrift = false; if (TOUR_ASKED || finding || EAR_ASKED) for (const k of Object.keys(s)) if (k !== 'size') delete s[k]; if (!s.colourPicked) delete s.colour; delete s.tint; Object.assign(state, {...s, show: {...state.show, ...s.show, reviewed: true}, q: ''}); }
 } catch {}
 if (!['region', 'off'].includes(state.colour)) state.colour = 'off';
 if (reduced) state.drift = false;
@@ -482,7 +546,7 @@ const nearSize = v => SIZES.reduce((a, b) => Math.abs(Math.log(b / v)) < Math.ab
 const urlSize = Number(params.get('size'));
 state.size = urlSize > 0 ? nearSize(urlSize) : state.size > 0 ? nearSize(state.size) : 100;
 let saveTimer = 0;
-const save = () => { if (EXHIBIT || WATCH || touring || finding) return; clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { const {q, ...rest} = state; localStorage.setItem(STORE, JSON.stringify(rest)); } catch {} }, 400); };
+const save = () => { if (EXHIBIT || WATCH || touring || finding || EARON) return; clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { const {q, ...rest} = state; localStorage.setItem(STORE, JSON.stringify(rest)); } catch {} }, 400); };
 const clampNow = d => Math.min(maxDay, Math.max(0, d));
 state.now = clampNow(state.now); state.span = Math.min(42 * YEAR, Math.max(60, state.span));
 // The story a link names; a matched story that is the twin of a reviewed one opens as the reviewed star.
@@ -627,9 +691,12 @@ function setCamera(yaw, pitch, dist, tx = PIVOT.x, ty = PIVOT.y, tz = PIVOT.z) {
 const applyCamera = () => setCamera(cam.yaw + cam.swayX, cam.pitch + cam.swayY, cam.dist, cam.tx, cam.ty, cam.tz);
 // The smallest camera distance at which the whole look-back box, with its labels, stays inside the view.
 // The fitted view keeps the whole look-back box inside the view; an exhibition lets it fill the height, a closer view for a wall.
-const FITS = [[.9, .88], [.97, 1.06]], fit = () => FITS[+bigScreen()];   // a big screen fills its height
+// In the Audio guide the frame itself fills the sky, with no margin left for looks: a visitor who cannot see gains
+// nothing from empty room, and a larger sky is easier for a finger (the owner, 4 December 2026). It is one fit for
+// every arrangement and every year, so nothing moves.
+const FITS = [[.9, .88], [.97, 1.06]], EAR_FIT = [.985, .985], fit = () => EARON ? EAR_FIT : FITS[+bigScreen()];   // a big screen fills its height
 function fitDistance(yaw, pitch) {
-  const c = uniforms.uCross.value * 1.18, box = [];
+  const c = uniforms.uCross.value * (EARON ? 1 : 1.18), box = [];
   for (const x of [-c, c]) for (const y of [-c, c]) for (const z of [0, -LZ]) box.push([x, y, z]);
   let lo = 1, hi = 60;
   for (let k = 0; k < 28; k++) {
@@ -647,6 +714,13 @@ const viewAngle = () => { const [yaw, pitch] = ANGLES[state.angle]; return tourT
 function aimCamera() {
   const [yaw, pitch] = viewAngle(); fitDist = fitDistance(yaw, pitch); uniforms.uRef.value = fitDist - LZ * .42;
   Object.assign(camTarget, {yaw, pitch, dist: fitDist, tx: PIVOT.x, ty: PIVOT.y, tz: PIVOT.z}); applyCamera();
+}
+// A point of the view (design pixels), on the "now" frame, in the frame's own measure (its half-width 1): where the
+// Audio guide's lens goes under a finger.
+function earAt(px, py) {
+  applyCamera();
+  const v = new THREE.Vector3(px / W * 2 - 1, -(py / H * 2 - 1), .5).unproject(camera).sub(camera.position), k = v.z ? -camera.position.z / v.z : 0, c = uniforms.uCross.value;
+  return [(camera.position.x + v.x * k) / c, (camera.position.y + v.y * k) / c];
 }
 const zOf = day => -(state.now - day) / state.span * LZ;
 function world(i) {
@@ -765,7 +839,23 @@ function drawAxes() {
     actx.lineWidth = 1;   // the faint outer ring; while the star is read aloud its dashed ring stands there instead
     if (!speakingStars.has(sel) && !(reading && reading.i === sel)) { actx.globalAlpha = .45; actx.beginPath(); actx.arc(p[0], p[1], r + 4, 0, TAU); actx.stroke(); actx.globalAlpha = 1; }
   }
+  if (EARON && ear.lens.show) drawLens(c);
   starStays();
+}
+// The Audio guide's lens looks straight back through time, so it is drawn as a tube from the "now" frame into the
+// distance: the stars inside it are the ones that sound. While Orbit plays by itself, its hand is a wedge of the ring.
+// In the ink of the other rings that mark what is pointed at.
+function drawLens(c) {
+  const L = ear.lens, INK = '#edf2ff', at = (t, z) => project((L.x + L.r * Math.sin(t)) * c, (L.y + L.r * Math.cos(t)) * c, z);
+  if (L.hand != null) {
+    for (const [a, alpha] of [[L.hand - TAU / 24, .45], [L.hand + TAU / 24, .45], [L.hand, 1]]) { actx.globalAlpha = alpha; line([project(.2 * c * Math.sin(a), .2 * c * Math.cos(a), 0), project(c * Math.sin(a), c * Math.cos(a), 0)], INK, alpha === 1 ? 1.8 : 1); }
+    actx.globalAlpha = 1; return;
+  }
+  const ringAt = z => { const pts = []; for (let k = 0; k <= 48; k++) pts.push(at(k / 48 * TAU, z)); return pts; };
+  line(ringAt(0), INK, 1.8);
+  actx.globalAlpha = .4; line(ringAt(-LZ), INK, 1);
+  for (const t of [TAU / 8, 3 * TAU / 8, 5 * TAU / 8, 7 * TAU / 8]) line([at(t, 0), at(t, -LZ)], INK, 1);
+  actx.globalAlpha = 1;
 }
 // A label is nudged inwards where it would run past the edge of the view (narrow phone screens).
 function fitText(s, x, y, align) {
@@ -1189,6 +1279,7 @@ function refresh() {
   uniforms.uScale.value = (1 + .25 * Math.log2(Math.max(1, 41 * YEAR / state.span))) * bigScale() * STAR_BASE * state.size / 100;
   dirty = true; syncSpanButtons();
   if (W) { applyCamera(); updateStatus(); drawAxes(); drawTimeline(); }
+  if (EARON) ear.viewChanged();   // the Audio guide counts the view again, and says the years if they changed
 }
 
 // ---- Interaction ----
@@ -1196,11 +1287,12 @@ function refresh() {
 // Time: the timeline bar, the Earlier / Later buttons, the up and down arrow keys, and Drift.
 // What a visitor who cannot see the sky is told after moving in it (the keys, Earlier and Later, the timeline, how far
 // back, the arrangement): the line the page writes of itself, years first, once the movement has rested. Not while time
-// drifts by itself, and not during the tour or in a finding, which say their own words.
+// drifts by itself, and not during the tour or in a finding, which say their own words, nor while the Audio guide is on:
+// it has its own voice, and one voice speaks at a time.
 let whereTimer = 0;
 function sayWhere() {
   clearTimeout(whereTimer);
-  whereTimer = setTimeout(() => { if (!receiptReady || touring || WATCH || EXHIBIT || finding) return; const p = receiptCfg(true).parts; $('where').textContent = `${p[1].text}: ${p[0].text}, ${p[2].text}, ${p[3].text}.`; }, 700);
+  whereTimer = setTimeout(() => { if (!receiptReady || touring || WATCH || EXHIBIT || finding || EARON) return; const p = receiptCfg(true).parts; $('where').textContent = `${p[1].text}: ${p[0].text}, ${p[2].text}, ${p[3].text}.`; }, 700);
 }
 function travel(days) { interact(); state.now = clampNow(Math.round(state.now + days)); hideTip(); refresh(); save(); sayWhere(); }
 // "All" looks back over the whole archive, so it also brings "now" to the end (otherwise it would show only the years
@@ -1248,7 +1340,17 @@ const pointers = new Map(); let drag = null, hoverPending = null;
 // Where a pointer is in the view, in design pixels (pointers are kept in them too: their distances and steps are).
 const spot = (e, r = view.getBoundingClientRect()) => [(e.clientX - r.left) / ui, (e.clientY - r.top) / ui];
 const two = () => { const [p, q] = [...pointers.values()]; return {d: Math.hypot(p.x - q.x, p.y - q.y) || 1, x: (p.x + q.x) / 2, y: (p.y + q.y) / 2}; };
+// The Audio guide's touches on the sky. A finger or the mouse, down, moves the lens. For a visitor who cannot see the
+// panel's buttons and has no screen reader on to find them (on a phone a screen reader takes every touch for itself),
+// two more: two taps ask for the brightest star there, and a tap with two fingers goes to the next arrangement.
+let earDrag = false, earTwo = 0, earTap = null; const earDown = new Map();
 view.addEventListener('pointerdown', e => {
+  if (EARON) {
+    if (ear.phase !== 'sky' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const [px, py] = spot(e); earDown.set(e.pointerId, {x: px, y: py, t: performance.now(), moved: 0}); try { view.setPointerCapture(e.pointerId); } catch {}
+    if (earDown.size === 1) { earDrag = true; earTwo = 0; } else { earDrag = false; if (earDown.size === 2) earTwo = performance.now(); }   // the lens moves with the first slide, or when one finger's tap ends: a tap with two fingers moves nothing
+    return;
+  }
   interact(); try { view.setPointerCapture(e.pointerId); } catch {}
   const [px0, py0] = spot(e); pointers.set(e.pointerId, {x: px0, y: py0});
   const pan = e.button === 1 || e.button === 2 || e.shiftKey;
@@ -1257,6 +1359,7 @@ view.addEventListener('pointerdown', e => {
     x0: px0, y0: py0};
 });
 view.addEventListener('pointermove', e => {
+  if (EARON) { const p = earDown.get(e.pointerId); if (p) { const [x, y] = spot(e); p.moved = Math.max(p.moved, Math.hypot(x - p.x, y - p.y)); if (earDrag && earDown.size === 1) ear.pointer(...earAt(x, y)); } return; }
   const [px, py] = spot(e);
   if (e.pointerType === 'mouse') { pointer.x = px / W * 2 - 1; pointer.y = -(py / H * 2 - 1); }
   if (!pointers.has(e.pointerId) || !drag) { if (!WATCH) hoverPending = [px, py]; return; }   // Watch shows no cards
@@ -1275,6 +1378,13 @@ view.addEventListener('pointermove', e => {
   if (drag.moved > 4) { view.classList.add('dragging'); if (drag.mode === 'pan') panBy(dx, dy); else orbitBy(dx, dy); }
 });
 view.addEventListener('pointerup', e => {
+  if (EARON) {
+    const p = earDown.get(e.pointerId), now = performance.now(); earDown.delete(e.pointerId); if (!p) return;
+    if (earTwo) { if (!earDown.size) { if (now - earTwo < 500 && p.moved < 16) ear.turn(); earTwo = 0; earTap = null; } }
+    else if (now - p.t < 350 && p.moved < 12) { if (earTap && now - earTap.t < 450 && Math.hypot(p.x - earTap.x, p.y - earTap.y) < 48) { earTap = null; ear.ask(); } else { earTap = {t: now, x: p.x, y: p.y}; ear.pointer(...earAt(p.x, p.y)); } }
+    else { earTap = null; if (earDrag) ear.pointer(...earAt(...spot(e))); }
+    if (!earDown.size) earDrag = false; return;
+  }
   if (drag && drag.mode === 'select') {   // the area is drawn: its most widely printed stories speak together
     const [x1, y1] = spot(e);
     if (selBox) { selBox.remove(); selBox = null; }
@@ -1298,7 +1408,7 @@ view.addEventListener('pointerup', e => {
   }
   if (pointers.size === 0) { drag = null; view.classList.remove('dragging'); } else if (drag) drag.mode = 'orbit';
 });
-view.addEventListener('pointercancel', e => { pointers.delete(e.pointerId); if (!pointers.size) { drag = null; view.classList.remove('dragging'); } });
+view.addEventListener('pointercancel', e => { earDrag = false; earDown.delete(e.pointerId); earTwo = 0; pointers.delete(e.pointerId); if (!pointers.size) { drag = null; view.classList.remove('dragging'); } });
 view.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { pointer.x = pointer.y = 0; hoverPending = null; hideTip(); } });
 setInterval(() => { if (hoverPending) { const [x, y] = hoverPending; hoverPending = null; findHover(x, y); } }, 50);
 function findHover(px, py, radius = 12) {
@@ -1353,6 +1463,7 @@ function showTip(best) {
 }
 function hideTip() { $('tip').hidden = true; if (hover >= 0) { hover = -1; drawAxes(); } }
 view.addEventListener('keydown', e => {
+  if (EARON) { if (ear.key(e)) e.preventDefault(); return; }   // the Audio guide: the arrows move its lens
   if (e.key === 'ArrowUp') travel(-state.span * .08); else if (e.key === 'ArrowDown') travel(state.span * .08);
   else if (e.key === 'ArrowLeft') orbitBy(-40, 0); else if (e.key === 'ArrowRight') orbitBy(40, 0);
   else if (e.key === '+' || e.key === '=') zoomAt(1 / 1.25); else if (e.key === '-') zoomAt(1.25); else if (e.key === '0') resetCamera();
@@ -1397,7 +1508,7 @@ function syncButtons() {
   for (const b of $('evidence').querySelectorAll('button')) b.setAttribute('aria-pressed', String((b.dataset.ev === 'all') === state.show.matched));
   $('long').setAttribute('aria-pressed', String(state.show.matched && state.show.long));
   $('long').setAttribute('aria-disabled', String(!state.show.matched));   // long-running stories are all found by shared wording
-  for (const b of document.querySelectorAll('#layout button, #layout-hud button')) b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout));
+  for (const b of document.querySelectorAll('#layout button, #layout-hud button, #ear-arr button')) b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout));
   $('viewport').dataset.layout = state.layout;   // the sky's styles can follow the arrangement (the key on short screens, below)
   $('layout-label').innerHTML = LAYOUT_NOTE[state.layout] + ' In every arrangement, time runs into the distance: the farther a star, the earlier its story.';
   for (const b of document.querySelectorAll('#angle button, #angle-seg button')) b.setAttribute('aria-pressed', String(b.dataset.angle === state.angle));
@@ -1420,15 +1531,17 @@ function syncButtons() {
     + (reduced ? '' : ' Drift lets time pass slowly: new stories arrive at the front and older ones recede. It pauses while you explore.');
 }
 function setLayout(name) {
+  const was = state.layout;
   state.layout = ['place', 'topic', 'orbit'].includes(name) ? name : 'place';
   const k = {place: 0, topic: 1, orbit: 2}[state.layout];
   for (let j = 0; j < 3; j++) mixTarget[j] = j === k ? 1 : 0;
   if (reduced) mixNow.splice(0, 3, ...mixTarget);
   syncButtons(); hideTip(); summarise(); refresh(); save(); sayWhere();
+  if (EARON) ear.arranged(was === state.layout);   // the Audio guide: the arrangement says what it is
 }
 // The arrangements are the sky's highlights, so they sit on it (top right) as well as in the line above (the owner, 24
 // November 2026: hidden in a card, they might never be seen).
-for (const id of ['layout', 'layout-hud']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { interact(); setLayout(b.dataset.layout); } });
+for (const id of ['layout', 'layout-hud', 'ear-arr']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { interact(); setLayout(b.dataset.layout); } });   // ear-arr: the same three in the Audio guide's panel
 for (const id of ['angle', 'angle-seg']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.angle = b.dataset.angle; syncButtons(); resetCamera(); refresh(); save(); });
 $('span').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setSpan(Number(b.dataset.years) * YEAR); });
 $('drift').addEventListener('click', () => { state.drift = !state.drift; lastInteract = -1e9; syncButtons(); save(); });
@@ -1772,7 +1885,8 @@ function linkFor() {
   timeParams(u); u.set('min', String(state.min)); if (state.q) u.set('q', state.q);
   u.set('view', state.layout); if (state.angle === 'side') u.set('angle', 'side'); u.set('colour', shownColour());
   if (sel >= 0) u.set('story', litText || D.id[sel]);
-  if (state.size !== 100) u.set('size', String(state.size)); if (!reduced && !state.drift) u.set('drift', 'off'); if (radioOn) u.set('radio', 'on');
+  if (state.size !== 100) u.set('size', String(state.size)); if (!reduced && !state.drift && !EARON) u.set('drift', 'off'); if (radioOn) u.set('radio', 'on');
+  if (EARON) u.set('ear', '1');   // the Audio guide is on: the link opens it again, on this view
   return 'telescope.html?' + u.toString().replace(/%2C/g, ',').replace(/%3A/g, ':');
 }
 // A search's short name in the line: an idea's own name (Fever), or its first words.
@@ -2000,7 +2114,7 @@ $('loading').classList.add('done'); setTimeout(() => { $('loading').hidden = tru
 function firstHint(key) {
   const el = $('first-hint'); let seen = false;
   try { seen = !!localStorage.getItem(key); } catch {}
-  if (seen || sel >= 0 || TOUR || SEARCH_ASKED || finding || document.body.classList.contains('exhibit')) return;   // a link that opens a story shows the story, not the hint
+  if (seen || sel >= 0 || TOUR || SEARCH_ASKED || finding || EAR_ASKED || document.body.classList.contains('exhibit')) return;   // a link that opens a story shows the story, not the hint
   el.hidden = false;
   const done = () => { el.hidden = true; try { localStorage.setItem(key, '1'); } catch {} for (const t of ['pointerdown', 'keydown', 'wheel']) document.removeEventListener(t, done, true); };
   for (const t of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(t, done, {capture: true, passive: true});
@@ -2211,9 +2325,71 @@ function startTour(i, first = 0) {
   if (!reduced) next.classList.add('breathe');
   show(first); next.focus({preventScroll: true});
 }
+// ---- The Audio guide: the night sky by ear (4 December 2026; work/ear.js) ----
+// For a visitor who does not see the sky. The sky stays what it is, the stars now shown in the arrangement now chosen;
+// the visitor moves a lens over it (a finger, the mouse, the arrow keys, or the buttons of its panel) and hears what
+// the lens holds: each star a plucked string whose note is the town where its story was first printed, louder if more
+// newspapers printed it, warmer if it is AI-reviewed. A recorded voice names the part of the sky the lens enters and
+// leads a guide of ten steps. This page gives ear.js the sky and draws the lens (drawLens); ear.js makes the sound and
+// keeps the panel. Opened by the button beside Key, by Home's link, or by ?ear=1 (?ear=tour: the sky of a first visit).
+//   - The lens looks straight back through time: the stars it holds are those whose place on the "now" frame lies
+//     inside it, whatever their year. So the hand's place is a place in the arrangement, and nothing else.
+//   - While it is on: a drag moves the lens and turns nothing; Drift waits; the tour, the findings and Watch are
+//     closed; the page's own announcements are silent (one voice at a time); nothing is saved.
+//   - A search stays a search: only the stories it lights sound.
+const earBuf = new Int32Array(N);
+const earShown = i => visible(i) && (!searching() || hit[i]) && fade(state.now - D.first[i]) >= .15;   // as a click finds a star
+const ear = Ear.mount({
+  D, towns: BOOT.towns, fams: FAMS.map(f => f.short), famSpan, mapXY, buf: earBuf, lines: (BOOT.ear || {}).lines || {}, ask: (BOOT.ear || {}).ask || '',
+  layout: () => state.layout, setLayout,
+  shown(f) { const [a, b] = inWindow(); for (let i = a; i < b; i++) if (earShown(i)) f(i); },
+  // How many of the stars now shown the lens holds, their numbers in buf: those within r of (x, y) on the "now" frame;
+  // or (wedge) those within r of the angle x around the ring, for Orbit's own hand.
+  hits(x, y, r, wedge) {
+    const A = state.layout === 'place' ? place : state.layout === 'topic' ? topic : orbit, [a, b] = inWindow(), r2 = r * r; let n = 0;
+    for (let i = a; i < b; i++) {
+      if (!earShown(i)) continue;
+      const j = i * 2;
+      if (wedge) { if (Math.abs(angDiff(Math.atan2(A[j], A[j + 1]), x)) < r) earBuf[n++] = i; }
+      else { const dx = A[j] - x, dy = A[j + 1] - y; if (dx * dx + dy * dy < r2) earBuf[n++] = i; }
+    }
+    return n;
+  },
+  years: yearSpan, yearsText: () => yearsText(yearSpan()),
+  travel(years) { const y = Math.max(1770, Math.min(1810, yearOf(state.now - 2) + years)); interact(); state.now = clampNow(endOfYear(y)); hideTip(); refresh(); },   // whole years, so the years said are the years shown
+  // The guide's own view: the sky as a first visit sees it (ear_lines.json names its years in the guide's first sentence).
+  setView() {
+    const v = (BOOT.ear || {}).view || {years: [1771, 1780], min: 3};
+    if (sel >= 0) letGo(); Object.assign(state.show, {reviewed: true, matched: true, long: false}); state.min = v.min;
+    state.now = clampNow(endOfYear(v.years[1])); state.span = (v.years[1] - v.years[0] + 1) * YEAR; perMonth = null;
+    if (state.q) runSearch(''); if (state.layout !== 'place') setLayout('place'); else { syncButtons(); summarise(); refresh(); }
+  },
+  open: i => choose(i, true, true), busy: () => sel >= 0,
+  redraw: () => { dirty = true; }, aim: () => { if (!userCam) { aimCamera(); dirty = true; } }, focus: () => view.focus({preventScroll: true}),
+  left: earLeft,
+});
+let earKeep = null;
+function earStart() {
+  if (EARON || EXHIBIT || touring) return;
+  if (WATCH) setWatch(false); leaveFinding(); if (sel >= 0) letGo(); Receipt.close(); hideTip();
+  earKeep = {drift: state.drift, angle: state.angle, label: view.getAttribute('aria-label')};
+  EARON = true; document.body.classList.add('ear'); state.drift = false; state.angle = 'front'; userCam = false; $('ear-way').setAttribute('aria-pressed', 'true');
+  view.setAttribute('aria-label', 'The night sky, by ear'); view.setAttribute('aria-describedby', 'ear-keys');   // a short name: a screen reader says it over the guide's own voice
+  syncButtons(); ear.start(); lastLink = ''; syncReceipt();
+  $('scope').scrollIntoView({block: 'start', behavior: reduced ? 'auto' : 'smooth'});
+}
+function earLeft() {   // ear.js has gone quiet: the page as it was
+  EARON = false; earDrag = false; earDown.clear(); document.body.classList.remove('ear'); $('ear-way').setAttribute('aria-pressed', 'false');
+  if (earKeep) { state.drift = earKeep.drift; state.angle = earKeep.angle; view.setAttribute('aria-label', earKeep.label); } earKeep = null; view.removeAttribute('aria-describedby');
+  interact(); syncButtons(); resetCamera(); refresh(); lastLink = ''; syncReceipt(); $('ear-way').focus({preventScroll: true});
+}
+$('ear-way').addEventListener('click', earStart);
+$('ear-earlier').addEventListener('click', () => { if (EARON) ear.key({key: 'PageUp'}); });
+$('ear-later').addEventListener('click', () => { if (EARON) ear.key({key: 'PageDown'}); });
 if (storyIndex >= 0 && TOUR) startTour(storyIndex, +params.get('tour') - 1);
-else if (storyIndex >= 0 && (EXHIBIT || !bigScreen())) choose(storyIndex, true);   // the linked story, chosen: its story is open (no sound before a touch)
+else if (storyIndex >= 0 && (EXHIBIT || !bigScreen()) && !EAR_ASKED) choose(storyIndex, true);   // the linked story, chosen: its story is open (no sound before a touch)
 if (finding) showFinding(finding, true);   // ?finding=4: the page has started on the finding's view; now its words
+if (EAR_ASKED) earStart();   // ?ear=1 or ?ear=tour: the Audio guide's card, which waits for a press (sound may begin only there)
 </script>
 </body>
 </html>

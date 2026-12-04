@@ -685,6 +685,10 @@ window.Radio = {
   get voice() { return voice; },
   get voices() { return voices; },
   get volume() { return volume; },
+  // The Audio guide (work/ear.js) makes its own notes and plays single recordings: it shares this context and its last
+  // step (the volume and the limiter), so that everything a page sounds goes out one way.
+  get context() { return audio(); },
+  get output() { audio(); return master; },
   setVolume(v) { volume = Math.max(0, Math.min(1, v)); if (master) master.gain.setTargetAtTime(volume, ctx.currentTime, .05); try { localStorage.setItem('nns-radio-volume', String(volume)); } catch {} },
   nextVoice() {
     if (!voices.length) return null;
@@ -699,7 +703,7 @@ window.Radio = {
     keep: key => { const e = live.get(key); if (e) e.kept = true; },   // a voice heard as a preview, now chosen: it reads to the end
     preload: () => { loadClips(); audio(); },
     get count() { return [...live.values()].filter(v => !v.ending).length; },
-    fade: liveFade, clips: {load: loadClips, has: hasClip, id: clipId},
+    fade: liveFade, clips: {load: loadClips, has: hasClip, id: clipId, buffer: clipBuffer},   // buffer: one recording, decoded (or null)
     onChange(f) { listeners.live.push(f); }, firstWords, MAX: LIVE_MAX
   },
   spokenDate, writtenDate, town, paperName, clean, chunks, intro

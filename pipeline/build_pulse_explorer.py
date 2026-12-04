@@ -875,7 +875,28 @@ for f in findings_parts.SKY:
         yf=json.loads((reviewed_dir/f"{next(s['year'] for s in stars if s['id']==sid)}.json").read_text(encoding='utf8')); graded={o['id']:o.get('check') for o in yf['observations']}
         assert any(graded.get(m['id'])==grade for g in yf['groups'] if g['id']==sid for m in g['members']), f"finding {f['n']}: no printing of {sid} has the scan grade {grade}"
 assert len({f['n'] for f in findings_parts.SKY})==len(findings_parts.SKY)>=6, 'each finding has one view of the sky'
-tele_boot={'findings':findings_parts.SKY,'release_version':manifest['version'],'stamp':tele_stamp,'trace':trace_stamp,'stories':len(stars),'twins':twins,'parts':parts,'storylines':storyline_links,
+# The Audio guide's sentences (work/ear_lines.json: work/ear.js says them, work/audio_render.py records them). The page
+# writes a sentence while it is said, so the Telescope's start-up data carries their words. The build stops where a
+# recorded sentence would no longer be true of the sky: the guide's view against its first sentence, the seven kinds of
+# news by name, the town the guide asks, and the scale of the notes, which must be the music's own.
+ear_src=json.loads((ROOT/'ear_lines.json').read_text(encoding='utf8'))
+ear_text=lambda key,which:(lambda l:l if isinstance(l,str) else l.get(which) or l['say'])(ear_src['lines'][key])
+_ones=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen']
+_tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety']
+_num=lambda n:_ones[n] if n<20 else _tens[n//10]+('-'+_ones[n%10] if n%10 else '')
+year_words=lambda y:_num(y//100)+' '+('hundred' if y%100==0 else 'oh '+_num(y%100) if y%100<10 else _num(y%100))   # as work/audio_render.py says a year
+ear_y0,ear_y1=ear_src['view']['years']; ear_min=ear_src['view']['min']
+assert f'{_num(ear_min)} or more newspapers' in ear_text('tour1','say') and f'from {year_words(ear_y0)} to {year_words(ear_y1)}' in ear_text('tour1','say') and f'from {ear_y0} to {ear_y1}' in ear_text('tour1','show') \
+    and f'the {_num(ear_y1-ear_y0+1)} years' in ear_text('tour1','say'), "the Audio guide's first sentence names its view (work/ear_lines.json)"
+assert [ear_text(f'fam{j}','say') for j in range(len(FAMILIES))]==[s+'.' for f,s,t in FAMILIES], 'the Audio guide names the kinds of news as the sky does (work/ear_lines.json)'
+ear_towns={(la,lo):n.split(',')[0] for n,_,la,lo in TOWNS}
+ear_view=[s for s in stars if ear_y0<=s['year']<=ear_y1 and s['papers']>=ear_min and (s['kind'] or not s.get('long'))]
+ear_best=max((s for s in ear_view if ear_towns.get((s['flat'],s['flon']))==ear_src['ask']),key=lambda s:(s['papers'],s['kind'],-s['first']),default=None)
+assert ear_best and ear_src['ask'] in ear_text('tour7','say'), "the town the Audio guide asks has stars in the guide's view, and its sentence names it"
+_scale=lambda name:re.search(r'const STEPS = (\[[^\]]+\]), D3 = ([\d.]+), LAT0 = ([\d.]+), LAT1 = ([\d.]+)',(ROOT/name).read_text(encoding='utf8')).groups()
+assert _scale('ear.js')==_scale('music.js'), "the Audio guide's notes are on the music's scale (work/ear.js, work/music.js)"
+ear_boot={'view':ear_src['view'],'ask':ear_src['ask'],'lines':{k:(v if isinstance(v,str) else {'say':v['say'],'show':v.get('show',v['say'])}) for k,v in ear_src['lines'].items()}}
+tele_boot={'ear':ear_boot,'findings':findings_parts.SKY,'release_version':manifest['version'],'stamp':tele_stamp,'trace':trace_stamp,'stories':len(stars),'twins':twins,'parts':parts,'storylines':storyline_links,
            # The story view (work/story.js) reads one file per year when a star is opened: stamps of those files, so that
            # browsers fetch fresh copies after a rebuild (reviewed/YEAR.json, and years/YEAR.json for a matched story).
            'reviewed_stamp':reviewed_stamp,'year_stamp':hashlib.sha256(b''.join(hashlib.sha256((years_dir/f'{y}.json').read_bytes()).digest() for y in range(1770,1811))).hexdigest()[:12],
@@ -894,6 +915,7 @@ shutil.copyfile(ROOT/'glass.js',OUT/'glass.js')   # the glass controls shared by
 shutil.copyfile(ROOT/'story.js',OUT/'story.js')   # the story view: what a star of the Telescope or a row of a thread opens
 shutil.copyfile(ROOT/'radio.js',OUT/'radio.js')   # the radio's voice and sounds, made in the browser (Radio page, Pulses, Telescope)
 shutil.copyfile(ROOT/'music.js',OUT/'music.js')   # music from the data, made in the browser (Pulses); its recordings are in audio/music/, which the build leaves alone
+shutil.copyfile(ROOT/'ear.js',OUT/'ear.js')   # the Audio guide: the night sky by ear (the Telescope); and the sound of a story's days, "Day by day" (the Telescope and Threads)
 # The offline bundle: the two libraries the pages once loaded from jsdelivr are kept with the site, so it runs without the
 # internet (an exhibition machine): three.js r160 for the Telescope and qrcode-generator 1.4.4 for the exhibition's codes.
 (OUT/'lib').mkdir(exist_ok=True)
@@ -1088,7 +1110,7 @@ for leftover in [m for m in ['__N_FINDINGS__','__EMBARGO_WAVES__','__EMBARGO_NOT
 assert '__FINDINGS__' not in (OUT/'findings.html').read_text(encoding='utf8') and '__NOTEBOOK__' not in (OUT/'notebook.html').read_text(encoding='utf8')
 assert '__STORIES__' not in (OUT/'stories.html').read_text(encoding='utf8')
 
-pages={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest() for name in ['index.html','telescope.html','pulses.html','radio.html','stories.html','exhibit.html','method.html','notes.html','findings.html','notebook.html','site.css','glass.js','story.js','radio.js','music.js']}
+pages={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest() for name in ['index.html','telescope.html','pulses.html','radio.html','stories.html','exhibit.html','method.html','notes.html','findings.html','notebook.html','site.css','glass.js','story.js','radio.js','music.js','ear.js']}
 # The radio's recorded voices (work/audio_render.py writes audio/ next to the pages; this build leaves it alone). Report
 # how many reviewed passages have a recording; a passage without one is read by the browser's voice on the Radio page, and introduced by the announcer elsewhere.
 audio_summary=None
@@ -1097,7 +1119,10 @@ if (OUT/'audio'/'index.json').exists():
     obs_ids=[o['id'] for d in reviewed_list for o in d['observations']]
     audio_summary={'clips':len(clips),'packs':len(ai.get('packs',[])),'mb':round(sum(f.stat().st_size for f in (OUT/'audio').rglob('*.mp3'))/1e6,1),
                    'reviewed_passages_recorded':sum(('p:'+i) in clips for i in obs_ids),'reviewed_passages':len(obs_ids),
-                   'titles_recorded':sum(k.startswith('t:') for k in clips),'announcer_clips':sum(k.startswith('a:') for k in clips)}
+                   'titles_recorded':sum(k.startswith('t:') for k in clips),'announcer_clips':sum(k.startswith('a:') for k in clips),
+                   # The Audio guide's sentences (work/ear_lines.json): a sentence with no recording is said by the browser's own voice.
+                   'guide_lines':len(ear_src['lines']),'guide_lines_recorded':sum(('g:'+k) in clips for k in ear_src['lines'])}
+    if audio_summary['guide_lines_recorded']<audio_summary['guide_lines']: print(f"audio: {audio_summary['guide_lines']-audio_summary['guide_lines_recorded']} of the Audio guide's sentences have no recording (work/audio_render.py manifest, render, pack)")
 receipt={'passed':True,'release_version':VER,
          'reviewed_years':[{'year':y,'newspapers':len(d['newspapers']),'passages':len(d['observations']),'group_views':len(d['groups']),'stories':len(d['stories']),'categories':len(d['categories'])} for y,d in sorted(reviewed_data.items())],
          'curated_passages':len(observations),'group_views':sum(len(d['groups']) for d in reviewed_list),'stories_in_overview':len(stories),'overview_categories':len(tele_cats),

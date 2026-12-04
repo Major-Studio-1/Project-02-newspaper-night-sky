@@ -24,6 +24,7 @@ WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.sp
 # The story the tour and the second block follow. The build checks that it is a reviewed story told by a thread.
 TOUR_STORY = 'group:declaration-of-independence'
 TOUR = f'telescope.html?story={quote(TOUR_STORY)}&tour=1'
+EAR = 'telescope.html?ear=tour'   # the Audio guide (work/ear.js): its card under the sky of a first visit
 # The sky's three arrangements: the Telescope's names for them and its own sentences (LAYOUT_NOTE in work/telescope.html),
 # the address that opens the Telescope in each, and the words the block's heading ends with while it is in view
 # ("Every story at once / on the map").
@@ -42,7 +43,9 @@ def hero(*, reviewed, stories):
     by a fixed rule, shared runs of words in the machine transcriptions, and nobody reviewed them."""
     return ('<p class="tiers"><span><i style="background:#ffe9c2"></i><span><b>' + f'{reviewed:,}' + ' AI-reviewed</b> against the source page scans</span></span>'
             '<span><i style="background:#aab6cf"></i><span><b>' + f'{stories - reviewed:,}' + ' matched by algorithm</b> in the machine transcriptions, not reviewed</span></span></p>'
-            f'<p class="cta"><a class="tour" href="{esc(TOUR)}">Take the tour <small>one minute</small></a><a class="open" href="telescope.html">or open the sky</a></p>')
+            f'<p class="cta"><a class="tour" href="{esc(TOUR)}">Take the tour <small>one minute</small></a><a class="open" href="telescope.html">or open the sky</a>'
+            # The tour in sound, beside the tour (the owner, 3 December 2026): the night sky by ear, for a visitor who does not see it.
+            f'<a class="open" href="{esc(EAR)}">Audio guide: the sky by ear</a></p>')
 
 
 def blocks(*, stories, story, threads):

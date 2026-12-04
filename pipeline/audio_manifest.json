@@ -4256,6 +4256,270 @@
 "text": "From the Eagle."
 },
 {
+"id": "g:tour1",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "This is the night sky of early American newspapers, for the ear. Every star is a story that three or more newspapers printed, in the ten years from seventeen seventy-one to seventeen eighty. One star sounds like this."
+},
+{
+"id": "g:tour2",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Its note tells you where the story was first printed in this archive. High notes are in the north."
+},
+{
+"id": "g:tour3",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Low notes are in the south."
+},
+{
+"id": "g:tour4",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "From north to south, these are the towns."
+},
+{
+"id": "g:tour5",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "A town with more stories gives more notes."
+},
+{
+"id": "g:tour6",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Where no story in this archive was first printed, the sky is empty. You hear only its breath."
+},
+{
+"id": "g:tour7",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Stop on a town, and you can ask for its brightest star: the story that the most newspapers printed. In Philadelphia:"
+},
+{
+"id": "g:tour8",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "The same stars can stand by topic instead. Seven kinds of news stand around a ring, and each star keeps its voice. The farther from the middle, the more newspapers printed a story, and the louder it sounds. Once around the ring:"
+},
+{
+"id": "g:tour9",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Or they can stand by the time of year. January is at the top, and the year runs around like a clock. A bell marks New Year. One year:"
+},
+{
+"id": "g:tour10",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Now the sky is yours. Slide a finger over it, or use the arrow keys. To ask for the brightest star where you are, tap twice, or press the space bar. A tap with two fingers changes the arrangement. Each of these is also a button under the sky."
+},
+{
+"id": "g:place",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "By place. Each star stands at the town where its story was first printed in this archive, north at the top. High notes are in the north, low notes in the south."
+},
+{
+"id": "g:topic",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "By topic. The same stars, with the same voices. Seven kinds of news stand around a ring, and each says its name. The farther from the middle, the more newspapers printed a story, and the louder it sounds."
+},
+{
+"id": "g:orbit",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "By the time of year. The same stars, with the same voices. January is at the top, and the year runs around like a clock. The farther from the middle, the more newspapers printed a story, and the louder it sounds."
+},
+{
+"id": "g:place0",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "By place."
+},
+{
+"id": "g:topic0",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "By topic."
+},
+{
+"id": "g:orbit0",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "By the time of year."
+},
+{
+"id": "g:middle",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "The middle of the ring."
+},
+{
+"id": "g:outside",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Outside the ring."
+},
+{
+"id": "g:empty",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "No story in this archive was first printed here."
+},
+{
+"id": "g:nostar",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "No star here."
+},
+{
+"id": "g:reviewed",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "AI reviewed against the page scans."
+},
+{
+"id": "g:matched",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Matched by algorithm, not reviewed. Its title:"
+},
+{
+"id": "g:matched0",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Matched by algorithm, not reviewed."
+},
+{
+"id": "g:play",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "The year plays by itself. A bell marks New Year."
+},
+{
+"id": "g:through",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "through"
+},
+{
+"id": "g:allyears",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Every year, seventeen seventy to eighteen ten."
+},
+{
+"id": "g:fam0",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Politics."
+},
+{
+"id": "g:fam1",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "War, diplomacy and shipping."
+},
+{
+"id": "g:fam2",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Commerce and property."
+},
+{
+"id": "g:fam3",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Law, debt and taxes."
+},
+{
+"id": "g:fam4",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "People sought."
+},
+{
+"id": "g:fam5",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Poems, anecdotes and reflections."
+},
+{
+"id": "g:fam6",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Letters and mixed."
+},
+{
 "id": "p:obs:expansion-1770:S70-001",
 "tier": 1,
 "pack": "r/1770-boston-merchants-vote-to-alter-non-importation-october-1770",

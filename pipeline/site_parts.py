@@ -89,6 +89,9 @@ MUSIC_SWITCH = ('<button type="button" id="music" class="toggle radio-switch mus
 def header(active, stories):
     links = ''.join(f'<a href="{href}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>' for key, href, label in MENU)
     return (SPRITE + f'<a class="skip-link" href="#content">Skip to content</a>'
+            # The second thing a Tab or a screen reader meets on every page (4 December 2026): the way to the Audio guide,
+            # the night sky by ear (work/ear.js), for a visitor who does not see the page.
+            '<a class="skip-link" href="telescope.html?ear=tour">Audio guide: the night sky by ear</a>'
             f'<header class="site-header" id="site-header"><div class="site-inner">'
             f'<a class="brand" href="index.html" aria-label="Newspaper Night Sky, home">{MARK}<span>Newspaper Night Sky</span></a>'
             f'<nav class="site-nav" aria-label="Main">{links}</nav>'

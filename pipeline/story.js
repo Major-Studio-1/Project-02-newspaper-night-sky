@@ -10,7 +10,9 @@
 //
 // Data: reviewed/YEAR.json for a reviewed story (each printing with the scan check's grade), years/YEAR.json for a
 // matched one (matched by algorithm, not reviewed). One file is fetched when a story of that year is first opened.
-// Styles: site.css (.sv). No sound is made here; a page that can read a printing aloud passes its own control (listen).
+// Styles: site.css (.sv). Two sounds, neither made here: a page that can read a printing aloud passes its own control
+// (listen); and where the page has loaded work/ear.js, Day by day is heard as well as seen, when the visitor presses it
+// (Ear.days: a tick for a day, a note for a printing at its newspaper's town).
 (() => {
   if (window.Story) return;
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -37,6 +39,10 @@
   const PLAY = '▶ Day by day';   // the picture's own button: the days pass, and each printing appears on its day ("Play" until 2 December 2026, which was taken for the reading aloud)
   const speaker = () => { const v = S('svg', {class: 'sv-ico', viewBox: '0 0 20 20', 'aria-hidden': 'true', focusable: 'false'});
     v.append(S('path', {d: 'M3 7.6h3.1l4.1-3.3v11.4l-4.1-3.3H3z', fill: 'currentColor'}), S('path', {d: 'M12.8 7.3a3.9 3.9 0 0 1 0 5.4M15 5.2a7 7 0 0 1 0 9.6', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round'})); return v; };
+
+  // One story's days pass at a time on a page, and none while the page is hidden (its sound rests then: work/radio.js).
+  let passing = null;
+  document.addEventListener('visibilitychange', () => { if (document.hidden && passing) passing(); });
 
   // ---- The data ----------------------------------------------------------------------------------------------
   const files = new Map();
@@ -116,7 +122,11 @@
 
     // 2. Where and when it was printed
     const RH = P > 10 ? 14 : P > 6 ? 17 : 20, AX = 22, H = P * RH + AX;
-    const play = !still.matches && h('button', {type: 'button', class: 'sv-btn sv-main', title: 'The days pass, and each printing appears on the day it was printed', onclick: () => state.timer ? stop() : start()}, PLAY);
+    // Day by day takes longer for more printings. Where the page can sound it (work/ear.js), a tick is a day, or a week
+    // where the days pass too fast to count, and the button and the key under the picture say which.
+    const snd = window.Ear && window.Ear.days || null, T = Math.min(12000, Math.max(6000, 4000 + 450 * N)), unit = snd && T / 1000 / Math.max(1, to - from) >= snd.DAY_MIN ? 'day' : 'week';
+    const play = (!still.matches || snd) && h('button', {type: 'button', class: 'sv-btn sv-main', title: 'The days pass, and each printing appears on the day it was printed.' + (snd ? ` You also hear them: a tick is a ${unit}, and a note is a printing, high in the north and low in the south.` : ''),
+      onclick: () => state.timer || state.wait ? stop() : start(true)}, PLAY);
     const dateOut = h('span', {class: 'sv-date'});
     const labs = h('div', {class: 'sv-labs', 'aria-hidden': 'true'}, s.papers.map(p => h('div', {class: 'sv-lab', style: `height:${RH / 16}rem`, title: `${p.name}, ${p.place}`}, h('b', {}, town(p.place)), h('span', {}, p.name))));
     const svg = S('svg', {class: 'sv-strip', role: 'group', 'aria-label': `Where and when it was printed: ${P} newspapers from north to south, ${span(s.first, s.last)}. The table of every printing below says the same in words.`});
@@ -127,7 +137,8 @@
     const key = h('p', {class: 'sv-key'},
       h('span', {}, h('i', {}, '● '), rev ? 'printed it' : 'its wording matched here'),
       s.printings.some(p => p.part) && h('span', {}, h('i', {}, '○ '), 'part of it, or a summary'),
-      h('span', {}, h('i', {class: 'q'}, '· '), 'a surviving issue'), keyOrigin, h('span', {}, 'north at the top'));
+      h('span', {}, h('i', {class: 'q'}, '· '), 'a surviving issue'), keyOrigin, h('span', {}, 'north at the top'),
+      snd && h('span', {}, h('i', {class: 'q'}, '♪ '), `Day by day: a tick is a ${unit}, a note is a printing, high in the north`));
     const travel = h('section', {class: 'sv-travel'}, h('div', {class: 'sv-bar'}, play, h('h4', {}, 'Where and when it was printed'), dateOut), texts, h('div', {class: 'sv-grid'}, labs, svg), key);
 
     // 3. The words, beside the scan, one printing at a time; then every printing, and the newspapers without it
@@ -210,7 +221,7 @@
           h('button', {type: 'button', class: 'sv-step', 'aria-label': 'The next printing', onclick: () => show(near(1))}, '›'),
           h('b', {}, paper.name), `· ${town(paper.place)} · ${fmt(p.date, 1)} · page ${p.page}`, p.part && h('span', {class: 'sv-pill'}, 'part or summary')),
         readKind && h('div', {class: 'sv-listen'},
-          (readBtn = h('button', {type: 'button', class: 'sv-btn sv-read', 'aria-pressed': 'false', onclick: () => { opts.listen.toggle(p, paper); syncListen(); }}, speaker(), h('span', {}, 'Read aloud'))),
+          (readBtn = h('button', {type: 'button', class: 'sv-btn sv-read', 'aria-pressed': 'false', onclick: () => { if (state.timer || state.wait) stop(); opts.listen.toggle(p, paper); syncListen(); }}, speaker(), h('span', {}, 'Read aloud'))),
           h('span', {}, readKind === 'recorded' ? 'A recorded voice reads this passage.' : 'Your browser’s own voice reads this passage: it has no recording.')),
         h('div', {class: 'sv-ev'},
           h('blockquote', {}, p.excerpt + (/[.!?…”"’']$/.test(p.excerpt.trim()) ? '' : ' …'),
@@ -230,14 +241,42 @@
       const r = h('tr', {onclick: () => show(k, true)}, h('td', {}, fmt(p.date, 1)), h('td', {}, paper.name), h('td', {}, town(paper.place)), h('td', {}, String(p.page)), h('td', {}, said)); r._k = k; rowsOut.append(r);
     });
 
-    // Play: the days pass, and each printing appears on its day.
+    // Day by day: the days pass, and each printing appears on its day. Pressed by the visitor, it is also heard where the
+    // page has the sound for it (work/ear.js, days): a tick for a day, a note for a printing at its newspaper's town, for
+    // the printings that are lit. One sound at a time: a reading aloud ends when the days begin, and the days end when a
+    // reading begins. With reduced motion the picture stays as it is: the days are heard, and the date is written.
     function setNow(f) {
-      const d = from + f * (to - from); now.setAttribute('x1', X(d)); now.setAttribute('x2', X(d)); now.setAttribute('visibility', 'visible');
-      dateOut.textContent = fmt(isoOf(Math.floor(d)), 1); el.classList.add('sv-playing');
+      const d = from + f * (to - from); dateOut.textContent = fmt(isoOf(Math.floor(d)), 1);
+      if (still.matches) return;
+      el.classList.add('sv-playing'); now.setAttribute('x1', X(d)); now.setAttribute('x2', X(d)); now.setAttribute('visibility', 'visible');
       dots.forEach(c => { const on = c._d <= d; if (on && !c.classList.contains('on')) { c.classList.add('on', 'flash'); setTimeout(() => c.classList.remove('flash'), 650); } else if (!on) c.classList.remove('on'); });
     }
-    function start() { if (!play) return; const T = Math.min(12000, Math.max(6000, 4000 + 450 * N)), t0 = Date.now(); play.textContent = '■ Stop'; dots.forEach(c => c.classList.remove('on')); state.timer = setInterval(() => { const f = (Date.now() - t0) / T; setNow(Math.min(1, f)); if (f >= 1) stop(); }, 40); }
-    function stop() { clearInterval(state.timer); state.timer = 0; if (play) play.textContent = PLAY; el.classList.remove('sv-playing'); now.setAttribute('visibility', 'hidden'); dateOut.textContent = ''; dots.forEach(c => c.classList.add('on')); }
+    let heard = null;   // the sound of the days now passing
+    // pressed: by the visitor's own press, which may sound. The tour and the exhibition start the picture alone.
+    async function start(pressed) {
+      if (!play || state.timer || state.wait || (still.matches && !pressed)) return;
+      if (passing) passing();
+      passing = stop;
+      const run = (state.run = {}); play.textContent = '■ Stop'; let sound = false;
+      if (pressed && snd) {
+        if (opts.listen && opts.listen.on()) { opts.listen.stop(); syncListen(); }
+        // the first press draws the notes, which takes a moment: picture and sound then start together
+        state.wait = true; sound = await snd.ready(); if (state.run !== run) return; state.wait = false;
+      }
+      let t0 = Date.now();
+      if (sound) {
+        heard = snd.play({seconds: T / 1000, from, to, first: day(s.first), warm: rev, printings: s.printings.filter(lit).map(p => { const paper = s.paper(p.lccn); return {day: day(p.date), lat: paper.lat || 0, lon: paper.lon || 0}; })}, .12);
+        t0 += 120 + Math.min(300, heard.late * 1000);
+      }
+      if (!still.matches) dots.forEach(c => c.classList.remove('on'));
+      state.timer = setInterval(() => { const f = (Date.now() - t0) / T; if (f < 0) return; setNow(Math.min(1, f)); if (f >= 1) stop(true); }, 40);
+    }
+    // over: the days reached their end, and what still rings may ring out; otherwise the sound stops with the picture.
+    function stop(over) {
+      clearInterval(state.timer); state.timer = 0; state.wait = false; state.run = null; if (passing === stop) passing = null;
+      if (heard) { if (over === true) heard.release(); else heard.stop(); heard = null; }
+      if (play) play.textContent = PLAY; el.classList.remove('sv-playing'); now.setAttribute('visibility', 'hidden'); dateOut.textContent = ''; dots.forEach(c => c.classList.add('on'));
+    }
     mood(); show(best());
     return (el._story = {story: s, show, start, stop, setNow, syncListen, focus: () => head.querySelector('.sv-title').focus({preventScroll: true})});
   }

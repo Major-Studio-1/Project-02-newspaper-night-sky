@@ -10,7 +10,8 @@ kokoro-v1.0.onnx and voices-v1.0.bin from https://github.com/thewh1teagle/kokoro
 owner can choose the announcer and the readers before the full render. `manifest` writes work/audio_manifest.json:
 every text to say, its voice, tier and pack. `render` makes the clips not made yet (resumable; kept in
 ~/.cache/nns-audio/clips). `pack` joins them into outputs/newspaper_pulses_space/audio/ with index.json, which the
-radio in the browser reads. The text goes through the same cleaning as the
+radio in the browser reads. `ahead` counts, and with --go records, the clips whose words change once dates are read as
+dates (READ_DATES, below). The text goes through the same cleaning as the
 radio in the browser (radio.js, clean()), plus a few period abbreviations; misreadings in the transcriptions are read
 as they are, as agreed. Clips are MP3, mono, 32 kbit/s (the encoder makes them 22 kHz).
 """
@@ -39,6 +40,33 @@ ABBR = [(r'\binst\.', 'instant'), (r'\bult\.', 'ultimo'), (r'\bviz\.', 'namely')
         (r'\bJan\.', 'January'), (r'\bFeb\.', 'February'), (r'\bMar\.', 'March'), (r'\bApr\.', 'April'), (r'\bAug\.', 'August'),
         (r'\bSept?\.', 'September'), (r'\bOct\.', 'October'), (r'\bNov\.', 'November'), (r'\bDec\.', 'December'), (r'——+', ', ')]
 
+# How a date in a passage is read (4 December 2026). The voice reads a year written in figures as a number: the owner
+# heard the Declaration's "July 4, 1776" as "July four, one thousand seven hundred seventy six". With READ_DATES on, a
+# number that stands as a year (1500 to 1899, and not an amount or an issue's number) is written in words as a year is
+# said, and a day beside a month's name gets its ending, so the voice says "July fourth, seventeen seventy-six" (checked
+# on the voice's own phonemes). It changes the words of about a third of the passages and a twentieth of the titles,
+# and a clip is kept by its words, so every one of them must be recorded again before the switch is turned: `ahead`
+# records them into the cache without touching the manifest or the packs. Then set READ_DATES = True and run manifest
+# and pack. Until then the switch stays off and the packs are what they were. (The browser's own voice, which reads a
+# matched story's words, reads figures its own way; radio.js clean() is not changed.)
+READ_DATES = False
+MONTH_NAMES = r'(?:January|February|March|April|May|June|July|August|September|October|November|December)'
+AMOUNTS = (r'(?:dollars|pounds|men|acres|barrels|bushels|tons|hogsheads|yards|feet|miles|lbs|guineas|livres|sail|troops|prisoners|killed|bales|casks|'
+           r'pieces|stand|rank|inhabitants|souls|persons|votes|copies|shares|weight|quintals|pipes|chests|bags|horses|cattle|regulars|militia|seamen|families)')
+
+
+def _nth(n):
+    n = int(n)
+    return str(n) + ('th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
+
+
+def read_dates(t):
+    """'July 4, 1776' -> 'July 4th, seventeen seventy-six'; '15 September 1779' -> '15th September seventeen seventy-nine'."""
+    day = lambda s: 1 <= int(s) <= 31
+    t = re.sub(r'\b(' + MONTH_NAMES + r') (\d{1,2})(?=,|\.|;|:| 1[5-8]\d\d\b|$)', lambda m: f'{m.group(1)} {_nth(m.group(2))}' if day(m.group(2)) else m.group(0), t)
+    t = re.sub(r'(?<![\d.,])\b(\d{1,2}) (' + MONTH_NAMES + r')\b', lambda m: f'{_nth(m.group(1))} {m.group(2)}' if day(m.group(1)) else m.group(0), t)
+    return re.sub(r'(?<![\d,.$£])(?<!No\. )(?<!Numb\. )(?<!Number )\b(1[5-8]\d\d)\b(?![,.]?\d)(?!-\d)(?!\s*' + AMOUNTS + r'\b)', lambda m: year_words(int(m.group(1))), t)
+
 
 def clean(text):
     """radio.js clean(), in Python: long s, cut marks, line-end hyphens, spaced capitals, capitals read as words."""
@@ -52,6 +80,8 @@ def clean(text):
     for pat, rep in ABBR:
         t = re.sub(pat, rep, t)
     t = re.sub(r'\s+', ' ', t).strip()
+    if READ_DATES:
+        t = read_dates(t)
     t = re.sub(r'^(?:…\s*)+', '', t)
     return re.sub(r'(?:\s*…)+$', '', t).strip()
 
@@ -234,7 +264,7 @@ def paper_name(name):   # radio.js paperName() and the()
     return re.sub(r'^the', 'The', n, flags=re.I) if re.match(r'the\s', n, re.I) else 'the ' + n
 
 
-def manifest():
+def manifest(write=True):
     data = json.loads((SITE / 'data.json').read_text(encoding='utf8'))
     tel = json.loads((SITE / 'telescope.json').read_text(encoding='utf8'))
     yi = json.loads((SITE / 'years' / 'index.json').read_text(encoding='utf8'))
@@ -263,6 +293,10 @@ def manifest():
             add(f'{h}:weekday:{w}', 0, 'a', host, f'It is {w},', .95)
         for p in yi['papers']:
             add(f'{h}:paper:{p["lccn"]}', 0, 'a', host, f'From {paper_name(p["name"])}.', .95)
+    # The Audio guide's sentences (work/ear_lines.json; work/ear.js says them): the first announcer alone, so that one
+    # voice leads the whole guide, in a pack of their own ('g'), which leaves every other pack as it was.
+    for key, line in json.loads((ROOT / 'work' / 'ear_lines.json').read_text(encoding='utf8'))['lines'].items():
+        add('g:' + key, 0, 'g', ANNOUNCER, line if isinstance(line, str) else line['say'], 1.0)
     # Clear stations: every reviewed passage, whole, in its newspaper's reader voice; one pack per reviewed story.
     for r in data['reviewed']:
         obs = {o['id']: o for o in r['observations']}; packed = set()
@@ -290,11 +324,36 @@ def manifest():
     for i in sorted(chosen, key=lambda i: (-tel['papers'][i], tel['first'][i])):
         town = town_of_star[i]; readers = house_of(town, town in busy)
         add('t:' + tel['id'][i], 2, f"t/{tel['year'][i]}", readers[fnv(tel['id'][i]) % len(readers)], opening(tel['title'][i], 24), 1.0)
+    if not write:
+        return entries
     MANIFEST.write_text(json.dumps({'announcers': [h for _, h in HOSTS], 'readers': READERS, 'entries': entries}, ensure_ascii=False, indent=0), encoding='utf8')
     tiers = {}
     for e in entries:
         tiers.setdefault(e['tier'], [0, 0]); tiers[e['tier']][0] += 1; tiers[e['tier']][1] += len(e['text'].split())
     print({k: f'{v[0]} clips, {v[1]} words, about {v[1] / 150 / 60:.1f} h' for k, v in sorted(tiers.items())}, '->', MANIFEST)
+    return entries
+
+
+def ahead(limit=None, shard=None, go=False, todo_file=None):
+    """The clips whose words change when dates are read as dates (READ_DATES): how many, and with `go` record the ones not
+    made yet into the cache, as `render` does; with `todo_file` list them for the school PC. The manifest and the packs are
+    not touched."""
+    global READ_DATES
+    was, READ_DATES = READ_DATES, True
+    try:
+        entries = manifest(write=False)
+    finally:
+        READ_DATES = was
+    now = {clip_key(e) for e in json.loads(MANIFEST.read_text(encoding='utf8'))['entries']}
+    todo = [e for e in entries if clip_key(e) not in now]
+    left = [e for e in todo if not (CLIPS / (clip_key(e) + '.json')).exists()]
+    hours = lambda es: round(sum(len(e['text'].split()) for e in es) / 150 / 60, 1)
+    print(f'{len(todo)} clips change their words ({hours(todo)} h of speech) in {len({e["pack"] for e in todo})} packs; {len(left)} are not recorded yet ({hours(left)} h)')
+    if todo_file:   # for work/audio_school/render_school.py: the clips not recorded yet, each with its key
+        Path(todo_file).write_text(json.dumps([{**e, 'key': clip_key(e)} for e in left], ensure_ascii=False), encoding='utf8'); print(len(left), 'clips listed in', todo_file)
+    if go:
+        render_all(limit, shard, entries=todo)
+    return todo
 
 
 def clip_key(e):
@@ -302,13 +361,13 @@ def clip_key(e):
     return hashlib.sha1(f"{e['voice']}|{e['speed']}|{e['text']}".encode('utf8')).hexdigest()[:20]
 
 
-def render_all(limit=None, shard=None):
+def render_all(limit=None, shard=None, entries=None):
     """Render every clip of the manifest that is not made yet. Safe to stop and start again: made clips are kept.
     shard 'k/n' takes every n-th entry from the k-th (0-based), so n renders can share one machine (one renderer uses
     about two cores). A clip counts as made once its .json is written (after the .mp3), and each render checks again
     just before making one, so shards and restarts never make a clip twice."""
     from kokoro_onnx import Kokoro
-    entries = json.loads(MANIFEST.read_text(encoding='utf8'))['entries']
+    entries = entries if entries is not None else json.loads(MANIFEST.read_text(encoding='utf8'))['entries']
     if shard:
         k, m = map(int, shard.split('/')); entries = entries[k::m]
     CLIPS.mkdir(parents=True, exist_ok=True)
@@ -364,8 +423,10 @@ def pack():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('task', choices=['sample', 'manifest', 'render', 'pack'])
+    ap.add_argument('task', choices=['sample', 'manifest', 'render', 'pack', 'ahead'])
     ap.add_argument('--limit', type=int, help='render: make at most this many clips (a trial)')
     ap.add_argument('--shard', help="render: 'k/n', every n-th clip from the k-th, to run n renders at once")
+    ap.add_argument('--go', action='store_true', help='ahead: record the clips (without it, only count them)')
+    ap.add_argument('--todo', help='ahead: write the clips not recorded yet to this file, as the school renderer takes them')
     args = ap.parse_args()
-    {'sample': sample, 'manifest': manifest, 'render': lambda: render_all(args.limit, args.shard), 'pack': pack}[args.task]()
+    {'sample': sample, 'manifest': manifest, 'render': lambda: render_all(args.limit, args.shard), 'pack': pack, 'ahead': lambda: ahead(args.limit, args.shard, args.go, args.todo)}[args.task]()

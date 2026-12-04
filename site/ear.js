@@ -1,0 +1,509 @@
+/* The Audio guide: the night sky by ear (work/ear.js), for the Telescope.
+
+   The sky is the same sky: the stars now shown, in the arrangement now chosen. A visitor who does not see it moves a
+   lens over it, with a finger, a mouse or the arrow keys, and hears what the lens holds. The lens looks straight back
+   through time (the Telescope draws it as a tube into the distance), so where the hand is, is a place in the
+   arrangement, and the sound says what the hand cannot feel (the owner's rule, 4 December 2026: sound must not repeat
+   the hand's own position):
+     - a star is a plucked string, the music's own (work/music.js), and its note is the town where its story was first
+       printed: high in the north, low in the south, on the music's scale, from the left or the right as the town lies
+       west or east. A star keeps this voice in every arrangement;
+     - louder: printed in more newspapers. Warmer and longer: AI-reviewed against the page scans. Plainer: matched by
+       algorithm, not reviewed;
+     - more notes: more stars under the lens (by the square root of their number, so that a crowd does not roar);
+     - the announcer names the part of the sky the lens enters: a town, a kind of news, a month; and the middle of a
+       ring and its outside, which hold no star but tell a hand where it is;
+     - where there is no star, only the room's breath is left (the music's air): a gap sounds like a gap;
+     - in Orbit the year can play by itself, and a small bell marks New Year (the music's bell).
+   A guide in ten steps teaches this first; every step waits for the visitor. Each arrangement says what it is the
+   first time it is chosen, and again when its button is pressed while one is in it.
+   Nothing is generated while one listens: the notes are made in the browser, and the voice is the site's recordings
+   (work/audio_render.py). The guide's own sentences are work/ear_lines.json, recorded as the clips g:<key>; a sentence
+   whose recording cannot be fetched is said by the browser's own voice. One voice at a time: the page's own
+   announcements are silent while the guide is on.
+   The Telescope (work/telescope.html) gives this script the sky (mount, below) and draws the lens.
+   The same string gives a story its days, for every visitor: Day by day in the story view (work/story.js) plays a note
+   for each printing at its newspaper's town and a tick for each day (days, below). Threads loads this script for that
+   alone.
+   Everything here goes out through the page's one last step (work/radio.js: the volume, then a limiter), and nothing
+   starts or stops with a step: a voice that is stopped fades, a passage that is cut ends at nothing, and the breath's
+   loop joins smoothly. */
+(function () {
+'use strict';
+if (window.Ear) return;
+const TAU = Math.PI * 2, MS = 86400000, EPOCH = Date.UTC(1770, 0, 1), TICK = 80;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- The music's vocabulary, as work/music.js has it (the build stops if this scale is not the music's)
+const STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33, 36], D3 = 146.832, LAT0 = 32.8, LAT1 = 43.7;
+const TABLE = STEPS.map(s => D3 * Math.pow(2, s / 12));   // the sixteen pitches, D3 to D6
+const stepOf = lat => Math.max(0, Math.min(15, Math.round((lat - LAT0) / (LAT1 - LAT0) * 15)));
+const panOf = lon => Math.max(-.7, Math.min(.7, (lon + 75.2) / 5));
+const TAIL = 5.8, keyTau = (f, warm) => (warm ? .62 : .4) * Math.pow(400 / f, .3);
+// The plucked string (music.js, pluck), with one thing added. A phone's speaker plays little under 300 Hz, and the
+// notes of the southern towns lie there (Charleston's is 147 Hz): through such a speaker the string as the music has it
+// is 19 dB softer at Charleston than at Philadelphia, which is as good as silent. So a note under 300 Hz also sounds
+// at twice, three and four times its pitch, the more the lower it is, and its filter stays open wider: measured the
+// same way, every town is then within 8 dB of Philadelphia, and on a full speaker the notes are as loud as before.
+// The ear hears the same pitch.
+function pluck(c, t, f, warm) {
+  const tau = keyTau(f, warm), env = c.createGain(), lp = c.createBiquadFilter(), low = Math.max(0, Math.min(1, (300 - f) / 150));
+  lp.type = 'lowpass'; lp.Q.value = .3;
+  lp.frequency.setValueAtTime(f * (warm ? 8 : 5), t); lp.frequency.setTargetAtTime(f * (1.6 + 3.2 * low), t + .005, warm ? .45 : .3);
+  env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(1 / (1 + .5 * low), t + .005); env.gain.setTargetAtTime(0, t + .005, tau);
+  lp.connect(env).connect(c.destination);
+  const parts = (warm ? [['triangle', 1, 1], ['sine', 1.0035, .45], ['sine', 2, .14]] : [['sine', 1, 1], ['sine', 2, .18]]).concat(low ? [['sine', 2, .9 * low], ['sine', 3, .7 * low], ['sine', 4, .4 * low]] : []);
+  for (const [type, r, lv] of parts) { const o = c.createOscillator(), og = c.createGain(); o.type = type; o.frequency.value = f * r; og.gain.value = lv; o.connect(og).connect(lp); o.start(t); o.stop(t + .005 + TAIL * tau); }
+}
+// Every pitch is drawn once into memory, warm and plain (as the music does): a note is then one buffer and one gain.
+const BANKS = new Map();
+function makeBank(rate) {
+  if (!BANKS.has(rate)) BANKS.set(rate, (async () => {
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, out = {warm: [], plain: []};
+    for (const warm of [true, false]) for (let k = 0; k < TABLE.length; k++) {
+      const f = TABLE[k], c = new OAC(1, Math.ceil((.005 + TAIL * keyTau(f, warm)) * rate), rate);
+      pluck(c, 0, f, warm);
+      out[warm ? 'warm' : 'plain'][k] = await new Promise((res, rej) => { c.oncomplete = e => res(e.renderedBuffer); const p = c.startRendering(); if (p && p.catch) p.catch(rej); });
+    }
+    return out;
+  })());
+  return BANKS.get(rate);
+}
+const loud = p => .06 + .1 * Math.sqrt(Math.min(1, Math.max(0, p - 2) / 12));   // printed in more newspapers: louder
+// More stars, more notes a second, but the ear is spared: the square root up to 400 stars, then more slowly still.
+const rateOf = n => n <= 0 ? 0 : n <= 400 ? 5 * Math.sqrt(n) / 2.142 : 46.7 + 6 * Math.log2(n / 400);
+const count = n => n.toLocaleString('en-US');
+
+// ---- A story's days, for every visitor: Day by day in the story view (work/story.js; the owner, 4 December 2026)
+// The picture lets the days pass and lights each printing on its day. The sound says the same: a soft tick is a day
+// (the first printing's day and every seventh day from it tick a little firmer: a week), and a note sounds on the day a
+// newspaper printed the story, at that newspaper's town, in the voice the stars have in the sky: high in the north, low
+// in the south, from the left or the right as the town lies; warm for an AI-reviewed story, plainer for a matched one.
+// Where the days pass too fast to be counted (more than eight a second, in about one story in twelve), only the weeks
+// tick. Printings of one day follow each other closely, inside their day; many on one day, or many a second, are each
+// a little softer, so that a crowd does not roar. Observed facts only: which newspaper printed, and on which day.
+const DAY_MIN = .125;   // seconds: a day shorter than this is not ticked; the weeks are
+const days = (() => {
+  let ctx = null, bank = null, getting = null, now = null; const LOG = [];
+  function ready() {   // from a press (a browser lets sound begin only there); the first time, the notes are drawn: a moment
+    return getting || (getting = (async () => {
+      if (!window.Radio || !(window.OfflineAudioContext || window.webkitOfflineAudioContext)) return false;
+      Radio.unlock(); ctx = Radio.context; if (!ctx) return false;
+      bank = await makeBank(Math.max(22050, Math.round(ctx.sampleRate / 2)));
+      return Radio.ready();
+    })().catch(() => false).then(ok => { if (!ok) getting = null; return ok; }));
+  }
+  function tick(t, firm, dest, keep) {   // a small dry tick, like a clock's
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = firm ? 1900 : 2300;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(firm ? .035 : .02, t + .002); g.gain.setTargetAtTime(0, t + .002, .012);
+    o.connect(g).connect(dest); o.start(t); o.stop(t + .12); keep.push(o);
+  }
+  // plan: seconds (how long the days take), from and to (day numbers: where the picture's time begins and ends), first
+  // (the day of the first printing), warm (an AI-reviewed story), printings [{day, lat, lon}] in the order printed.
+  // lead: seconds from now to the first moment. Returns the run: stop() (at once, with a short fade), release() (the
+  // days are over: what still rings, rings out) and late (seconds the sound reaches the ear after its time, so that the
+  // picture can wait for it).
+  function play(plan, lead = .12) {
+    if (now) now.stop();
+    const t0 = ctx.currentTime + lead, per = plan.seconds / Math.max(1, plan.to - plan.from), at = d => t0 + (d - plan.from) * per;
+    const bus = ctx.createGain(), keep = [], pans = new Map(), onDay = new Map(), nth = new Map(), everyDay = per >= DAY_MIN;
+    bus.connect(Radio.output); let ticks = 0;
+    for (let d = plan.from; d <= plan.to; d++) { const week = ((d - plan.first) % 7 + 7) % 7 === 0; if (everyDay || week) { tick(at(d), week, bus, keep); ticks++; } }
+    for (const p of plan.printings) onDay.set(p.day, (onDay.get(p.day) || 0) + 1);
+    const level = .16 * Math.min(1, Math.sqrt(5 * plan.seconds / Math.max(1, plan.printings.length)));
+    for (const p of plan.printings) {
+      const k = nth.get(p.day) || 0, many = onDay.get(p.day), pan = panOf(p.lon); nth.set(p.day, k + 1);
+      let pn = pans.get(pan);
+      if (!pn) { pn = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (pn.pan) pn.pan.value = pan; pn.connect(bus); pans.set(pan, pn); }
+      const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = (plan.warm ? bank.warm : bank.plain)[stepOf(p.lat)]; g.gain.value = level * Math.min(1, Math.sqrt(4 / many));
+      src.connect(g).connect(pn); src.start(at(p.day) + k * Math.min(.16, .8 * per / many)); keep.push(src);
+    }
+    LOG.push(`days: ${plan.printings.length} notes, ${ticks} ticks (${everyDay ? 'every day' : 'weeks'}), ${plan.seconds} s`);
+    let over = false;
+    const end = fade => {
+      if (over) return; over = true; if (now === run) now = null;
+      const t = ctx.currentTime;
+      if (fade) { bus.gain.setTargetAtTime(0, t, .03); for (const n of keep) { try { n.stop(t + .25); } catch (e) {} } }
+      setTimeout(() => bus.disconnect(), fade ? 400 : 7000); LOG.push(fade ? 'days stop' : 'days over');
+    };
+    const run = {stop: () => end(true), release: () => end(false), late: ctx.outputLatency || ctx.baseLatency || 0};
+    return (now = run);
+  }
+  return {ready, play, log: LOG, DAY_MIN};
+})();
+
+// sky: what the Telescope gives. D (the stars), towns, fams (the seven kinds of news, by name), famSpan (each one's
+// angles around the ring), lines, view and ask (ear_lines.json), mapXY(lat, lon); layout() and setLayout(name);
+// shown(f): every star now shown; hits(x, y, r, wedge): how many of them the lens holds, their numbers in buf;
+// years(), travel(years), setView(): the guide's own view; open(i): a star's story; busy(): a story is open;
+// redraw(), aim(), focus(), left().
+function mount(sky) {
+  const $ = id => document.getElementById(id), D = sky.D, N = D.count, LOG = [], log = s => { LOG.push(s); if (LOG.length > 4000) LOG.splice(0, 1000); };
+  const RP = .075, RR = .15, MID = .2, EDGE = 1.05, RH = .62;   // the lens over the map and over a ring; a ring's middle and its outside; where the lens rides a ring
+  const towns = sky.towns.map((t, k) => ({name: t.name, lat: t.lat, lon: t.lon, k, step: stepOf(t.lat), pan: panOf(t.lon), xy: sky.mapXY(t.lat, t.lon)}));
+  const townKey = new Map(towns.map(t => [t.lat + ',' + t.lon, t.k])), townOf = new Uint8Array(N).fill(255), famOf = new Int8Array(N).fill(-1), monthOf = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    const k = townKey.get(D.flat[i] + ',' + D.flon[i]); if (k !== undefined) townOf[i] = k;
+    const tp = D.topic[i]; if (tp >= 0 && D.topics[tp]) famOf[i] = D.topics[tp].family || 0;
+    monthOf[i] = new Date(EPOCH + D.first[i] * MS).getUTCMonth();
+  }
+  const panel = $('ear'), where = $('ear-where');
+  const lens = {x: 0, y: 0, r: RP, show: false, moved: 0, hand: null};   // hand: the angle of Orbit's own hand while the year plays
+  let on = false, phase = '', streaming = false, stats = {n: 0, towns: [], fams: [], months: []}, part = '', pending = '', asked = -1, lastCap = '', heard = {};
+  const ring = () => sky.layout() !== 'place', angle = (x, y) => (Math.atan2(x, y) + TAU) % TAU;   // clockwise from the top, as the rings are drawn
+
+  // ---- Sound: this page's one context (radio.js), a bus for the strings, one for the voice
+  let ctx = null, out = null, strings = null, dip = null, voices = null, bank = null, ready = null, airNode = null;
+  const places = new Map();
+  function sound() {   // from a press: a browser lets sound begin only there
+    return ready || (ready = (async () => {
+      Radio.unlock(); ctx = Radio.context; if (!ctx || !(window.OfflineAudioContext || window.webkitOfflineAudioContext)) throw new Error('no sound');
+      out = Radio.output; strings = ctx.createGain(); dip = ctx.createGain(); voices = ctx.createGain(); strings.connect(dip).connect(out); voices.connect(out);
+      Radio.live.clips.load(); bank = await makeBank(Math.max(22050, Math.round(ctx.sampleRate / 2))); await Radio.ready(); log('ready'); return true;
+    })().catch(() => { ready = null; return false; }));
+  }
+  function note(t, warm, level, at) {   // one star: its town's note, from its town's side
+    let p = places.get(t.k);
+    if (!p) { p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (p.pan) p.pan.value = t.pan; p.connect(strings); places.set(t.k, p); }
+    const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = (warm ? bank.warm : bank.plain)[t.step]; g.gain.value = level;
+    src.connect(g).connect(p); src.start(at); src.onended = () => { src.disconnect(); g.disconnect(); };
+  }
+  function air(want) {   // the room's breath (music.js, E.air): a looped dark noise, always there while the guide is on
+    if (want && !airNode) {
+      // The noise is a loop of four and a half seconds. Its last quarter second turns into the stretch that led up to its
+      // first sample, so the loop joins without a step (a step there would tick, faintly, every time around).
+      const len = Math.ceil(4.5 * ctx.sampleRate), F = Math.round(.25 * ctx.sampleRate), x = new Float32Array(len + F), b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0); let last = 0;
+      for (let i = 0; i < len + F; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 3.5; }
+      d.set(x.subarray(F));
+      for (let j = 0; j < F; j++) { const w = (j + 1) / F * Math.PI / 2; d[len - F + j] = x[len + j] * Math.cos(w) + x[j] * Math.sin(w); }
+      const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = b; src.loop = true; bp.type = 'bandpass'; bp.frequency.value = 650; bp.Q.value = .45;
+      g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(.021, ctx.currentTime + 1.5); src.connect(bp).connect(g).connect(out); src.start(); airNode = {src, g};
+    } else if (!want && airNode) { const a = airNode; airNode = null; a.g.gain.setTargetAtTime(0, ctx.currentTime, .3); try { a.src.stop(ctx.currentTime + 2); } catch (e) {} }
+  }
+  // New Year: one stroke of a great bell on D3, as in the music (work/music.js). It was a drum at first: the music's low
+  // beat, which a phone's speaker cannot play, then that beat with higher partials, which the owner found ugly (4
+  // December 2026: "换成钟声或者其他声音吧"); then a small bell on D5, "不太明显不太低沉", not noticeable and not deep
+  // enough. Of three deeper bells in a sketch the owner chose this one ("New year bell use 3"). Its strike note is too
+  // low for a small speaker, so most of its strength is in the partials over it (two to eight times the note), which
+  // ring long; the strings step well back for the stroke. Through a phone-like speaker it is about 4 dB louder than
+  // one star's note. parts: ratio to the strike note, share, seconds to fade by 40 dB.
+  const BELL = {f: TABLE[0], level: .2, parts: [[.5, .08, 6], [1, .25, 5.5], [1.2, .22, 4.2], [1.5, .25, 3.6], [2, .6, 4.2], [2.5, .45, 2.8], [3, .55, 2.4], [4, .5, 1.6], [5, .3, 1], [6, .25, .6], [8, .14, .3]]};
+  function bell(t) {
+    for (const [r, a, fade] of BELL.parts) {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = BELL.f * r;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(BELL.level * a, t + .004); g.gain.setTargetAtTime(0, t + .004, fade / 4.6); o.connect(g).connect(out); o.start(t); o.stop(t + fade * 1.6);
+      o.onended = () => { o.disconnect(); g.disconnect(); };
+    }
+    dip.gain.setTargetAtTime(.35, t, .015); dip.gain.setTargetAtTime(1, t + .9, .3); log('bell');
+  }
+
+  // ---- One voice at a time; the stars step back while it speaks
+  let voiceRun = 0, voiceNode = null, speaking = false, talking = false;   // talking: an answer or an explanation is being said (it gives way when the lens enters another part of the sky: the hand leads)
+  const duck = to => { if (ctx) strings.gain.setTargetAtTime(to, ctx.currentTime, to < 1 ? .05 : .12); };
+  // A voice that is stopped fades over a fortieth of a second: cut dead in the middle of a word, it would click.
+  function hush() {
+    voiceRun++; speaking = false; talking = false;
+    if (voiceNode) { const v = voiceNode, t = ctx.currentTime; voiceNode = null; try { v.end.gain.setValueAtTime(1, t); v.end.gain.linearRampToValueAtTime(0, t + .025); v.src.stop(t + .04); } catch (e) {} }
+    if (Radio.speaking) Radio.stop(true); duck(1);
+  }
+  const textOf = key => { const l = sky.lines[key]; return !l ? '' : typeof l === 'string' ? l : l.show || l.say; };
+  const wait = (sec, my) => new Promise(res => setTimeout(() => res(my === voiceRun), sec * 1000));
+  // key: a recording ('g:tour1', 'a:town:Boston', 's:' and a story for its first printing's passage, 't:' and a
+  // matched story for its title). cut: seconds after which it fades. text: words for the browser's own voice where
+  // there is no recording. Resolves to whether it was said to its end with nothing else taking the voice.
+  async function say(key, cut = 0, text = '') {
+    const my = voiceRun; let b = null;
+    speaking = true;   // from now on: while the recording is fetched nothing else may take the voice (a part's name waits)
+    try { b = key ? await Radio.live.clips.buffer(key) : null; } catch (e) {}
+    if (my !== voiceRun) return false;
+    if (!b) {
+      const m = /^a:(town|month|year):(.+)$/.exec(key);   // a name the announcer would have said: the town, the month, the year
+      const words = text || (key.startsWith('g:') ? textOf(key.slice(2)) : m ? (m[1] === 'month' ? MONTHS[m[2] - 1] : m[2]) : ''); log('no clip ' + (key || 'words'));
+      if (!words || !Radio.supported || !Radio.hasVoice) { speaking = false; return true; }
+      duck(.45); await Radio.sayLine(words); Radio.stop(true); if (my !== voiceRun) return false; speaking = false; duck(1); return true;
+    }
+    return new Promise(res => {
+      const src = ctx.createBufferSource(), g = ctx.createGain(), end = ctx.createGain(), t = ctx.currentTime + .03, d = cut ? Math.min(cut, b.duration) : b.duration;
+      src.buffer = b; src.connect(g).connect(end).connect(voices); src.onended = () => { src.disconnect(); g.disconnect(); end.disconnect(); };
+      // A passage that is cut fades away, and its last tenth of a second goes down to nothing: it ends without a step.
+      if (cut && b.duration > cut) { g.gain.setTargetAtTime(0, t + d - 1.2, .35); g.gain.setValueAtTime(Math.exp(-1.3 / .35), t + d + .1); g.gain.linearRampToValueAtTime(0, t + d + .19); }
+      duck(/^[ps]:/.test(key) ? .3 : .45); src.start(t, 0, d + .2); voiceNode = {src, end}; speaking = true; log('say ' + key);
+      setTimeout(() => { if (my !== voiceRun) return res(false); speaking = false; voiceNode = null; duck(1); res(true); }, (d + .08) * 1000);
+    });
+  }
+
+  // ---- What the view holds: the towns, kinds of news and months that have stars now, with their numbers
+  function measure() {
+    const t = towns.map(() => [0, 0]), f = sky.fams.map(() => 0), m = new Array(12).fill(0); let n = 0;
+    sky.shown(i => { n++; const k = townOf[i]; if (k < 255) { t[k][0]++; t[k][1] += D.kind[i] ? 1 : 0; } if (famOf[i] >= 0) f[famOf[i]]++; m[monthOf[i]]++; });
+    stats = {n, fams: f, months: m, towns: towns.filter(x => t[x.k][0]).map(x => ({...x, n: t[x.k][0], reviewed: t[x.k][1]})).sort((a, b) => b.lat - a.lat)};   // north to south
+  }
+  // The part of the sky the lens is in, as the voice names it. On the map: the town whose place is under the lens. In a
+  // ring: a kind of news or a month; the middle and the outside hold no star, and are named so that a hand knows them.
+  function partAt() {
+    if (!ring()) {
+      let best = null, bd = RP;
+      for (const t of stats.towns) { const d = Math.hypot(t.xy[0] - lens.x, t.xy[1] - lens.y); if (d < bd) { bd = d; best = t; } }
+      return best ? {key: 'a:town:' + best.name, name: best.name, n: best.n, town: best} : null;
+    }
+    const r = Math.hypot(lens.x, lens.y), a = angle(lens.x, lens.y);
+    if (r < MID) return {key: 'g:middle', name: 'The middle of the ring', note: 'The stars stand all around you.', still: true};
+    if (r > EDGE) return {key: 'g:outside', name: 'Outside the ring', note: 'The stars are toward the middle.', still: true};
+    if (sky.layout() === 'orbit') { const m = Math.floor(a / TAU * 12) % 12; return {key: 'a:month:' + (m + 1), name: MONTHS[m], n: stats.months[m]}; }
+    const j = sky.famSpan.findIndex(s => s && a >= s[0] && a <= s[1]);
+    return j < 0 ? null : {key: 'g:fam' + j, name: sky.fams[j], n: stats.fams[j]};
+  }
+  const famMids = () => sky.famSpan.map(s => s ? (s[0] + s[1]) / 2 : null).filter(a => a !== null);
+  const ringPoint = a => [RH * Math.sin(a), RH * Math.cos(a)];
+  function home() {   // where the lens starts in an arrangement: the town with the most stars; the first kind of news; January
+    const T = stats.towns, to = !ring() ? (T.length ? T.reduce((a, b) => b.n > a.n ? b : a).xy : [0, 0]) : ringPoint(sky.layout() === 'orbit' ? TAU / 24 : famMids()[0] || 0);
+    lens.x = to[0]; lens.y = to[1]; lens.r = ring() ? RR : RP; lens.moved = performance.now(); settle(); sky.redraw();
+  }
+  function settle() { const h = partAt(); part = h ? h.name : ''; pending = h ? h.key : ''; }   // where the lens stands is named once the voice is free; it has not been entered
+  let glideTimer = 0;
+  function moveTo(x, y) {
+    const lim = ring() ? 1.15 : 1.05; lens.x = Math.max(-lim, Math.min(lim, x)); lens.y = Math.max(-lim, Math.min(lim, y)); lens.moved = performance.now(); sky.redraw();
+  }
+  function glide(goal, ms = 700) {   // the lens goes there in a moment, so that the way is heard
+    clearInterval(glideTimer); const from = [lens.x, lens.y], t0 = performance.now(); if (reduced) ms = 1;
+    glideTimer = setInterval(() => { const f = Math.min(1, (performance.now() - t0) / ms), e = f * f * (3 - 2 * f); moveTo(from[0] + (goal[0] - from[0]) * e, from[1] + (goal[1] - from[1]) * e); if (f >= 1) clearInterval(glideTimer); }, 30);
+  }
+  const coastX = y => {   // along the towns, north to south: where the up and down keys lead
+    const s = stats.towns; if (s.length < 2) return lens.x; if (y >= s[0].xy[1]) return s[0].xy[0]; if (y <= s[s.length - 1].xy[1]) return s[s.length - 1].xy[0];
+    for (let i = 0; i < s.length - 1; i++) { const a = s[i].xy, b = s[i + 1].xy; if (y <= a[1] && y >= b[1]) return a[1] === b[1] ? a[0] : a[0] + (b[0] - a[0]) * (a[1] - y) / (a[1] - b[1]); }
+    return lens.x;
+  };
+
+  // ---- The stars under the lens sound; a part of the sky that comes under it is named once the voice is free
+  function tick() {
+    if (!on || !streaming || !bank || sky.busy()) return;
+    const now = performance.now(), here = partAt(), n = here && here.still ? 0 : lens.hand != null ? sky.hits(lens.hand, 0, TAU / 24, true) : sky.hits(lens.x, lens.y, lens.r, false);
+    if (n) {
+      const moving = lens.hand != null ? .55 : Math.max(.25, 1 - Math.max(0, now - lens.moved - 400) / 1200);   // a hand at rest hears its place more quietly
+      let k = rateOf(n) * moving * TICK / 1000, whole = Math.floor(k); if (Math.random() < k - whole) whole++;
+      for (let j = 0; j < whole; j++) { const i = sky.buf[Math.floor(Math.random() * n)], t = towns[townOf[i]]; if (t) note(t, !!D.kind[i], loud(D.papers[i]), ctx.currentTime + .02 + Math.random() * TICK / 1000); }
+      if (whole) log('stars ' + whole);
+    }
+    const name = here ? here.name : '';
+    if (name !== part) { part = name; pending = name ? here.key : ''; if (asked >= 0) { asked = -1; syncAsk(); } if (talking && phase === 'sky') hush(); }
+    if (pending && !speaking) { const k = pending; pending = ''; const again = partAt(); if (again && again.key === k) say(k); }
+    caption(here, n);
+  }
+  setInterval(tick, TICK);
+  function caption(here, n) {
+    let head, small;
+    if (asked >= 0) { const i = asked, d = new Date(EPOCH + D.first[i] * MS);
+      head = D.title[i]; small = `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} · ${D.kind[i] ? 'AI-reviewed against the page scans' : 'Matched by algorithm, not reviewed'} · ${D.papers[i]} newspapers`; }
+    else if (here && here.note) { head = here.name; small = here.note; }
+    else if (here) { head = here.name; small = ring() ? `${count(here.n)} stories; ${count(n)} under the lens` : `${count(here.n)} stories first printed here, in this archive`; }
+    else if (n) { head = ring() ? 'Between two parts' : 'Between towns'; small = `${count(n)} stars under the lens`; }
+    else { head = 'Empty sky'; small = stats.n ? 'No star here.' : 'No star in view with these settings.'; }
+    if (head + '|' + small === lastCap) return; lastCap = head + '|' + small;
+    where.replaceChildren(Object.assign(document.createElement('b'), {textContent: head}), ' ', Object.assign(document.createElement('span'), {textContent: small}));
+  }
+
+  // ---- What the visitor can do
+  // The brightest star here: on the map, of the town under the lens; in a ring, of the stars under the lens. The voice
+  // gives its month and year, says which tier it belongs to, then reads: an AI-reviewed story's first printing (its
+  // opening), a matched story's title.
+  async function ask(cut = 12) {
+    stopPlay(); hush(); talking = true; const my = voiceRun, here = partAt(); let b = -1;
+    const better = (i, j) => j < 0 || D.papers[i] > D.papers[j] || (D.papers[i] === D.papers[j] && (D.kind[i] > D.kind[j] || (D.kind[i] === D.kind[j] && D.first[i] < D.first[j])));
+    if (!ring()) { if (here) sky.shown(i => { if (townOf[i] === here.town.k && better(i, b)) b = i; }); }
+    else if (!(here && here.still)) { const n = sky.hits(lens.x, lens.y, lens.r, false); for (let k = 0; k < n; k++) if (better(sky.buf[k], b)) b = sky.buf[k]; }
+    log('ask ' + (b < 0 ? 'empty' : D.id[b]));
+    const done = ok => { if (my === voiceRun) talking = false; return ok; };
+    if (b < 0) return done(await say(ring() ? 'g:nostar' : 'g:empty'));
+    asked = b; syncAsk(); caption(here, 0);
+    const d = new Date(EPOCH + D.first[b] * MS);
+    if (!await say('a:month:' + (d.getUTCMonth() + 1)) || !await say('a:year:' + d.getUTCFullYear()) || my !== voiceRun) return done(false);
+    if (D.kind[b]) return done(await say('g:reviewed') && await say('s:' + D.id[b], cut));
+    if (Radio.live.clips.has('t:' + D.id[b])) return done(await say('g:matched') && await say('t:' + D.id[b]));
+    if (Radio.supported && Radio.hasVoice) return done(await say('g:matched') && await say('', 0, Radio.live.firstWords(D.title[b], 24)));
+    return done(await say('g:matched0'));
+  }
+  // An arrangement says what it is: whole (its sentence) the first time and when it is asked again, else by its name alone.
+  async function explain(whole) { const line = sky.layout(); hush(); talking = true; const my = voiceRun; heard[line] = 1; await say('g:' + line + (whole ? '' : '0')); if (my === voiceRun) talking = false; }
+  // A control that does not apply stays where it is and is switched off, never hidden: for a visitor who cannot see,
+  // nothing may move, appear or disappear when the state changes (the owner, 4 December 2026).
+  function syncAsk() { $('ear-open').disabled = !(asked >= 0 && phase === 'sky'); }
+  function hop(dir) {   // to the next part: a town to the north or the south; the next kind of news or month around the ring
+    stopPlay(); let goal = null;
+    if (!ring()) { const T = stats.towns, to = dir > 0 ? T.find(t => t.xy[1] < lens.y - .004) : [...T].reverse().find(t => t.xy[1] > lens.y + .004); if (to) goal = to.xy; }
+    else {
+      const mids = sky.layout() === 'orbit' ? MONTHS.map((_, i) => (i + .5) / 12 * TAU) : famMids(), a = Math.hypot(lens.x, lens.y) < .02 ? (dir > 0 ? -1 : TAU + 1) : angle(lens.x, lens.y);
+      let to = dir > 0 ? mids.find(m => m > a + .03) : [...mids].reverse().find(m => m < a - .03); if (to === undefined) to = dir > 0 ? mids[0] : mids[mids.length - 1];
+      goal = ringPoint(to);
+    }
+    if (goal) glide(goal);
+  }
+  // Orbit can play by itself: a hand goes around the ring, a month in a little over a second, and the bell marks New
+  // Year. turns: how many years (the guide plays one); none: until it is stopped.
+  let playTimer = 0, playDone = null;
+  function stopPlay() {
+    if (lens.hand == null) return; clearInterval(playTimer); lens.hand = null; $('ear-play').textContent = 'Play the year'; log('play stop'); sky.redraw();
+    if (playDone) { const f = playDone; playDone = null; f(false); }
+  }
+  async function play(turns = 0) {
+    if (lens.hand != null) { stopPlay(); return false; }
+    clearInterval(glideTimer); hush(); const my = voiceRun;
+    if (!turns && !heard.play) { heard.play = 1; if (!await say('g:play') || my !== voiceRun) return false; }
+    lens.hand = 0; let done = 0; $('ear-play').textContent = 'Stop the year'; bell(ctx.currentTime + .05); log('play start');
+    return new Promise(res => {
+      playDone = res;
+      playTimer = setInterval(() => {
+        const before = lens.hand; lens.hand = (lens.hand + TAU / 12 / 1.25 * .06) % TAU;
+        if (lens.hand < before) { bell(ctx.currentTime + .02); if (turns && ++done >= turns) { playDone = null; stopPlay(); return res(true); } }
+        moveTo(RH * Math.sin(lens.hand), RH * Math.cos(lens.hand));
+      }, 60);
+    });
+  }
+  async function sayYears(ys) {   // after travelling in time: the years now in view
+    hush(); talking = true; const my = voiceRun;
+    if (!ys) await say('g:allyears'); else if (await say('a:year:' + ys[0]) && my === voiceRun && ys[1] !== ys[0] && await say('g:through') && my === voiceRun) await say('a:year:' + ys[1]);
+    if (my === voiceRun) talking = false;
+  }
+
+  // ---- The guide: it says a rule, then lets it be heard; each step waits for the visitor
+  const lensTo = xy => glide(xy, 500);
+  async function singles(t, n, apart, my) {
+    lensTo(t.xy);
+    for (let k = 0; k < n; k++) { if (my !== voiceRun) return false; note(t, true, .2, ctx.currentTime + .03); log('note ' + t.name); if (!await wait(apart, my)) return false; }
+    return wait(.25, my);
+  }
+  async function burst(t, seconds, my) {   // a town's stars for a few seconds: as many notes as the lens would give there
+    lensTo(t.xy); const n = Math.round(rateOf(t.n) * .786 * seconds), t0 = ctx.currentTime + .05; log('burst ' + t.name + ' ' + n);
+    for (let k = 0; k < n; k++) { let x; do { x = Math.random() * 2 - 1; } while (Math.random() > Math.sqrt(1 - x * x)); note(t, Math.random() < t.reviewed / t.n, .07 + .06 * Math.random(), t0 + (x + 1) / 2 * seconds); }
+    return wait(seconds + .6, my);
+  }
+  function emptySpot() {   // out at sea, south-east of the towns
+    const T = stats.towns; if (!T.length) return [0, 0]; let x = Math.max(...T.map(t => t.xy[0])), y = Math.min(...T.map(t => t.xy[1]));
+    for (let k = 0; k < 6 && sky.hits(x, y, RP, false); k++) x += .08;
+    return [Math.min(1, x), y];
+  }
+  async function around(my) {   // once around the ring of topics: each kind of news says its name and lets its stars be heard
+    streaming = true; part = ''; pending = '';
+    for (const a of famMids()) { lensTo(ringPoint(a)); if (!await wait(3, my)) { if (phase === 'tour') streaming = false; return false; } }
+    streaming = false; return true;
+  }
+  async function oneYear(my) { streaming = true; part = ''; pending = ''; const whole = await play(1); if (phase === 'tour') streaming = false; return whole && my === voiceRun; }
+  let steps = null, at = 0;
+  function tourSteps() {
+    const T = stats.towns, most = T.reduce((a, b) => b.n > a.n ? b : a), least = T.reduce((a, b) => b.n < a.n ? b : a), asks = T.find(t => t.name === sky.ask) || most;
+    return [
+      {line: 'tour1', layout: 'place', then: my => singles(most, 3, .7, my)},
+      {line: 'tour2', layout: 'place', then: async my => await singles(T[0], 4, .4, my) && say('a:town:' + T[0].name)},
+      {line: 'tour3', layout: 'place', then: async my => await singles(T[T.length - 1], 4, .4, my) && say('a:town:' + T[T.length - 1].name)},
+      {line: 'tour4', layout: 'place', then: async my => { for (const t of T) { lensTo(t.xy); note(t, true, .22, ctx.currentTime + .03); log('note ' + t.name); if (!await wait(.45, my) || !await say('a:town:' + t.name) || !await wait(.4, my)) return false; } return true; }},
+      {line: 'tour5', layout: 'place', then: async my => { for (const t of [least, most]) if (!await say('a:town:' + t.name) || !await burst(t, 2.7, my)) return false; return true; }},
+      {line: 'tour6', layout: 'place', then: my => { lensTo(emptySpot()); return wait(2.6, my); }},
+      {line: 'tour7', layout: 'place', then: async my => { clearInterval(glideTimer); moveTo(asks.xy[0], asks.xy[1]); return ask(9); }},
+      {line: 'tour8', layout: 'topic', then: around},
+      {line: 'tour9', layout: 'orbit', then: oneYear},
+      {line: 'tour10', layout: 'place', then: async () => true},
+    ];
+  }
+  async function go(k) {
+    hush(); stopPlay(); clearInterval(glideTimer); streaming = false;
+    if (!steps) { sky.setView(); measure(); steps = tourSteps(); steadyTour(); }
+    at = Math.max(0, Math.min(steps.length - 1, k)); const my = voiceRun, s = steps[at];
+    $('ear-line').textContent = textOf(s.line); $('ear-count').textContent = `Step ${at + 1} of ${steps.length}`; $('ear-back').disabled = at === 0; $('ear-next').textContent = at === steps.length - 1 ? 'To the sky ›' : 'Next ›';
+    log('step ' + (at + 1));
+    if (sky.layout() !== s.layout) { sky.setLayout(s.layout); if (!await wait(reduced ? .1 : 1.5, my)) return; }   // the stars go to their places first
+    lens.show = true; sky.redraw();
+    if (s.layout !== 'place') heard[s.layout] = 1;
+    if (await say('g:' + s.line) && my === voiceRun) await s.then(my);
+  }
+  // The guide's sentence keeps the height of its longest one (as the tour's card does), so that Next, Back and Again
+  // stand in the same place at every step: a visitor who cannot see presses where the button was.
+  function steadyTour() {
+    const el = $('ear-line'), was = el.textContent; el.style.minHeight = ''; let h = 0;
+    for (const s of steps || []) { el.textContent = textOf(s.line); h = Math.max(h, el.offsetHeight); }
+    el.textContent = was; if (h) el.style.minHeight = h + 'px';
+  }
+  addEventListener('resize', () => { if (on && phase === 'tour') steadyTour(); });
+  const show = name => { for (const k of ['start', 'tour', 'sky']) $('ear-' + k).hidden = k !== name; panel.classList.toggle('steady', name !== 'start'); };   // steady: the panel keeps one height, so the sky keeps its size
+  function syncPanel() {
+    $('ear-prev').textContent = ring() ? 'Back around' : 'North'; $('ear-on').textContent = ring() ? 'On around' : 'South';
+    $('ear-play').disabled = sky.layout() !== 'orbit'; $('ear-years').textContent = sky.yearsText(); syncAsk();
+  }
+  async function begin(tour) {   // from the opening card's buttons, or "The guide again"
+    $('ear-wait').hidden = false; const ok = await sound(); $('ear-wait').hidden = true;
+    if (!on) return;
+    if (!ok) { $('ear-wait').hidden = false; $('ear-wait').textContent = 'This browser could not start the sounds.'; return; }
+    air(true);
+    if (tour) { phase = 'tour'; show('tour'); syncAsk(); steps = null; $('ear-next').focus({preventScroll: true}); go(0); }
+    else toSky(false);
+  }
+  function toSky(taught) {   // the lens is the visitor's
+    hush(); stopPlay(); clearInterval(glideTimer); phase = 'sky'; show('sky'); streaming = true; lens.show = true; lens.moved = performance.now(); asked = -1;
+    if (taught) heard.place = 1;
+    if (!ring() && !partAt()) home(); else settle();
+    syncPanel(); sky.focus(); sky.redraw(); log('sky');
+    if (!heard[sky.layout()]) explain(true);
+  }
+  // The arrangement was chosen on the Telescope (again: the one it was in already): the lens starts in its first part,
+  // and the arrangement says what it is, the first time and whenever it is asked again.
+  function arranged(again) {
+    if (!on) return; stopPlay(); clearInterval(glideTimer); measure(); asked = -1;
+    if (!again) home(); else settle();
+    syncPanel(); if (phase !== 'sky') return;
+    explain(again || !heard[sky.layout()]);
+  }
+  let viewTimer = 0, yearsKey = '';
+  function viewChanged() {   // the Telescope shows other years or other stories
+    if (!on) return; clearTimeout(viewTimer);
+    viewTimer = setTimeout(() => {
+      if (!on) return; measure(); syncPanel(); sky.aim();
+      const ys = sky.years(), key = ys ? ys.join('-') : 'all', changed = key !== yearsKey; yearsKey = key;
+      if (changed && phase === 'sky') { stopPlay(); sayYears(ys); }
+    }, 600);
+  }
+  function start() {   // the Telescope has set the page for the guide: its opening card, which waits for a press (sound may begin only there)
+    if (on) return; on = true; phase = 'start'; heard = {}; steps = null; asked = -1; lastCap = ''; panel.hidden = false; show('start');
+    measure(); const ys = sky.years(); yearsKey = ys ? ys.join('-') : 'all'; home(); lens.show = false; syncPanel(); sky.aim(); sky.redraw();
+    $('ear-go').focus({preventScroll: true}); log('start');
+  }
+  function leave() {
+    if (!on) return; hush(); stopPlay(); clearInterval(glideTimer); clearTimeout(viewTimer); streaming = false; if (ctx) air(false);
+    on = false; phase = ''; lens.show = false; panel.hidden = true; log('leave'); sky.left();
+  }
+  $('ear-go').addEventListener('click', () => begin(true)); $('ear-free').addEventListener('click', () => begin(false));
+  $('ear-next').addEventListener('click', () => { if (at === steps.length - 1) toSky(true); else go(at + 1); });
+  $('ear-back').addEventListener('click', () => go(at - 1)); $('ear-again').addEventListener('click', () => go(at));
+  $('ear-end').addEventListener('click', () => toSky(at >= 3));
+  $('ear-prev').addEventListener('click', () => hop(-1)); $('ear-on').addEventListener('click', () => hop(1));
+  $('ear-ask').addEventListener('click', () => ask()); $('ear-play').addEventListener('click', () => play());
+  $('ear-hush').addEventListener('click', () => { stopPlay(); hush(); });
+  $('ear-open').addEventListener('click', () => { if (asked >= 0) { stopPlay(); hush(); sky.open(asked); } });
+  $('ear-guide').addEventListener('click', () => begin(true));
+  for (const id of ['ear-quit', 'ear-quit0']) $(id).addEventListener('click', leave);
+  // The guide's keys: → and ← lead through its steps (as the tour's do); Esc leaves the guide, unless a story is open
+  // (Esc closes the story first: this listener runs before the page's own).
+  document.addEventListener('keydown', e => {
+    if (!on || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select')) return;
+    if (e.key === 'Escape') { if (!sky.busy()) { e.preventDefault(); leave(); } return; }
+    if (phase !== 'tour' || !steps) return;
+    if (e.key === 'ArrowRight') $('ear-next').click(); else if (e.key === 'ArrowLeft') { if (at > 0) go(at - 1); } else return;
+    e.preventDefault();
+  }, true);
+  return window.Ear.guide = {
+    get on() { return on; }, get phase() { return phase; }, lens, start, leave, arranged, viewChanged,
+    pointer(x, y) { if (phase !== 'sky') return; stopPlay(); clearInterval(glideTimer); moveTo(x, y); },   // a finger or the mouse, on the "now" frame
+    key(e) {   // from the sky: the arrows move the lens, Space asks, Page Up and Page Down travel a year
+      if (phase !== 'sky') return false;
+      const d = {ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]}[e.key];
+      if (d) { stopPlay(); clearInterval(glideTimer); if (ring()) moveTo(lens.x + d[0] * .07, lens.y + d[1] * .07); else if (d[1]) { const y = lens.y + d[1] * .02; moveTo(coastX(y), y); } else moveTo(lens.x + d[0] * .03, lens.y); return true; }
+      if (e.key === ' ' || e.key === 'Enter') { ask(); return true; }
+      if (e.key === 'PageUp') { sky.travel(-1); return true; }
+      if (e.key === 'PageDown') { sky.travel(1); return true; }
+      return false;
+    },
+    turn() { if (phase === 'sky') sky.setLayout({place: 'topic', topic: 'orbit', orbit: 'place'}[sky.layout()]); },   // a tap with two fingers: the next arrangement
+    // for the silent checks
+    log: LOG, get part() { return part; }, get step() { return at + 1; }, get stats() { return stats; }, moveTo, ask, hop, play, go,
+  };
+}
+window.Ear = {mount, days, STEPS, D3, LAT0, LAT1};
+})();
