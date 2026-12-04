@@ -751,6 +751,14 @@ Three documents of the public repository still spoke as the project did weeks ea
 - **The tiers by their names**, as on the site: "AI-reviewed" and "matched by algorithm, not reviewed", with one verb for the comparison with the page scans (review).
 - **The not-admitted list.** Its own sentences and its items' reasons say "by a script" where they said "by machine" (those counts are made by AI-written scripts with a fixed rule), and "not reviewed against the page scans" where they said "not checked against the scans". The ledgers keep their own words: they are the reviews' records.
 
+### Home on a phone held sideways (3 December 2026)
+
+The owner, with a phone held sideways: "What is here" lay on the tour's button.
+
+- **Why.** Held sideways, a phone is too wide for the phone's layout and too low for the words of the first screen. "What is here" and the sky's date were pinned to the foot of that screen, and the words grew down under them.
+- **A band of their own.** The foot of the first screen now keeps a band for those two notes that the words never enter. Where the window is high enough the same room stands above the words, so they stay in the middle as before.
+- *Checked* by script at fifteen window sizes, before and after: no overlap at the four sideways sizes; nothing moves on a phone held upright or in a window 560 px high or higher. *Not checked:* a real phone. On a phone held sideways the first screen is still higher than the screen.
+
 ## The website
 
 Since 1 December 2026 (the simplification, above) the site has four pages in its menu and a shared header:

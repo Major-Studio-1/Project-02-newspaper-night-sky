@@ -45,6 +45,11 @@ html{scroll-snap-type:y proximity;scroll-padding-top:3.3125rem}
 .down i{display:inline-block;font-style:normal;margin-right:.375rem;animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(.25rem)}}
 .now,.down{transition:opacity .4s}body[data-scene]:not([data-scene="0"]) :is(.now,.down){opacity:0;pointer-events:none}   /* they belong to the first screen and leave with it */
+/* Those two notes stand in a band of their own at the foot of the first screen, which the words above never enter. On a
+   low window (a phone held sideways: too wide for the phone's layout, too low for the words) the words used to reach
+   down under "What is here", which then lay on the tour's button (the owner, 3 December 2026). Where the window is high
+   enough, the same room stands above the words, so they stay in the middle as before; a low window gives that room up. */
+.hero{padding:clamp(0rem,100dvh - 31rem,3.25rem) 0 3.25rem}
 .blk{padding-bottom:4vh}
 .blk>*,.pin>*{text-shadow:0 1px .875rem #050711}
 .js .blk:not(.sky3)>*,.js .pin>*{opacity:0;transform:translateY(1rem);transition:opacity .9s ease,transform .9s ease}
