@@ -17,8 +17,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:.125rem solid v
    thread. No numbers and no preview pictures: the showing is done by the tour, on the pages themselves, and by one sky
    that stays in place behind the words and changes as the page is scrolled. The sky's block is three screens long: its
    words stay where they are (.pin) while the stars take the Telescope's three arrangements in turn, Place, Topic and
-   Orbit. Then the sky moves close to one story's towns and lights its printings day by day, and last sets one thread's
-   stories in the order they were first printed. It leaves with the last block.
+   Orbit. Then the sky moves close to one story's towns and lights its printings day by day, then sets one thread's
+   stories in the order they were first printed, and last stands back to all forty-one years around the ring of the
+   year, with one finding's stories in gold (4 December 2026). It leaves with the last block.
    --t is the size the words are set by: 16px up to a window 1700 px wide, 20px at 2560 (a 27-inch screen), 24px at
    most, so that the words grow with the picture, whose own labels do (FS in the script). */
 html{scroll-snap-type:y proximity;scroll-padding-top:3.3125rem}
@@ -150,11 +151,12 @@ __SITE_FOOTER__
 const $ = id => document.getElementById(id), D = JSON.parse($('home-data').textContent);
 // Home's sky: a light 2D version of the Telescope. Depth is time: "now" moves slowly from 1770 to 1810, and the further
 // away a star is, the earlier its story. As the page is scrolled, the same stars take the Telescope's three arrangements
-// in turn (Place, Topic, Orbit); then the sky shows one story's printings day by day, and one thread's stories in order.
+// in turn (Place, Topic, Orbit); then the sky shows one story's printings day by day, one thread's stories in order, and
+// one finding's stories around the ring of the year, over all forty-one years.
 const cv = $('sky'), heroText = document.querySelector('.hero-text'), ctx = cv.getContext('2d'), S = D.sky, N = S.day.length, MS = 86400000, EPOCH = Date.UTC(1770, 0, 1), YEAR = 365.2425, TAU = 2 * Math.PI;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, SPAN = 9 * YEAR, MAX = Math.max(...S.day);
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif', LONG = {day: 'numeric', month: 'long', year: 'numeric'};
-const dayOf = (y, m) => (Date.UTC(y, m, 1) - EPOCH) / MS, when = (d, opts) => new Date(EPOCH + Math.floor(d) * MS).toLocaleDateString('en-GB', {...opts, timeZone: 'UTC'});
+const dayOf = (y, m) => (Date.UTC(y, m, 1) - EPOCH) / MS, ALL = dayOf(1811, 0), END = ALL - 1, when = (d, opts) => new Date(EPOCH + Math.floor(d) * MS).toLocaleDateString('en-GB', {...opts, timeZone: 'UTC'});
 const hash = (i, k) => { const s = Math.sin((i + 1) * k) * 43758.5453; return s - Math.floor(s); };
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), smooth = t => t * t * (3 - 2 * t), out3 = t => 1 - (1 - t) ** 3;
 
@@ -206,44 +208,67 @@ for (let i = 0; i < N; i++) if (S.day[i] >= T.from && S.day[i] <= T.to) { inT[i]
 for (const s of TS) if (s[2] >= 0) inT[s[2]] = 2;   // a story of the thread: its star gives way to its numbered mark
 const chartX = d => (d - T.from) / (T.to - T.from) * 2 - 1, chartY = n => 1 - 2 * (PM - n + .5) / (PM - 2);
 for (let i = 0; i < N; i++) if (inT[i]) { CU[i] = chartX(S.day[i]); CW[i] = chartY(S.papers[i]) + (inT[i] === 1 ? (hash(i, 3.3) - .5) * 1.4 / (PM - 2) : 0); }   // stories with the same count are spread a little up and down
+// ---- One finding: its stories, each where the ring of the year puts a star (at the time of year it was first printed,
+// further out for more newspapers), in gold, the colour of what a search found. The sky stands back to all forty-one
+// years for it, so the picture holds every story the finding counts: the words beside it give a share of all of them.
+// Most of these stories are not in the sky's sample (it holds the stories printed in most newspapers); one that is
+// takes its star's own place, and that star gives way to it. ----
+const FD = D.finding, FT = FD.stories, inF = new Uint8Array(N);
+const FXY = FT.map(([day, papers, at], j) => {
+  if (at >= 0) { inF[at] = 1; return [LX[2][at], LY[2][at]]; }
+  const dt = new Date(EPOCH + day * MS), y = dt.getUTCFullYear(), jan1 = Date.UTC(y, 0, 1), turn = TAU * (dt - jan1) / (Date.UTC(y + 1, 0, 1) - jan1);
+  const rr = .3 + .6 * Math.min(1, Math.sqrt(Math.max(0, papers - 2) / 12)) + (hash(j, 57.3) - .5) * .06; return [rr * Math.sin(turn), rr * Math.cos(turn)];
+});
+const tiers = new Set(FT.map(s => s[3])), FKIND = tiers.size > 1 ? '' : tiers.has(1) ? 'AI-reviewed ' : 'matched ';   // the caption names the tier where the stories share one
 
 const PAL = D.palette;
 // A star is a soft point of light, not a disc: a small white-hot core fading smoothly into its colour, with no edge.
 // One sprite per colour, drawn larger for stories printed in more papers.
-const SPRITES = PAL.map(rgba => {
+const sprite = rgba => {
   const c = document.createElement('canvas'), s = 128, g = c.getContext('2d'), grad = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
   c.width = c.height = s;
   [[0, 'rgba(255,255,255,1)'], [.05, rgba.replace('A', '1')], [.13, rgba.replace('A', '.5')], [.3, rgba.replace('A', '.12')], [.55, rgba.replace('A', '.035')], [1, rgba.replace('A', '0')]]
     .forEach(([at, col]) => grad.addColorStop(at, col));
   g.fillStyle = grad; g.fillRect(0, 0, s, s); return c;
-});
+};
+const SPRITES = PAL.map(sprite), GOLD = sprite('rgba(255,210,122,A)');   // gold (#ffd27a): what a search found
 
 // ---- What the sky shows for each part of the page (data-scene on the parts): the first screen; the sky by Place, by
-// Topic and by Orbit; one story; a thread. Every value moves smoothly to the scene's. ----
-const SCENES = [{lay: 0}, {lay: 0, towns: 1}, {lay: 1, fams: 1}, {lay: 2, months: 1}, {lay: 0, story: 1}, {lay: 0, thread: 1}];
-const cur = {m: [1, 0, 0], towns: 0, fams: 0, months: 0, story: 0, thread: 0}, cam = {x: 0, y: 0, z: 1}, FLAT = {x: 0, y: 0, z: 1};
+// Topic and by Orbit; one story; a thread; a finding. Every value moves smoothly to the scene's. ----
+const SCENES = [{lay: 0}, {lay: 0, towns: 1}, {lay: 1, fams: 1}, {lay: 2, months: 1}, {lay: 0, story: 1}, {lay: 0, thread: 1}, {lay: 2, months: 1, find: 1}];
+const cur = {m: [1, 0, 0], towns: 0, fams: 0, months: 0, story: 0, thread: 0, find: 0}, cam = {x: 0, y: 0, z: 1}, FLAT = {x: 0, y: 0, z: 1};
 // ?sky=1806 opens the sky in that year (for links and an exhibition); otherwise it starts in March 1776.
 const skyYear = Number(new URLSearchParams(location.search).get('sky'));
 let now = (Date.UTC(skyYear >= 1771 && skyYear <= 1810 ? skyYear : reduced ? 1798 : 1776, skyYear ? 0 : reduced ? 0 : 2, 1) - EPOCH) / MS;
 let scene = 0, storyT = 0, threadT = 0, veil = 1, jump = null, W = 0, H = 0, dpr = 1, last = 0, visible = true;
-let wide = true, cx = 0, cy = 0, R = 1, K = 1, FS = 1, A = 1, B = 1, MR = 9, nowLabel = '', townLabels = [], storyTowns = [], marks = [];
+// How far back the sky looks: nine years, and all forty-one for the finding. "back": the date the sky returns to after them.
+const first = now; let span = SPAN, spanWant = SPAN, back = null, still = false;
+let wide = true, cx = 0, cy = 0, R = 1, K = 1, FS = 1, A = 1, B = 1, MR = 9, thin = 1, nowLabel = '', townLabels = [], storyTowns = [], marks = [];
 const near = (x, to) => Math.abs(x - to) < .002 ? to : x;
 const loopT = () => reduced ? RUN + 1 : storyT < 0 ? 0 : storyT % (RUN + HOLD + FADE), storyDay = () => p0 - LEAD + Math.min(loopT(), RUN) * RATE;
 // A date far from the one in the sky: the stars dip out, the date changes, and they come back. A near one is glided to.
 function steer(want, dt) {
   if (reduced) { now = want; return; }
-  if (jump !== null || Math.abs(now - want) > 500) { jump = want; veil = Math.max(0, veil - dt * 4.5); if (!veil) { now = want; jump = null; } }
+  if (jump !== null || Math.abs(now - want) > 500) { jump = want; veil = Math.max(0, veil - dt * 4.5); if (!veil) { now = want; span = spanWant; jump = null; } }
   else now = Math.abs(now - want) < .3 ? want : now + (want - now) * (1 - Math.exp(-dt * 4));
 }
 function advance(dt) {
   const to = SCENES[scene], q = reduced ? 1 : 1 - Math.exp(-dt * 2.6), c = to.story ? CAM : FLAT;
   for (let j = 0; j < 3; j++) { const v = to.lay === j ? 1 : 0; cur.m[j] = near(cur.m[j] + (v - cur.m[j]) * q, v); }
-  for (const key of ['towns', 'fams', 'months', 'story', 'thread']) cur[key] = near(cur[key] + ((to[key] || 0) - cur[key]) * q, to[key] || 0);
+  for (const key of ['towns', 'fams', 'months', 'story', 'thread', 'find']) cur[key] = near(cur[key] + ((to[key] || 0) - cur[key]) * q, to[key] || 0);
   cam.x += (c.x - cam.x) * q; cam.y += (c.y - cam.y) * q; cam.z += (c.z - cam.z) * q;
-  if (scene === 4) { storyT += dt; steer(storyDay(), dt); }
-  else if (scene === 5) { threadT += dt; steer(T.to + 12, dt); }
-  else { jump = null; if (!reduced) { now += dt * 110; if (now > MAX + 20) now = 2 * YEAR; } }
-  if (jump === null) veil = Math.min(1, veil + dt * 2.5);
+  spanWant = to.find ? ALL : SPAN;
+  if (scene === 4) { back = null; storyT += dt; steer(storyDay(), dt); }
+  else if (scene === 5) { back = null; threadT += dt; steer(T.to + 12, dt); }
+  else if (scene === 6) { back = null; steer(END, dt); }   // the finding: the sky stands at the archive's last day and looks back over all of it
+  else if (!reduced && (back !== null || now > MAX + 20 || span > SPAN + 1)) {
+    // Past the archive's end the sky dips out and begins again; so it does when the page leaves the finding's forty-one
+    // years straight for a sky that drifts, and then it begins where the page began.
+    if (back === null) back = span > SPAN + 1 ? first : 2 * YEAR;
+    steer(back, dt); if (jump === null) back = null;
+  }
+  else { jump = null; if (!reduced) now += dt * 110; }
+  if (jump === null) { veil = Math.min(1, veil + dt * 2.5); span = Math.abs(span - spanWant) < 2 ? spanWant : span + (spanWant - span) * q; }
 }
 
 function size() {
@@ -255,6 +280,9 @@ function size() {
   // On a large screen the same sky is drawn larger: its stars and its words grow with it, a little less than in proportion.
   K = clamp((R / 250) ** .8, .8, 2.2); FS = clamp((R / 250) ** .6, .92, 1.75);
   A = Math.min(R * 1.3, (wide ? W - cx : W / 2) - 26 * FS); B = R * .7; MR = (wide ? 9.5 : 8) * FS;
+  // The finding's sky holds every star at once. On a small ring they would add up to a blot, so each is fainter there:
+  // by the room a star has (the ring's area over a star's), against what it has on a laptop.
+  thin = clamp((R / K / 250) ** 2, .3, 1.15);
   ctx.font = `${11 * FS}px ${FONT}`;
   // Place: the towns with most stories are named first; a name is left out where it would run into one already written.
   townLabels = [];
@@ -362,6 +390,21 @@ function drawStory(a) {   // one story: each printing lights at its town on its 
   if (reduced) caption(`${when(p0, {day: 'numeric'})} to ${when(p1, LONG)}`, ` · ${P.length} printings`, cy - R - 14 * FS, a);
   else caption(when(Math.min(storyDay(), p1), LONG), ' · ' + count, cy - R - 14 * FS, a);
 }
+function drawFinding(a) {   // one finding: its stories in gold, each where the ring of the year puts a star
+  const zr = cam.z * R;
+  FT.forEach(([day, papers], j) => {
+    const age = now - day; if (age < 0 || age > span) return;
+    // Drawn a little larger than a star of the sky, and never quite fading with distance: the caption counts every one.
+    const t = age / span, z = 1 + t * 2.4, x = (FXY[j][0] - cam.x) * zr / z, y = (FXY[j][1] - cam.y) * zr / z, s = 5.2 * K * (1.1 + .75 * Math.sqrt(papers - 1)) / Math.sqrt(z);
+    const al = a * veil * Math.min(1, age / 25) * (1 - .5 * Math.max(0, (t - .75) / .25));
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = al; ctx.drawImage(GOLD, cx + x - s, cy - y - s, 2 * s, 2 * s);
+    // A solid point in the halo, as a printing and a thread's story are solid marks: a faint warm star of the sky is not taken for one.
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#ffd27a'; ctx.beginPath(); ctx.arc(cx + x, cy - y, s * .2, 0, TAU); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  const n = `${FT.length} ${FKIND}stories`;
+  caption(FD.name, ` · ${n}, 1770–1810, in gold, at the time of year first printed`, cy + R + 17 * FS, a * veil, ` · ${n}, in gold`);
+}
 function drawThread(a) {   // one thread: its stories numbered and joined in the order first printed
   const n = TS.length, tp = reduced ? n : clamp(threadT / .42, 0, n), y0 = cy + B + 8 * FS;
   ctx.globalAlpha = a; ctx.lineWidth = 1; ctx.strokeStyle = '#28334c'; ctx.beginPath(); ctx.moveTo(cx - A, y0); ctx.lineTo(cx + A, y0);
@@ -395,23 +438,25 @@ function draw() {
   const m = cur.m, ring = m[1] + m[2], c = smooth(cur.thread), st = cur.story, zr = cam.z * R, fa = (1 - c) * (1 - st) * veil;
   if (fa > .02) {   // receding frames for earlier years: squares on the map, circles on the rings
     ctx.lineWidth = 1; ctx.font = `${11 * FS}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const wider = clamp((span - SPAN) / (ALL - SPAN), 0, 1);   // looking back over all the years, only the decades keep their frames
     for (let y = 1770; y <= 1811; y += 2) {
-      const age = now - dayOf(y, 0); if (age < 0 || age > SPAN) continue;
-      const z = 1 + age / SPAN * 2.4, a = .22 * (1 - age / SPAN) * fa, h = zr * 1.02 / z, ox = cx - cam.x * zr / z, oy = cy + cam.y * zr / z, lx = (1.02 * m[0] + .66 * ring) * zr / z;
+      const age = now - dayOf(y, 0), keep = y % 10 ? 1 - wider : 1; if (age < 0 || age > span || keep < .02) continue;
+      const z = 1 + age / span * 2.4, a = .22 * (1 - age / span) * fa * keep, h = zr * 1.02 / z, ox = cx - cam.x * zr / z, oy = cy + cam.y * zr / z, lx = (1.02 * m[0] + .66 * ring) * zr / z;
       if (m[0] > .02) { ctx.strokeStyle = `rgba(80,100,140,${a * m[0]})`; ctx.strokeRect(ox - h, oy - h, 2 * h, 2 * h); }
       if (ring > .02) { ctx.strokeStyle = `rgba(80,100,140,${a * ring})`; ctx.beginPath(); ctx.arc(ox, oy, zr * .93 / z, 0, TAU); ctx.stroke(); }
       ctx.fillStyle = `rgba(139,152,181,${a * 1.8})`; ctx.fillText(String(y), ox - lx + 4, oy - lx - 6);
     }
   }
   // The stars. Where a town's stars crowd together each one is fainter, so the light adds up to a cloud of points, not a white blot.
-  const from = lower(now - SPAN), end = lower(now), dim = lerp(1, .34, st);
+  const from = lower(now - span), end = lower(now), dim = lerp(1, .34, st) * lerp(1, .3 * thin, cur.find);   // behind a story or a finding the other stars step back
   crowd.fill(0); for (let i = from; i < end; i++) crowd[town[i]]++;
   ctx.globalCompositeOperation = 'lighter';
   for (let i = from; i < end; i++) {
-    const age = now - S.day[i], t = age / SPAN, z = 1 + t * 2.4;
+    const age = now - S.day[i], t = age / span, z = 1 + t * 2.4;
     let x = (m[0] * LX[0][i] + m[1] * LX[1][i] + m[2] * LX[2][i] - cam.x) * zr / z, y = (m[0] * LY[0][i] + m[1] * LY[1][i] + m[2] * LY[2][i] - cam.y) * zr / z;
     let a = Math.min(1, age / 25) * (1 - Math.max(0, (t - .75) / .25)) * lerp(.85, Math.min(1, 2.4 / Math.sqrt(crowd[town[i]])), m[0]) * dim;
     if (st > .01) a *= lerp(1, clamp((1.4 - Math.hypot(x, y) / R) / .3, 0, 1), st);   // while the sky is close, no star strays over the words
+    if (inF[i]) a *= 1 - cur.find;   // a story of the finding: its star gives way to its gold one
     let s = 3.4 * K * (1.1 + .75 * Math.sqrt(S.papers[i] - 1)) / Math.sqrt(lerp(z, 1, c));
     if (c > 0) {
       if (inT[i]) { x = lerp(x, CU[i] * A, c); y = lerp(y, CW[i] * B, c); a = inT[i] === 1 ? lerp(a, .55, c) : a * (1 - c); s *= lerp(1, .6, c); }
@@ -426,6 +471,7 @@ function draw() {
   if (cur.months > .02) drawMonths(cur.months);
   if (st > .02) drawStory(st * (1 - c));
   if (c > .02) drawThread(c);
+  if (cur.find > .02) drawFinding(cur.find);
   if (!scene) { const label = when(now, {month: 'long', year: 'numeric'}); if (label !== nowLabel) { nowLabel = label; $('now').innerHTML = `Now in the sky: <b>${label}</b> · looking back nine years`; } }
 }
 
@@ -475,7 +521,12 @@ addEventListener('scroll', onScroll, {passive: true});
 function frame(t) {
   if (!visible) { last = 0; return; }
   const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t;
-  advance(dt); draw(); requestAnimationFrame(frame);
+  advance(dt);
+  // The finding's sky does not move once it has arrived: it is drawn once more and then left alone (it holds every star).
+  const rest = scene === 6 && jump === null && veil === 1 && now === END && span === ALL && cur.find === 1 && cur.m[2] === 1 && cur.months === 1
+    && !cur.story && !cur.thread && !cur.towns && !cur.fams && Math.abs(cam.x) + Math.abs(cam.y) + Math.abs(cam.z - 1) < 1e-4;
+  if (!(rest && still)) draw(); still = rest;
+  requestAnimationFrame(frame);
 }
 size(); document.body.dataset.scene = scene; onScroll(); if (reduced) advance(0); draw();
 new ResizeObserver(() => { size(); onScroll(); draw(); }).observe(cv);

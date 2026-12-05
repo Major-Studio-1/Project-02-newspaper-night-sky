@@ -12,7 +12,14 @@ dE 37, and contrast, 3:1 or more, pass; slate is meant to read as grey).
 
 Each finding is also one view of the Telescope's sky (3 December 2026): SKY lists them, each with the sentence the sky
 shows in its card and the view in the Telescope's own words. The sentences are written here, from the same numbers as
-the claims, so the two pages cannot say different things; the build puts SKY into the Telescope's start-up data."""
+the claims, so the two pages cannot say different things; the build puts SKY into the Telescope's start-up data.
+
+Home ends with one finding (4 December 2026): home_finding() gives Home its sentence and its stars, from the same
+search and the same count as finding 5 itself.
+
+A finding's number is its address (findings.html#f5, telescope.html?finding=5) and never changes. The pages show its
+place in the list instead, so that the list reads 1, 2, 3 when a finding has left. Number 4, the embargo's waves, left
+on 5 December 2026 at the owner's word; GONE sends its old address on."""
 import datetime, html, math, re, statistics
 from urllib.parse import quote
 
@@ -102,6 +109,31 @@ SUMMARY = []   # (n, kind, title, first door's label, its link) for each finding
 SKY = []       # the findings as views of the sky, for the Telescope: {n, kind, title, say, view} (the last render())
 FACTS = {}     # a few of the last render()'s results in words, for other pages (How it works' example of a word's waves)
 SKY_ALL = 'min=2&evidence=all'   # every finding counts all the stories, in two or more newspapers: so does its view
+HOME = {}      # the finding Home ends with: its number, the name its stars go by, Home's sentence, its stars (home_finding())
+TOC = []       # (number, place, short name) of each finding of the last render(), in order: the list at the top of the page (toc())
+# The short names the list at the top of the page gives the findings, by number.
+SHORT = {1: 'Gaps, not silence', 2: 'Misreadings', 3: 'The Declaration travels', 5: "Fever's season", 6: 'The only cycle', 7: 'Every four years'}
+# Findings that left the page, by number, with the view each had in the sky. A number is never used again. The old
+# address of such a finding (telescope.html?finding=4; findings.html#f4 is sent to it) opens that view as a plain view
+# of the sky, with no finding's words: for the embargo, the search for the word over all the years, where the timeline
+# still marks its waves.
+GONE = {4: f'q=embargo&years=all&view=place&{SKY_ALL}'}
+# Finding 5's two searches, in the Telescope's own words: fever, and fire, which is its control.
+FEVER, FIRE = 'yellow fever, malignant fever, prevailing fever', '"fire broke out", conflagration, "was consumed by fire", "destroyed by fire"'
+
+
+def home_finding(stars):
+    """The finding Home's last part shows (the owner, 4 December 2026): finding 5, the season of fever. Home's sky draws
+    its stories in gold around the ring of the year, all forty-one years of them, and Home's words give its number.
+    stars: the sky's stars (id, first, long, text). Returns HOME: the finding's number, the name its stars go by on the
+    sky, the share it states, the stars' ids, and Home's sentence, which is written here, beside the finding's own, so
+    that the two pages cannot say different things."""
+    found = search([s for s in stars if not s['long']], FEVER)
+    share = 100 * sum(1 for s in found if 7 <= (EPOCH + datetime.timedelta(days=s['first'])).month <= 9) / len(found)
+    HOME.clear()
+    HOME.update(n=5, name='Fever', share=share, stars=[s['id'] for s in found],
+                say=f'Fever came back each late summer: {share:.0f}% of its stories were first printed from July to September.')
+    return HOME
 
 
 def year_counts(stars):
@@ -114,16 +146,24 @@ def year_counts(stars):
     return per_year, [y for y in YEARS if per_year[y] < typical / 5]
 
 
+def toc():
+    """The list at the top of the page: each finding of the last render(), by its place and its short name."""
+    return ''.join(f'<li><a href="#f{n}">{k} · {esc(short)}</a></li>' for n, k, short in TOC)
+
+
 def finding(n, kind, title, claim, body, sure, not_say, doors, numbers='', sky=None):
-    """sky: (the door's words, the sentence the sky shows, the view in the Telescope's own words). The finding's first
-    door then opens the Telescope on that view, with the sentence in the sky's card: telescope.html?finding=n."""
+    """n: the finding's number, which is its address (findings.html#fn, telescope.html?finding=n); the page shows its
+    place in the list. sky: (the door's words, the sentence the sky shows, the view in the Telescope's own words). The
+    finding's first door then opens the Telescope on that view, with the sentence in the sky's card."""
+    assert n not in GONE, f'{n} was the number of a finding that left the page: it is not used again'
     if sky:
         label, say, view = sky
         SKY.append({'n': n, 'kind': kind, 'title': title, 'say': say, 'view': f'{view}&{SKY_ALL}'})
         doors = [(label, f'telescope.html?finding={n}'), *doors]
     SUMMARY.append((n, kind, title, *doors[0]))
+    k = len(TOC) + 1; TOC.append((n, k, SHORT[n]))
     links = ''.join(f'<a href="{esc(h)}">{esc(t)}</a>' for t, h in doors)
-    return (f'<section class="finding" id="f{n}"><div class="n">{n} · {esc(kind)}</div><h2>{title}</h2><p class="claim">{claim}</p>{body}'
+    return (f'<section class="finding" id="f{n}"><div class="n">{k} · {esc(kind)}</div><h2>{title}</h2><p class="claim">{claim}</p>{body}'
             f'<div class="facts"><div><b>How sure</b>{sure}</div><div><b>What it does not say</b>{not_say}</div></div>'
             f'<div class="doors">{links}</div>{numbers}</section>')
 
@@ -141,7 +181,7 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
     keep = [s for s in stars if not s['long']]
     per_year, thin = year_counts(stars)
     judged = [y for y in YEARS if y not in thin]
-    out = []; SUMMARY.clear(); SKY.clear(); FACTS.clear()
+    out = []; SUMMARY.clear(); SKY.clear(); FACTS.clear(); TOC.clear()
 
     # 1 · the source: what survives
     t0, t1 = thin[0], thin[-1]
@@ -256,41 +296,24 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
              'Press Day by day to watch the printings arrive.',
              'story=' + quote('group:declaration-of-independence') + '&view=place')))
 
-    # 4 · coming back: the embargo's waves (the telescope's wave rule)
+    # The embargo's waves, by the telescope's wave rule: How it works gives them as its example of how a word comes back
+    # (FACTS). Until 5 December 2026 they were also finding 4, "The embargo came back with every crisis". The owner took
+    # that finding off the page and out of the sky's list: what it showed was hard to see (one large wave, 1808 to 1810,
+    # and small ones, of different embargoes). Its number is not given to another finding (GONE, above).
     emb_y = {y: 0 for y in YEARS}
     for s in search(keep, 'embargo'): emb_y[s['year']] += 1
     share = {y: emb_y[y] / per_year[y] if per_year[y] else 0 for y in YEARS}
     usual = min(statistics.median([share[y] for y in judged if emb_y[y]]), sum(emb_y[y] for y in judged) / sum(per_year[y] for y in judged))
     waves = [y for y in judged if emb_y[y] >= 3 and share[y] >= 2 * usual and poisson_tail(emb_y[y], usual * per_year[y]) < .05]
     wr = runs_of(waves)
-    top = max(share.values()) * 100; ymax = math.ceil(top / 2) * 2
     last = wr[-1]
-    # What each wave was, in plain words. Two are American, the first (1794) and the last (the Embargo Act); the years
-    # between were looked up when the wave rule was checked (outputs/story_discovery_all/waves_check.md). Which of them
-    # are waves follows the data: the words below name only the years the rule marks today.
+    # Two of the waves are American, the first (1794) and the last (the Embargo Act); the years between were looked up
+    # when the wave rule was checked (outputs/story_discovery_all/waves_check.md). Which of them are waves follows the
+    # data: the words below name only the years the rule marks today.
     EUROPE = {1796: 'Spain’s embargoes on British and Dutch ships', 1798: 'French embargoes on American ships feared', 1801: 'Russia and Britain embargo each other’s ships'}
     between = [y for y in waves if 1794 < y < last[0]]
     told = '; '.join(f'{y}, {EUROPE[y]}' for y in between if y in EUROPE)
-    N_WORD = ['no', 'one', 'two', 'three', 'four', 'five']
-    def wave_name(a, b):
-        return 'the American embargo' if a == 1794 else 'the Embargo Act' if [a, b] == last else EUROPE.get(a, '')
-    waves_said = '; '.join((str(a) if a == b else f'{a}–{b}') + (f', {wave_name(a, b)}' if wave_name(a, b) else '') for a, b in wr)
     FACTS.update(embargo_waves=run_text(wr), embargo_note=(f'The embargo’s waves are not all American ({told}): ' if told else '') + ('t' if told else 'T') + 'he rule follows the word, not one policy.')
-    c4 = bars([100 * share[y] for y in YEARS], YEARS, lambda y: GOLD if y in waves else SLATE,
-              lambda y, v: f'{y}: {emb_y[y]} of {per_year[y]:,} stories mention “embargo” ({v:.1f}%)' + (' · a wave year' if y in waves else ''), ymax, '%', H=200,
-              notes=[(1794, 100 * share[1794], '1794: the American embargo'), (last[0], 100 * share[last[0]], f'{last[0]}–{str(last[1])[2:]}: the Embargo Act')], thin=set(thin),
-              title='Share of the year’s stories that mention embargo')
-    out.append(finding(4, 'Coming back', 'The embargo came back with every crisis',
-        f'Stories mentioning an embargo rose in {len(wr)} waves: {run_text(wr)}. Two are American, the embargo of 1794 and the Embargo Act of 1807–1809, whose year {last[0]} alone holds {emb_y[last[0]]} stories'
-        + (f'; between them {"comes one European crisis" if len(between) == 1 else f"come {N_WORD[len(between)] if len(between) < len(N_WORD) else len(between)} European crises"}.' if between else '.'),
-        f'<div class="cap"><b>Share of the year’s stories that mention “embargo”</b> · gold: wave years · dashed outline: too little archive to judge</div>{c4}'
-        + (f'<p class="cap">{"The small wave between is European" if len(between) == 1 else "The small waves between are European"}: {told}.</p>' if told else ''),
-        'A wave year has 3 or more such stories, twice the word’s usual share and P &lt; .05. The same rule finds the war with Tripoli (1801–1805) exactly, both American embargoes, the Algiers crisis and the great fever years; fire, the control, stays flat but for one borderline year.',
-        'It follows the word, not one policy: 1796, 1798 and 1801 are Spanish, French, Russian and British embargoes. It counts reprinted stories, not events.',
-        [(f'See {last[0]} in the sky', f'telescope.html?years={last[0]}')],
-        table([(y, emb_y[y], f'{per_year[y]:,}', f'{100 * share[y]:.2f}%', 'wave' if y in waves else 'too little archive' if y in thin else '') for y in YEARS if emb_y[y] or y in thin],
-              ['Year', 'Stories mentioning it', 'All stories', 'Share', '']),
-        sky=('Trace it in the sky', f'On the timeline, a line over the bars marks each wave: {waves_said}.', 'q=embargo&years=all&view=place')))
 
     # 5 · seasons: fever against fire
     def by_month(found):
@@ -301,13 +324,14 @@ def render(*, years, stars, decl_printings, audit, cycles, repo):
             C += math.cos(2 * math.pi * doy); S += math.sin(2 * math.pi * doy)
         n = len(found); Rn = math.hypot(C, S)
         return m, n, Rn / n, math.exp(math.sqrt(1 + 4 * n + 4 * (n * n - Rn * Rn)) - (1 + 2 * n))
-    FEVER, FIRE = 'yellow fever, malignant fever, prevailing fever', '"fire broke out", conflagration, "was consumed by fire", "destroyed by fire"'
     fever, fire = by_month(search(keep, FEVER)), by_month(search(keep, FIRE))
     def month_chart(res, hot, title):
         m, n, *_ = res
         return bars([100 * v / n for v in m], list(range(12)), lambda k: GOLD if k in hot else SLATE, lambda k, v: f'{MONTHS[k]}: {m[k]} of {n} stories ({v:.0f}%)',
                     40, '%', W=440, H=170, tick_every=1, ref=100 / 12, label=lambda k: MONTHS[k][0], title=title)
     jas = 100 * sum(fever[0][6:9]) / fever[1]
+    home_finding(stars)
+    assert len(HOME['stars']) == fever[1] and abs(HOME['share'] - jas) < 1e-9, "Home's finding counts the stories finding 5 counts"
     p_text = 'P &lt; .001' if fever[3] < .001 else f'P {fever[3]:.3f}'
     out.append(finding(5, 'Seasons', 'Fever came back each late summer; fire kept no season',
         f'{jas:.0f}% of fever stories were first printed in July to September. Fires, which were reported all year, are the control: they keep to no month.',

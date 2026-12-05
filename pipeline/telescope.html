@@ -67,7 +67,7 @@ body.exhibit .key-more{display:none}body.exhibit .skykey{font-size:clamp(.75rem,
 .caption .cmp{display:flex;align-items:baseline;gap:.125rem .375rem;flex-wrap:wrap}.caption .cmp+.cmp{margin-top:.1875rem}.caption .t{color:var(--ink);font-weight:600}
 .sw{display:inline-block;width:.5625rem;height:.5625rem;border-radius:50%;flex:none;transform:translateY(1px)}
 .caption .x{border:0;background:none;padding:0 .25rem;color:var(--muted);font-size:.8125rem;line-height:1}.caption .x:hover{color:var(--ink);background:none}.caption .note{display:block;margin-top:.25rem;color:var(--muted);font-size:.71875rem}
-/* A finding in the sky (below, in the script: "The findings in the sky"; ?finding=4). Its words stand at the top of the
+/* A finding in the sky (below, in the script: "The findings in the sky"; ?finding=5). Its words stand at the top of the
    sky's own card, over what a search says of itself. A finding that is one story (2 and 3) stands at the top of that
    story instead (.fd-story), beside the story's own Close. › is the main button, solid as the tour's Next. */
 .fd{display:block;min-width:0}
@@ -515,19 +515,23 @@ const TOUR_ASKED = /^[1-5]$/.test(params.get('tour') || '') && !EXHIBIT;
 const EAR_ASKED = ['1', 'on', 'tour'].includes(params.get('ear') || '') && !EXHIBIT && !TOUR_ASKED;
 let EARON = false;   // the Audio guide is on: a drag over the sky moves its lens, and the page's own announcements are silent
 const SEARCH_ASKED = location.hash === '#search';   // the tour's last step, on the Threads page, ends with "Try a search": the search opens (where the line of words is built)
-// The findings (the Findings page's seven; work/findings_parts.py writes them into the start-up data, each with a sentence
-// and a view of this sky; at the end of this script: "The findings in the sky"). ?finding=4 opens one: the address then
+// The findings (the Findings page's; work/findings_parts.py writes them into the start-up data, each with a sentence
+// and a view of this sky; at the end of this script: "The findings in the sky"). ?finding=5 opens one: the address then
 // stands for the finding's own view, whatever else it says, and, like the tour, the finding starts from that view
 // whatever this browser remembers (only the star size is kept).
 const FINDINGS = EXHIBIT ? [] : BOOT.findings || [];
+const findingPlace = n => FINDINGS.findIndex(f => f.n === n) + 1;   // a finding's place in the list, which the page shows; its number is its address, and a number may be missing (a finding that left)
 for (const f of FINDINGS) { const v = new URLSearchParams(f.view); f.story = v.get('story') || ''; f.prefer = v.get('printing') || ''; }   // prefer: the scan grade of the printing its story opens on
 let finding = 0, findingKey = '', findingDrift = !reduced;   // the finding shown (its number) · the view it set: while the view is that one, the finding stays · the Drift to give back
-{ const f = TOUR_ASKED || EAR_ASKED ? null : FINDINGS.find(x => String(x.n) === params.get('finding'));
-  if (f) {
-    finding = f.n;
+// A finding that left the page keeps its old address (BOOT.findings_gone: until 5 December 2026 number 4 was the
+// embargo's waves). It opens the view that finding had, as a plain view of the sky with no finding's words.
+{ const asked = params.get('finding'), f = TOUR_ASKED || EAR_ASKED ? null : FINDINGS.find(x => String(x.n) === asked);
+  const gone = f || TOUR_ASKED || EAR_ASKED || EXHIBIT ? '' : (BOOT.findings_gone || {})[asked] || '';
+  if (f || gone) {
+    if (f) finding = f.n;
     for (const k of ['q', 'story', 'years', 'year', 'now', 'lookback', 'view', 'angle', 'colour', 'color', 'min', 'evidence', 'long', 'watch', 'radio']) params.delete(k);
-    for (const [k, v] of new URLSearchParams(f.view)) params.set(k, v);
-    params.set('drift', 'off');
+    for (const [k, v] of new URLSearchParams(f ? f.view : gone)) params.set(k, v);
+    if (f) params.set('drift', 'off');
   } }
 let reading = null;   // what Read aloud is reading: {i: the star, key: the printing, how: 'recorded' | 'voice'} (the story's part of the script, below)
 let touring = false, tourFrame = null, tourNudge = null, tourTilt = false;   // tourTilt: the tour's Orbit steps see the sky a little from the side
@@ -542,7 +546,7 @@ if (reduced) state.drift = false;
 // ?evidence=all|checked (&long=on) &years=1771-1780|1797|all &min=3 &q=fever &view=place|topic|orbit (&angle=side)
 // &colour=off|region|search, with &story= for a chosen star, &now=1790-06-15&lookback=1 for a stretch that does not run
 // from one new year to another, and &size=150, &drift=off, &radio=on. Older links keep working: ?year=1797, ?lookback=5.
-// ?finding=4 stands for a whole view, one of the Findings page's (above).
+// ?finding=5 stands for a whole view, one of the Findings page's (above).
 // With a search, colour=search (the default) colours the matches; colour=region or off keeps those colours instead.
 const dayOf = iso => (Date.parse(iso + 'T00:00:00Z') - EPOCH) / MS, endOfYear = y => (Date.UTC(y + 1, 0, 1) - EPOCH) / MS - 1;
 const yearsWanted = (params.get('years') || '').trim(), ym = /^(\d{4})(?:\s*[-–]\s*(\d{4}))?$/.exec(yearsWanted);
@@ -1674,7 +1678,7 @@ function openStory(focus) {
   const made = Story.open(paneView, D.id[i], {year: D.year[i], stamps: {reviewed: BOOT.reviewed_stamp, years: BOOT.year_stamp},
     lit: litText, onText: id => { if (sel === i) { litText = id; syncReceipt(); } },
     prefer: finding && findingNow() && findingNow().story === D.id[i] ? findingNow().prefer : '',
-    lead: finding && findingNow() && findingNow().story === D.id[i] ? `Finding ${finding} of ${FINDINGS.at(-1).n}: ${findingNow().say}` : '', level: 2,   // a screen reader is told the finding's sentence with the story; the story's title is the page's second level   // a finding on misreadings opens its story on a misread printing
+    lead: finding && findingNow() && findingNow().story === D.id[i] ? `Finding ${findingPlace(finding)} of ${FINDINGS.length}: ${findingNow().say}` : '', level: 2,   // a screen reader is told the finding's sentence with the story; the story's title is the page's second level   // a finding on misreadings opens its story on a misread printing
     thread: told ? {href: told[0], title: 'Read it as a thread: ' + told[1]} : null,
     listen: {can: p => canRead(i, p), on: p => !!reading && reading.i === i && (!p || reading.key === p.oid), stop: stopReading,
              toggle: (p, paper) => { if (reading && reading.i === i && reading.key === p.oid) stopReading(); else readAloud(i, p, paper); }},
@@ -2153,14 +2157,14 @@ if (params.get('q')) runSearch(params.get('q'), true);   // colour as the link s
 // ---- The findings in the sky (3 December 2026, the owner: "按草图做") ----
 // The Findings page states what this archive shows, tested. Each finding is also one view of this sky with a sentence
 // that says what to look at; both pages take them from work/findings_parts.py, so they cannot say different things
-// (BOOT.findings: n, kind, title, say, view). ?finding=4 opens one; the button beside Key opens the first, or the one
+// (BOOT.findings: n, kind, title, say, view). ?finding=5 opens one; the button beside Key opens the first, or the one
 // last shown. The words stand at the top of the sky's own card, over what a search says of itself; a finding that is
 // one story (2 and 3) stands at the top of that story instead.
 //   - ‹ and › go through the findings in place: the stars move from one view to the next.
 //   - A finding stays while the view is its own: the evidence, the years, how widely printed, the search, the
 //     arrangement, and for a story finding its story. Change one of them and the finding is left, since its words would
 //     no longer describe the picture. Turning, zooming, the colour and the star size leave it where it is.
-//   - While a finding is shown Drift waits, the address is the finding's (telescope.html?finding=4), and nothing is
+//   - While a finding is shown Drift waits, the address is the finding's (telescope.html?finding=5), and nothing is
 //     saved over the visitor's own settings.
 //   - Not in the tour, the exhibition or Watch.
 const findingEl = Object.assign(document.createElement('div'), {className: 'fd', innerHTML:
@@ -2190,7 +2194,7 @@ function placeFinding() {
 }
 function syncFinding() {   // the button beside Key
   findingWay.hidden = !FINDINGS.length; if (!FINDINGS.length) return;
-  findingWay.textContent = finding ? `Findings · ${finding} of ${FINDINGS.at(-1).n}` : `${FINDINGS.length} findings`;
+  findingWay.textContent = finding ? `Findings · ${findingPlace(finding)} of ${FINDINGS.length}` : `${FINDINGS.length} findings`;
   findingWay.setAttribute('aria-pressed', String(!!finding));
   findingWay.title = finding ? 'Leave the findings: the sky stays as it is' : 'What this archive shows, tested: each finding as a view of this sky';
 }
@@ -2212,7 +2216,7 @@ function showFinding(n, arriving = false) {   // arriving: the address named it,
   const f = FINDINGS.find(x => x.n === n); if (!f || touring || EXHIBIT || WATCH) return;
   if (!finding) findingDrift = state.drift;
   finding = findingLast = n; findingKey = '';   // no key while the view is being set: nothing is left half-way
-  findingEl.querySelector('.fd-k').textContent = `Finding ${n} of ${FINDINGS.at(-1).n} · ${f.kind}`;
+  findingEl.querySelector('.fd-k').textContent = `Finding ${findingPlace(n)} of ${FINDINGS.length} · ${f.kind}`;
   findingEl.querySelector('.fd-t').textContent = f.title; findingEl.querySelector('.fd-s').textContent = f.say;
   findingEl.querySelector('.fd-more').href = 'findings.html#f' + n;
   state.drift = false;
@@ -2424,7 +2428,7 @@ $('ear-earlier').addEventListener('click', () => { if (EARON) ear.key({key: 'Pag
 $('ear-later').addEventListener('click', () => { if (EARON) ear.key({key: 'PageDown'}); });
 if (storyIndex >= 0 && TOUR) startTour(storyIndex, +params.get('tour') - 1);
 else if (storyIndex >= 0 && (EXHIBIT || !bigScreen()) && !EAR_ASKED) choose(storyIndex, true, !EXHIBIT && sheetLike.matches);   // the linked story, chosen: its story is open (no sound before a touch)
-if (finding) showFinding(finding, true);   // ?finding=4: the page has started on the finding's view; now its words
+if (finding) showFinding(finding, true);   // ?finding=5: the page has started on the finding's view; now its words
 if (EAR_ASKED) earStart();   // ?ear=1 or ?ear=tour: the Audio guide's card, which waits for a press (sound may begin only there)
 </script>
 </body>

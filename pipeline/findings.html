@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Findings · Newspaper Night Sky</title>
+<script>
+// The embargo's waves were finding 4 until 5 December 2026. Its old address is sent on to the sky, which opens the
+// search for the word over all the years (work/findings_parts.py: GONE).
+if (location.hash === '#f4') location.replace('telescope.html?finding=4');
+</script>
 <meta name="description" content="What one surviving archive of American newspapers, 1770–1810, shows when tested: the gaps in what survives, how far its transcriptions can be trusted, how a story travelled, what came back and when.">
 __SITE_HEAD__
 <style>
@@ -44,8 +49,7 @@ __SITE_HEADER__
 <p class="lede">What this archive shows when it is tested, in plain words. Each finding gives the claim, a chart drawn from the data, how sure it is, what it does not say, and a way into the instrument that shows it.</p>
 <p class="lede">The first two are about the source itself, what survives and how far its transcriptions can be trusted, because every other finding stands on them. The numbers are computed from data release v__RELEASE__ each time the site is built. Point at a bar or a dot to read its numbers.</p>
 <ul class="toc">
-<li><a href="#f1">1 · Gaps, not silence</a></li><li><a href="#f2">2 · Misreadings</a></li><li><a href="#f3">3 · The Declaration travels</a></li>
-<li><a href="#f4">4 · The embargo comes back</a></li><li><a href="#f5">5 · Fever's season</a></li><li><a href="#f6">6 · The only cycle</a></li><li><a href="#f7">7 · Every four years</a></li>
+__FINDINGS_TOC__
 <li><a href="#archive">What we found wrong in the archive</a></li></ul>
 __FINDINGS__
 __ARCHIVE__
@@ -54,7 +58,7 @@ __ARCHIVE__
 <div><b>How much was false news?</b>A correction can be counted; a false report cannot be known as false without a record of the true one. Without that denominator no rate can be given.</div>
 <div><b>Who copied whom?</b>Shared wording shows that papers printed the same text, not where each took it from. The site draws a copying route only where a paper names its source.</div>
 <div><b>Is a share of the papers a share of attention?</b>No. These are shares of what survives and was reprinted; how much of each year survives varies more than tenfold, so finding 1 comes first.</div>
-<div><b>Why do things come back?</b>The data says when: fever in the late summer, the embargo with each crisis. Why is a question for the history behind the papers.</div>
+<div><b>Why do things come back?</b>The data says when: fever in the late summer, elections every four years. Why is a question for the history behind the papers.</div>
 </div>
 <h2 class="part">The checks and earlier reports</h2>
 <div class="list">

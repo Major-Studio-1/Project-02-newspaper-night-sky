@@ -857,7 +857,9 @@ assert all(p in star_ids for p in parts.values()) and not star_ids&set(parts),'a
 # Declaration's printings and the checks' outputs: the matched audit and the cycle-length check (run work/check_cycle_lengths.py
 # after a new release; without its output the page leaves that finding out and says so here).
 # They are rendered here, before the Telescope page is written: each finding is also a view of the sky with a sentence
-# (findings_parts.SKY, telescope.html?finding=4), and the Telescope's start-up data carries them.
+# (findings_parts.SKY, telescope.html?finding=5), and the Telescope's start-up data carries them. A finding's number
+# is its address and is never used again: the embargo's waves, number 4, left the page on 5 December 2026, and the
+# Telescope is told what its old address opens (findings_parts.GONE).
 import findings_parts
 from site_parts import REPO
 from urllib.parse import parse_qsl
@@ -874,7 +876,8 @@ for f in findings_parts.SKY:
     if grade:   # the story opens on a printing with this scan grade (a finding on misreadings): it must have one
         yf=json.loads((reviewed_dir/f"{next(s['year'] for s in stars if s['id']==sid)}.json").read_text(encoding='utf8')); graded={o['id']:o.get('check') for o in yf['observations']}
         assert any(graded.get(m['id'])==grade for g in yf['groups'] if g['id']==sid for m in g['members']), f"finding {f['n']}: no printing of {sid} has the scan grade {grade}"
-assert len({f['n'] for f in findings_parts.SKY})==len(findings_parts.SKY)>=6, 'each finding has one view of the sky'
+assert len({f['n'] for f in findings_parts.SKY})==len(findings_parts.SKY)>=5, 'each finding has one view of the sky'
+assert not set(findings_parts.GONE)&{f['n'] for f in findings_parts.SKY} and len(findings_parts.TOC)==len(findings_parts.SKY), 'a finding that left is in neither list; the page lists the findings the sky has'
 # The Audio guide's sentences (work/ear_lines.json: work/ear.js says them, work/audio_render.py records them). The page
 # writes a sentence while it is said, so the Telescope's start-up data carries their words. The build stops where a
 # recorded sentence would no longer be true of the sky: the guide's view against its first sentence, the seven kinds of
@@ -902,7 +905,7 @@ assert all(k in ear_src['lines'] for k in ['days','days0','weeks','weeks0','sear
 _scale=lambda name:re.search(r'const STEPS = (\[[^\]]+\]), D3 = ([\d.]+), LAT0 = ([\d.]+), LAT1 = ([\d.]+)',(ROOT/name).read_text(encoding='utf8')).groups()
 assert _scale('ear.js')==_scale('music.js'), "the Audio guide's notes are on the music's scale (work/ear.js, work/music.js)"
 ear_boot={'view':ear_src['view'],'ask':ear_src['ask'],'lines':{k:(v if isinstance(v,str) else {'say':v['say'],'show':v.get('show',v['say'])}) for k,v in ear_src['lines'].items()}}
-tele_boot={'ear':ear_boot,'findings':findings_parts.SKY,'release_version':manifest['version'],'stamp':tele_stamp,'trace':trace_stamp,'stories':len(stars),'twins':twins,'parts':parts,'storylines':storyline_links,
+tele_boot={'ear':ear_boot,'findings':findings_parts.SKY,'findings_gone':{str(n):view for n,view in findings_parts.GONE.items()},'release_version':manifest['version'],'stamp':tele_stamp,'trace':trace_stamp,'stories':len(stars),'twins':twins,'parts':parts,'storylines':storyline_links,
            # The story view (work/story.js) reads one file per year when a star is opened: stamps of those files, so that
            # browsers fetch fresh copies after a rebuild (reviewed/YEAR.json, and years/YEAR.json for a matched story).
            'reviewed_stamp':reviewed_stamp,'year_stamp':hashlib.sha256(b''.join(hashlib.sha256((years_dir/f'{y}.json').read_bytes()).digest() for y in range(1770,1811))).hexdigest()[:12],
@@ -1062,7 +1065,7 @@ assert '__APPENDIX__' not in method_page and n_appendix==12, ('appendix', n_appe
 errata_file=ROOT.parent/'outputs/archive_errata/summary.json'
 errata=json.loads(errata_file.read_text(encoding='utf8')) if errata_file.exists() else None
 if not errata: print('findings: no archive_errata/summary.json (run work/archive_errata.py); the archive section is left out')
-findings_page=(ROOT/'findings.html').read_text(encoding='utf8').replace('__FINDINGS__',findings_html).replace('__ARCHIVE__',findings_parts.archive(errata,REPO) if errata else '')
+findings_page=(ROOT/'findings.html').read_text(encoding='utf8').replace('__FINDINGS__',findings_html).replace('__FINDINGS_TOC__',findings_parts.toc()).replace('__ARCHIVE__',findings_parts.archive(errata,REPO) if errata else '')
 if not errata: findings_page=findings_page.replace('<li><a href="#archive">What we found wrong in the archive</a></li>','')
 (OUT/'findings.html').write_text(fill(fill_text(findings_page),'findings',VER,N_STARS),encoding='utf8')
 # Notebook: how the project was made, from the ledger work/notebook.json (work/notebook_parts.py checks every entry first).
@@ -1077,8 +1080,8 @@ stories_html=stories_parts.render(storylines,lambda src:Image.open(OUT/src).size
 stories_page=((ROOT/'stories.html').read_text(encoding='utf8').replace('__STORIES__',stories_html)
               .replace('__N_THREADS__',stories_parts.words(len(storylines)).capitalize()).replace('__REVIEWED_STAMP__',reviewed_stamp))
 (OUT/'stories.html').write_text(fill(fill_text(stories_page),'stories',VER,N_STARS),encoding='utf8')
-# Home (work/home_parts.py): the first screen, three blocks (the sky, one story, a thread) and three facts about the
-# source; and what its sky draws, by the page itself.
+# Home (work/home_parts.py): the first screen, four blocks (the sky, one story, a thread, a finding) and three facts
+# about the source; and what its sky draws, by the page itself.
 import home_parts
 per_year_stories,thin_years=findings_parts.year_counts(stars)
 home_html=home_parts.render(years=[(y['year'],y['papers'],y['pages']) for y in years_index],thin=thin_years,newspapers=manifest['counts']['newspapers'],
@@ -1088,15 +1091,20 @@ home_html=home_parts.render(years=[(y['year'],y['papers'],y['pages']) for y in y
 tour=by_id[home_parts.TOUR_STORY]
 assert tour['kind'] and home_parts.TOUR_STORY in storyline_links, 'the tour follows a reviewed story told by a thread'
 home_hero=home_parts.hero(reviewed=len(stories),stories=N_STARS)
-home_blocks=home_parts.blocks(stories=N_STARS,story={'name':('' if tour['title'].startswith('The ') else 'The ')+tour['title'],'papers':tour['papers'],'days':tour['last']-tour['first']+1},threads=len(storylines))
+home_blocks=home_parts.blocks(stories=N_STARS,story={'name':('' if tour['title'].startswith('The ') else 'The ')+tour['title'],'papers':tour['papers'],'days':tour['last']-tour['first']+1},threads=len(storylines),
+    finding=findings_parts.HOME,findings=len(findings_parts.SKY))
 # What Home's sky draws (home_parts.sky_data): a sample of the stars with what the Telescope's three arrangements need,
 # the tour story's printings (day, town) and the thread that tells it (its reviewed stories in the order first printed).
 tour_obs=sorted((observations[m] for s in stories if s['id']==home_parts.TOUR_STORY for m in s['members']),key=lambda o:(o['date'],o['node']))
 tour_line=next(s for s in storylines if home_parts.TOUR_STORY in stories_parts.stars(s))
 home_data=home_parts.sky_data(stars,towns=tele_boot['towns'],topics=tele['topics'],families=tele['families'],
     prints=[[dnum(o['date']),towns[o['node']]['lat'],towns[o['node']]['lon'],towns[o['node']]['place'].split(',')[0]] for o in tour_obs],
-    thread={'name':tour_line['short'],'from':dnum(tour_line['chart']['from']),'to':dnum(tour_line['chart']['to']),'order':stories_parts._star_order(tour_line)[0]})
+    thread={'name':tour_line['short'],'from':dnum(tour_line['chart']['from']),'to':dnum(tour_line['chart']['to']),'order':stories_parts._star_order(tour_line)[0]},
+    finding=findings_parts.HOME)   # the finding the last block shows: its stars, by the finding's own search (findings_parts.home_finding)
 assert len(home_data['story']['prints'])==tour['prints'] and all(by_id[t]['kind'] for t in stories_parts._star_order(tour_line)[0]), "Home's story and thread are the tour's"
+# Home's last block opens a finding in the sky and says its number: it must be one of the findings the sky has, and
+# Home's sky must hold every story that finding counts.
+assert findings_parts.HOME['n'] in {f['n'] for f in findings_parts.SKY} and len(home_data['finding']['stories'])==len(findings_parts.HOME['stars'])>=20, "Home's finding is one of the sky's, with all its stories"
 home=(ROOT/'home.html').read_text(encoding='utf8').replace('__HOME_DATA__',json.dumps(home_data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 home=home.replace('__HOME__',home_html).replace('__HOME_HERO__',home_hero).replace('__HOME_BLOCKS__',home_blocks)
 (OUT/'index.html').write_text(fill(home,'home',VER,N_STARS),encoding='utf8')
@@ -1113,7 +1121,7 @@ def copy_with_assets(src,dest):
 shutil.rmtree(OUT/'notes',ignore_errors=True)   # notes/ is generated: start clean, so no stale file lingers
 copy_with_assets(ROOT.parent/'outputs/attention_pilot_report.html',OUT/'notes/attention')
 copy_with_assets(ROOT.parent/'outputs/reading_evidence_2026-11-03/reading_notebook.html',OUT/'notes/reading')
-for leftover in [m for m in ['__EAR_ADDRESS__','__N_FINDINGS__','__EMBARGO_WAVES__','__EMBARGO_NOTE__','__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
+for leftover in [m for m in ['__EAR_ADDRESS__','__FINDINGS_TOC__','__N_FINDINGS__','__EMBARGO_WAVES__','__EMBARGO_NOTE__','__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
                  for page in ['index.html','method.html','notes.html','findings.html','notebook.html','stories.html'] if m in (OUT/page).read_text(encoding='utf8')]:
     raise AssertionError('Unfilled placeholder '+leftover)
 assert '__FINDINGS__' not in (OUT/'findings.html').read_text(encoding='utf8') and '__NOTEBOOK__' not in (OUT/'notebook.html').read_text(encoding='utf8')
