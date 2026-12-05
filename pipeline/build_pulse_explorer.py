@@ -964,6 +964,9 @@ year_stamp=hashlib.sha256(b''.join(hashlib.sha256((years_dir/f'{y}.json').read_b
 # its address sends every old link on to the story or to the sky (work/pulses_moved.html). Its template,
 # work/pulse_explorer.html, is kept and no longer built.
 shutil.copyfile(ROOT/'pulses_moved.html',OUT/'pulses.html')
+# A short address for the Audio guide, easy to say and to pass on (the owner, 4 December 2026): the site's address and
+# "/ear" (GitHub Pages serves ear.html there). The page sends the visitor to the Telescope with the guide's opening card.
+shutil.copyfile(ROOT/'ear_way.html',OUT/'ear.html')
 (OUT/'data.json').write_text(json.dumps({'release_version':VER,'reviewed':reviewed_list},ensure_ascii=False,indent=2),encoding='utf8')
 # Listen: music from a year's newspapers (and, kept in the page, the radio's year dial). It reads the year files, and a
 # reviewed year's own file (reviewed/YEAR.json).
@@ -1020,7 +1023,7 @@ fill_text=lambda s:(s.replace('__N_STORIES__',f'{N_STARS:,}').replace('__N_MATCH
                      .replace('__N_ELIGIBLE__',f"{manifest['counts']['eligible_pages']:,}")   # the release's usable pages
                      .replace('__N_REVIEWED__',f'{len(stories):,}').replace('__N_TWINNED__',f'{len(paired):,}')
                      # the findings in the sky, and the example of a word's waves in How it works (findings_parts.FACTS)
-                     .replace('__N_FINDINGS__',str(len(findings_parts.SKY))).replace('__EMBARGO_WAVES__',findings_parts.FACTS['embargo_waves']).replace('__EMBARGO_NOTE__',findings_parts.FACTS['embargo_note'])
+                     .replace('__EAR_ADDRESS__',PAGES.split('//',1)[1]+'ear').replace('__N_FINDINGS__',str(len(findings_parts.SKY))).replace('__EMBARGO_WAVES__',findings_parts.FACTS['embargo_waves']).replace('__EMBARGO_NOTE__',findings_parts.FACTS['embargo_note'])
                      .replace('__N_TWINS_SHARED__',f'{sum(n>1 for n in twin_of.values()):,}').replace('__N_ALL_STARS__',f'{len(families)+len(stories):,}')
                      # the items the reviews read and did not admit (work/not_admitted.py), one row each
                      .replace('__N_NOT_ADMITTED__',f"{len((ROOT.parent/'outputs/not_admitted/not_admitted.csv').read_text(encoding='utf8').splitlines())-1:,}"))
@@ -1110,13 +1113,13 @@ def copy_with_assets(src,dest):
 shutil.rmtree(OUT/'notes',ignore_errors=True)   # notes/ is generated: start clean, so no stale file lingers
 copy_with_assets(ROOT.parent/'outputs/attention_pilot_report.html',OUT/'notes/attention')
 copy_with_assets(ROOT.parent/'outputs/reading_evidence_2026-11-03/reading_notebook.html',OUT/'notes/reading')
-for leftover in [m for m in ['__N_FINDINGS__','__EMBARGO_WAVES__','__EMBARGO_NOTE__','__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
+for leftover in [m for m in ['__EAR_ADDRESS__','__N_FINDINGS__','__EMBARGO_WAVES__','__EMBARGO_NOTE__','__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
                  for page in ['index.html','method.html','notes.html','findings.html','notebook.html','stories.html'] if m in (OUT/page).read_text(encoding='utf8')]:
     raise AssertionError('Unfilled placeholder '+leftover)
 assert '__FINDINGS__' not in (OUT/'findings.html').read_text(encoding='utf8') and '__NOTEBOOK__' not in (OUT/'notebook.html').read_text(encoding='utf8')
 assert '__STORIES__' not in (OUT/'stories.html').read_text(encoding='utf8')
 
-pages={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest() for name in ['index.html','telescope.html','pulses.html','radio.html','stories.html','exhibit.html','method.html','notes.html','findings.html','notebook.html','site.css','glass.js','story.js','radio.js','music.js','ear.js']}
+pages={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest() for name in ['index.html','telescope.html','pulses.html','ear.html','radio.html','stories.html','exhibit.html','method.html','notes.html','findings.html','notebook.html','site.css','glass.js','story.js','radio.js','music.js','ear.js']}
 # The radio's recorded voices (work/audio_render.py writes audio/ next to the pages; this build leaves it alone). Report
 # how many reviewed passages have a recording; a passage without one is read by the browser's voice on the Radio page, and introduced by the announcer elsewhere.
 audio_summary=None
