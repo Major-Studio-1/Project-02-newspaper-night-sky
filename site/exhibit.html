@@ -68,7 +68,8 @@ body:not(.kiosk) .touch{display:none}
 .sv-wall .sv-tools,.sv-wall .sv-closebar,.sv-wall .sv-listen,.sv-wall .sv-fold,.sv-wall .sv-foot,.sv-wall .sv-main,.sv-wall .sv-step,.sv-wall .sv-count,.sv-wall .sv-scan figcaption{display:none}
 .sv-wall.sv{font-size:1rem}.sv-wall .sv-tier a{text-decoration:none}
 .sv-wall .sv-tier{font-size:.88rem}.sv-wall h3.sv-title{font-size:1.75rem}.sv-wall .sv-facts{font-size:1.1rem}
-.sv-wall .sv-bar h4{font-size:.78rem}.sv-wall .sv-date{font-size:1.05rem;color:var(--ink)}
+.sv-wall .sv-bar h4{font-size:.78rem}.sv-wall .sv-date{font-size:1.05rem;line-height:1;color:var(--ink)}
+.sv-wall .sv-date:empty::before{content:"\00a0"}       /* the date's row keeps one height, with a date or without: the story is fitted before its days pass */
 .sv-wall .sv-lab{font-size:.84rem}.sv-wall .sv-key{font-size:.8rem}.sv-wall .sv-which{font-size:.98rem}
 .sv-wall blockquote{font-size:1.22rem;line-height:1.45}.sv-wall blockquote cite{font-size:.8rem}
 .sv-wall blockquote .lines{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:5}
