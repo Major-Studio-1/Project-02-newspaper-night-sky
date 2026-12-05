@@ -49,7 +49,7 @@ ABBR = [(r'\binst\.', 'instant'), (r'\bult\.', 'ultimo'), (r'\bviz\.', 'namely')
 # records them into the cache without touching the manifest or the packs. Then set READ_DATES = True and run manifest
 # and pack. Until then the switch stays off and the packs are what they were. (The browser's own voice, which reads a
 # matched story's words, reads figures its own way; radio.js clean() is not changed.)
-READ_DATES = False
+READ_DATES = True   # turned on 4 December 2026, once all 4,485 changed clips were recorded (`ahead`: 0 not recorded)
 MONTH_NAMES = r'(?:January|February|March|April|May|June|July|August|September|October|November|December)'
 AMOUNTS = (r'(?:dollars|pounds|men|acres|barrels|bushels|tons|hogsheads|yards|feet|miles|lbs|guineas|livres|sail|troops|prisoners|killed|bales|casks|'
            r'pieces|stand|rank|inhabitants|souls|persons|votes|copies|shares|weight|quintals|pipes|chests|bags|horses|cattle|regulars|militia|seamen|families)')
