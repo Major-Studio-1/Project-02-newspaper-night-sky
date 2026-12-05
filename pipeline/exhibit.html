@@ -3,137 +3,424 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Exhibition · Newspaper Night Sky</title>
-<meta name="description" content="Newspaper Night Sky for a large screen: a self-running loop of scenes from the telescope, two stories and the music.">
+<meta name="description" content="Newspaper Night Sky for a large screen: scenes that play by themselves, from the whole sky to one story, its page and its thread, and to what comes back with the year.">
 __SITE_HEAD__
 <style>
-:root{color-scheme:dark;--bg:#050711;--ink:#edf2ff;--muted:#a2afc8;--gold:#ffd27a;--serif:Georgia,"Iowan Old Style","Times New Roman",serif}
-*{box-sizing:border-box}html{font-size:clamp(16px,min(calc(8.1px + .465vw),calc(9.6px + 1.04vh)),24px)}body{font-size:1rem}
+/* The exhibition: the site on a wall or a kiosk, with nobody attending (5 December 2026; the first was of 9 November).
+   It is Home's sky moved by a clock instead of a thumb. A wall is a label and a picture, side by side (one above the
+   other on an upright wall). The label says which rung of the ladder this is, in the site's own sentence, and carries
+   the code that opens the same view on a phone; the picture is one of three things the site already has: Home's sky
+   (index.html?exhibit=1), the Telescope's sky with a finding's view (telescope.html?exhibit=1&finding=N), or a story
+   (story.js). The scenes are data the build writes (work/exhibit_parts.py).
+   One rem is 1.25% of the wall's width, or 2.22% of its height on a low wall: every length here is in rem, so a wall
+   of any size shows the same picture, and the framed pages are given the same root size for their own words. */
+:root{color-scheme:dark;--bg:#050711;--ink:#edf2ff;--muted:#a2afc8;--soft:#c6d0e4;--line:#28334c}
+html{font-size:min(1.25vw,2.22vh)}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-/* The screen is shared, never overlaid: the scene's frame takes the main part, and the band beside or below it holds the
-   scene dots, the caption and the QR code. Below the scene on most screens; a column on the right on very wide ones (from
-   19:9), where the sky's map leaves the sides empty. The band keeps one size, so the scene never jumps when the text changes. */
-body{display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) var(--band);--band:clamp(9.375rem,24vh,20.625rem)}
-main{grid-row:1;grid-column:1;min-height:0;min-width:0}
-#stage{display:block;width:100%;height:100%;border:0;background:var(--bg)}
-.band{grid-row:2;grid-column:1;position:relative;display:flex;align-items:center;gap:2.4vw;padding:1.4vh 2.6vw;min-height:0;min-width:0;overflow:hidden;
-  background:#050711;border-top:1px solid #ffffff17}
-.info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.6vh;height:100%}
-.caption{min-width:0;transition:opacity .8s ease}.caption.hide{opacity:0}
-.caption .count{margin:0 0 .4vh;color:var(--gold);font:600 clamp(.6875rem,.8vw,1.25rem)/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.caption h1{margin:0 0 .5vh;font:400 clamp(1.3125rem,2.2vw,3.5rem)/1.1 var(--serif);letter-spacing:-.01em}
-.caption p#text{margin:0;color:#c6d0e4;font-size:clamp(.875rem,1.15vw,1.875rem);line-height:1.42;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.qr{flex:none;display:flex;align-items:center;gap:1vw;transition:opacity .8s;pointer-events:none}
-.qr svg{display:block;height:calc(var(--band) - 5vh);max-height:13.125rem;width:auto;aspect-ratio:1;background:#fff;border-radius:.375rem}
-.qr span{max-width:9vw;color:var(--muted);font-size:clamp(.6875rem,.8vw,1.125rem);line-height:1.35}.qr.hide{opacity:0}
-.dots{display:flex;gap:.2vw;margin-left:-.5vw}
-.dots button{display:grid;place-items:center;width:clamp(1.625rem,1.6vw,2.75rem);height:clamp(1.625rem,1.6vw,2.75rem);padding:0;border:0;border-radius:50%;background:none;cursor:pointer}.dots button::before{content:"";width:clamp(.4375rem,.5vw,.75rem);height:clamp(.4375rem,.5vw,.75rem);border-radius:50%;background:#ffffff40;transition:background .2s}.dots button:hover::before{background:#ffffff99}.dots button[aria-current="true"]::before{background:var(--gold)}
-.dots button:focus-visible{outline:.125rem solid var(--gold);outline-offset:.125rem}
-.explore{position:absolute;inset:0;display:none;place-items:center;padding:0 3vw;background:#050711;color:var(--muted);font-size:clamp(.8125rem,1vw,1.375rem);text-align:center}.explore.show{display:grid}
-@media(min-aspect-ratio:19/9){
-  body{grid-template-rows:100%;grid-template-columns:minmax(0,1fr) var(--side);--side:min(30vw,40rem)}
-  .band{grid-row:1;grid-column:2;flex-direction:column;align-items:stretch;justify-content:center;gap:4vh;padding:5vh 2.2vw;border-top:0;border-left:1px solid #ffffff17}
-  .info{flex:none;height:auto}.caption p#text{-webkit-line-clamp:9}.qr svg{height:auto;width:clamp(5.625rem,7vw,10.625rem);max-height:none}.qr span{max-width:none}
+*{box-sizing:border-box}p,h1,ol{margin:0}
+.wall{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);cursor:default}
+.picture{position:relative;min-width:0;min-height:0;overflow:hidden}
+/* The pictures lie one over the other; the one of the scene is shown. Nothing in them takes a touch: a touch is the wall's. */
+.layer{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;pointer-events:none;background:var(--bg);transition:opacity 1.1s ease,visibility 0s 1.1s}
+.layer.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+#story{display:flex;align-items:center;padding:2.2rem 2.6rem 2.2rem 1rem}
+/* ---- The label ---- */
+.label{display:flex;flex-direction:column;min-width:0;min-height:0;padding:2.1rem 1.6rem 1.7rem 3.2rem;transition:transform 2s ease}
+.name{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .5rem;font-size:.9rem;color:var(--ink)}
+.name svg{width:1.2rem;height:1.2rem;color:#8ccfff;flex:none}.name b{font-weight:600;white-space:nowrap}.name span{color:var(--muted);font-size:.86rem;white-space:nowrap}
+/* The words of a scene are measured in --u, one rem: where a wall's shape or a longer sentence leaves them too little
+   room, the page makes --u a little smaller until they fit (fitWords), so that nothing is ever written over anything. */
+.words{--u:1rem;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:.8rem 0;transition:opacity .42s ease}
+.words.out{opacity:0}
+.k{font-size:calc(.8*var(--u));letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:calc(.6*var(--u))}.k:empty{display:none}
+.label h1{font-size:calc(3.3*var(--u));line-height:1.07;font-weight:500;letter-spacing:-.022em;text-wrap:balance;margin-bottom:calc(1.05*var(--u))}
+.label h1.long{font-size:calc(2.25*var(--u));line-height:1.14;letter-spacing:-.015em}
+.label h1 .by{display:block}
+.s{font-size:calc(1.42*var(--u));line-height:1.42;color:var(--soft);text-wrap:pretty;max-width:24em}
+.s.long{font-size:calc(1.2*var(--u));line-height:1.45}
+.x{margin-top:calc(1.3*var(--u));font-size:calc(1.02*var(--u));line-height:1.45;color:var(--soft)}.x:empty{display:none}
+.x b{color:var(--ink);font-weight:600}
+/* the two tiers of evidence, as on Home's first screen: each with the colour its stars have */
+.tiers{display:grid;gap:calc(.35*var(--u))}.tiers>span{display:flex;align-items:flex-start;gap:calc(.55*var(--u))}
+.tiers i{flex:none;width:calc(.7*var(--u));height:calc(.7*var(--u));border-radius:50%;margin-top:.42em}
+/* the three arrangements and which one the sky is in: Home's control, here a sign and not a button */
+.ways{display:inline-flex;gap:calc(.25*var(--u));padding:calc(.25*var(--u));border:1px solid #2a3550;border-radius:62rem;background:#0b1222cc;margin-bottom:calc(.8*var(--u))}
+.ways span{padding:calc(.28*var(--u)) var(--u);border-radius:62rem;font-size:var(--u);color:var(--muted)}
+.ways span.on{background:var(--ink);color:#050711;font-weight:650}
+/* a thread's stories in the order first printed: their numbers are the picture's, and they come as the picture's do */
+.steps{list-style:none;padding:0;display:grid;gap:calc(.18*var(--u));font-size:calc(.9*var(--u));line-height:1.35}
+.steps li{display:grid;grid-template-columns:calc(1.5*var(--u)) minmax(0,1fr) auto;align-items:baseline;gap:calc(.55*var(--u));color:var(--ink);opacity:0;animation:step .5s ease forwards;animation-delay:calc(1.2s + var(--j) * .42s)}
+.steps b{display:grid;place-items:center;width:calc(1.3*var(--u));height:calc(1.3*var(--u));border-radius:50%;background:#ffe9c2;color:#050711;font-size:calc(.72*var(--u));font-weight:700;align-self:center}
+.steps span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.steps i{font-style:normal;color:var(--muted);font-size:calc(.82*var(--u));white-space:nowrap}
+@keyframes step{to{opacity:1}}
+/* the foot: the code for the same view on a phone, the site's name for those who do not scan, and the source */
+.foot{display:flex;align-items:flex-end;gap:1.1rem;margin-top:.9rem}
+.qr{flex:none;width:8.4rem;height:8.4rem;padding:.4rem;background:#fff;border-radius:.4rem}.qr svg{display:block;width:100%;height:100%}.qr:empty{display:none}
+.about{min-width:0;font-size:.82rem;line-height:1.4;color:var(--muted)}
+.about .go{color:var(--ink);font-size:.98rem;font-weight:600}.about .url{font-size:.98rem;color:var(--soft);margin-bottom:.45rem}
+.touch{margin-top:.9rem;font-size:.9rem;color:var(--muted)}.touch b{color:var(--ink);font-weight:600}
+body:not(.kiosk) .touch{display:none}
+.dots{display:flex;align-items:center;gap:.42rem;margin-top:1.15rem;min-height:.6rem}
+.dots i{width:.5rem;height:.5rem;border-radius:50%;background:#ffffff33}.dots i.on{background:var(--ink)}.dots i.gap{width:.9rem;height:0;background:none}
+.dots span{margin-left:.6rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* ---- A story at a wall's size: what the site's story view shows, without its buttons ---- */
+.sv-wall{width:100%;max-height:100%;overflow:hidden}
+.sv-wall .sv-tools,.sv-wall .sv-closebar,.sv-wall .sv-listen,.sv-wall .sv-fold,.sv-wall .sv-foot,.sv-wall .sv-main,.sv-wall .sv-step,.sv-wall .sv-count,.sv-wall .sv-scan figcaption{display:none}
+.sv-wall.sv{font-size:1rem}.sv-wall .sv-tier a{text-decoration:none}
+.sv-wall .sv-tier{font-size:.88rem}.sv-wall h3.sv-title{font-size:1.75rem}.sv-wall .sv-facts{font-size:1.1rem}
+.sv-wall .sv-bar h4{font-size:.78rem}.sv-wall .sv-date{font-size:1.05rem;color:var(--ink)}
+.sv-wall .sv-lab{font-size:.84rem}.sv-wall .sv-key{font-size:.8rem}.sv-wall .sv-which{font-size:.98rem}
+.sv-wall blockquote{font-size:1.22rem;line-height:1.45}.sv-wall blockquote cite{font-size:.8rem}
+.sv-wall blockquote .lines{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:5}
+.sv-wall .sv-note{font-size:1rem}.sv-wall .sv-note b{font-size:.74rem}
+.sv-wall .sv-ev{grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:1.2rem}
+.sv-wall .sv-scan img{max-height:var(--scan,12.5rem);object-fit:cover;object-position:top}
+.sv-wall.tight .sv-note{display:none}       /* what does not fit is left out whole, never cut through a line (storyFit) */
+/* ---- An upright wall: the picture above; under it the label, its words on the left and its code on the right ---- */
+@media(max-aspect-ratio:1/1){
+  html{font-size:max(12px,min(2.4vw,1.4vh))}       /* 12px: a phone held upright is the smallest such wall */
+  .wall{grid-template-columns:none;grid-template-rows:minmax(0,54fr) minmax(0,46fr)}
+  .picture{grid-row:1}
+  .label{grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) 11rem;grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:2.2rem;padding:1.5rem 2.4rem 1.4rem}
+  .name{grid-column:1/-1}.words{grid-column:1;grid-row:2;padding:.7rem 0}
+  .foot{grid-column:2;grid-row:2;flex-direction:column;align-items:flex-start;align-self:center;gap:.8rem;margin:0}
+  .touch{grid-column:1/-1;grid-row:3;margin-top:.5rem}.dots{grid-column:1/-1;grid-row:4;margin-top:.8rem}
+  #story{padding:2rem 2.4rem}
 }
-@media(max-width:720px){body{--band:clamp(8.75rem,30vh,15rem)}.qr{display:none}}
+/* a phone needs no code for a phone: the words take the label's whole width, and the source stands under them */
+@media(max-width:720px){
+  .qr,.about .go,.about .url{display:none}
+  .label{grid-template-columns:minmax(0,1fr);padding:1.2rem 1.6rem 1rem}.foot{grid-column:1;grid-row:3;align-self:auto;margin-top:.6rem}.touch{grid-row:4}.dots{grid-row:5}
+}
+/* ---- A visitor exploring (a touch): the live site in the whole screen, and the way back ---- */
+#live{position:fixed;left:0;top:0;width:100%;height:calc(100% - 4.2rem);z-index:5;display:none;border:0;background:var(--bg)}
+.back{position:fixed;left:0;right:0;bottom:0;height:4.2rem;z-index:6;display:none;align-items:center;gap:1.4rem;padding:0 1.6rem;background:#0b1222;border-top:1px solid #33415f;font-size:1.05rem;color:var(--soft)}
+.back button{flex:none;font:inherit;font-weight:650;font-size:1.1rem;color:#050711;background:var(--ink);border:0;border-radius:62rem;padding:.55rem 1.5rem;cursor:pointer}
+.back button:focus-visible{outline:.15rem solid #8ccfff;outline-offset:.15rem}
+.back .left{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+body.exploring #live{display:block}body.exploring .back{display:flex}body.exploring .wall{visibility:hidden}
+/* a link that leaves the site does not open on a kiosk: its code is shown instead */
+.away{position:fixed;right:1.4rem;bottom:5.4rem;z-index:7;display:none;align-items:center;gap:1rem;max-width:30rem;padding:1rem 1.2rem;background:#0b1222;border:1px solid #33415f;border-radius:.8rem;box-shadow:0 .6rem 2rem #000a;font-size:.95rem;color:var(--soft)}
+.away.show{display:flex}.away .qr{width:7rem;height:7rem}.away b{display:block;color:var(--ink);font-weight:600;margin-bottom:.2rem}.away span{overflow-wrap:anywhere}
+/* ---- Before it starts ---- */
 .start{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,#101b32,#050711 70%);cursor:pointer}
-.start h1{margin:0;font:400 clamp(2.125rem,4.4vw,6rem)/1.1 var(--serif)}.start p{color:var(--muted);font-size:clamp(.9375rem,1.3vw,1.75rem);margin:2vh 0 0}
-.start small{display:block;margin-top:3vh;color:#6f7d99;font-size:clamp(.75rem,.9vw,1.125rem)}
-.start.gone{display:none}.start:focus-visible{outline:.1875rem solid var(--gold);outline-offset:-.625rem}
+.start h1{margin:0;font:500 5rem/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.02em}.start p{color:var(--soft);font-size:1.5rem;margin:1.2rem 0 0}
+.start small{display:block;margin-top:2.4rem;color:#6f7d99;font-size:.9rem}
+.start.gone{display:none}.start:focus-visible{outline:.2rem solid #8ccfff;outline-offset:-.6rem}
 body.still,body.still *{cursor:none!important}
-@media(max-width:720px){.caption{max-width:none;left:.75rem!important;right:.75rem!important}.qr{display:none}}
+@media(prefers-reduced-motion:reduce){.layer,.layer.on,.words,.label{transition:none}.steps li{animation:none;opacity:1}}
 </style>
 </head>
 <body>
-<main><iframe id="stage" title="Exhibition scene" allow="autoplay; fullscreen"></iframe></main>
-<footer class="band" id="band"><div class="info"><nav class="dots" id="dots" aria-label="Scenes"></nav>
-<div class="caption hide" id="caption" aria-live="polite"><p class="count" id="count"></p><h1 id="title"></h1><p id="text"></p></div></div>
-<div class="qr hide" id="qr" aria-hidden="true"><span id="qr-text">Continue on your phone</span></div>
-<div class="explore" id="explore">Exploring · the tour returns after a minute without a touch</div></footer>
-<div class="start" id="start" role="button" tabindex="0"><div><h1>Newspaper Night Sky</h1><p>American newspapers, 1770–1810. Touch to begin.</p>
-<small>Staff keys: F full screen · Space pause · ← → scene · M sound on or off</small></div></div>
+<div class="wall" id="wall">
+  <aside class="label" id="label" aria-label="What the picture shows">
+    <p class="name"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2l1.9 6.6L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.4z"/></svg><b id="name"></b> <span id="about"></span></p>
+    <div class="words out" id="words" aria-live="polite"><p class="k" id="k"></p><h1 id="h"></h1><p class="s" id="s"></p><div class="x" id="x"></div></div>
+    <div class="foot">
+      <div class="qr" id="qr" aria-hidden="true"></div>
+      <div class="about"><p class="go">This view, on your phone</p><p class="url" id="url"></p><p id="source"></p></div>
+    </div>
+    <p class="touch"><b>Touch the screen</b> to explore this view yourself.</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </aside>
+  <main class="picture" id="picture">
+    <iframe class="layer" id="home" title="The sky of the home page" tabindex="-1"></iframe>
+    <iframe class="layer" id="sky" title="The Telescope's sky" tabindex="-1"></iframe>
+    <iframe class="layer" id="listen" title="Listen: the year's music" tabindex="-1" allow="autoplay"></iframe>
+    <div class="layer" id="story"><div class="sv-wall" id="story-view"></div></div>
+  </main>
+</div>
+<iframe id="live" title="Newspaper Night Sky, the site"></iframe>
+<div class="back" id="backbar"><button type="button" id="back">← Back to the exhibition</button><span>You are exploring the site itself. The exhibition comes back after a minute without a touch.</span><span class="left" id="left"></span></div>
+<div class="away" id="away" role="status"><div class="qr" id="away-qr" aria-hidden="true"></div><div><b>This opens outside the exhibition.</b><span id="away-url"></span></div></div>
+<div class="start" id="start" role="button" tabindex="0"><div><h1 id="start-name"></h1><p id="start-about"></p>
+<small>Touch to begin · staff keys: F full screen · Space pause · ← → scene · S sound</small></div></div>
 <script type="application/json" id="exhibit-data">__EXHIBIT_DATA__</script>
 <script src="lib/qrcode.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'"></script>
+<script src="story.js"></script>
 <script>
 (() => {
 'use strict';
-// The exhibition director: a loop of scenes, each one of the site's pages in its exhibition mode (?exhibit=1), shown in a
-// frame with a large caption and a QR code for the same view on a phone. A touch inside a scene pauses the loop for
-// exploring; a minute without a touch brings the tour back. The caption and the code have a band of their own beside or
-// below the scene, so they never cover it; the page reloads itself once a day. Sound needs one touch first, unless the browser allows it (kiosk: start Chrome
-// with --autoplay-policy=no-user-gesture-required).
+// The exhibition's director. A round is DATA.scenes, in order, each for its seconds; then it begins again.
+//   - A scene's picture is made ready behind the one in view and then takes its place, so the wall is never blank. A
+//     picture that cannot be made ready is passed over; if none can, the page starts afresh.
+//   - Home's sky stays loaded for the whole round and is moved from part to part by the fragment of its address. The
+//     Telescope is loaded for its scene, a scene ahead, and let go afterwards. A story is opened here, by story.js.
+//   - Silent, unless the staff turn the sound on (the key S, or ?sound=1 where the browser lets sound begin by itself).
+//     Then it sounds what the site sounds and nothing else: the story's days as they pass (a tick a day, a note a
+//     printing; work/ear.js), a recorded voice reading the printing the story shows (work/radio.js, as Read aloud does),
+//     and one more scene at the end of the round, the year's music (Listen). No scene needs its sound to be understood.
+//   - A touch (or a click) gives the visitor the site itself, at the view the scene shows, which is the address the
+//     scene's code opens; a bar under it leads back, and a minute without a touch brings the round back by itself.
+//     A link that leaves the site does not open: its code is shown.
+//   - Staff: F full screen, Space pause, the arrow keys for the scene, S sound. ?autostart=1 starts without a touch, ?scene=4
+//     starts at a scene, ?kiosk=1 writes "Touch the screen" on the label (it is written anyway on a touch screen).
+//   - The page starts afresh every night at four, and whenever a scene has not come for much too long.
 const $ = id => document.getElementById(id);
-const DATA = JSON.parse($('exhibit-data').textContent), SCENES = DATA.scenes;
-const params = new URLSearchParams(location.search);
-const IDLE = 60000;
-let index = Math.max(0, Math.min(SCENES.length - 1, Number(params.get('scene')) - 1 || 0)), timer = 0, endsAt = 0, left = 0, paused = false, exploringUntil = 0, muted = false, watchdog = 0;
+const DATA = JSON.parse($('exhibit-data').textContent), params = new URLSearchParams(location.search);
+let SCENES = DATA.scenes.slice(), N = SCENES.length, sound = false;      // with the sound on the round has one more scene, the music
+const IDLE = 60, FADE = 1100, wait = ms => new Promise(r => setTimeout(r, ms));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const home = $('home'), sky = $('sky'), listen = $('listen'), LAYERS = {home, sky, listen, story: $('story')};
+let at = Math.max(0, Math.min(N - 1, (Number(params.get('scene')) || 1) - 1)), gen = 0, timer = 0, endsAt = 0, left = 0, paused = false, exploring = false, begun = false;
+let lastScene = performance.now(), misses = 0, rounds = 0;
+let was = null; try { was = sessionStorage.getItem('nns-exhibit'); } catch {}       // 'on' or 'sound': this tab was showing the exhibition before it started afresh
+// What happened, for whoever looks after the screen (window.Exhibit.log): the last few hundred lines.
+const log = [], note = (what, more) => { log.push({s: Math.round(performance.now() / 1000), scene: SCENES[at].id, what, ...more}); if (log.length > 400) log.shift(); };
+addEventListener('error', e => note('error', {msg: String(e.message || e)}));
+addEventListener('unhandledrejection', e => note('error', {msg: String(e.reason)}));
 
-SCENES.forEach((s, k) => {   // a dot per scene: click one to go there (the tour carries on from it)
-  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Scene ${k + 1}: ${s.title}`); b.title = s.title;
-  b.addEventListener('click', () => { exploringUntil = 0; $('explore').classList.remove('show'); paused = false; show(k); }); $('dots').append(b);
-});
-function qr(url) {
-  const box = $('qr'); box.querySelector('svg')?.remove();
-  if (typeof qrcode !== 'function') { box.classList.add('hide'); return; }   // offline: no code
-  const q = qrcode(0, 'M'); q.addData(url); q.make();
-  box.insertAdjacentHTML('afterbegin', q.createSvgTag({cellSize: 4, margin: 2, scalable: true}));
+// ---- The label's fixed lines ----
+$('name').textContent = $('start-name').textContent = DATA.name; $('about').textContent = '· ' + DATA.about; $('start-about').textContent = DATA.about + '.';
+$('source').innerHTML = DATA.source;       // the footer's own sentence, with its italics
+if (params.get('kiosk') === '1' || matchMedia('(any-pointer: coarse)').matches) document.body.classList.add('kiosk');
+let dots = [];
+function setRound() {       // the scenes of a round, and a dot for each, in their groups
+  SCENES = sound && DATA.music ? [...DATA.scenes, DATA.music] : DATA.scenes.slice(); N = SCENES.length; if (at >= N) at = 0;
+  const groups = sound && DATA.music ? [...DATA.groups, 1] : DATA.groups, box = $('dots'), mark = box.querySelector('span') || el('span'); box.replaceChildren();
+  for (const [g, n] of groups.entries()) { if (g) box.append(el('i', 'gap')); for (let j = 0; j < n; j++) box.append(el('i')); }
+  box.append(mark); dots = [...box.querySelectorAll('i:not(.gap)')]; dots.forEach((d, k) => d.classList.toggle('on', k === at));
 }
-function show(i) {
-  index = (i + SCENES.length) % SCENES.length; const s = SCENES[index];
-  $('caption').classList.add('hide'); $('qr').classList.add('hide');
-  clearTimeout(watchdog); watchdog = setTimeout(() => go(1), 25000);   // a scene that does not load is skipped
-  $('stage').src = s.url;
-  [...$('dots').children].forEach((d, k) => d.setAttribute('aria-current', String(k === index)));
-  setTimeout(() => {
-    $('count').textContent = `${index + 1} of ${SCENES.length}`; $('title').textContent = s.title; $('text').textContent = s.text;
-    const c = $('caption'); c.className = 'caption hide';
-    qr(DATA.pages + s.link); $('qr').className = 'qr hide';
-    requestAnimationFrame(() => { c.classList.remove('hide'); $('qr').classList.remove('hide'); });   // the whole scene long, in its band
-  }, 900);
-  schedule(s.seconds * 1000);
+function code(box, url) {       // a code for an address; without the library (offline, and it did not load) no code
+  box.replaceChildren(); if (typeof qrcode !== 'function') return;
+  try { const q = qrcode(0, 'M'); q.addData(url); q.make(); box.innerHTML = q.createSvgTag({cellSize: 4, margin: 0, scalable: true}); } catch (e) { note('error', {msg: 'code: ' + e}); }
 }
-function schedule(ms) { clearTimeout(timer); left = ms; endsAt = performance.now() + ms; if (!paused) timer = setTimeout(() => go(1), ms); }
-function go(step) { show(index + step); }
+
+// ---- The framed pages are set by the wall's measure: they take its root font size, and are told so ----
+// Listen's own exhibition look was made for a frame as wide as the screen, with its name over it (9 November 2026). In
+// this frame the label carries the name and the sentence, so the page shows its picture alone: the date, what sounds
+// now, and the newspapers' rows, a little larger than the wall's measure, since the picture's words are small ones.
+// (The build checks that Listen still has the parts named here: work/exhibit_parts.py.)
+// (1.15: more, and on a wide wall the picture would take itself for a phone's, which it draws another way.)
+const LOOK = {listen: {scale: 1.15, css: `body.exhibit .head,body.exhibit .touch{display:none!important}
+body.exhibit .radio{max-width:none;margin:0;padding:1.8rem 2.3rem 1.8rem .9rem;min-height:100vh;box-sizing:border-box;display:grid;align-content:center}
+body.exhibit .station{border:0;background:none;box-shadow:none;padding:0}
+body.exhibit .mcard{grid-template-columns:minmax(0,1fr);grid-template-areas:"date" "what" "view";gap:.4rem}
+body.exhibit .m-date{font-size:1.9rem}body.exhibit .m-what{font-size:.9rem;line-height:1.45}
+body.exhibit .m-view{margin-top:.6rem}body.exhibit .m-view canvas{height:calc(100vh - 13rem)}`}};
+function dress(frame) {
+  try { const d = frame.contentDocument; if (!d || !d.documentElement || frame.contentWindow.location.href === 'about:blank') return;
+    const look = LOOK[frame.id];
+    d.documentElement.style.fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) * (look ? look.scale : 1) + 'px';
+    if (look && !d.getElementById('wall-look')) { const st = d.createElement('style'); st.id = 'wall-look'; st.textContent = look.css; d.head.append(st); }
+    frame.contentWindow.dispatchEvent(new Event('resize')); } catch {}
+}
+addEventListener('resize', () => { dress(home); dress(sky); dress(listen); if (storyView) storyFit(); if (begun) fitWords(); });
+for (const f of [home, sky, listen]) f.addEventListener('load', () => { dress(f); try { f.contentWindow.addEventListener('error', e => note('error', {msg: f.id + ': ' + (e.message || e)})); } catch {} });
+
+// ---- Home's sky: loaded once, moved from part to part by the fragment of its address ----
+let homeLoaded = null;
+function homeReady() {
+  if (!homeLoaded) homeLoaded = new Promise((done, fail) => {
+    home.addEventListener('load', () => done(true), {once: true}); home.addEventListener('error', () => fail(new Error('Home did not load')), {once: true});
+    home.src = `index.html?exhibit=1&sky=${DATA.sky}`;
+  });
+  return homeLoaded;
+}
+function homePart(at) { const w = home.contentWindow; w.location.replace(w.location.pathname + w.location.search + (at || '#')); }
+// ---- A framed page of its own (the Telescope's sky; Listen's music): loaded for its scene and let go after it. The
+// Telescope is loaded a scene ahead: its stars need a moment after the page. Listen is loaded when its scene comes,
+// since its music begins with the page. ----
+const PAGE = {sky: {frame: sky, view: '', ready: null, settle: 2500, leaving: 0}, listen: {frame: listen, view: '', ready: null, settle: 700, leaving: 0}};
+function pageReady(pic, view) {
+  const p = PAGE[pic]; clearTimeout(p.leaving);
+  if (p.view !== view) { p.view = view; p.ready = new Promise(done => {
+    // the frame may still be on its way to the empty page it was sent to after its last scene: that arrival is not this one
+    const on = () => { let href = 'about:blank'; try { href = p.frame.contentWindow.location.href; } catch {} if (href === 'about:blank') return; p.frame.removeEventListener('load', on); wait(p.settle).then(() => done(true)); };
+    p.frame.addEventListener('load', on); p.frame.src = view;
+  }); }
+  return p.ready;
+}
+function pageGone(pic) {
+  const p = PAGE[pic]; if (!p.view) return; p.view = ''; p.ready = null; clearTimeout(p.leaving);
+  if (pic !== 'listen') { p.frame.src = 'about:blank'; return; }
+  // The music ends as it does on Listen: it stops playing (the page's own key in the exhibition, Space) and what rings,
+  // rings out; then its page goes. A page that is taken away while it sounds ends with a click.
+  try { const w = p.frame.contentWindow, on = w.document.getElementById('m-play'); if (on && on.getAttribute('aria-pressed') === 'true') w.document.dispatchEvent(new w.KeyboardEvent('keydown', {key: ' ', bubbles: true, cancelable: true})); } catch {}
+  p.leaving = setTimeout(() => { try { p.frame.contentWindow.Music.setLevel(0); } catch {} p.leaving = setTimeout(() => { if (!p.view) p.frame.src = 'about:blank'; }, 400); }, 2400);
+}
+// ---- A story: opened here; its days pass again and again ----
+let storyLoop = 0, storyView = null;
+async function storyReady(s) {
+  if (!window.Story) return false;
+  const box = $('story-view'), v = await Story.open(box, s.story, {year: s.year}); if (!v) return false;
+  // the opening of the passage ends on a whole line
+  const bq = box.querySelector('blockquote'); if (bq && bq.firstChild && bq.firstChild.nodeType === 3) { const lines = el('span', 'lines'); lines.append(bq.firstChild); bq.prepend(lines); }
+  for (const a of box.querySelectorAll('a')) a.setAttribute('tabindex', '-1');
+  for (const img of box.querySelectorAll('img')) img.addEventListener('load', storyFit);
+  storyView = v; storyFit(); return true;
+}
+// The story keeps within its frame, whatever the wall's shape and however many newspapers printed it. The scan gives
+// way first (it shows the top of the passage either way); then the whole story is drawn a little smaller; then the
+// scan gives way again; last, the note on the printing is left out. Nothing is cut through a line.
+const STORY_FITS = (() => { const t = [];
+  for (let h = 12.5; h >= 9; h -= .5) t.push([h, 1]);
+  for (let z = .95; z > .79; z -= .05) t.push([9, z]);
+  for (let h = 8.5; h >= 6; h -= .5) t.push([h, .8]);
+  for (let z = .75; z > .59; z -= .05) t.push([6, z]);
+  return t; })();
+function storyFit() {
+  const box = $('story-view'), over = () => box.scrollHeight > box.clientHeight + 1;
+  box.classList.remove('tight');
+  for (const [h, z] of STORY_FITS) { box.style.setProperty('--scan', h + 'rem'); box.style.zoom = z.toFixed(2); if (!over()) return; }
+  box.classList.add('tight'); if (over()) note('story cut', {msg: 'the story does not fit its frame'});
+}
+function storyPlay() { clearInterval(storyLoop); if (!storyView) return; storyView.start(); storyLoop = setInterval(() => { if (storyView) storyView.start(); }, 16000); }
+function storyRest() { clearInterval(storyLoop); storyLoop = 0; hush(); if (storyView) { try { storyView.stop(); } catch {} } }
+
+// ---- Sound: none, unless the staff turn it on. What sounds is the site's own, and each sound has its picture. ----
+let soundScripts = null, reading = '';
+const script = src => new Promise((done, fail) => { const t = el('script'); t.src = src; t.onload = () => done(); t.onerror = () => fail(new Error(src + ' did not load')); document.head.append(t); });
+const audible = () => sound && !!window.Radio && Radio.unlocked;       // the browser lets a page sound only after a touch, or where a kiosk is started so
+const playable = s => s !== DATA.music || audible();       // the music's scene is for a wall that sounds; one that cannot sound yet goes past it
+// A voice that is reading fades (no hand on the record: the wall moves on by itself), and the town's sound under it stops.
+function hush() { try { if (window.Radio) { if (reading) Radio.live.fade(reading); Radio.stop(true); } } catch {} reading = ''; }
+async function setSound(on) {
+  if (on === sound) return;
+  if (on) { try { await (soundScripts = soundScripts || script('radio.js').then(() => script('ear.js'))); } catch (e) { soundScripts = null; note('error', {msg: String(e)}); return; } try { Radio.unlock(); } catch {} }
+  const music = sound && SCENES[at] === DATA.music;
+  sound = on; note(on ? 'sound on' : 'sound off'); setRound(); status(); remember();
+  if (!on) { hush(); if (begun && !exploring && (music || SCENES[at].pic === 'story')) show(music ? 0 : at); }      // the scene that was sounding begins again, silent
+}
+// The story's scene with the sound on: its days are heard as they pass, once; then a recorded voice reads the printing
+// the story shows (the announcer says its town, month and year first), and the round goes on when it has read. Where
+// that cannot be (no recording, or the browser does not let the page sound), the scene is the silent one.
+async function storyAloud(my, s) {
+  const v = storyView; clearInterval(storyLoop); if (!v) return;
+  let read = false, days = 0;
+  try {
+    days = Story.plan(v.story).seconds; await v.start(true); await wait(days * 1000 + 1200);
+    if (my !== gen) return;
+    const R = Radio, st = v.story, p = st.printings.find(x => x.check === 'faithful') || st.printings[0], paper = st.paper(p.lccn);      // the printing the story opens on
+    await R.live.clips.load(); if (my !== gen) return;
+    if (audible() && R.live.clips.has('p:' + p.oid)) {       // on a wall only a recorded voice reads
+      const town = R.town(paper.place), dt = new Date(p.date + 'T00:00:00Z'), host = [...(town ? ['a:town:' + town] : []), 'a:month:' + (dt.getUTCMonth() + 1), 'a:year:' + dt.getUTCFullYear()];
+      const said = (town || 'Unknown town') + ' · ' + dt.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}) + ' — ' + paper.name;
+      const key = reading = 'exhibit:' + p.oid; note('reading');
+      read = await R.live.play(key, p.excerpt, {label: said, words: said, clips: [...host, 'p:' + p.oid], host, town, war: false, lead: '', cut: 0});
+      if (reading === key) { reading = ''; if (!R.live.count) R.stop(true); }
+    }
+  } catch (e) { note('error', {msg: 'reading: ' + e}); }
+  if (my !== gen || exploring) return;
+  const more = read ? 2500 : Math.max(8, s.seconds - days) * 1000;       // it has read: the round goes on. It has not: the rest of the scene's own time, the days passing again
+  if (!read) storyPlay();
+  if (paused) { left = more; endsAt = performance.now() + more; } else schedule(more);
+}
+
+const ready = s => s.pic === 'home' ? homeReady().then(() => { homePart(s.at); return true; }) : PAGE[s.pic] ? pageReady(s.pic, s.view) : storyReady(s);
+function ahead(s) {       // what the next scene needs is fetched while this one is on the wall
+  if (s.pic === 'sky') pageReady(s.pic, s.view).catch(() => {});
+  else if (s.pic === 'story' && window.Story) Story.load(s.story, {year: s.year}).catch(() => {});
+}
+
+// ---- The label of a scene ----
+function words(s) {
+  $('k').textContent = s.k || '';
+  const h = $('h'); h.textContent = s.h; h.classList.toggle('long', !s.tiers && (s.h.length > 34 || !!s.steps)); if (s.by) h.append(el('span', 'by', s.by));   // a long heading, or one over a list, is set smaller
+  $('s').textContent = s.s; $('s').classList.toggle('long', s.s.length > 170);
+  const x = $('x'); x.replaceChildren();
+  if (s.tiers) { const box = el('div', 'tiers'); for (const [colour, markup] of s.tiers) { const row = el('span'), dot = el('i'), text = el('span'); dot.style.background = colour; text.innerHTML = markup; row.append(dot, text); box.append(row); } x.append(box); }
+  if (s.ways) { const sign = el('div', 'ways'); s.ways.names.forEach((n, j) => sign.append(el('span', j === s.ways.on ? 'on' : '', n))); const cap = el('p'); cap.append(el('b', '', s.ways.names[s.ways.on] + ':'), ' ' + s.ways.cap); x.append(sign, cap); }
+  if (s.steps) { const list = el('ol', 'steps'); s.steps.forEach(([title, day], j) => { const li = el('li'); li.style.setProperty('--j', j); li.append(el('b', '', String(j + 1)), el('span', '', title), el('i', '', day)); list.append(li); }); x.append(list); }
+  const url = DATA.pages + s.link; code($('qr'), url); $('url').textContent = new URL(url).host;
+  dots.forEach((d, k) => d.classList.toggle('on', k === at)); status();
+  fitWords(); $('words').classList.remove('out');
+}
+// The words keep within their room. On a wall of another shape, or with a longer sentence after a later release, their
+// measure goes down a little at a time until they fit; when it has to go under four fifths, the log says so.
+function fitWords() {
+  const w = $('words'); let u = 1; w.style.setProperty('--u', '1rem');
+  while (w.scrollHeight > w.clientHeight + 1 && u > .62) { u -= .04; w.style.setProperty('--u', u.toFixed(2) + 'rem'); }
+  if (u < .8 && innerWidth > 720) note('small words', {msg: 'their measure is ' + u.toFixed(2) + ' of the wall\'s'});
+}
+
+// ---- The round ----
+async function show(i) {
+  at = ((i % N) + N) % N; if (!playable(SCENES[at])) at = (at + 1) % N;
+  const my = ++gen, s = SCENES[at];
+  clearTimeout(timer); $('words').classList.add('out');
+  let ok = false;
+  try { ok = await Promise.race([ready(s), wait(15000).then(() => false)]); } catch (e) { note('error', {msg: String(e)}); }
+  if (my !== gen) return;       // another scene was asked for meanwhile
+  if (!ok) { note('passed over'); if (++misses >= N) return afresh('no picture could be made ready'); return show(at + 1); }
+  misses = 0; lastScene = performance.now(); note('scene');
+  for (const [pic, layer] of Object.entries(LAYERS)) layer.classList.toggle('on', pic === s.pic);
+  const aloud = s.pic === 'story' && audible();
+  if (aloud) storyAloud(my, s); else if (s.pic === 'story') storyPlay();
+  setTimeout(() => { if (my !== gen) return; words(s); if (s.pic !== 'story') storyRest(); for (const pic in PAGE) if (s.pic !== pic && SCENES[(at + 1) % N].pic !== pic) pageGone(pic); }, 420);
+  if (!at) { rounds++; shift(); }
+  schedule((aloud ? 100 : s.seconds) * 1000); ahead(SCENES[(at + 1) % N]);       // a story read aloud ends when it has been read (storyAloud), and after a hundred seconds at the latest
+}
+function schedule(ms) { clearTimeout(timer); left = ms; endsAt = performance.now() + ms; if (!paused && !exploring) timer = setTimeout(() => show(at + 1), ms); }
+const status = () => { $('dots').lastChild.textContent = [paused && 'Paused', sound && (audible() ? 'Sound on' : 'Sound waits for a touch')].filter(Boolean).join(' · '); };
+const remember = () => { try { sessionStorage.setItem('nns-exhibit', sound ? 'sound' : 'on'); } catch {} };       // a fresh start goes on by itself, with the sound as the staff left it
 function pause(on) {
-  if (on === paused) return; paused = on;
-  if (paused) { clearTimeout(timer); left = Math.max(0, endsAt - performance.now()); }
-  else schedule(Math.max(left, 8000));
+  if (on === paused) return; paused = on; status();
+  if (paused) { clearTimeout(timer); left = Math.max(0, endsAt - performance.now()); } else schedule(Math.max(left, 6000));
 }
-$('stage').addEventListener('load', () => {
-  clearTimeout(watchdog);
-  let doc; try { doc = $('stage').contentDocument; } catch { return; }
-  if (!doc) return;
-  if (muted) try { $('stage').contentWindow.Radio?.setVolume(0); } catch {}
-  // A visitor exploring the scene: the loop waits, and comes back after a minute without a touch.
-  for (const t of ['pointerdown', 'keydown', 'wheel']) doc.addEventListener(t, e => { if (!e.isTrusted) return; explore(); }, {capture: true, passive: true});
-  doc.addEventListener('pointermove', stillness, {passive: true});
-});
+// A screen that shows the same marks in the same place for days keeps them: each round the label moves a hair.
+const SHIFTS = [[0, 0], [.18, .1], [-.12, .16], [.1, -.14]];
+function shift() { const [x, y] = SHIFTS[rounds % SHIFTS.length]; $('label').style.transform = `translate(${x}rem,${y}rem)`; }
+
+// ---- A visitor's touch: the site itself, at the view the scene shows; back by the bar, or after a minute ----
+let idleAt = 0, tick = 0, awayTimer = 0;
+const live = $('live');
 function explore() {
-  exploringUntil = performance.now() + IDLE; pause(true);
-  $('caption').classList.add('hide'); $('qr').classList.add('hide'); $('explore').classList.add('show');
+  if (exploring || !begun) return; exploring = true; clearTimeout(timer); note('touch'); storyRest(); pageGone('listen');       // what sounded for the wall ends: the visitor has the site
+  document.body.classList.add('exploring'); live.src = SCENES[at].link || 'index.html'; idleAt = performance.now();
+  tick = setInterval(() => { const s = IDLE - (performance.now() - idleAt) / 1000; $('left').textContent = s < 20 ? `Back in ${Math.max(0, Math.ceil(s))} s` : ''; if (s <= 0) comeBack(); }, 500);
 }
-setInterval(() => {
-  if (exploringUntil && performance.now() > exploringUntil) { exploringUntil = 0; $('explore').classList.remove('show'); paused = false; go(1); }
-}, 1000);
-let still = 0;
-function stillness() { document.body.classList.remove('still'); clearTimeout(still); still = setTimeout(() => document.body.classList.add('still'), 3000); }
-document.addEventListener('pointermove', stillness);
-document.addEventListener('keydown', e => {
-  if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
-  else if (e.key === ' ') { e.preventDefault(); pause(!paused); }
-  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { exploringUntil = 0; $('explore').classList.remove('show'); paused = false; go(e.key === 'ArrowRight' ? 1 : -1); }
-  else if (e.key === 'm' || e.key === 'M') { muted = !muted; try { $('stage').contentWindow.Radio?.setVolume(muted ? 0 : .8); } catch {} }
+function comeBack() {
+  if (!exploring) return; exploring = false; clearInterval(tick); clearTimeout(awayTimer); $('away').classList.remove('show'); $('left').textContent = '';
+  document.body.classList.remove('exploring'); live.src = 'about:blank'; paused = false; status(); note('back'); show(at + 1);
+}
+live.addEventListener('load', () => {
+  let d; try { d = live.contentDocument; } catch { return; }
+  if (!d || live.contentWindow.location.href === 'about:blank') return;
+  for (const t of ['pointerdown', 'keydown', 'wheel', 'touchstart']) d.addEventListener(t, () => { idleAt = performance.now(); }, {capture: true, passive: true});
+  try { live.contentWindow.open = () => null; } catch {}
+  // A kiosk has no way back from another site, and no place to put a file: a link that leaves the site shows its code.
+  d.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    let to; try { to = new URL(a.href, live.contentWindow.location.href); } catch { return; }
+    if (to.origin === location.origin && to.pathname === location.pathname) { e.preventDefault(); e.stopPropagation(); comeBack(); return; }       // the site's link to the exhibition: it is this screen, so back to it
+    if (to.origin === location.origin && !a.hasAttribute('download')) { a.removeAttribute('target'); return; }
+    e.preventDefault(); e.stopPropagation(); code($('away-qr'), to.href); $('away-url').textContent = to.host + (to.pathname.length > 61 ? to.pathname.slice(0, 60) + '…' : to.pathname.length > 1 ? to.pathname : '');
+    $('away').classList.add('show'); clearTimeout(awayTimer); awayTimer = setTimeout(() => $('away').classList.remove('show'), 15000);
+  }, true);
+});
+$('back').addEventListener('click', comeBack);
+$('wall').addEventListener('pointerdown', e => { if (e.isTrusted || params.get('kiosk') === '1') explore(); });
+
+// ---- Staff keys, the pointer, the start ----
+let stillTimer = 0;
+function stir() { document.body.classList.remove('still'); clearTimeout(stillTimer); stillTimer = setTimeout(() => document.body.classList.add('still'), 3000); }
+addEventListener('pointermove', stir);
+for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { if (sound && window.Radio && !Radio.unlocked) { try { Radio.unlock(); } catch {} setTimeout(status, 300); } }, true);
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); return; }
+  if (!begun) return;
+  if (exploring) { if (e.key === 'Escape') comeBack(); return; }
+  if (e.key === ' ') { e.preventDefault(); pause(!paused); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { paused = false; status(); show(at + (e.key === 'ArrowRight' ? 1 : -1)); }
+  else if (e.key === 's' || e.key === 'S') setSound(!sound);
 });
 function begin() {
-  $('start').classList.add('gone'); stillness();
-  document.documentElement.requestFullscreen?.().catch(() => {});
-  show(index);
+  if (begun) return; begun = true; $('start').classList.add('gone'); stir(); note('begun'); remember();
+  if (params.get('sound') === '1' || was === 'sound') setSound(true).then(() => show(at)); else show(at);
 }
-$('start').addEventListener('click', begin);
+$('start').addEventListener('click', () => { document.documentElement.requestFullscreen?.().catch(() => {}); begin(); });
 $('start').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } });
-if (params.get('autostart') === '1') begin();
-// Once a day, at four in the morning, a fresh start.
-const next4 = new Date(); next4.setHours(4, 0, 0, 0); if (next4 <= new Date()) next4.setDate(next4.getDate() + 1);
-setTimeout(() => location.reload(), next4 - new Date());
+// Starting afresh: every night at four, and when no scene has come for much too long. The round then begins by itself.
+const FRESH = 'nns-exhibit-afresh', freshStarts = () => { try { return JSON.parse(sessionStorage.getItem(FRESH) || '[]'); } catch { return []; } };       // when and why, for whoever looks after the screen: the log itself does not outlive a fresh start
+function afresh(why) { note('afresh', {msg: why}); remember(); try { sessionStorage.setItem(FRESH, JSON.stringify([...freshStarts(), {at: new Date().toISOString(), why}].slice(-20))); } catch {} location.reload(); }
+const LONGEST = 110;       // a story read aloud may take a hundred seconds; no scene is longer
+setInterval(() => { if (begun && !paused && !exploring && performance.now() - lastScene > (LONGEST + 60) * 1000) afresh('no scene for too long'); }, 5000);
+{ const four = new Date(); four.setHours(4, 0, 0, 0); if (four <= new Date()) four.setDate(four.getDate() + 1); setTimeout(() => afresh('four in the morning'), four - new Date()); }
+setRound();
+window.Exhibit = {log, freshStarts, show, pause, explore, comeBack, setSound, state: () => ({at, scene: SCENES[at].id, paused, exploring, begun, rounds, sound, audible: audible(), scenes: N, on: Object.keys(LAYERS).filter(p => LAYERS[p].classList.contains('on')).join(',')})};
+if (params.get('autostart') === '1' || was) begin(); else $('start').focus();
 })();
 </script>
 </body>

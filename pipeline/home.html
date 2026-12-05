@@ -7,6 +7,8 @@
 <script>
 // Old pulse-page links (index.html?year=…&focus=…) go to pulses.html, which sends them on to the story or the sky.
 (() => { const q = new URLSearchParams(location.search); if (q.has('focus') || q.has('year')) location.replace('pulses.html' + location.search + location.hash); })();
+// ?exhibit=1: this page's sky alone, for the exhibition's frame (work/exhibit.html). Marked before the page is drawn.
+if (new URLSearchParams(location.search).get('exhibit') === '1') document.documentElement.classList.add('exhibit');
 </script>
 __SITE_HEAD__
 <style>
@@ -113,6 +115,13 @@ html{scroll-snap-type:y proximity;scroll-padding-top:3.3125rem}
   .now,.down{display:none}.shell{padding:0 1rem .5rem}.blk .cap{min-height:4.7em}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}.js .blk:not(.sky3)>*,.js .pin>*{opacity:1;transform:none;transition:none}.down i{animation:none}.cta .tour{transition:none}}
+/* The exhibition (?exhibit=1; work/exhibit.html frames this page): the sky alone, in the middle of the frame. The page
+   does not scroll there. The fragment of the address names the part the sky shows (#the-sky, #sky-topic, #sky-orbit,
+   #one-story, #a-thread, #a-finding; none: the first screen), and the exhibition writes the words beside the frame. */
+html.exhibit{scroll-snap-type:none;overflow:hidden}
+html.exhibit .site-header,html.exhibit .site-footer,html.exhibit .skip-link,html.exhibit .shell,html.exhibit .over,html.exhibit .skyfade{display:none!important}
+html.exhibit .skyzone{border:0;background:radial-gradient(ellipse at 50% 46%,#0f1a30 0,transparent 58%),var(--bg)}
+html.exhibit #sky{position:fixed;inset:0;top:0;width:100%;height:100dvh}
 </style>
 </head>
 <body>
@@ -155,6 +164,10 @@ const $ = id => document.getElementById(id), D = JSON.parse($('home-data').textC
 // one finding's stories around the ring of the year, over all forty-one years.
 const cv = $('sky'), heroText = document.querySelector('.hero-text'), ctx = cv.getContext('2d'), S = D.sky, N = S.day.length, MS = 86400000, EPOCH = Date.UTC(1770, 0, 1), YEAR = 365.2425, TAU = 2 * Math.PI;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, SPAN = 9 * YEAR, MAX = Math.max(...S.day);
+// The exhibition (?exhibit=1): the sky alone, for a wall. Its years pass more slowly than the page's, so that a scene
+// of a quarter of a minute is a year or two; with ?sky=1803 its four drifting scenes, a little over a minute, play
+// 1803 to 1810, the years in which this sky is full, and each round begins where the last began.
+const EXHIBIT = document.documentElement.classList.contains('exhibit'), DRIFT = EXHIBIT ? 40 : 110;   // days a second
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif', LONG = {day: 'numeric', month: 'long', year: 'numeric'};
 const dayOf = (y, m) => (Date.UTC(y, m, 1) - EPOCH) / MS, ALL = dayOf(1811, 0), END = ALL - 1, when = (d, opts) => new Date(EPOCH + Math.floor(d) * MS).toLocaleDateString('en-GB', {...opts, timeZone: 'UTC'});
 const hash = (i, k) => { const s = Math.sin((i + 1) * k) * 43758.5453; return s - Math.floor(s); };
@@ -264,10 +277,10 @@ function advance(dt) {
   else if (!reduced && (back !== null || now > MAX + 20 || span > SPAN + 1)) {
     // Past the archive's end the sky dips out and begins again; so it does when the page leaves the finding's forty-one
     // years straight for a sky that drifts, and then it begins where the page began.
-    if (back === null) back = span > SPAN + 1 ? first : 2 * YEAR;
+    if (back === null) back = span > SPAN + 1 || EXHIBIT ? first : 2 * YEAR;
     steer(back, dt); if (jump === null) back = null;
   }
-  else { jump = null; if (!reduced) now += dt * 110; }
+  else { jump = null; if (!reduced) now += dt * DRIFT; }
   if (jump === null) { veil = Math.min(1, veil + dt * 2.5); span = Math.abs(span - spanWant) < 2 ? spanWant : span + (spanWant - span) * q; }
 }
 
@@ -276,9 +289,13 @@ function size() {
   // Beside the words (wide screens) the sky takes the room to the right of their column, names around a ring included;
   // on a phone it is a band of its own above them.
   const words = heroText.getBoundingClientRect().right;   // the words' column ends where the first screen's text ends (its width grows with --t)
-  wide = W > 720; cx = wide ? Math.max(W * .68, (words + W) / 2) : W * .5; cy = H * .5; R = wide ? Math.min(W * .3, H * .42, (W - cx - 10) / 1.12) : Math.min(W * .44, H * .4);
+  wide = EXHIBIT || W > 720; cx = wide && !EXHIBIT ? Math.max(W * .68, (words + W) / 2) : W * .5; cy = H * .5;
+  R = EXHIBIT ? Math.min(W * .38, H * .42) : wide ? Math.min(W * .3, H * .42, (W - cx - 10) / 1.12) : Math.min(W * .44, H * .4);
   // On a large screen the same sky is drawn larger: its stars and its words grow with it, a little less than in proportion.
   K = clamp((R / 250) ** .8, .8, 2.2); FS = clamp((R / 250) ** .6, .92, 1.75);
+  // On a wall the stars keep their share of the sky whatever its size, and the words are set by the wall's own measure:
+  // the exhibition gives this page its root font size, a fortieth of the wall's width or so.
+  if (EXHIBIT) { K = R / 250 * .9; FS = (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) * .068; }
   A = Math.min(R * 1.3, (wide ? W - cx : W / 2) - 26 * FS); B = R * .7; MR = (wide ? 9.5 : 8) * FS;
   // The finding's sky holds every star at once. On a small ring they would add up to a blot, so each is fainter there:
   // by the room a star has (the ring's area over a star's), against what it has on a laptop.
@@ -472,6 +489,7 @@ function draw() {
   if (st > .02) drawStory(st * (1 - c));
   if (c > .02) drawThread(c);
   if (cur.find > .02) drawFinding(cur.find);
+  if (EXHIBIT && scene < 4) caption(when(now, {month: 'long', year: 'numeric'}), ' · looking back nine years', cy - R - 14 * FS, fa * (1 - cur.find));   // the years are seen to pass
   if (!scene) { const label = when(now, {month: 'long', year: 'numeric'}); if (label !== nowLabel) { nowLabel = label; $('now').innerHTML = `Now in the sky: <b>${label}</b> · looking back nine years`; } }
 }
 
@@ -517,6 +535,10 @@ wayButtons.forEach((b, j) => b.addEventListener('click', () => {
 }));
 if (window.Glass) Glass.init();
 addEventListener('scroll', onScroll, {passive: true});
+// In the exhibition nothing scrolls: the fragment of the address names the part, as a link to it does, and the
+// exhibition changes the fragment. It also gives the page its root font size and says so with a resize.
+const PART = {'#the-sky': 1, '#sky-topic': 2, '#sky-orbit': 3, '#one-story': 4, '#a-thread': 5, '#a-finding': 6};
+if (EXHIBIT) { const part = () => setScene(PART[location.hash] || 0); addEventListener('hashchange', part); addEventListener('resize', () => { size(); draw(); }); part(); }
 
 function frame(t) {
   if (!visible) { last = 0; return; }

@@ -21,7 +21,7 @@ The project answers with **observed facts, not big claims**: *newspaper X printe
 | **[Threads](https://newspapers.icare.love/stories.html)** | Eight affairs followed from story to story, in the order the papers printed them: Boston and the Congress in 1774, the King and Congress in 1776, the embargo of 1808 and five more. Each thread is one sentence, a chart and a numbered list of its printed pieces; a row opens the story, with its words beside the scan. |
 | **[Listen](https://newspapers.icare.love/radio.html)** | A year of the archive, or one of its stories, as music: every note is a surviving issue or a printing. In the telescope and on Threads, the printing a story shows can also be read aloud (Read aloud): by a recorded voice where the story is AI-reviewed, otherwise by your browser's own voice. The site sends nothing anywhere and generates nothing as you listen. |
 | **[How it works](https://newspapers.icare.love/method.html)** | The method in plain language, and what the site cannot tell you. |
-| **[Exhibition](https://newspapers.icare.love/exhibit.html)** | A self-running loop of seven scenes for a large screen, with captions, QR codes and touch to explore. |
+| **[Exhibition](https://newspapers.icare.love/exhibit.html)** | The site playing by itself on a large screen: a label and a picture, a QR code for each view, and a touch to explore. |
 
 | | |
 |---|---|

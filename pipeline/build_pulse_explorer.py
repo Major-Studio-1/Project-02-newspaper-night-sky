@@ -979,44 +979,9 @@ radio=(ROOT/'radio.html').read_text(encoding='utf8').replace('__RADIO_DATA__',js
 assert '__RADIO_DATA__' not in radio
 (OUT/'radio.html').write_text(fill(radio,'radio',VER,N_STARS),encoding='utf8')
 
-# Stories the exhibition opens (Home is written below, once the findings, the notebook and the storylines are ready).
 by_id={s['id']:s for s in stars}
-peace=by_id['group:peace-and-plenty-boarding']
-decl=by_id['group:declaration-of-independence']   # reviewed in data release v0.7.0
-day_text=lambda d:datetime.date.fromordinal(EPOCH+d).strftime('%d %B %Y').lstrip('0')
-assert day_text(decl['first'])=='6 July 1776', 'The exhibition says the Declaration was first printed two days after it was adopted'
-story_link=lambda s:f"telescope.html?story={quote(s['id'])}"   # a story, opened beside the sky
-
-# Exhibition: a self-running loop of scenes, each a page in its exhibition mode (?exhibit=1), for a large screen.
-# The scenes follow docs/site-plan.md (phase 2); each links to the same view on the web for the QR code.
 from site_parts import PAGES
-fever_q,july_q='yellow fever, malignant fever, prevailing fever','anniversary of independence, fourth of july, 4th of july'
-exhibit_scenes=[
-  {'title':f'A sky of {N_STARS:,} stories','seconds':75,
-   'text':'Every story printed in at least two newspapers of this archive, 1770–1810. Each star sits where its story was first printed. Time runs into the distance: the front is now, and the further away a star is, the earlier the story.',
-   'url':'telescope.html?exhibit=1&view=place&lookback=10&year=1780&drift=on','link':'telescope.html?view=place&lookback=10&year=1780'},
-  {'title':'A privateer boards the Peace and Plenty','seconds':60,
-   'text':"Captain Dunbar's account of a French privateer boarding his brig, printed in three papers in 1797 and retold in a fourth. Each dot is one newspaper printing it on its day; every printing was compared with its page scan.",
-   'url':story_link(peace)+'&exhibit=1','link':story_link(peace)},
-  {'title':'The Declaration of Independence','seconds':60,
-   'text':f"First printed in this archive on {day_text(decl['first'])}, two days after Congress adopted it, and in {decl['papers']} papers by {day_text(decl['last'])[:-5]}. Each dot is one newspaper printing it on its day.",
-   'url':story_link(decl)+'&exhibit=1','link':story_link(decl)},
-  {'title':'Some news returns with the seasons','seconds':60,
-   'text':'Independence Day in amber, fever in blue. Time of year runs around the ring, and each turn of the spiral is a year; the coloured lines show the months. The Fourth of July comes back every summer, and fever reports cluster in late summer.',
-   'url':f"telescope.html?exhibit=1&view=orbit&lookback=all&colour=search&drift=off&q={quote(july_q+' vs '+fever_q)}",'link':f"telescope.html?view=orbit&lookback=all&q={quote(july_q+' vs '+fever_q)}"},
-  {'title':'What the papers talked about','seconds':55,
-   'text':"The same stars arranged by topic and seen from the side: each wedge is one topic of the project's topic model, and time runs from the front to the back.",
-   'url':'telescope.html?exhibit=1&view=topic&angle=side&lookback=10&year=1800&drift=on','link':'telescope.html?view=topic&angle=side&lookback=10&year=1800'},
-  {'title':'What is missing','seconds':45,
-   'text':'Only two newspaper series survive for 1785–86, against 11 to 17 a year after 1800. A thin sky is a gap in the surviving archive, not silence in the towns.',
-   'url':'telescope.html?exhibit=1&view=place&lookback=5&year=1789&drift=off','link':'telescope.html?view=place&lookback=5&year=1789'},
-  {'title':'Music from the newspapers of 1776','seconds':90,
-   'text':'Every note is a surviving issue or a printing of a story, in the order of the days of 1776. The instruments were recorded in our time; nothing here was recorded then.',
-   'url':'radio.html?exhibit=1&tab=music&year=1776','link':'radio.html?tab=music&year=1776'}]
-assert all(y['papers'] for y in years_index if y['year'] in (1780,1789,1800)), 'every exhibition year has surviving papers'
-exhibit=(ROOT/'exhibit.html').read_text(encoding='utf8').replace('__EXHIBIT_DATA__',json.dumps({'pages':PAGES,'scenes':exhibit_scenes},ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
-assert '__EXHIBIT_DATA__' not in exhibit
-(OUT/'exhibit.html').write_text(fill(exhibit,'exhibit',VER,N_STARS),encoding='utf8')
+# (The exhibition is written further down, after Home: its scenes are Home's own parts. work/exhibit_parts.py.)
 
 # How it works and Research notes.
 fill_text=lambda s:(s.replace('__N_STORIES__',f'{N_STARS:,}').replace('__N_MATCHED__',f'{len(families):,}')
@@ -1108,6 +1073,25 @@ assert findings_parts.HOME['n'] in {f['n'] for f in findings_parts.SKY} and len(
 home=(ROOT/'home.html').read_text(encoding='utf8').replace('__HOME_DATA__',json.dumps(home_data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 home=home.replace('__HOME__',home_html).replace('__HOME_HERO__',home_hero).replace('__HOME_BLOCKS__',home_blocks)
 (OUT/'index.html').write_text(fill(home,'home',VER,N_STARS),encoding='utf8')
+# The exhibition (work/exhibit.html): Home's sky moved by a clock instead of a thumb, for a wall or a kiosk with nobody
+# attending. Its scenes, and every sentence on its label, are what the site already says: work/exhibit_parts.py reads
+# them from the Home page just filled, from the findings as views of the sky, from the thread that tells Home's story
+# and from the footer. So the wall follows the data, and the build stops if a sentence it needs is gone.
+import exhibit_parts
+from site_parts import footer as site_footer
+day_words=lambda d:datetime.date.fromordinal(EPOCH+d).strftime('%d %B').lstrip('0')
+exhibit_data=exhibit_parts.scenes(home=fill(home,'home',VER,N_STARS),findings=findings_parts.SKY,ways=home_parts.WAYS,
+    thread={'one':tour_line['one'],'stories':[(by_id[t]['title'],day_words(by_id[t]['first'])) for t in stories_parts._star_order(tour_line)[0]]},
+    story={'id':home_parts.TOUR_STORY,'year':tour['year']},listen=radio,footer=site_footer(VER),pages=PAGES)
+# One scene opens Home's story as the story view does, on its earliest printing whose transcription the scan check found
+# faithful: that printing must have its scan, since the scene shows the page. Each scene's link must lead to a page.
+tour_year=json.loads((OUT/'reviewed'/f"{tour['year']}.json").read_text(encoding='utf8'));tour_seen={o['id']:o for o in tour_year['observations']}
+tour_first=min((o for o in (tour_seen[m['id']] for g in tour_year['groups'] if g['id']==home_parts.TOUR_STORY for m in g['members']) if o.get('check')=='faithful'),key=lambda o:(o['date'],o['page']),default=None)
+assert tour_first and tour_first.get('scans'), "the exhibition's story opens on a printing found faithful, with its scan"
+assert all((OUT/(s['link'].split('?')[0].split('#')[0] or 'index.html')).is_file() for s in exhibit_data['scenes']+[exhibit_data['music']]), "each scene of the exhibition links to a page of the site"
+exhibit=(ROOT/'exhibit.html').read_text(encoding='utf8').replace('__EXHIBIT_DATA__',json.dumps(exhibit_data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+assert '__EXHIBIT_DATA__' not in exhibit
+(OUT/'exhibit.html').write_text(fill(exhibit,'exhibit',VER,N_STARS),encoding='utf8')
 def copy_with_assets(src,dest):
     """Copy a report and the local files it links to (images, data), keeping their relative paths.
     The site is English only, so links to Chinese quick-read files are dropped from the copy."""

@@ -88,7 +88,7 @@ body.exhibit .key-more{display:none}body.exhibit .skykey{font-size:clamp(.75rem,
 .fd.fd-story{margin:0 2.875rem .75rem 0;padding:.5rem .75rem .5625rem;border:1px solid #3a4866;border-radius:.625rem;background:#070b17;font-size:.78125rem;line-height:1.45}
 .fd.fd-story .fd-x{display:none}   /* the story's own Close closes both */
 @media(max-width:560px){.fd.fd-story{margin-right:3.125rem}}
-body.exhibit .fd{display:none}
+body.exhibit .fd,body.exhibit .key-row{display:none}body.exhibit .stage>.caption,body.exhibit:has(.caption.has-finding) .dock{display:none!important}   /* the exhibition's label says what the view is: no card of the finding or of its search over the sky, no buttons, and no timeline under a finding's view (on a wall nothing can say why a year with few surviving pages has a tall bar) */
 /* Try chips are on/off buttons (.toggle): the chip of the current search is lit. A compare chip shows its colours
    instead of the light, dim when off. */
 .chips{display:flex;flex-wrap:wrap;gap:.3125rem;align-items:center}.chips .toggle{font-size:.75rem;padding:.1875rem .625rem .1875rem .5rem}
@@ -519,7 +519,7 @@ const SEARCH_ASKED = location.hash === '#search';   // the tour's last step, on 
 // and a view of this sky; at the end of this script: "The findings in the sky"). ?finding=5 opens one: the address then
 // stands for the finding's own view, whatever else it says, and, like the tour, the finding starts from that view
 // whatever this browser remembers (only the star size is kept).
-const FINDINGS = EXHIBIT ? [] : BOOT.findings || [];
+const FINDINGS = BOOT.findings || [];   // in the exhibition too: a scene may be a finding's view, its words on the exhibition's label
 const findingPlace = n => FINDINGS.findIndex(f => f.n === n) + 1;   // a finding's place in the list, which the page shows; its number is its address, and a number may be missing (a finding that left)
 for (const f of FINDINGS) { const v = new URLSearchParams(f.view); f.story = v.get('story') || ''; f.prefer = v.get('printing') || ''; }   // prefer: the scan grade of the printing its story opens on
 let finding = 0, findingKey = '', findingDrift = !reduced;   // the finding shown (its number) · the view it set: while the view is that one, the finding stays · the Drift to give back
@@ -726,7 +726,7 @@ const applyCamera = () => setCamera(cam.yaw + cam.swayX, cam.pitch + cam.swayY, 
 // In the Audio guide the frame itself fills the sky, with no margin left for looks: a visitor who cannot see gains
 // nothing from empty room, and a larger sky is easier for a finger (the owner, 4 December 2026). It is one fit for
 // every arrangement and every year, so nothing moves.
-const FITS = [[.9, .88], [.97, 1.06]], EAR_FIT = [.985, .985], fit = () => EARON ? EAR_FIT : FITS[+bigScreen()];   // a big screen fills its height
+const FITS = [[.9, .88], [.97, 1.06]], EAR_FIT = [.985, .985], fit = () => EARON ? EAR_FIT : FITS[+(bigScreen() && !finding)];   // a big screen fills its height
 function fitDistance(yaw, pitch) {
   const c = uniforms.uCross.value * (EARON ? 1 : 1.18), box = [];
   for (const x of [-c, c]) for (const y of [-c, c]) for (const z of [0, -LZ]) box.push([x, y, z]);
@@ -2213,7 +2213,7 @@ function setFindingView(f) {
   runSearch(v.get('q') || '');
 }
 function showFinding(n, arriving = false) {   // arriving: the address named it, and the page has started on its view
-  const f = FINDINGS.find(x => x.n === n); if (!f || touring || EXHIBIT || WATCH) return;
+  const f = FINDINGS.find(x => x.n === n); if (!f || touring || WATCH) return;
   if (!finding) findingDrift = state.drift;
   finding = findingLast = n; findingKey = '';   // no key while the view is being set: nothing is left half-way
   findingEl.querySelector('.fd-k').textContent = `Finding ${findingPlace(n)} of ${FINDINGS.length} · ${f.kind}`;
