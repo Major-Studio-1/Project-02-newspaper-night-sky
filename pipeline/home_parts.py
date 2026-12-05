@@ -43,9 +43,10 @@ def hero(*, reviewed, stories):
     by a fixed rule, shared runs of words in the machine transcriptions, and nobody reviewed them."""
     return ('<p class="tiers"><span><i style="background:#ffe9c2"></i><span><b>' + f'{reviewed:,}' + ' AI-reviewed</b> against the source page scans</span></span>'
             '<span><i style="background:#aab6cf"></i><span><b>' + f'{stories - reviewed:,}' + ' matched by algorithm</b> in the machine transcriptions, not reviewed</span></span></p>'
-            f'<p class="cta"><a class="tour" href="{esc(TOUR)}">Take the tour <small>one minute</small></a><a class="open" href="telescope.html">or open the sky</a>'
-            # The tour in sound, beside the tour (the owner, 3 December 2026): the night sky by ear, for a visitor who does not see it.
-            f'<a class="open" href="{esc(EAR)}">Audio guide: the sky by ear</a></p>')
+            f'<p class="cta"><a class="tour" href="{esc(TOUR)}">Take the tour <small>one minute</small></a><a class="open" href="telescope.html">or open the sky</a></p>')
+    # The link to the Audio guide stood here from 3 to 4 December 2026. The owner, on a phone: "it does not look clean
+    # since many buttons in two styles are there". A visitor who does not see the page reaches the guide by the second
+    # link every page begins with (work/site_parts.py); everyone, by the button in the Telescope and the foot of a page.
 
 
 def blocks(*, stories, story, threads):

@@ -83,6 +83,17 @@
       printings: g.members.map(k => { const o = obs.get(k); return o && {oid: k, date: o.date, lccn: o.node, page: o.page, excerpt: o.excerpt || '', scans: [], pdf: `${Y.scan_base}${o.node}/${o.fd || o.date}_${o.ed}_${o.page}.pdf?download=true`, note: '', check: '', errors: [], part: false}; }).filter(Boolean)}, Y);
   }
 
+  // How a story's days are played, for the eye and for the ear (work/ear.js, days): where its time begins and ends (some
+  // air on each side, and the day its text is dated where a thread gives it), and how long the days take (longer for
+  // more printings). plan() is what the sound is given: the story's printings, or those of them that are lit.
+  function frame(s) {
+    const origins = [s.origin, ...s.texts.map(t => t.origin)].filter(o => o && day(o.date) <= day(s.first) && day(s.first) - day(o.date) < 400);
+    const pad = Math.max(2, Math.round((s.days - 1) * 0.08));
+    return {origins, from: Math.min(day(s.first), ...origins.map(o => day(o.date))) - pad, to: day(s.last) + pad, T: Math.min(12000, Math.max(6000, 4000 + 450 * s.printings.length))};
+  }
+  const plan = (s, printings) => { const f = frame(s); return {seconds: f.T / 1000, from: f.from, to: f.to, first: day(s.first), warm: s.tier === 'reviewed',
+    printings: (printings || s.printings).map(p => { const paper = s.paper(p.lccn); return {day: day(p.date), lat: paper.lat || 0, lon: paper.lon || 0}; })}; };
+
   // ---- The view ----------------------------------------------------------------------------------------------
   // opts: text (the id of one of the story's texts, lit from the start and kept: a thread's row) · lit (the same, but the
   // reader may light another or all of them: a link to one text) · onText (id or '': the reader lit a text) · first (the legacy id of the
@@ -90,16 +101,16 @@
   // printings) · says (html: a thread's sentence on what the text says) · thread {href, title} · sky (href) ·
   // listen {can(p): 'recorded' | 'voice' | '', on(p), toggle(p, paper), stop()} (a page's own reading aloud of the
   // printing shown) · onClose · foot (nodes for the foot) · prefer (a scan grade, such as 'major_problem': the earliest
-  // printing with it is shown first)
+  // printing with it is shown first) · lead (a sentence a screen reader is told with the first printing: the Telescope's
+  // finding that is this story) · level (the heading level of the story's title where the page puts it: 2 beside the
+  // sky, 4 in a thread's row; its parts are one level deeper)
   function render(el, s, opts = {}) {
     const rev = s.tier === 'reviewed', N = s.printings.length, P = s.papers.length;
     const state = {sel: 0, text: Math.max(-1, s.texts.findIndex(t => t.id === (opts.text || opts.lit))), timer: 0};
     const fixed = state.text >= 0 && !!opts.text;       // a thread's row shows one text; the story's others stay dimmed
     const lit = p => state.text < 0 || s.texts[state.text].members.has(p.oid);
     const originOf = () => { const o = state.text >= 0 ? s.texts[state.text].origin : s.origin; return o && day(o.date) <= day(s.first) && day(s.first) - day(o.date) < 400 ? o : null; };
-    const origins = [s.origin, ...s.texts.map(t => t.origin)].filter(o => o && day(o.date) <= day(s.first) && day(s.first) - day(o.date) < 400);
-    const pad = Math.max(2, Math.round((s.days - 1) * 0.08));
-    const from = Math.min(day(s.first), ...origins.map(o => day(o.date))) - pad, to = day(s.last) + pad;
+    const {origins, from, to, T} = frame(s), level = opts.level || 3;
     el.replaceChildren(); el.classList.add('sv'); el.classList.toggle('sv-matched', !rev);
 
     // 1. Which tier, and what it is. Close has a corner of its own and stays there while the story is scrolled (the
@@ -114,7 +125,7 @@
         h('p', {class: 'sv-tier'}, h('i', {class: 'sv-dot'}), h('a', {href: 'method.html#' + (rev ? 'reviewed' : 'matched'), title: 'How we know'}, h('b', {}, rev ? 'AI-reviewed' : 'Matched by algorithm')),
           rev ? '· every printing compared with its page scan' : '· not reviewed'),
         h('div', {class: 'sv-tools'}, copy)),
-      h('h3', {class: 'sv-title', tabindex: '-1'}, s.title.replace(/ …$/, '\u00a0…')),   // a cut title keeps its ellipsis with its last word
+      h('h3', {class: 'sv-title', tabindex: '-1', 'aria-level': String(level)}, s.title.replace(/ …$/, '\u00a0…')),   // a cut title keeps its ellipsis with its last word
       h('p', {class: 'sv-facts'}, ...(rev
         ? [h('b', {}, `${P} newspapers`), ` printed it${N > P ? ` ${N} times` : ''} in `, h('b', {}, s.days === 1 ? 'one day' : `${s.days} days`), `, ${span(s.first, s.last)}.`]
         : ['The algorithm found this wording in ', h('b', {}, `${P} newspapers`), `${N > P ? ` (${N} passages)` : ''}, ${span(s.first, s.last)}.`])),
@@ -124,12 +135,12 @@
     const RH = P > 10 ? 14 : P > 6 ? 17 : 20, AX = 22, H = P * RH + AX;
     // Day by day takes longer for more printings. Where the page can sound it (work/ear.js), a tick is a day, or a week
     // where the days pass too fast to count, and the button and the key under the picture say which.
-    const snd = window.Ear && window.Ear.days || null, T = Math.min(12000, Math.max(6000, 4000 + 450 * N)), unit = snd && T / 1000 / Math.max(1, to - from) >= snd.DAY_MIN ? 'day' : 'week';
+    const snd = window.Ear && window.Ear.days || null, unit = snd && T / 1000 / Math.max(1, to - from) >= snd.DAY_MIN ? 'day' : 'week';
     const play = (!still.matches || snd) && h('button', {type: 'button', class: 'sv-btn sv-main', title: 'The days pass, and each printing appears on the day it was printed.' + (snd ? ` You also hear them: a tick is a ${unit}, and a note is a printing, high in the north and low in the south.` : ''),
       onclick: () => state.timer || state.wait ? stop() : start(true)}, PLAY);
     const dateOut = h('span', {class: 'sv-date'});
     const labs = h('div', {class: 'sv-labs', 'aria-hidden': 'true'}, s.papers.map(p => h('div', {class: 'sv-lab', style: `height:${RH / 16}rem`, title: `${p.name}, ${p.place}`}, h('b', {}, town(p.place)), h('span', {}, p.name))));
-    const svg = S('svg', {class: 'sv-strip', role: 'group', 'aria-label': `Where and when it was printed: ${P} newspapers from north to south, ${span(s.first, s.last)}. The table of every printing below says the same in words.`});
+    const svg = S('svg', {class: 'sv-strip', role: 'group', 'aria-label': `Where and when it was printed: ${P} newspapers from north to south, ${span(s.first, s.last)}. The arrow keys go from one printing to the next. The table of every printing below says the same in words.`});
     const texts = (s.texts.length > 1 || state.text >= 0) && !fixed && h('div', {class: 'sv-texts', role: 'group', 'aria-label': 'The texts of this story'},
       [h('button', {type: 'button', class: 'sv-btn', 'aria-pressed': String(state.text < 0), onclick: e => setText(-1, e.currentTarget)}, `All ${N} printings`),
        ...s.texts.map((t, k) => h('button', {type: 'button', class: 'sv-btn', 'aria-pressed': String(state.text === k), title: t.label, onclick: e => setText(k, e.currentTarget)}, `${t.label.length > 44 ? t.label.slice(0, 42) + '…' : t.label} · ${t.members.size}`))]);
@@ -139,7 +150,7 @@
       s.printings.some(p => p.part) && h('span', {}, h('i', {}, '○ '), 'part of it, or a summary'),
       h('span', {}, h('i', {class: 'q'}, '· '), 'a surviving issue'), keyOrigin, h('span', {}, 'north at the top'),
       snd && h('span', {}, h('i', {class: 'q'}, '♪ '), `Day by day: a tick is a ${unit}, a note is a printing, high in the north`));
-    const travel = h('section', {class: 'sv-travel'}, h('div', {class: 'sv-bar'}, play, h('h4', {}, 'Where and when it was printed'), dateOut), texts, h('div', {class: 'sv-grid'}, labs, svg), key);
+    const travel = h('section', {class: 'sv-travel'}, h('div', {class: 'sv-bar'}, play, h('h4', {'aria-level': String(level + 1)}, 'Where and when it was printed'), dateOut), texts, h('div', {class: 'sv-grid'}, labs, svg), key);
 
     // 3. The words, beside the scan, one printing at a time; then every printing, and the newspapers without it
     const words = h('section', {class: 'sv-words'});
@@ -176,9 +187,19 @@
     const ring = S('circle', {class: 'sv-sel', r: 8}), now = S('line', {class: 'sv-now', y1: 0, y2: P * RH + 4, visibility: 'hidden'}), seen = new Map(), dots = [];
     s.printings.forEach((p, k) => {
       const kk = p.lccn + p.date, n = seen.get(kk) || 0; seen.set(kk, n + 1);
-      const paper = s.paper(p.lccn), c = S('circle', {class: 'sv-p' + (p.part ? ' part' : ''), cx: X(day(p.date)) + n * 7, cy: rowY.get(p.lccn), r: 4.4, tabindex: 0, role: 'button', 'aria-label': `${fmt(p.date, 1)}, ${paper.name}, ${town(paper.place)}${p.part ? ', part or summary' : ''}`});
+      const paper = s.paper(p.lccn), c = S('circle', {class: 'sv-p' + (p.part ? ' part' : ''), cx: X(day(p.date)) + n * 7, cy: rowY.get(p.lccn), r: 4.4, tabindex: -1, role: 'button', 'aria-label': `${fmt(p.date, 1)}, ${paper.name}, ${town(paper.place)}${p.part ? ', part or summary' : ''}`});
       c.append(S('title', {}, `${fmt(p.date, 1)} · ${paper.name}, ${town(paper.place)}`));
-      c.addEventListener('click', () => show(k, true)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k, true); } });
+      c.addEventListener('click', () => show(k, true));
+      // The printings are one stop for Tab, at the printing shown (show, below); the arrow keys go from one to the next
+      // among those that are lit, Home and End to the first and the last, and the words follow.
+      c.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k, true); return; }
+        const lits = s.printings.map((q, j) => j).filter(j => lit(s.printings[j])), here = lits.indexOf(k);
+        const go = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? lits[Math.min(lits.length - 1, here + 1)] : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? lits[Math.max(0, here - 1)]
+          : e.key === 'Home' ? lits[0] : e.key === 'End' ? lits[lits.length - 1] : undefined;
+        if (go === undefined) return;
+        e.preventDefault(); if (go !== k) show(go); dots[go].focus({preventScroll: true});
+      });
       c._d = day(p.date); dots.push(c);
     });
     svg.append(ring, ...dots, now);
@@ -212,6 +233,7 @@
       readP = p; readKind = opts.listen ? opts.listen.can(p) || '' : ''; readBtn = null;
       const near = d => { let j = k; do { j = (j + d + N) % N; } while (!lit(s.printings[j]) && j !== k); return j; };
       ring.setAttribute('cx', dots[k].getAttribute('cx')); ring.setAttribute('cy', dots[k].getAttribute('cy'));
+      dots.forEach((c, j) => c.setAttribute('tabindex', j === k ? '0' : '-1'));
       const grade = CHECK[p.check], had = words.contains(document.activeElement) ? document.activeElement : null;
       const held = !had ? '' : had.classList.contains('sv-read') ? '.sv-read' : had.getAttribute('aria-label') ? '.sv-step[aria-label="' + had.getAttribute('aria-label') + '"]' : '';   // the button under the reader's hand: it is drawn again with the words
       words.replaceChildren(...[       // an empty part is left out: replaceChildren would write its null as a word
@@ -231,14 +253,16 @@
         p.errors.length ? h('p', {class: 'sv-note'}, h('b', {}, 'Misread'), p.errors.slice(0, 3).join(' · ') + (p.errors.length > 3 ? ` · and ${p.errors.length - 3} more` : '')) : null,
         (opts.notes || {})[p.lid] ? html('p', 'sv-note', '<b>On the page</b>' + opts.notes[p.lid]) : p.note && h('p', {class: 'sv-note'}, h('b', {}, 'On the page'), p.note)].filter(Boolean));
       if (held && words.querySelector(held)) words.querySelector(held).focus({preventScroll: true});
-      if (said._k !== k) { said._k = k; said.textContent = `Printing ${at + 1} of ${shown.length}: ${paper.name}, ${town(paper.place)}, ${fmt(p.date, 1)}, page ${p.page}${p.part ? ', a part or summary' : ''}.`; }
-      for (const r of rowsOut.children) r.setAttribute('aria-selected', r._k === k ? 'true' : 'false');
+      if (said._k !== k) { const lead = said._k === undefined && opts.lead ? opts.lead + ' ' : ''; said._k = k; said.textContent = lead + `Printing ${at + 1} of ${shown.length}: ${paper.name}, ${town(paper.place)}, ${fmt(p.date, 1)}, page ${p.page}${p.part ? ', a part or summary' : ''}.`; }
+      for (const r of rowsOut.children) { r.dataset.on = r._k === k ? '1' : ''; r._b.setAttribute('aria-pressed', r._k === k ? 'true' : 'false'); }
       syncListen();
       if (byHand) words.scrollIntoView({block: 'nearest', behavior: still.matches ? 'auto' : 'smooth'});   // a printing chosen by hand brings its words and scan into view
     }
     s.printings.forEach((p, k) => {
       const paper = s.paper(p.lccn), said = rev ? [p.part ? 'Part or summary.' : '', CHECK[p.check] ? CHECK[p.check][0][0].toUpperCase() + CHECK[p.check][0].slice(1) + '.' : '', p.note].filter(Boolean).join(' ') : '';
-      const r = h('tr', {onclick: () => show(k, true)}, h('td', {}, fmt(p.date, 1)), h('td', {}, paper.name), h('td', {}, town(paper.place)), h('td', {}, String(p.page)), h('td', {}, said)); r._k = k; rowsOut.append(r);
+      // The day is a button, so that the keyboard and a screen reader can choose a row as a mouse can anywhere on it.
+      const pick = h('button', {type: 'button', class: 'sv-rowbtn', 'aria-pressed': 'false', title: 'Show this printing', onclick: e => { e.stopPropagation(); show(k, true); }}, fmt(p.date, 1));
+      const r = h('tr', {onclick: () => show(k, true)}, h('td', {}, pick), h('td', {}, paper.name), h('td', {}, town(paper.place)), h('td', {}, String(p.page)), h('td', {}, said)); r._k = k; r._b = pick; rowsOut.append(r);
     });
 
     // Day by day: the days pass, and each printing appears on its day. Pressed by the visitor, it is also heard where the
@@ -265,7 +289,7 @@
       }
       let t0 = Date.now();
       if (sound) {
-        heard = snd.play({seconds: T / 1000, from, to, first: day(s.first), warm: rev, printings: s.printings.filter(lit).map(p => { const paper = s.paper(p.lccn); return {day: day(p.date), lat: paper.lat || 0, lon: paper.lon || 0}; })}, .12);
+        heard = snd.play(plan(s, s.printings.filter(lit)), .12);
         t0 += 120 + Math.min(300, heard.late * 1000);
       }
       if (!still.matches) dots.forEach(c => c.classList.remove('on'));
@@ -289,5 +313,5 @@
     try { const s = await load(id, opts); if (el._storyToken !== token) return null; return render(el, s, opts); }
     catch (e) { console.error(e); if (el._storyToken === token) el.replaceChildren(h('p', {class: 'sv-wait'}, 'This story could not be opened just now. Reload the page to try again.')); return null; }   // the reason goes to the console, where a check can read it
   }
-  window.Story = {load, render, open};
+  window.Story = {load, render, open, plan};
 })();

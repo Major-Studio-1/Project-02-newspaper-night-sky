@@ -223,7 +223,7 @@ body.exhibit .first-hint{display:none!important}
 .sv-p{fill:var(--sv-tier);stroke:#050711;stroke-width:1.3;cursor:pointer;outline:none}
 .sv-p.part{fill:#0b1222;stroke:var(--sv-tier);stroke-width:1.7}
 .sv-p.dim{opacity:.25}
-.sv-p:focus-visible{stroke:#8ccfff;stroke-width:2.2}
+.sv-p:focus-visible{stroke:#8ccfff;stroke-width:2.2;outline:.125rem solid #8ccfff;outline-offset:.25rem}
 .sv-sel{fill:none;stroke:#8ccfff;stroke-width:1.5;pointer-events:none}
 .sv-now{stroke:#cfe9ff;stroke-width:1.2;pointer-events:none}
 .sv-o{fill:#0b1222;stroke:#a2afc8;stroke-width:1.3}.sv-ol{stroke:#a2afc8;stroke-opacity:.35;stroke-dasharray:2 3}
@@ -250,7 +250,12 @@ body.exhibit .first-hint{display:none!important}
 .sv .sv-note{margin:.5rem 0 0;font-size:.84375rem;color:#d9dfec;max-width:none}.sv-note b{font-weight:600;color:#a2afc8;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;margin-right:.5rem}
 .sv table{border-collapse:collapse;font-size:.8125rem;color:#d9dfec;margin:.375rem 0 .125rem;width:100%;min-width:0}
 .sv th,.sv td{text-align:left;padding:.1875rem .625rem .1875rem 0;border-bottom:1px solid #1d2740;font-weight:400;vertical-align:top}
-.sv thead th{color:#a2afc8;font-size:.71875rem}.sv tbody tr{cursor:pointer}.sv tbody tr:hover{background:#8ccfff0d}.sv tbody tr[aria-selected="true"]{background:#0e1830}
+.sv thead th{color:#a2afc8;font-size:.71875rem}.sv tbody tr{cursor:pointer}.sv tbody tr:hover{background:#8ccfff0d}.sv tbody tr[data-on="1"]{background:#0e1830}
+.sv-rowbtn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:#56627d;text-underline-offset:.2em}
+.sv-rowbtn:focus-visible{outline:.125rem solid #8ccfff;outline-offset:.125rem}
+/* A double tap on a control does not zoom the page (the owner, 4 December 2026, on an iPhone: two quick taps on a button
+   that steps a year enlarged the screen). Two fingers still zoom, and a double tap on text still does. */
+a,button,input,select,summary,label,[role="button"]{touch-action:manipulation}
 .sv-foot{margin-top:.625rem;padding-top:.5rem;border-top:1px solid #1d2740;font-size:.8125rem;color:#a2afc8;display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center}
 .sv-foot .sv-wide{flex-basis:100%}
 @media(max-width:560px){.sv-ev{grid-template-columns:1fr}.sv-grid{grid-template-columns:minmax(6rem,38%) minmax(0,1fr)}.sv-top{flex-wrap:wrap}.sv-close{width:2.5rem;height:2.5rem;font-size:1.0625rem}.sv.sv-closable .sv-top{padding-right:2.625rem}}

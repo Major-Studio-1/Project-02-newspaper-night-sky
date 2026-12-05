@@ -146,7 +146,7 @@ __STORIES__
     if (on && body.dataset.story && !body._made && window.Story) {   // the story view takes the place of the sentence and the link
       body._made = true;
       const d = JSON.parse(body.dataset.story), says = body.querySelector('.says'), view = document.createElement('div');
-      const opts = {year: d.year, text: d.text, first: d.first, notes: d.notes, says: says ? says.innerHTML : '', sky: 'telescope.html?story=' + encodeURIComponent(d.story), stamps: STAMPS, listen: listenFor(view)};
+      const opts = {year: d.year, text: d.text, first: d.first, notes: d.notes, says: says ? says.innerHTML : '', sky: 'telescope.html?story=' + encodeURIComponent(d.story), stamps: STAMPS, listen: listenFor(view), level: 4};   // level: the row stands under its act's heading (h3)
       views.add(view); body.replaceChildren(view); Story.open(view, d.story, opts);
     }
     if (on && RADIO && !clipsIn) RADIO.live.clips.load().then(() => { clipsIn = true; syncReading(); });   // which printings have a recording, for Read aloud

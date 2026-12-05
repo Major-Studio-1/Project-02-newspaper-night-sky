@@ -4672,6 +4672,926 @@
 "text": "Twenty newspapers."
 },
 {
+"id": "g:days",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Its days. A tick is a day. Each note is one of its newspapers, and tells you its town."
+},
+{
+"id": "g:days0",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Its days."
+},
+{
+"id": "g:weeks",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Its days. Here a tick is a week. Each note is one of its newspapers, and tells you its town."
+},
+{
+"id": "g:weeks0",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Its days, by the week."
+},
+{
+"id": "g:searching",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Searching."
+},
+{
+"id": "g:searchfail",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "The search could not be loaded."
+},
+{
+"id": "g:nothing",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "No story here has that word."
+},
+{
+"id": "g:mostyear",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "The sky goes to the year that has the most:"
+},
+{
+"id": "g:only",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "From now on, only the stars with your word sound."
+},
+{
+"id": "g:cleared",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "The search is cleared. Every star sounds again."
+},
+{
+"id": "g:ruler",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "The years, from seventeen seventy at the left to eighteen ten at the right. Under your finger, the stars of one year."
+},
+{
+"id": "g:n1",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "One story."
+},
+{
+"id": "g:n2",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Two stories."
+},
+{
+"id": "g:n3",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Three stories."
+},
+{
+"id": "g:n4",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Four stories."
+},
+{
+"id": "g:n5",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Five stories."
+},
+{
+"id": "g:n6",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Six stories."
+},
+{
+"id": "g:n7",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Seven stories."
+},
+{
+"id": "g:n8",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Eight stories."
+},
+{
+"id": "g:n9",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Nine stories."
+},
+{
+"id": "g:n10",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Ten stories."
+},
+{
+"id": "g:n11",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Eleven stories."
+},
+{
+"id": "g:n12",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Twelve stories."
+},
+{
+"id": "g:n13",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Thirteen stories."
+},
+{
+"id": "g:n14",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Fourteen stories."
+},
+{
+"id": "g:n15",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Fifteen stories."
+},
+{
+"id": "g:n16",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Sixteen stories."
+},
+{
+"id": "g:n17",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Seventeen stories."
+},
+{
+"id": "g:n18",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Eighteen stories."
+},
+{
+"id": "g:n19",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Nineteen stories."
+},
+{
+"id": "g:n20",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Twenty stories."
+},
+{
+"id": "g:a20",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty stories."
+},
+{
+"id": "g:a30",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty stories."
+},
+{
+"id": "g:a40",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty stories."
+},
+{
+"id": "g:a50",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About fifty stories."
+},
+{
+"id": "g:a60",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About sixty stories."
+},
+{
+"id": "g:a70",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About seventy stories."
+},
+{
+"id": "g:a80",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About eighty stories."
+},
+{
+"id": "g:a90",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About ninety stories."
+},
+{
+"id": "g:a100",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About one hundred stories."
+},
+{
+"id": "g:a150",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About one hundred and fifty stories."
+},
+{
+"id": "g:a200",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About two hundred stories."
+},
+{
+"id": "g:a250",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About two hundred and fifty stories."
+},
+{
+"id": "g:a300",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About three hundred stories."
+},
+{
+"id": "g:a350",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About three hundred and fifty stories."
+},
+{
+"id": "g:a400",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About four hundred stories."
+},
+{
+"id": "g:a450",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About four hundred and fifty stories."
+},
+{
+"id": "g:a500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About five hundred stories."
+},
+{
+"id": "g:a550",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About five hundred and fifty stories."
+},
+{
+"id": "g:a600",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About six hundred stories."
+},
+{
+"id": "g:a650",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About six hundred and fifty stories."
+},
+{
+"id": "g:a700",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About seven hundred stories."
+},
+{
+"id": "g:a750",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About seven hundred and fifty stories."
+},
+{
+"id": "g:a800",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About eight hundred stories."
+},
+{
+"id": "g:a850",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About eight hundred and fifty stories."
+},
+{
+"id": "g:a900",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About nine hundred stories."
+},
+{
+"id": "g:a950",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About nine hundred and fifty stories."
+},
+{
+"id": "g:a1000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About one thousand stories."
+},
+{
+"id": "g:a1500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About one thousand five hundred stories."
+},
+{
+"id": "g:a2000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About two thousand stories."
+},
+{
+"id": "g:a2500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About two thousand five hundred stories."
+},
+{
+"id": "g:a3000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About three thousand stories."
+},
+{
+"id": "g:a3500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About three thousand five hundred stories."
+},
+{
+"id": "g:a4000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About four thousand stories."
+},
+{
+"id": "g:a4500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About four thousand five hundred stories."
+},
+{
+"id": "g:a5000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About five thousand stories."
+},
+{
+"id": "g:a5500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About five thousand five hundred stories."
+},
+{
+"id": "g:a6000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About six thousand stories."
+},
+{
+"id": "g:a6500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About six thousand five hundred stories."
+},
+{
+"id": "g:a7000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About seven thousand stories."
+},
+{
+"id": "g:a7500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About seven thousand five hundred stories."
+},
+{
+"id": "g:a8000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About eight thousand stories."
+},
+{
+"id": "g:a8500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About eight thousand five hundred stories."
+},
+{
+"id": "g:a9000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About nine thousand stories."
+},
+{
+"id": "g:a9500",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About nine thousand five hundred stories."
+},
+{
+"id": "g:a10000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About ten thousand stories."
+},
+{
+"id": "g:a11000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About eleven thousand stories."
+},
+{
+"id": "g:a12000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twelve thousand stories."
+},
+{
+"id": "g:a13000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirteen thousand stories."
+},
+{
+"id": "g:a14000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About fourteen thousand stories."
+},
+{
+"id": "g:a15000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About fifteen thousand stories."
+},
+{
+"id": "g:a16000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About sixteen thousand stories."
+},
+{
+"id": "g:a17000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About seventeen thousand stories."
+},
+{
+"id": "g:a18000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About eighteen thousand stories."
+},
+{
+"id": "g:a19000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About nineteen thousand stories."
+},
+{
+"id": "g:a20000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty thousand stories."
+},
+{
+"id": "g:a21000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-one thousand stories."
+},
+{
+"id": "g:a22000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-two thousand stories."
+},
+{
+"id": "g:a23000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-three thousand stories."
+},
+{
+"id": "g:a24000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-four thousand stories."
+},
+{
+"id": "g:a25000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-five thousand stories."
+},
+{
+"id": "g:a26000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-six thousand stories."
+},
+{
+"id": "g:a27000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-seven thousand stories."
+},
+{
+"id": "g:a28000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-eight thousand stories."
+},
+{
+"id": "g:a29000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About twenty-nine thousand stories."
+},
+{
+"id": "g:a30000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty thousand stories."
+},
+{
+"id": "g:a31000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-one thousand stories."
+},
+{
+"id": "g:a32000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-two thousand stories."
+},
+{
+"id": "g:a33000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-three thousand stories."
+},
+{
+"id": "g:a34000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-four thousand stories."
+},
+{
+"id": "g:a35000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-five thousand stories."
+},
+{
+"id": "g:a36000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-six thousand stories."
+},
+{
+"id": "g:a37000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-seven thousand stories."
+},
+{
+"id": "g:a38000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-eight thousand stories."
+},
+{
+"id": "g:a39000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About thirty-nine thousand stories."
+},
+{
+"id": "g:a40000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty thousand stories."
+},
+{
+"id": "g:a41000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-one thousand stories."
+},
+{
+"id": "g:a42000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-two thousand stories."
+},
+{
+"id": "g:a43000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-three thousand stories."
+},
+{
+"id": "g:a44000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-four thousand stories."
+},
+{
+"id": "g:a45000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-five thousand stories."
+},
+{
+"id": "g:a46000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-six thousand stories."
+},
+{
+"id": "g:a47000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-seven thousand stories."
+},
+{
+"id": "g:a48000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-eight thousand stories."
+},
+{
+"id": "g:a49000",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "About forty-nine thousand stories."
+},
+{
 "id": "p:obs:expansion-1770:S70-001",
 "tier": 1,
 "pack": "r/1770-boston-merchants-vote-to-alter-non-importation-october-1770",

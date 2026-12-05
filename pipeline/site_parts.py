@@ -109,7 +109,7 @@ def header(active, stories):
 
 
 def footer(release):
-    links = [('index.html', 'Home'), ('telescope.html', 'Telescope'), ('stories.html', 'Threads'), ('radio.html', 'Listen'), ('method.html', 'How it works'), ('findings.html', 'Findings'),
+    links = [('index.html', 'Home'), ('telescope.html', 'Telescope'), ('stories.html', 'Threads'), ('radio.html', 'Listen'), ('method.html', 'How it works'), ('findings.html', 'Findings'), ('telescope.html?ear=tour', 'Audio guide'),
              ('notes.html', 'Research notes'), ('exhibit.html', 'Exhibition mode'), (f'{REPO}/tree/main/data', 'Data release'), (REPO, 'Code')]
     nav = ''.join(f'<a href="{html.escape(h)}">{t}</a>' for h, t in links)
     return (f'<footer class="site-footer"><div class="site-inner">'

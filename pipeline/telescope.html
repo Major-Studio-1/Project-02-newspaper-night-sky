@@ -184,7 +184,7 @@ body.exhibit .story-pane .sv-tools,body.exhibit .story-pane .sv-closebar,body.ex
 .how{font-size:.84375rem;color:var(--muted);max-width:96ch}
 .list{margin-top:1.5rem}.list h2{margin-bottom:.5rem}.list ol{margin:0;padding:0;list-style:none;display:grid;gap:.125rem}
 .list a{display:grid;grid-template-columns:6rem 1fr auto;gap:.625rem;padding:.5rem .625rem;border-left:.125rem solid transparent;text-decoration:none;color:var(--ink);font-size:.8125rem}
-.list a:hover,.list a:focus-visible{background:#142039;border-color:var(--blue)}.list time,.list .n{color:var(--muted)}
+.list a:hover,.list a:focus-visible{background:#142039;border-color:var(--blue)}.list a:focus-visible{outline:.125rem solid #8ccfff;outline-offset:-.125rem}.list time,.list .n{color:var(--muted)}
 .page-notes{margin-top:1.75rem;padding-top:.875rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
 /* The radio: what is on air, like subtitles at the bottom of the sky; shown only while something is being read. */
 .on-air{left:50%;bottom:.875rem;transform:translateX(-50%);width:min(40rem,46%);margin:0;padding:.625rem 1rem;border:1px solid #2a3550;border-left:.1875rem solid var(--ink,#edf2ff);border-radius:.625rem;background:#070b17eb;box-shadow:0 .5rem 1.75rem #0008}
@@ -240,21 +240,44 @@ body.exhibit.still,body.exhibit.still *{cursor:none!important}
    visitor who cannot see had to learn the layout again). The line under the sky keeps its height; the buttons whose
    words change keep their width; a control that does not apply is switched off in place; and from the guide's first
    step on the panel keeps one height, so the sky keeps its size and place (on a phone the sky's own height is fixed). */
-#ear-prev,#ear-on{min-width:8.2em}#ear-play{min-width:9.2em}
-@media(min-width:900px){.ear.steady{height:9.5rem;overflow:auto}}
-@media(min-width:1200px){.ear.steady{height:8.25rem}}
-@media(min-width:641px) and (max-width:899px){.ear.steady{height:14.5rem;overflow:auto}}
+#ear-prev,#ear-on{min-width:8.2em}#ear-play,#ear-days{min-width:8.4em}
+/* A word searched by ear: its field and two buttons stand in the row of the arrangements; what was found is written in
+   the lens's own line (the voice says it too). */
+.ear-find{display:inline-flex;align-items:center;gap:.375rem;margin:0;min-width:0}
+.ear-find input{font:inherit;font-size:.9375rem;width:11em;min-width:0;min-height:2.5rem;padding:.3em .95em;border-radius:62.4375rem;border:1px solid var(--line);background:#0b1222;color:var(--ink)}
+.ear-find input::placeholder{color:var(--muted)}
+.ear-find input:focus-visible{outline:.125rem solid #8ccfff;outline-offset:.125rem}
+/* Time by ear: a ruler of the forty-one years, as wide as the panel allows. A finger slides along it (it takes the touch
+   whole: the page does not scroll under it); a step at each end moves a year. The years in view are written beside it,
+   in a place of fixed width, so that the ruler keeps its length. */
+.ear-time{flex-wrap:nowrap}
+#ear-ruler{flex:1 1 auto;min-width:5rem;height:2.75rem;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.625rem;background:#0b1222;touch-action:none;cursor:ew-resize}
+#ear-ruler canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ear-ruler:focus-visible{outline:.125rem solid #8ccfff;outline-offset:.125rem}
+.ear-time .ear-years{flex:none;min-width:6.4em;text-align:right;padding:0}
+/* A double tap on a control must not zoom the page (the owner, 4 December 2026, on an iPhone: it changed the screen
+   under a visitor who cannot see it). Two fingers still zoom. */
+body.ear{touch-action:manipulation}
+/* The heights are the panel's own at the narrow end of each stretch of widths, measured (4 December 2026, with the ruler
+   of years and the search field): its rows wrap less as the window widens. */
+@media(min-width:641px){.ear.steady{height:19.6rem;overflow:auto}}
+@media(min-width:1000px){.ear.steady{height:13.3rem}}
+@media(min-width:1260px){.ear.steady{height:10.4rem}}
 body.ear #receipt{display:none}   /* the line of words over the sky gives its room to the sky: the panel names the years and the arrangement */
 body.ear #drift,body.ear #watch,body.ear .cam,body.ear #findings-way,body.ear #ear-way,body.ear .first-hint{display:none}
 /* The sky is all sky while the guide is on: the arrangement's buttons and the key that lie over its corners are put away
    (the panel has the three arrangements), so that a finger on the north-east towns or the south-west corner touches
    stars and never a button. */
 body.ear .views,body.ear .skykey{display:none}
+/* Nor does the page's own line about a search lie over the sky (its words and its two buttons took the corner a finger
+   may touch, and a screen reader read it out beside the guide's voice): the guide says what a search found, and writes
+   it in the lens's line. */
+body.ear #caption{display:none}
 body.ear .view{cursor:crosshair}
 body.story-open .ear{margin-right:var(--story-w)}
 @media(max-width:900px){body.story-open .ear{margin-right:0}}
 @media(min-width:900px){
-  #ear-sky{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.375rem .875rem}#ear-sky .ear-where{flex:1 1 14rem;min-width:0}#ear-sky .ear-row:last-child{flex:1 1 100%}
+  #ear-sky{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.375rem .875rem}#ear-sky .ear-where{flex:1 1 14rem;min-width:0}#ear-sky .ear-time,#ear-sky .ear-row:last-child{flex:1 1 100%}
   #ear-tour{flex-direction:row;align-items:center;gap:.5rem 1.25rem}#ear-tour .ear-say{flex:1 1 auto;min-width:0}#ear-tour .ear-row{flex:none}#ear-tour .ear-count{margin-right:.25rem}
 }
 @media(max-height:47.5rem) and (min-width:641px){body.ear .dock{display:none}}   /* a laptop: the years are in the panel, and the sky needs the room */
@@ -263,6 +286,10 @@ body.story-open .ear{margin-right:var(--story-w)}
   body.ear .viewport{height:min(50dvh,118vw)}
   .ear{padding:.5rem .625rem .5625rem}.ear>div{gap:.4375rem}.ear-say{font-size:1rem;line-height:1.4}.ear-where{font-size:.9375rem;height:4.35em}
   .ear button{min-height:2.75rem;padding:.4em .9em}.ear .ear-main{flex:1 1 100%;order:-1}#ear-tour .ear-main{flex:1 1 auto;order:0}.ear-gap{display:none}
+  /* The ruler of years lies right under the sky, where a finger finds it without scrolling, and is taller; its two
+     steps keep their arrows and lose their words; the search field takes the width that is left. */
+  #ear-sky .ear-where{order:-2}#ear-sky .ear-time{order:-1}#ear-ruler{height:3.5rem}.ear-w,.ear-time .ear-years{display:none}
+  .ear-find{flex:1 1 100%}.ear-find input{flex:1 1 5em;width:auto}
 }
 </style>
 </head>
@@ -294,9 +321,10 @@ __SITE_HEADER__
 <p class="ear-note">With a screen reader on, the buttons under the sky do everything. With it off, the sky itself answers a finger: slide to move, tap twice to ask for the brightest star, tap with two fingers to change the arrangement.</p></div>
 <div id="ear-tour" hidden><p class="ear-say" id="ear-line"></p>
 <div class="ear-row"><span class="ear-count" id="ear-count"></span><button type="button" class="ear-quiet" id="ear-end">End the guide</button><button type="button" id="ear-back">‹ Back</button><button type="button" id="ear-again">Again</button><button type="button" class="ear-main" id="ear-next">Next ›</button></div></div>
-<div id="ear-sky" hidden><p id="ear-keys" class="sr-only">Arrow keys move the lens. Space asks for the brightest star here. Page Up and Page Down travel a year. Escape leaves the Audio guide.</p><p class="ear-where" id="ear-where"></p>
-<div class="ear-row"><button type="button" id="ear-prev">North</button><button type="button" id="ear-on">South</button><button type="button" class="ear-main" id="ear-ask">What is brightest here?</button><button type="button" id="ear-open" disabled>Open its story</button><button type="button" id="ear-play" disabled>Play the year</button><button type="button" id="ear-hush">Stop the voice</button></div>
-<div class="ear-row"><span class="ear-seg" id="ear-arr" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place">Place</button><button type="button" data-layout="topic">Topic</button><button type="button" data-layout="orbit">Orbit</button></span><span class="ear-seg"><button type="button" id="ear-earlier" aria-label="A year earlier">‹ Earlier</button><span class="ear-years" id="ear-years"></span><button type="button" id="ear-later" aria-label="A year later">Later ›</button></span><span class="ear-gap"></span><button type="button" class="ear-quiet" id="ear-guide">The guide again</button><button type="button" class="ear-quiet" id="ear-quit" aria-label="Leave the Audio guide">Leave</button></div></div>
+<div id="ear-sky" hidden><p id="ear-keys" class="sr-only">Arrow keys move the lens. Space asks for the brightest star here. Page Up and Page Down travel a year. D plays the days of the star you asked for. Slash goes to the search field. On the ruler of years, the left and right arrows move a year. Escape leaves the Audio guide.</p><p class="ear-where" id="ear-where"></p>
+<div class="ear-row"><button type="button" id="ear-prev">North</button><button type="button" id="ear-on">South</button><button type="button" class="ear-main" id="ear-ask">What is brightest here?</button><button type="button" id="ear-days" disabled>Hear its days</button><button type="button" id="ear-open" disabled>Open its story</button><button type="button" id="ear-hush">Stop the voice</button></div>
+<div class="ear-row ear-time"><button type="button" id="ear-earlier" aria-label="A year earlier">‹<span class="ear-w"> Earlier</span></button><div id="ear-ruler" role="slider" tabindex="0" aria-label="The year the sky looks back from" aria-valuemin="1770" aria-valuemax="1810" aria-valuenow="1780"><canvas aria-hidden="true"></canvas></div><button type="button" id="ear-later" aria-label="A year later"><span class="ear-w">Later </span>›</button><span class="ear-years" id="ear-years"></span></div>
+<div class="ear-row"><span class="ear-seg" id="ear-arr" role="group" aria-label="Arrange the stars by"><button type="button" data-layout="place">Place</button><button type="button" data-layout="topic">Topic</button><button type="button" data-layout="orbit">Orbit</button></span><button type="button" id="ear-play" disabled>Play the year</button><form class="ear-find" id="ear-search" role="search"><label class="sr-only" for="ear-q">A word to search the sky for</label><input type="search" id="ear-q" placeholder="A word, such as fever" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit" id="ear-find">Search</button><button type="button" id="ear-clear" aria-label="Clear the search" disabled>Clear</button></form><span class="ear-gap"></span><button type="button" class="ear-quiet" id="ear-guide">The guide again</button><button type="button" class="ear-quiet" id="ear-quit" aria-label="Leave the Audio guide">Leave</button></div></div>
 </section>
 <div class="dock">
 <button type="button" id="drift" class="toggle has-ico" aria-pressed="true" title="Let time pass slowly: older stories recede into the distance">__ICON_drift__Drift</button>
@@ -1645,7 +1673,8 @@ function openStory(focus) {
   pane.hidden = false; document.body.classList.add('story-open'); pane.scrollTop = 0; sheetStar(i); sheetOpened();
   const made = Story.open(paneView, D.id[i], {year: D.year[i], stamps: {reviewed: BOOT.reviewed_stamp, years: BOOT.year_stamp},
     lit: litText, onText: id => { if (sel === i) { litText = id; syncReceipt(); } },
-    prefer: finding && findingNow() && findingNow().story === D.id[i] ? findingNow().prefer : '',   // a finding on misreadings opens its story on a misread printing
+    prefer: finding && findingNow() && findingNow().story === D.id[i] ? findingNow().prefer : '',
+    lead: finding && findingNow() && findingNow().story === D.id[i] ? `Finding ${finding} of ${FINDINGS.at(-1).n}: ${findingNow().say}` : '', level: 2,   // a screen reader is told the finding's sentence with the story; the story's title is the page's second level   // a finding on misreadings opens its story on a misread printing
     thread: told ? {href: told[0], title: 'Read it as a thread: ' + told[1]} : null,
     listen: {can: p => canRead(i, p), on: p => !!reading && reading.i === i && (!p || reading.key === p.oid), stop: stopReading,
              toggle: (p, paper) => { if (reading && reading.i === i && reading.key === p.oid) stopReading(); else readAloud(i, p, paper); }},
@@ -2336,7 +2365,8 @@ function startTour(i, first = 0) {
 //     inside it, whatever their year. So the hand's place is a place in the arrangement, and nothing else.
 //   - While it is on: a drag moves the lens and turns nothing; Drift waits; the tour, the findings and Watch are
 //     closed; the page's own announcements are silent (one voice at a time); nothing is saved.
-//   - A search stays a search: only the stories it lights sound.
+//   - A search stays a search: only the stories it lights sound. The guide has its own field for one (ear.js says what
+//     was found and takes the sky to the year that has the most).
 const earBuf = new Int32Array(N);
 const earShown = i => visible(i) && (!searching() || hit[i]) && fade(state.now - D.first[i]) >= .15;   // as a click finds a star
 const ear = Ear.mount({
@@ -2365,6 +2395,12 @@ const ear = Ear.mount({
     if (state.q) runSearch(''); if (state.layout !== 'place') setLayout('place'); else { syncButtons(); summarise(); refresh(); }
   },
   open: i => choose(i, true, true), busy: () => sel >= 0,
+  // A star's days as the story view plays them (work/story.js), for "Hear its days"; and the page's own search.
+  days: i => Story.load(D.id[i], {year: D.year[i], stamps: {reviewed: BOOT.reviewed_stamp, years: BOOT.year_stamp}}).then(s => Story.plan(s)),
+  search: q => runSearch(q), query: () => state.q, searching, min: () => state.min,
+  found(f) { for (let i = 0; i < N; i++) if (visible(i) && hit[i]) f(i); },   // every star the view admits that has the word, in all years
+  every(f) { const s = searching(); for (let i = 0; i < N; i++) if (visible(i) && (!s || hit[i])) f(i); },   // every star that would sound, in all years: for the ruler of years
+  goYear(y) { interact(); state.now = clampNow(endOfYear(y)); hideTip(); refresh(); },
   redraw: () => { dirty = true; }, aim: () => { if (!userCam) { aimCamera(); dirty = true; } }, focus: () => view.focus({preventScroll: true}),
   left: earLeft,
 });
@@ -2387,7 +2423,7 @@ $('ear-way').addEventListener('click', earStart);
 $('ear-earlier').addEventListener('click', () => { if (EARON) ear.key({key: 'PageUp'}); });
 $('ear-later').addEventListener('click', () => { if (EARON) ear.key({key: 'PageDown'}); });
 if (storyIndex >= 0 && TOUR) startTour(storyIndex, +params.get('tour') - 1);
-else if (storyIndex >= 0 && (EXHIBIT || !bigScreen()) && !EAR_ASKED) choose(storyIndex, true);   // the linked story, chosen: its story is open (no sound before a touch)
+else if (storyIndex >= 0 && (EXHIBIT || !bigScreen()) && !EAR_ASKED) choose(storyIndex, true, !EXHIBIT && sheetLike.matches);   // the linked story, chosen: its story is open (no sound before a touch)
 if (finding) showFinding(finding, true);   // ?finding=4: the page has started on the finding's view; now its words
 if (EAR_ASKED) earStart();   // ?ear=1 or ?ear=tour: the Audio guide's card, which waits for a press (sound may begin only there)
 </script>
