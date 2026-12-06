@@ -4333,7 +4333,23 @@
 "pack": "g",
 "voice": "am_michael",
 "speed": 1.0,
-"text": "Now the sky is yours. Slide a finger over it, or use the arrow keys. To ask for the brightest star where you are, tap twice, or press the space bar. A tap with two fingers changes the arrangement. Each of these is also a button under the sky."
+"text": "Now the sky is yours. With a screen reader on, uze the buttons: they do everything. Without one, slide a finger over the sky, or uze the arrow keys. To ask for the brightest star where you are, tap twice, or press the space bar. A tap with two fingers changes the arrangement."
+},
+{
+"id": "g:next",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "When you are ready, press Next. It is the same button you started with."
+},
+{
+"id": "g:next0",
+"tier": 0,
+"pack": "g",
+"voice": "am_michael",
+"speed": 1.0,
+"text": "Press Next."
 },
 {
 "id": "g:place",

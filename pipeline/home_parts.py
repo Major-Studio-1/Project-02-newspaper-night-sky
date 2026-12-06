@@ -52,6 +52,8 @@ def hero(*, reviewed, stories):
     # The link to the Audio guide stood here from 3 to 4 December 2026. The owner, on a phone: "it does not look clean
     # since many buttons in two styles are there". A visitor who does not see the page reaches the guide by the second
     # link every page begins with (work/site_parts.py); everyone, by the button in the Telescope and the foot of a page.
+    # Since 6 December 2026 that link is a door in the header of every page, on the screen: the owner tried the hidden
+    # link with VoiceOver on an iPhone, where it stayed hidden above the screen. The first screen keeps its two buttons.
 
 
 def blocks(*, stories, story, threads, finding, findings):

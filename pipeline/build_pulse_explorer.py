@@ -901,7 +901,7 @@ assert all(f'papers{n}' in ear_src['lines'] and ear_text(f'papers{n}','say')==_n
 _half=lambda x:int(x+.5)   # as Math.round in work/ear.js (countKey)
 _count_key=lambda n:f'n{n}' if n<=20 else 'a'+str(_half(n/10)*10 if n<95 else _half(n/50)*50 if n<975 else _half(n/500)*500 if n<9750 else _half(n/1000)*1000)
 assert all(_count_key(n) in ear_src['lines'] for n in range(1,len(stars)+1)), "the Audio guide can say how many stories a search found, whatever the number (work/ear_lines.json: n1 to n20, a20 to a49000)"
-assert all(k in ear_src['lines'] for k in ['days','days0','weeks','weeks0','searching','searchfail','nothing','mostyear','only','cleared','ruler']), "the Audio guide's lines for a star's days, for a search and for the ruler of years (work/ear_lines.json)"
+assert all(k in ear_src['lines'] for k in ['days','days0','weeks','weeks0','searching','searchfail','nothing','mostyear','only','cleared','ruler','next','next0']), "the Audio guide's lines for a star's days, for a search and for the ruler of years (work/ear_lines.json)"
 _scale=lambda name:re.search(r'const STEPS = (\[[^\]]+\]), D3 = ([\d.]+), LAT0 = ([\d.]+), LAT1 = ([\d.]+)',(ROOT/name).read_text(encoding='utf8')).groups()
 assert _scale('ear.js')==_scale('music.js'), "the Audio guide's notes are on the music's scale (work/ear.js, work/music.js)"
 ear_boot={'view':ear_src['view'],'ask':ear_src['ask'],'lines':{k:(v if isinstance(v,str) else {'say':v['say'],'show':v.get('show',v['say'])}) for k,v in ear_src['lines'].items()}}

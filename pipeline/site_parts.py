@@ -21,6 +21,12 @@ PROPOSAL = 'https://github.com/Major-Studio-1/Project-02-newspapers/tree/85ba363
 # longer a door, the Notebook's links are gone (its page is still built), and Findings stands in the footer until its
 # place is decided. Before that, from 24 November, Threads led a menu of seven.
 MENU = [('telescope', 'telescope.html', 'Telescope'), ('stories', 'stories.html', 'Threads'), ('radio', 'radio.html', 'Listen'), ('method', 'method.html', 'How it works')]
+# The Audio guide (work/ear.js): the night sky by ear, a way of using the Telescope, made for visitors who do not see the
+# page. Its door stands in the header of every page: its address, its name for a screen reader, and what a mouse held
+# over it is told (the same words as on the Telescope's own button).
+EAR = 'telescope.html?ear=tour'
+EAR_NAME = 'Audio guide: the night sky by ear'
+EAR_TITLE = 'The night sky by ear: every star a note, and a voice to lead you. Made for visitors who do not see the page.'
 # A night sky: one bright four-pointed star and a small companion.
 MARK = ('<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">'
         '<path d="M10 2l1.7 6.3L18 10l-6.3 1.7L10 18l-1.7-6.3L2 10l6.3-1.7z" fill="currentColor"/>'
@@ -59,6 +65,7 @@ ICONS = {
     'pulse': '<path d="M3 12h4l2.2-5.5 3.6 11 2.4-7.5 1.6 2H21"/>',
     'book': '<path d="M4 5.5c3-1.2 5.6-.9 8 .9 2.4-1.8 5-2.1 8-.9v13c-3-1.2-5.6-.9-8 .9-2.4-1.8-5-2.1-8-.9zM12 6.4v13"/>',
     'up': '<path d="M12 19V5M6 11l6-6 6 6"/>',   # back to the top of a long page
+    'guide': '<path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3" y="13.5" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="13.5" width="4.5" height="6.5" rx="1.8"/>',   # headphones: the Audio guide, and nothing else
 }
 SPRITE = ('<svg class="ico-sprite" width="0" height="0" aria-hidden="true" focusable="false">'
           + ''.join(f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in ICONS.items()) + '</svg>')
@@ -89,10 +96,16 @@ MUSIC_SWITCH = ('<button type="button" id="music" class="toggle radio-switch mus
 def header(active, stories):
     links = ''.join(f'<a href="{href}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>' for key, href, label in MENU)
     return (SPRITE + f'<a class="skip-link" href="#content">Skip to content</a>'
-            # The second thing a Tab or a screen reader meets on every page (4 December 2026): the way to the Audio guide,
-            # the night sky by ear (work/ear.js), for a visitor who does not see the page.
-            '<a class="skip-link" href="telescope.html?ear=tour">Audio guide: the night sky by ear</a>'
             f'<header class="site-header" id="site-header"><div class="site-inner">'
+            # The way to the Audio guide: the first thing in the header for a Tab or a screen reader, and drawn at the
+            # header's right end (site.css: order), where the radio's switch stood. From 4 to 6 December 2026 it was a
+            # second skip link, kept above the page until the keyboard's focus came to it. The owner tried the site
+            # with VoiceOver on an iPhone (6 December): VoiceOver's cursor is not the keyboard's focus, so the link
+            # stayed above the screen, a box under the status bar, and no finger could find it. So the door is on the
+            # screen, on every page; and on a touch screen the skip link above it is not there at all (site.css),
+            # which makes this door the first thing a screen reader meets on a phone. It is drawn as headphones alone,
+            # with its name for a screen reader (the owner, 6 December 2026: an icon with its name, not a text link).
+            f'<a class="ear-door" href="{EAR}" aria-label="{EAR_NAME}" title="{html.escape(EAR_TITLE)}">{icon("guide")}</a>'
             f'<a class="brand" href="index.html" aria-label="Newspaper Night Sky, home">{MARK}<span>Newspaper Night Sky</span></a>'
             f'<nav class="site-nav" aria-label="Main">{links}</nav>'
             f'<form class="site-search" action="telescope.html" role="search">{icon("search")}<label class="sr-only" for="site-q">Search every story</label>'
@@ -109,7 +122,7 @@ def header(active, stories):
 
 
 def footer(release):
-    links = [('index.html', 'Home'), ('telescope.html', 'Telescope'), ('stories.html', 'Threads'), ('radio.html', 'Listen'), ('method.html', 'How it works'), ('findings.html', 'Findings'), ('telescope.html?ear=tour', 'Audio guide'),
+    links = [('index.html', 'Home'), ('telescope.html', 'Telescope'), ('stories.html', 'Threads'), ('radio.html', 'Listen'), ('method.html', 'How it works'), ('findings.html', 'Findings'), (EAR, 'Audio guide'),
              ('notes.html', 'Research notes'), ('exhibit.html', 'Exhibition mode'), (f'{REPO}/tree/main/data', 'Data release'), (REPO, 'Code')]
     nav = ''.join(f'<a href="{html.escape(h)}">{t}</a>' for h, t in links)
     return (f'<footer class="site-footer"><div class="site-inner">'

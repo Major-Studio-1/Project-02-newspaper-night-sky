@@ -12,6 +12,11 @@
 .site-search input::placeholder{color:#6f7d99}
 .site-search .ico{position:absolute;left:.625rem;top:50%;margin-top:-.5rem;color:#6f7d99;pointer-events:none}.site-search input{padding-left:2rem}
 .site-menu{display:none;margin-left:auto;font:inherit;font-size:.8125rem;color:#edf2ff;background:none;border:1px solid #28334c;border-radius:.4375rem;padding:.375rem .75rem;cursor:pointer}
+/* The way to the Audio guide (6 December 2026), on every page: headphones, the first thing in the header for a Tab or a
+   screen reader, drawn at the header's right end, where the radio's switch stood. It is on the screen so that a finger
+   finds it: VoiceOver's cursor is not the keyboard's focus, and a link kept above the page stays there under it. */
+.ear-door{order:1;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:2.25rem;min-height:2.125rem;color:#edf2ff;border:1px solid #28334c;border-radius:.4375rem;padding:.375rem .5625rem}
+.ear-door:hover{background:#11192b}
 .site-header a:focus-visible,.site-header input:focus-visible,.site-header button:focus-visible,.site-footer a:focus-visible{outline:.125rem solid #8ccfff;outline-offset:.125rem}
 /* The radio switch: the same place on every page that reads aloud, the top right of the header. */
 .radio-switch{flex:none;font-size:.8125rem;padding:.3125rem .8125rem .3125rem .6875rem}
@@ -22,6 +27,9 @@
 .foot-note{max-width:112ch;margin:0;line-height:1.55}
 .skip-link{position:absolute;left:.75rem;top:-5rem;z-index:100;padding:.5625rem 1rem;border-radius:.5rem;background:#ffd27a;color:#050711;font-weight:600;font-size:.875rem;text-decoration:none}
 .skip-link:focus{top:.5rem;outline:.125rem solid #edf2ff;outline-offset:.125rem}#content{outline:none}
+/* Where the pointer is a finger there is no Tab key, and a screen reader's cursor does not bring a hidden link in: with
+   VoiceOver the owner met this link as a box under the phone's status bar (6 December 2026). So it is not there. */
+@media(pointer:coarse){.skip-link{display:none}}
 /* On phones the footer's lines wrap within the screen (the header's wrapping rule is for the header only). */
 .site-footer .site-inner{flex-wrap:nowrap}.site-footer .site-inner>*{max-width:100%;min-width:0}.site-footer code{overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -79,11 +87,15 @@
   .site-menu{display:inline-flex;align-items:center;gap:.375rem}
   .site-nav,.site-search{display:none}
   .radio-switch{margin-left:auto}.radio-switch~.site-menu{margin-left:0}.music-switch+.radio-switch{margin-left:0}
+  .ear-door{margin-left:auto}.ear-door~.site-menu{margin-left:0;order:2}
   .site-header.open .site-nav{display:flex;flex-direction:column;flex-basis:100%;order:3;padding-bottom:.25rem}
   .site-header.open .site-nav a{padding:.625rem .25rem}
   .site-header.open .site-search{display:block;flex-basis:100%;order:4;margin:0 0 .75rem}
 }
 @media(max-width:480px){.music-switch,.music-switch+.radio-switch{font-size:0;gap:0;padding:.375rem .5625rem}.music-switch .ico,.music-switch+.radio-switch .ico{margin:0}}
+/* The site's name, the headphones and Menu need about 337 pixels in a row. On a phone narrower than 343, Menu keeps
+   its three lines and gives up its word. */
+@media(max-width:342px){.site-menu{font-size:0;gap:0;padding:.5rem .5625rem}}
 /* Light line icons (the sprite is in the header): drawn in the text colour. On an on/off button the icon is its light:
    pale when off, lit and glowing when on. A button can carry two icons, .when-off and .when-on (Play and Pause). */
 [hidden]{display:none!important}
