@@ -221,7 +221,7 @@ function mount(sky) {
   // Which presses are those? A page cannot ask. But a finger or a mouse goes down on the button itself, somewhere on
   // it; a screen reader presses for its user with no pointer at all, or at the button's very middle, and so does the
   // keyboard. A press a finger really made keeps the second it had; a mouse's hardly waits.
-  const LEAD = (() => { const v = parseFloat(new URLSearchParams(location.search).get('lead')); return v >= 0 && v <= 5 ? v * 1000 : null; })();
+  const LEAD = (() => { const v = parseFloat(sky.lead); return v >= 0 && v <= 5 ? v * 1000 : null; })();   // ?lead=1.5: handed over by the Telescope, whose address is rewritten before this script is given the sky
   let quietUntil = 0, lastLead = 150, reader = false, pressedOn = null;   // reader: a screen reader may have spoken at the last press
   const hold = ms => { quietUntil = Math.max(quietUntil, performance.now() + ms); };
   const sayTime = name => 250 + 60 * (name.length + 8) + 1200;   // a screen reader saying a name and "button", then the phone giving the sound back: milliseconds from the press
@@ -231,15 +231,58 @@ function mount(sky) {
   const pressed = (e, b) => {
     pressedOn = b; const r = b.getBoundingClientRect(), own = performance.now() - down.at < 1500 && down.on instanceof Node && b.contains(down.on);
     reader = !own || (Math.abs(down.x - r.left - r.width / 2) <= 6 && Math.abs(down.y - r.top - r.height / 2) <= 6);
-    lastLead = LEAD != null ? LEAD : reader ? sayTime(nameOf(b)) : down.kind === 'mouse' ? 150 : 1000; hold(lastLead);
+    lastLead = LEAD != null ? LEAD : reader ? sayTime(nameOf(b)) : down.kind === 'mouse' ? 150 : 1000; hold(lastLead); down.on = null;   // a press takes its pointer with it: the next press without one is a screen reader's or the keyboard's
   };
   const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };   // a button's words are written only when they change: what is written again is read again
+  // ---- While the guide is coming. Between a press and the guide's first word there may be two or three seconds
+  // (above), and more when a recording has to be fetched. Silence there reads as a broken page, and the room's breath
+  // does not say "wait" (the owner, 6 December 2026: "ppl may think the website is broken"; "playing the breath noise
+  // is not clear indication of waiting either"). So the guide knocks: two soft knocks on wood, again every two thirds
+  // of a second, from a third of a second after the press until its voice begins. A knock is not a star's note (it has
+  // no town's pitch) and not a day's tick (it comes in twos). A short wait, a mouse's, has none.
+  let knocking = 0;
+  function knock() {
+    const t = ctx.currentTime + .02;
+    for (const [dt, level] of [[0, .155], [.14, .11]]) {   // about as loud as the voice's quieter words: a phone lowers it with everything else while a screen reader speaks
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(560, t + dt); o.frequency.exponentialRampToValueAtTime(380, t + dt + .06);
+      g.gain.setValueAtTime(0, t + dt); g.gain.linearRampToValueAtTime(level, t + dt + .004); g.gain.exponentialRampToValueAtTime(.0004, t + dt + .1);
+      o.connect(g).connect(out); o.start(t + dt); o.stop(t + dt + .13); o.onended = () => { o.disconnect(); g.disconnect(); };
+    }
+    log('knock');
+  }
+  function coming(yes) {
+    if (!yes) { clearTimeout(knocking); knocking = 0; return; }
+    if (knocking) return;
+    const again = first => { knocking = setTimeout(() => {
+      const now = performance.now();
+      if (ctx && ctx.state === 'running' && out && !(quietUntil > now && quietUntil - now < 330)) knock();   // not when the voice is a third of a second away
+      again(false);
+    }, first ? 320 : 680); };
+    again(true);
+  }
+  // ---- The recordings the guide will need, fetched when its card opens and kept (work/radio.js, keepClips): its own
+  // lines, all of them; the names it says (towns, months, years); and, once its steps are known, the passage of the
+  // star the seventh step asks for. A connection that is gone for a moment then takes no step's voice away (the owner,
+  // 6 December 2026: "the user will hear no voice guide reading but just breath or blank maybe").
+  let kept = null;
+  const keep = () => kept || (kept = Radio.live.clips.load().then(() => {
+    let ids = Object.keys(sky.lines).map(k => 'g:' + k);
+    for (const t of towns) ids.push('a:town:' + t.name); for (let m = 1; m <= 12; m++) ids.push('a:month:' + m); for (let y = 1770; y <= 1810; y++) ids.push('a:year:' + y);
+    ids = [...new Set(ids)].filter(id => Radio.live.clips.has(id));   // each once (two towns may share a name); a name with no recording is said by the browser's own voice
+    return Radio.live.clips.keep(ids).then(n => { log('kept ' + n + ' of ' + ids.length); if (n < ids.length) kept = null; return n; });   // not all of them: asked again at the next chance
+  }).catch(() => { kept = null; return 0; }));
+  // The star the guide's seventh step asks for, in the view as it stands: the brightest of the town it names.
+  function keepAsked() {
+    const T = stats.towns, t = T.find(x => x.name === sky.ask) || (T.length ? T.reduce((a, b) => b.n > a.n ? b : a) : null); if (!t) return;
+    let b = -1; sky.shown(i => { if (townOf[i] === t.k && better(i, b)) b = i; });
+    if (b >= 0) Radio.live.clips.keep([(D.kind[b] ? 's:' : 't:') + D.id[b]]).then(n => log('kept the asked star: ' + n));
+  }
   // ---- One voice at a time; the stars step back while it speaks
   let voiceRun = 0, voiceNode = null, speaking = false, talking = false;   // talking: an answer or an explanation is being said (it gives way when the lens enters another part of the sky: the hand leads)
   const duck = to => { if (ctx) strings.gain.setTargetAtTime(to, ctx.currentTime, to < 1 ? .05 : .12); };
   // A voice that is stopped fades over a fortieth of a second: cut dead in the middle of a word, it would click.
   function hush() {
-    voiceRun++; speaking = false; talking = false;
+    voiceRun++; speaking = false; talking = false; coming(false);
     if (voiceNode) { const v = voiceNode, t = ctx.currentTime; voiceNode = null; try { v.end.gain.setValueAtTime(1, t); v.end.gain.linearRampToValueAtTime(0, t + .025); v.src.stop(t + .04); } catch (e) {} }
     if (Radio.speaking) Radio.stop(true); duck(1); stopDays();
   }
@@ -251,9 +294,12 @@ function mount(sky) {
   async function say(key, cut = 0, text = '') {
     const my = voiceRun; let b = null;
     speaking = true;   // from now on: while the recording is fetched nothing else may take the voice (a part's name waits)
+    coming(true);   // and until the first word the guide knocks
     try { b = key ? await Radio.live.clips.buffer(key) : null; } catch (e) {}
+    if (!b && key && my === voiceRun && Radio.live.clips.has(key) && await wait(1.5, my)) { log('again ' + key); try { b = await Radio.live.clips.buffer(key); } catch (e) {} }   // the connection may have been away for a moment: asked once more
     if (my !== voiceRun) return false;
     if (performance.now() < quietUntil && !await wait((quietUntil - performance.now()) / 1000, my)) return false;   // after a press, a screen reader speaks first
+    coming(false);
     if (!b) {
       const m = /^a:(town|month|year):(.+)$/.exec(key);   // a name the announcer would have said: the town, the month, the year
       const words = text || (key.startsWith('g:') ? textOf(key.slice(2)) : m ? (m[1] === 'month' ? MONTHS[m[2] - 1] : m[2]) : ''); log('no clip ' + (key || 'words'));
@@ -347,9 +393,9 @@ function mount(sky) {
   // gives its month and year and the number of its newspapers (the owner, 4 December 2026: the answer may say it; the
   // page already writes it), says which tier it belongs to, then reads: an AI-reviewed story's first printing (its
   // opening), a matched story's title.
+  const better = (i, j) => j < 0 || D.papers[i] > D.papers[j] || (D.papers[i] === D.papers[j] && (D.kind[i] > D.kind[j] || (D.kind[i] === D.kind[j] && D.first[i] < D.first[j])));   // the brighter of two stars: more newspapers; then AI-reviewed; then the earlier
   async function ask(cut = 12) {
     stopPlay(); hush(); talking = true; const my = voiceRun, here = partAt(); let b = -1;
-    const better = (i, j) => j < 0 || D.papers[i] > D.papers[j] || (D.papers[i] === D.papers[j] && (D.kind[i] > D.kind[j] || (D.kind[i] === D.kind[j] && D.first[i] < D.first[j])));
     if (!ring()) { if (here) sky.shown(i => { if (townOf[i] === here.town.k && better(i, b)) b = i; }); }
     else if (!(here && here.still)) { const n = sky.hits(lens.x, lens.y, lens.r, false); for (let k = 0; k < n; k++) if (better(sky.buf[k], b)) b = sky.buf[k]; }
     log('ask ' + (b < 0 ? 'empty' : D.id[b]));
@@ -573,6 +619,7 @@ function mount(sky) {
   let steps = null, at = 0, prompted = false, starting = false, stepRun = 0;
   function tourSteps() {
     const T = stats.towns, most = T.reduce((a, b) => b.n > a.n ? b : a), least = T.reduce((a, b) => b.n < a.n ? b : a), asks = T.find(t => t.name === sky.ask) || most;
+    keepAsked();   // the star the seventh step asks for, in the guide's own view: its recording is fetched now
     return [
       {line: 'tour1', layout: 'place', then: my => singles(most, 3, .7, my)},
       {line: 'tour2', layout: 'place', then: async my => await singles(T[0], 4, .4, my) && say('a:town:' + T[0].name)},
@@ -587,7 +634,7 @@ function mount(sky) {
     ];
   }
   async function go(k) {
-    hush(); stopPlay(); clearInterval(glideTimer); streaming = false;
+    hush(); stopPlay(); clearInterval(glideTimer); streaming = false; coming(true);   // the step's sentence is on its way (the stars may have to change places first)
     if (!steps) { sky.setView(); measure(); steps = tourSteps(); steady(); syncSearch(''); }
     at = Math.max(0, Math.min(steps.length - 1, k)); const my = voiceRun, s = steps[at], run = ++stepRun;
     $('ear-line').textContent = textOf(s.line); $('ear-count').textContent = `Step ${at + 1} of ${steps.length}`; $('ear-back').disabled = at === 0;
@@ -640,10 +687,11 @@ function mount(sky) {
   }
   async function begin(tour) {   // from the main button of the opening card, "Go straight to the sky", or "The guide again"
     if (starting) return; starting = true;
-    const note = $('ear-wait'), slow = bank ? 0 : setTimeout(() => { note.textContent = 'Getting the sounds ready…'; }, 1200);   // said only when it takes long: a screen reader reads the line out, and the guide's first words are waiting
-    const ok = await sound(); starting = false; clearTimeout(slow);
-    if (!on) return;
-    if (!ok) { note.textContent = 'This browser could not start the sounds.'; return; }
+    const note = $('ear-wait'), slow = setTimeout(() => { note.textContent = 'Getting the sounds ready…'; }, 1200);   // said only when it takes long: a screen reader reads the line out, and the guide's first words are waiting
+    const getting = sound(); coming(true);   // sound may begin from here: the guide knocks while its sounds and recordings come
+    const ok = await getting && (await Promise.race([keep(), new Promise(res => setTimeout(res, 12000))]), true); starting = false; clearTimeout(slow);   // its recordings too, unless they take very long (then each is fetched when it is said)
+    if (!on) { coming(false); return; }
+    if (!ok) { coming(false); note.textContent = 'This browser could not start the sounds.'; return; }
     note.textContent = ''; air(true);
     if (tour) { phase = 'tour'; show('tour'); syncAsk(); steps = null; if (pressedOn !== main && !panel.contains(document.activeElement)) main.focus({preventScroll: true}); go(0); }
     else toSky(false);
@@ -676,6 +724,7 @@ function mount(sky) {
     if (on) return; on = true; phase = 'start'; heard = {}; steps = null; asked = -1; lastCap = ''; prompted = false; panel.hidden = false; tools.hidden = false; show('start');
     measure(); const ys = sky.years(); yearsKey = ys ? ys.join('-') : 'all'; home(); lens.show = false; syncPanel(); sky.aim(); sky.redraw();
     main.removeAttribute('aria-disabled'); $('ear-wait').textContent = ''; main.focus({preventScroll: true}); log('start');   // the sky has come: the main button answers
+    keep(); keepAsked();   // the guide's recordings are fetched from now, before anything is pressed
   }
   function leave() {
     if (!on) return; hush(); stopPlay(); clearInterval(glideTimer); clearTimeout(viewTimer); streaming = false; if (ctx) air(false);

@@ -1948,7 +1948,7 @@ function linkFor() {
   u.set('view', state.layout); if (state.angle === 'side') u.set('angle', 'side'); u.set('colour', shownColour());
   if (sel >= 0) u.set('story', litText || D.id[sel]);
   if (state.size !== 100) u.set('size', String(state.size)); if (!reduced && !state.drift && !EARON) u.set('drift', 'off'); if (radioOn) u.set('radio', 'on');
-  if (EARON) u.set('ear', '1');   // the Audio guide is on: the link opens it again, on this view
+  if (EARON) { u.set('ear', '1'); if (params.get('lead')) u.set('lead', params.get('lead')); }   // the Audio guide is on: the link opens it again, on this view
   return 'telescope.html?' + u.toString().replace(/%2C/g, ',').replace(/%3A/g, ':');
 }
 // A search's short name in the line: an idea's own name (Fever), or its first words.
@@ -2399,7 +2399,7 @@ function startTour(i, first = 0) {
 const earBuf = new Int32Array(N);
 const earShown = i => visible(i) && (!searching() || hit[i]) && fade(state.now - D.first[i]) >= .15;   // as a click finds a star
 const ear = Ear.mount({
-  D, towns: BOOT.towns, fams: FAMS.map(f => f.short), famSpan, mapXY, buf: earBuf, lines: (BOOT.ear || {}).lines || {}, ask: (BOOT.ear || {}).ask || '',
+  D, towns: BOOT.towns, fams: FAMS.map(f => f.short), famSpan, mapXY, buf: earBuf, lines: (BOOT.ear || {}).lines || {}, ask: (BOOT.ear || {}).ask || '', lead: params.get('lead'),
   layout: () => state.layout, setLayout,
   shown(f) { const [a, b] = inWindow(); for (let i = a; i < b; i++) if (earShown(i)) f(i); },
   // How many of the stars now shown the lens holds, their numbers in buf: those within r of (x, y) on the "now" frame;

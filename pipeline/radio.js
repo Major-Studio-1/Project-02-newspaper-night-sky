@@ -580,7 +580,7 @@ async function livePlay(key, text, {pan = 0, level = .5, label = '', words = '',
 // local preview) plays its own first.
 const AUDIO_BASES = [new URL('audio/', document.baseURI).href, 'https://major-studio-1.github.io/Project-02-newspaper-night-sky-audio/'];
 let clipIndex = null, clipLoading = null, audioBase = AUDIO_BASES[0];
-const clipCache = new Map(), wholePacks = new Map();
+const clipCache = new Map(), wholePacks = new Map(), clipBytes = new Map();   // clipBytes: recordings fetched ahead and kept as they came (keepClips)
 function loadClips() {
   if (clipIndex) return Promise.resolve(clipIndex);
   return clipLoading = clipLoading || (async () => {
@@ -599,7 +599,8 @@ async function clipBuffer(id) {
   const url = audioBase + clipIndex.packs[e[0]];
   let bytes = null;
   try {
-    if (wholePacks.has(url)) bytes = (await wholePacks.get(url)).slice(e[1], e[2]);
+    if (clipBytes.has(id)) bytes = clipBytes.get(id).slice(0);   // a copy: decoding takes its bytes away
+    else if (wholePacks.has(url)) bytes = (await wholePacks.get(url)).slice(e[1], e[2]);
     else {
       const r = await fetch(url, {headers: {Range: `bytes=${e[1]}-${e[2] - 1}`}});
       if (r.status === 206) bytes = await r.arrayBuffer();
@@ -610,6 +611,43 @@ async function clipBuffer(id) {
     clipCache.set(id, buf); if (clipCache.size > 80) clipCache.delete(clipCache.keys().next().value);
     return buf;
   } catch { return null; }
+}
+// Recordings a page is going to need, fetched ahead and kept as they come, not decoded, so that a line can still be
+// said when the connection is gone for a moment (the owner, 6 December 2026, of the Audio guide: "load all necessary
+// audio clips early"). A pack that is wanted nearly whole is fetched whole; otherwise each recording by itself, the
+// first alone (a server that does not cut a file sends the whole pack: then the rest need no asking), the others four
+// at a time. Resolves to how many of the recordings asked for are at hand.
+let packEnds = null;
+async function keepClips(ids) {
+  await loadClips(); if (!clipIndex) return 0;
+  if (!packEnds) { packEnds = []; for (const e of Object.values(clipIndex.clips)) packEnds[e[0]] = Math.max(packEnds[e[0]] || 0, e[2]); }
+  const want = new Map(); let have = 0;
+  for (const raw of new Set(ids)) {
+    const id = clipId(raw), e = clipIndex.clips[id]; if (!e) continue;
+    if (clipBytes.has(id) || clipCache.has(id)) { have++; continue; }
+    if (!want.has(e[0])) want.set(e[0], []); want.get(e[0]).push([id, e]);
+  }
+  const whole = url => {
+    if (!wholePacks.has(url)) { const p = fetch(url).then(res => { if (!res.ok) throw new Error('no pack'); return res.arrayBuffer(); }); wholePacks.set(url, p); p.catch(() => wholePacks.delete(url)); }
+    return wholePacks.get(url).then(() => true, () => false);
+  };
+  const jobs = [];
+  for (const [pack, list] of want) {
+    const url = audioBase + clipIndex.packs[pack], bytes = list.reduce((s, x) => s + x[1][2] - x[1][1], 0);
+    if (wholePacks.has(url) || bytes > .6 * packEnds[pack]) { jobs.push(whole(url).then(ok => { if (ok) have += list.length; })); continue; }
+    let k = 0;
+    const one = async () => {
+      const [id, e] = list[k++];
+      try {
+        if (wholePacks.has(url)) { if (await whole(url)) have++; return; }
+        const res = await fetch(url, {headers: {Range: `bytes=${e[1]}-${e[2] - 1}`}});
+        if (res.status === 206) { clipBytes.set(id, await res.arrayBuffer()); have++; }
+        else if (res.ok) { const p = res.arrayBuffer(); wholePacks.set(url, p); p.catch(() => wholePacks.delete(url)); await p; have++; }
+      } catch {}
+    };
+    jobs.push((async () => { await one(); const rest = []; for (let w = 0; w < 4; w++) rest.push((async () => { while (k < list.length) await one(); })()); await Promise.all(rest); })());
+  }
+  await Promise.all(jobs); return have;
 }
 // Several clips as one: the announcer's words with short breaths between them, then a longer pause before the reader.
 // Two announcers take turns, a man (am_michael, 'a:' clips) and a woman (af_heart, 'b:' clips): each introduction is
@@ -703,7 +741,7 @@ window.Radio = {
     keep: key => { const e = live.get(key); if (e) e.kept = true; },   // a voice heard as a preview, now chosen: it reads to the end
     preload: () => { loadClips(); audio(); },
     get count() { return [...live.values()].filter(v => !v.ending).length; },
-    fade: liveFade, clips: {load: loadClips, has: hasClip, id: clipId, buffer: clipBuffer},   // buffer: one recording, decoded (or null)
+    fade: liveFade, clips: {load: loadClips, has: hasClip, id: clipId, buffer: clipBuffer, keep: keepClips},   // buffer: one recording, decoded (or null); keep: recordings fetched ahead
     onChange(f) { listeners.live.push(f); }, firstWords, MAX: LIVE_MAX
   },
   spokenDate, writtenDate, town, paperName, clean, chunks, intro

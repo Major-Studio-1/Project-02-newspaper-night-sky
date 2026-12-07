@@ -871,6 +871,15 @@ The three steps above went out that evening, and the owner tried them with Voice
 - **A line that is read out is written only when needed.** "Getting the sounds ready…" stood for less than half a second in the recording and was read; it is written now only when the sounds take more than a second.
 - *Checked* by script, muted, on the dev pages and on the built site: the main button in one place in every state at nine window sizes, read in the order seen, with no description in the list a browser gives a screen reader; when the guide's voice begins after each kind of press; the whole guide walked; leaving, starting in place, the keys. *Not checked:* VoiceOver itself, again. Whether it now says only the button's name after a press is for the owner's phone.
 
+### A knock while the guide is coming, and its recordings fetched ahead (6 December 2026)
+
+Two things the owner added after reading about the wait (plan step 33). A wait of two or three seconds with nothing to hear reads as a broken page, and the room's breath does not say "wait". And the recordings were fetched only when they were needed, so a connection lost for a moment left a step without its voice.
+
+- **The guide knocks.** From a third of a second after a press until its voice begins: two soft knocks on wood, again every two thirds of a second. A knock is not a star's note, since it has no town's pitch; not a day's tick, since it comes in twos; and not speech. A mouse's short wait has none, a finger's one second has one, a screen reader's has three or four. The same knocks sound while the sounds are being made ready and while a recording is still on its way. The owner heard a recording of it and kept it.
+- **What the guide will say is fetched when its card opens**, before anything is pressed, and kept as it comes: its own 169 lines (one pack), the names it says (towns, months, years), and the passage of the star its seventh step asks for. From then on a lost connection takes no step's voice away. What cannot be fetched ahead is the passage of whatever star a visitor asks about later in the open sky: there are more than six thousand.
+- **A parameter that never worked.** `?lead=` was offered to the owner twice for trying the pause on a phone. It had no effect: the telescope rewrites its address before the guide's script is given the sky. The telescope now hands it over, and it stays in the address while the guide is on.
+- *Checked* by script, muted: with nothing pressed, every one of the guide's recordings is at hand after the card has opened; with the connection cut after the first step, six more steps are said from memory and no request is made; a server that sends parts of a file, as the published one does, was tried with a stand-in; the number of knocks for each kind of press; the recording for the owner has no clicks. *Not checked:* how loud the knock is on a real phone once VoiceOver lowers it.
+
 ## The website
 
 Since 1 December 2026 (the simplification, above) the site has four pages in its menu and a shared header:
