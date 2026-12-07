@@ -211,11 +211,28 @@ function mount(sky) {
   // second where the pointer is a finger or the press came from the keyboard or a screen reader; ?lead=1.5 sets it, in
   // seconds, for trying on a phone), a little longer when the main button has just taken another name, and it gives
   // the screen reader nothing else to read meanwhile.
-  const TOUCHY = matchMedia('(pointer: coarse)').matches;
+  // The owner's screen recording of the same evening showed what VoiceOver does after a press: a fifth of a second
+  // later it says the pressed button again, its name and "button", at about sixteen letters a second; and the phone
+  // lowers every other sound by some 13 dB while it speaks and for a while after: the sound comes back between 1.2 and
+  // 1.6 s after its last word. (It also read the button's description each time, thirteen seconds of it: the main
+  // button has none any more.) So after a press that a screen reader may have made, the wait is as long as the
+  // pressed button's name and the phone's own delay: "Next" a little over two seconds, "What is brightest here?" a
+  // little over three.
+  // Which presses are those? A page cannot ask. But a finger or a mouse goes down on the button itself, somewhere on
+  // it; a screen reader presses for its user with no pointer at all, or at the button's very middle, and so does the
+  // keyboard. A press a finger really made keeps the second it had; a mouse's hardly waits.
   const LEAD = (() => { const v = parseFloat(new URLSearchParams(location.search).get('lead')); return v >= 0 && v <= 5 ? v * 1000 : null; })();
-  let quietUntil = 0, lastLead = 150;
+  let quietUntil = 0, lastLead = 150, reader = false, pressedOn = null;   // reader: a screen reader may have spoken at the last press
   const hold = ms => { quietUntil = Math.max(quietUntil, performance.now() + ms); };
-  const pressed = e => { lastLead = LEAD != null ? LEAD : TOUCHY || e.detail === 0 ? 1000 : 150; hold(lastLead); };
+  const sayTime = name => 250 + 60 * (name.length + 8) + 1200;   // a screen reader saying a name and "button", then the phone giving the sound back: milliseconds from the press
+  const nameOf = b => (b.getAttribute('aria-label') || b.textContent || '').trim();
+  const down = {at: -1e9, on: null, x: 0, y: 0, kind: ''};   // the last time a finger or a mouse went down, and where
+  addEventListener('pointerdown', e => { down.at = performance.now(); down.on = e.target; down.x = e.clientX; down.y = e.clientY; down.kind = e.pointerType || 'mouse'; }, true);
+  const pressed = (e, b) => {
+    pressedOn = b; const r = b.getBoundingClientRect(), own = performance.now() - down.at < 1500 && down.on instanceof Node && b.contains(down.on);
+    reader = !own || (Math.abs(down.x - r.left - r.width / 2) <= 6 && Math.abs(down.y - r.top - r.height / 2) <= 6);
+    lastLead = LEAD != null ? LEAD : reader ? sayTime(nameOf(b)) : down.kind === 'mouse' ? 150 : 1000; hold(lastLead);
+  };
   const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };   // a button's words are written only when they change: what is written again is read again
   // ---- One voice at a time; the stars step back while it speaks
   let voiceRun = 0, voiceNode = null, speaking = false, talking = false;   // talking: an answer or an explanation is being said (it gives way when the lens enters another part of the sky: the hand leads)
@@ -585,9 +602,12 @@ function mount(sky) {
     // asked for, the year that plays).
     if (await say('g:' + s.line) && my === voiceRun && await s.then(my) && run === stepRun && phase === 'tour' && await wait(.6, voiceRun)) { const full = !prompted; prompted = true; log('prompt'); await say(full ? 'g:next' : 'g:next0'); }
   }
-  // Nothing moves from the guide's first step on. The guide's sentence keeps the height of its longest one, and the
-  // strip over the sky keeps the height of its taller state (a step of the guide; the lens's line and buttons), so
-  // that the sky under it stays where it is and a visitor who cannot see presses where the button was.
+  // Nothing under a hand moves. The main button is the first thing in the strip, so nothing above it can push it: it
+  // stands in one place from the opening to the open sky. From the guide's first step on, the guide's sentence keeps
+  // the height of its longest one, and the strip over the sky keeps the height of its taller state (a step of the
+  // guide; the lens's line and buttons), so that the sky under it stays where it is and a visitor who cannot see
+  // presses where the button was. (The opening card is taller than both and gives its room back when the guide starts:
+  // no hand is on the sky yet.)
   function steady() {
     const el = $('ear-line'), was = el.textContent; el.style.minHeight = ''; panel.style.minHeight = '';
     if (!on || phase === 'start') return;
@@ -601,12 +621,17 @@ function mount(sky) {
   }
   addEventListener('resize', () => { if (on) steady(); });
   // One button leads, from the opening to the open sky. It is the first thing in the strip and it stays: its words say
-  // what a press will do next. The other buttons come and go around it.
-  const MAIN = {start: 'Start the guide', tour: 'Next ›', sky: 'What is brightest here?'};
+  // what a press will do next. The other buttons come and go under it. It has a name and nothing else: no description
+  // (a screen reader said the opening's words again after every press), and its arrow is for the eye only.
+  const MAIN = {start: 'Start the guide', tour: 'Next', sky: 'What is brightest here?'};
+  let mainIs = 'start';   // the name the main button wears
   const show = name => {
     for (const k of ['start', 'tour', 'sky']) $('ear-' + k).hidden = k !== name;
-    if (main.textContent !== MAIN[name]) { main.textContent = MAIN[name]; hold(lastLead + 400); }   // a screen reader says the new name first
-    if (name === 'start') main.setAttribute('aria-describedby', 'ear-intro'); else main.removeAttribute('aria-describedby');
+    if (mainIs !== name) {   // a screen reader says the new name first
+      mainIs = name; main.textContent = MAIN[name];
+      if (name === 'tour') { const arrow = document.createElement('span'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = ' ›'; main.append(arrow); }
+      hold(LEAD != null ? LEAD + 400 : reader ? sayTime(MAIN[name]) : lastLead + 400);
+    }
     tools.toggleAttribute('inert', name !== 'sky'); steady();   // the tools wait, switched off where they stand, until the sky is the visitor's
   };
   function syncPanel() {
@@ -615,19 +640,19 @@ function mount(sky) {
   }
   async function begin(tour) {   // from the main button of the opening card, "Go straight to the sky", or "The guide again"
     if (starting) return; starting = true;
-    const note = $('ear-wait'); if (!bank) note.textContent = 'Getting the sounds ready…';
-    const ok = await sound(); starting = false;
+    const note = $('ear-wait'), slow = bank ? 0 : setTimeout(() => { note.textContent = 'Getting the sounds ready…'; }, 1200);   // said only when it takes long: a screen reader reads the line out, and the guide's first words are waiting
+    const ok = await sound(); starting = false; clearTimeout(slow);
     if (!on) return;
     if (!ok) { note.textContent = 'This browser could not start the sounds.'; return; }
     note.textContent = ''; air(true);
-    if (tour) { phase = 'tour'; show('tour'); syncAsk(); steps = null; if (!panel.contains(document.activeElement)) main.focus({preventScroll: true}); go(0); }
+    if (tour) { phase = 'tour'; show('tour'); syncAsk(); steps = null; if (pressedOn !== main && !panel.contains(document.activeElement)) main.focus({preventScroll: true}); go(0); }
     else toSky(false);
   }
   function toSky(taught) {   // the lens is the visitor's
     hush(); stopPlay(); clearInterval(glideTimer); phase = 'sky'; show('sky'); streaming = true; lens.show = true; lens.moved = performance.now(); asked = -1;
     if (taught) heard.place = 1;
     if (!ring() && !partAt()) home(); else settle();
-    syncPanel(); if (!panel.contains(document.activeElement)) main.focus({preventScroll: true}); sky.redraw(); log('sky');   // the focus stays on the main button: the lens's keys answer from there (below), and a screen reader is not sent to the sky to read its keys out
+    syncPanel(); if (pressedOn !== main && !panel.contains(document.activeElement)) main.focus({preventScroll: true}); sky.redraw(); log('sky');   // the focus stays on the main button: the lens's keys answer from there (below), and a screen reader is not sent to the sky to read its keys out
     if (sky.query() && sky.searching()) tell(sky.query()); else if (!heard[sky.layout()]) explain(true);   // a search asked for in the address is told first
   }
   // The arrangement was chosen on the Telescope (again: the one it was in already): the lens starts in its first part,
@@ -656,7 +681,7 @@ function mount(sky) {
     if (!on) return; hush(); stopPlay(); clearInterval(glideTimer); clearTimeout(viewTimer); streaming = false; if (ctx) air(false);
     on = false; phase = ''; lens.show = false; panel.hidden = true; tools.hidden = true; panel.style.minHeight = ''; log('leave'); sky.left();
   }
-  for (const el of [panel, tools]) el.addEventListener('click', e => { if (e.target.closest('button')) pressed(e); }, true);   // before the button's own answer: the guide's next words wait
+  for (const el of [panel, tools]) el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(e, b); }, true);   // before the button's own answer: the guide's next words wait
   main.addEventListener('click', () => {
     if (main.getAttribute('aria-disabled') === 'true') return;   // the sky has not come yet
     if (phase === 'start') begin(true);

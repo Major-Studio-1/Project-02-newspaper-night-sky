@@ -225,13 +225,17 @@ body.exhibit.still,body.exhibit.still *{cursor:none!important}
 .ear{flex:none;padding:.625rem .75rem .6875rem;border-top:1px solid var(--line);background:#070b17}
 .ear[hidden],.ear [hidden]{display:none}
 .ear>div{display:flex;flex-direction:column;gap:.5rem}
-/* The strip: its main button is the first thing in it for a screen reader, which starts there when the page loads and
-   stays on it (the owner's test with VoiceOver, 6 December 2026: a button that was put away after its press left the
-   cursor to wander and read the page aloud over the guide's voice). On the screen the words stand first, then the main
-   button, then the other buttons: the three states' own parts are laid out as the strip's own children. */
+/* The strip: its main button is the first thing in it, on the screen and for a screen reader, which starts there when
+   the page loads and stays on it. The words and the other buttons stand under it, in the order they are read: the three
+   states' own parts are laid out as the strip's own children. From the owner's tests with VoiceOver (6 December 2026).
+   First: a button that was put away after its press left the cursor to wander and read the page aloud over the guide's
+   voice. Then, from a screen recording: with the words above it the button moved when they changed, and the cursor's
+   frame stayed behind; and the opening's words, given to the button as its description, were read again after every
+   press, over the guide's voice, although the page had taken the description away. So the button has no description,
+   and it is the first thing in the strip, in the same place in all three states. */
 #ear{box-sizing:border-box;display:flex;flex-direction:column;gap:.5rem;border-top:0;border-bottom:1px solid var(--line)}
 #ear[hidden]{display:none}#ear>div:not([hidden]){display:contents}
-#ear .ear-say,#ear .ear-where{order:1}#ear-main{order:2}#ear .ear-row{order:3}#ear .ear-note{order:4}
+#ear-wait{line-height:1.4;min-height:1.4em;max-width:none}   /* its line is kept while it is empty, and it is a line of its own on a wide screen: what is written there moves nothing */
 #ear-main[aria-disabled="true"]{opacity:.55;cursor:default}
 /* The tools wait, switched off where they stand, until the sky is the visitor's: the sky keeps its size. */
 #ear-tools[inert]{opacity:.38}
@@ -290,7 +294,7 @@ body.ear .site-header{display:none}
 body.story-open #ear-tools{margin-right:var(--story-w)}
 @media(max-width:900px){body.story-open #ear-tools{margin-right:0}}
 @media(min-width:900px){
-  #ear{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}#ear .ear-say,#ear .ear-where{flex:1 1 16rem;min-width:0}#ear .ear-row{flex:none}#ear-main{flex:none;order:4;min-width:14.5em}#ear .ear-note{flex:1 1 100%;order:5}
+  #ear{flex-direction:row;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:.5rem 1.25rem}#ear .ear-say,#ear .ear-where{flex:1 1 16rem;min-width:0;padding-top:.4375rem}#ear .ear-row{flex:none}#ear-main{flex:none;min-width:14.5em}#ear .ear-note{flex:1 1 100%}   /* from the top: the main button keeps its place whatever stands beside it */
   #ear-tour .ear-count{margin-right:.25rem}
 }
 @media(max-height:47.5rem) and (min-width:641px){body.ear .dock{display:none}}   /* a laptop: the years are in the panel, and the sky needs the room */
@@ -310,14 +314,14 @@ body.story-open #ear-tools{margin-right:var(--story-w)}
 __SITE_HEADER__
 <main class="telescope" id="telescope">
 <div class="scope" id="scope">
-<section id="ear" class="ear" aria-label="Audio guide" hidden>
-<button type="button" class="ear-main" id="ear-main" aria-describedby="ear-intro" aria-disabled="true">Start the guide</button>
+<section id="ear" class="ear" hidden>
+<button type="button" class="ear-main" id="ear-main" aria-disabled="true">Start the guide</button>
 <div id="ear-start"><p class="ear-say" id="ear-intro"><b>Audio guide.</b> The night sky by ear: every star is a plucked string, and its note is the town where its story was first printed in this archive. A voice leads you through it. Headphones help.</p>
 <div class="ear-row"><button type="button" id="ear-free">Go straight to the sky</button><button type="button" class="ear-quiet" id="ear-quit0" aria-label="Leave the Audio guide">Leave</button></div>
 <p class="ear-note" id="ear-wait" role="status">Opening the sky…</p>
 <p class="ear-note">With a screen reader on, the buttons do everything. With it off, the sky itself answers a finger: slide to move, tap twice to ask for the brightest star, tap with two fingers to change the arrangement.</p></div>
 <div id="ear-tour" hidden><p class="ear-say" id="ear-line"></p>
-<div class="ear-row"><span class="ear-count" id="ear-count"></span><button type="button" class="ear-quiet" id="ear-end">End the guide</button><button type="button" id="ear-back">‹ Back</button><button type="button" id="ear-again">Again</button></div></div>
+<div class="ear-row"><span class="ear-count" id="ear-count"></span><button type="button" class="ear-quiet" id="ear-end">End the guide</button><button type="button" id="ear-back"><span aria-hidden="true">‹ </span>Back</button><button type="button" id="ear-again">Again</button></div></div>
 <div id="ear-sky" hidden><p class="ear-where" id="ear-where"></p>
 <div class="ear-row"><button type="button" id="ear-prev">North</button><button type="button" id="ear-on">South</button><button type="button" id="ear-days" disabled>Hear its days</button><button type="button" id="ear-open" disabled>Open its story</button><button type="button" id="ear-hush">Stop the voice</button></div></div>
 </section>
