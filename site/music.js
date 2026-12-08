@@ -893,10 +893,24 @@ const airLevel = () => adagio() ? .008 : .021;
 // of its strength is in the partials over it, which ring long. The same bell marks New Year in the Audio guide
 // (work/ear.js).
 const NY_BELL = [[.5, .08, 6], [1, .25, 5.5], [1.2, .22, 4.2], [1.5, .25, 3.6], [2, .6, 4.2], [2.5, .45, 2.8], [3, .55, 2.4], [4, .5, 1.6], [5, .3, 1], [6, .25, .6], [8, .14, .3]];   // ratio to D3, share, seconds to fade by 40 dB
-function newYearBell(E, t, v) {
-  const X = E._; X.note('bell', t, 146.83, v);
-  for (const [r, a, fade] of NY_BELL) {
-    const o = X.osc('sine', 146.83 * r), g = X.gain(0);
+// Piano and Concerto ring it in their own key (the owner, 7 December 2026: on D3 the bell was out of the piano's key,
+// E major, and stood out). Its strike note is the root of the chord sounding at New Year, the nearest to D3, and its
+// thirds take the chord's own third (major, minor, or the fourth of a suspended chord), so every partial belongs to the
+// harmony. Wood keeps the bell on D3, which sits in its seasons' chords (D, G, A, B minor), as does the Audio guide.
+function bellFor(ch) {
+  const name = String(ch && ch.name || 'E'), head = name.split('/')[0];
+  const pc = ({C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11})[name[0]] + (name[1] === '♯' ? 1 : name[1] === '♭' ? -1 : 0);
+  const sus = /sus/.test(head), minor = !sus && /m(?!aj)/.test(head.slice(1));
+  const o = ((pc - 2) % 12 + 12) % 12, midi = 50 + (o > 6 ? o - 12 : o), f0 = 440 * Math.pow(2, (midi - 69) / 12);
+  // its thirds and fifths on the piano's equal temperament (the D3 bell's 1.2 and 1.25 are 14 to 16 cents off it, and beat)
+  const et = n => Math.pow(2, n / 12), third = et(sus ? 5 : minor ? 3 : 4), fifth = et(7);
+  const at = {1.2: third, 2.5: 2 * third, 5: 4 * third, 1.5: fifth, 3: 2 * fifth, 6: 4 * fifth};
+  return {f0, chord: name, partials: NY_BELL.map(([r, a, fade]) => [at[r] || r, a, fade])};
+}
+function newYearBell(E, t, v, bell = null) {
+  const f0 = bell ? bell.f0 : 146.83, X = E._; X.note('bell', t, f0, v);
+  for (const [r, a, fade] of bell ? bell.partials : NY_BELL) {
+    const o = X.osc('sine', f0 * r), g = X.gain(0);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .004); g.gain.setTargetAtTime(0, t + .004, fade / 4.6);
     o.connect(g).connect(E.bus.calendar); o.start(t); o.stop(t + fade * 1.6); X.release(o, g);
   }
@@ -1036,7 +1050,7 @@ function makePlayAdagio(E) {
       if (p >= .8) E.line.to(t, AD.mtof(goal - 12 >= 45 ? goal - 12 : goal), LEVEL.line * (.5 + 2.5 * (p - .8)));   // the cellos join in the busiest fifth
       else E.line.off(t);
     }
-    else if (e.kind === 'year') { const k = Math.min(1, Math.sqrt(30 / S.speed)); E.timp(t, LEVEL.timp * k); newYearBell(E, t, LEVEL.bell * k); }
+    else if (e.kind === 'year') { const k = Math.min(1, Math.sqrt(30 / S.speed)); E.timp(t, LEVEL.timp * k); newYearBell(E, t, LEVEL.bell * k, bellFor(chordFor(e.d).ch)); }   // the bell in the chord of the moment
     else if (e.kind === 'pad') E.orch.set(t, e.freqs, e.bright, e.level);
   };
 }
@@ -1381,6 +1395,7 @@ window.Music = {
     get preloaded() { return !!(E && E.adagio && E.adagio.bank && E.adagio.windBank); },   // the piano and the winds, loaded
     set failRecordings(v) { SAMPLES.fail = !!v; },   // the stand-in recordings fail to load, as with no connection
     set windsDelay(ms) { S.windsDelay = Number(ms) || 0; },   // the winds' recordings arrive this much later, as on a slow first visit
+    bellAt(d) { const b = bellFor(chordFor(d).ch); return {chord: b.chord, f0: +b.f0.toFixed(2), partials: b.partials.map(p => +(b.f0 * p[0]).toFixed(1))}; },   // Piano's and Concerto's New Year bell at day d
     async takeBack() {   // offline: three bars of Wood scheduled at 0.6 to 1 s, taken back at 0.3 s, leave silence after it
       const once = async back => {
         const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, rate = 22050, ctx = new OAC(2, rate * 1.5, rate), E2 = M.Engine(ctx);

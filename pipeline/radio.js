@@ -614,9 +614,12 @@ async function clipBuffer(id) {
 }
 // Recordings a page is going to need, fetched ahead and kept as they come, not decoded, so that a line can still be
 // said when the connection is gone for a moment (the owner, 6 December 2026, of the Audio guide: "load all necessary
-// audio clips early"). A pack that is wanted nearly whole is fetched whole; otherwise each recording by itself, the
-// first alone (a server that does not cut a file sends the whole pack: then the rest need no asking), the others four
-// at a time. Resolves to how many of the recordings asked for are at hand.
+// audio clips early"). A pack that is wanted nearly whole is fetched whole. Otherwise its wanted recordings are
+// gathered into stretches as they lie in the pack (one that follows another within 16 kB goes with it: the 84 names the
+// guide says are one stretch of 0.6 MB), and each stretch is one request, one at a time: asked of a server several at
+// once, the parts of one file can be refused by the browser's own store (seen on the live site, 6 December 2026). A
+// server that does not cut a file sends the whole pack: then the rest need no asking. Resolves to how many of the
+// recordings asked for are at hand.
 let packEnds = null;
 async function keepClips(ids) {
   await loadClips(); if (!clipIndex) return 0;
@@ -635,17 +638,19 @@ async function keepClips(ids) {
   for (const [pack, list] of want) {
     const url = audioBase + clipIndex.packs[pack], bytes = list.reduce((s, x) => s + x[1][2] - x[1][1], 0);
     if (wholePacks.has(url) || bytes > .6 * packEnds[pack]) { jobs.push(whole(url).then(ok => { if (ok) have += list.length; })); continue; }
-    let k = 0;
-    const one = async () => {
-      const [id, e] = list[k++];
-      try {
-        if (wholePacks.has(url)) { if (await whole(url)) have++; return; }
-        const res = await fetch(url, {headers: {Range: `bytes=${e[1]}-${e[2] - 1}`}});
-        if (res.status === 206) { clipBytes.set(id, await res.arrayBuffer()); have++; }
-        else if (res.ok) { const p = res.arrayBuffer(); wholePacks.set(url, p); p.catch(() => wholePacks.delete(url)); await p; have++; }
-      } catch {}
-    };
-    jobs.push((async () => { await one(); const rest = []; for (let w = 0; w < 4; w++) rest.push((async () => { while (k < list.length) await one(); })()); await Promise.all(rest); })());
+    list.sort((x, y) => x[1][1] - y[1][1]);
+    const spans = [];
+    for (const it of list) { const s = spans[spans.length - 1]; if (s && it[1][1] - s.b <= 16384) { s.b = it[1][2]; s.items.push(it); } else spans.push({a: it[1][1], b: it[1][2], items: [it]}); }
+    jobs.push((async () => {
+      for (const s of spans) {
+        try {
+          if (wholePacks.has(url)) { if (await whole(url)) have += s.items.length; continue; }
+          const res = await fetch(url, {headers: {Range: `bytes=${s.a}-${s.b - 1}`}});
+          if (res.status === 206) { const all = await res.arrayBuffer(); for (const [id, e] of s.items) { clipBytes.set(id, all.slice(e[1] - s.a, e[2] - s.a)); have++; } }
+          else if (res.ok) { const p = res.arrayBuffer(); wholePacks.set(url, p); p.catch(() => wholePacks.delete(url)); await p; have += s.items.length; }
+        } catch {}
+      }
+    })());
   }
   await Promise.all(jobs); return have;
 }
