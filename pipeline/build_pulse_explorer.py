@@ -980,12 +980,14 @@ assert '__RADIO_DATA__' not in radio
 (OUT/'radio.html').write_text(fill(radio,'radio',VER,N_STARS),encoding='utf8')
 
 by_id={s['id']:s for s in stars}
-from site_parts import PAGES
+from site_parts import PAGES,KIT
 # (The exhibition is written further down, after Home: its scenes are Home's own parts. work/exhibit_parts.py.)
 
 # How it works and Research notes.
 fill_text=lambda s:(s.replace('__N_STORIES__',f'{N_STARS:,}').replace('__N_MATCHED__',f'{len(families):,}')
                      .replace('__N_PRINTINGS__',f"{sum(f['appearances'] for f in families):,}").replace('__RELEASE__',VER).replace('__REPO__',REPO)
+                     # the Night Sky kit, the way in for an AI tool (How it works, #ai), and the address of the site's guide for AI tools
+                     .replace('__KIT__',KIT).replace('__LLMS_ADDRESS__',PAGES.split('//',1)[1]+'llms.txt')
                      # the twins sentence on How it works: reviewed stories, how many have an automatic twin, how many matched
                      # stories are the twin of more than one, and how many stars the sky would hold without drawing twins once
                      .replace('__N_ELIGIBLE__',f"{manifest['counts']['eligible_pages']:,}")   # the release's usable pages
@@ -1105,13 +1107,21 @@ def copy_with_assets(src,dest):
 shutil.rmtree(OUT/'notes',ignore_errors=True)   # notes/ is generated: start clean, so no stale file lingers
 copy_with_assets(ROOT.parent/'outputs/attention_pilot_report.html',OUT/'notes/attention')
 copy_with_assets(ROOT.parent/'outputs/reading_evidence_2026-11-03/reading_notebook.html',OUT/'notes/reading')
-for leftover in [m for m in ['__EAR_ADDRESS__','__FINDINGS_TOC__','__N_FINDINGS__','__EMBARGO_WAVES__','__EMBARGO_NOTE__','__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
+for leftover in [m for m in ['__KIT__','__LLMS_ADDRESS__','__EAR_ADDRESS__','__FINDINGS_TOC__','__N_FINDINGS__','__EMBARGO_WAVES__','__EMBARGO_NOTE__','__N_STORIES__','__N_MATCHED__','__N_PRINTINGS__','__N_REVIEWED__','__N_TWINNED__','__N_TWINS_SHARED__','__N_ALL_STARS__','__N_NOT_ADMITTED__','__N_ELIGIBLE__','__RELEASE__','__REPO__','__HOME_DATA__','__HOME__','__ARCHIVE__','__N_THREADS__','__REVIEWED_STAMP__','__HOME_HERO__','__HOME_BLOCKS__']
                  for page in ['index.html','method.html','notes.html','findings.html','notebook.html','stories.html'] if m in (OUT/page).read_text(encoding='utf8')]:
     raise AssertionError('Unfilled placeholder '+leftover)
 assert '__FINDINGS__' not in (OUT/'findings.html').read_text(encoding='utf8') and '__NOTEBOOK__' not in (OUT/'notebook.html').read_text(encoding='utf8')
 assert '__STORIES__' not in (OUT/'stories.html').read_text(encoding='utf8')
 
-pages={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest() for name in ['index.html','telescope.html','pulses.html','ear.html','radio.html','stories.html','exhibit.html','method.html','notes.html','findings.html','notebook.html','site.css','glass.js','story.js','radio.js','music.js','ear.js']}
+# A short guide to the site for AI tools that read web pages, at the site's root (work/llms.txt, in the form of llmstxt.org):
+# what the site is, its two tiers, how to read it, and where the Night Sky kit and the data are. The owner, 8 December 2026:
+# the kit is the way in for an AI, as the Audio guide is the way in for a visitor who does not see the page. Its numbers
+# are this build's own.
+llms=fill_text((ROOT/'llms.txt').read_text(encoding='utf8')).replace('__PAGES__',PAGES).replace('__N_NEWSPAPERS__',f"{manifest['counts']['newspapers']:,}")
+assert not re.search(r'__[A-Z0-9_]+__',llms), 'llms.txt: a placeholder is not filled'
+(OUT/'llms.txt').write_bytes(llms.replace('\r\n','\n').encode('utf8'))
+
+pages={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest() for name in ['llms.txt','index.html','telescope.html','pulses.html','ear.html','radio.html','stories.html','exhibit.html','method.html','notes.html','findings.html','notebook.html','site.css','glass.js','story.js','radio.js','music.js','ear.js']}
 # The radio's recorded voices (work/audio_render.py writes audio/ next to the pages; this build leaves it alone). Report
 # how many reviewed passages have a recording; a passage without one is read by the browser's voice on the Radio page, and introduced by the announcer elsewhere.
 audio_summary=None

@@ -27,6 +27,10 @@ MENU = [('telescope', 'telescope.html', 'Telescope'), ('stories', 'stories.html'
 EAR = 'telescope.html?ear=tour'
 EAR_NAME = 'Audio guide: the night sky by ear'
 EAR_TITLE = 'The night sky by ear: every star a note, and a voice to lead you. Made for visitors who do not see the page.'
+# The Night Sky kit: the way into the archive for an AI tool (the owner, 8 December 2026), as the Audio guide is the way in
+# by ear. A person adds it to the AI tool they use; it has a repository of its own. How it works says what it gives
+# (its section #ai), and the footer of every page leads there, under the name people and AI tools look for: MCP server.
+KIT = 'https://github.com/Major-Studio-1/Project-02-newspaper-night-sky-kit'
 # A night sky: one bright four-pointed star and a small companion.
 MARK = ('<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">'
         '<path d="M10 2l1.7 6.3L18 10l-6.3 1.7L10 18l-1.7-6.3L2 10l6.3-1.7z" fill="currentColor"/>'
@@ -122,7 +126,7 @@ def header(active, stories):
 
 
 def footer(release):
-    links = [('index.html', 'Home'), ('telescope.html', 'Telescope'), ('stories.html', 'Threads'), ('radio.html', 'Listen'), ('method.html', 'How it works'), ('findings.html', 'Findings'), (EAR, 'Audio guide'),
+    links = [('index.html', 'Home'), ('telescope.html', 'Telescope'), ('stories.html', 'Threads'), ('radio.html', 'Listen'), ('method.html', 'How it works'), ('findings.html', 'Findings'), (EAR, 'Audio guide'), ('method.html#ai', 'MCP server'),
              ('notes.html', 'Research notes'), ('exhibit.html', 'Exhibition mode'), (f'{REPO}/tree/main/data', 'Data release'), (REPO, 'Code')]
     nav = ''.join(f'<a href="{html.escape(h)}">{t}</a>' for h, t in links)
     return (f'<footer class="site-footer"><div class="site-inner">'

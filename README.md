@@ -66,6 +66,8 @@ The reading and scan checks were done with AI assistants. An independent human s
 
 The recorded voices and the music's recordings are published from a repository of their own, [Project-02-newspaper-night-sky-audio](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky-audio), so this site stays under GitHub Pages' size limit of 1 GB.
 
+**For AI tools (MCP):** the [Night Sky kit](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky-kit) is an MCP server, a figure kit and the sky engine, in a repository of its own. With it an AI tool can hand a person this archive's figures, data slices and night sky, each with its tier of evidence, its coverage and the credit, and can build the same sky from the person's own collection. The site says the same in [How it works](https://newspapers.icare.love/method.html#ai), and gives AI tools that read web pages a short guide at [`llms.txt`](https://newspapers.icare.love/llms.txt).
+
 **Run the site locally** (any Python 3):
 
 ```bash

@@ -189,7 +189,9 @@ def check(ledger, reviewed, children, root):
         parent_of = {'group:' + c: 'group:' + par for yy in years for par, cs in children[yy].items() for c in cs}
         top_of = {p['group']: parent_of.get(p['group'], p['group']) for p in by.values()}   # the reviewed story (a star) each piece is or belongs to
         top_label = {t: groups[t]['label'] for t in set(top_of.values())}
-        lines.append({**s, 'years': years, 'year_papers': {yy: len(reviewed[yy]['newspapers']) for yy in years}, 'by': by, 'acts': acts, 'every': every, 'papers': papers, 'obs': obs, 'kids_of': kids_of,
+        chart_years = list(range(D(s['chart']['from']).year, D(s['chart']['to']).year + 1))     # every year its chart's months touch
+        assert set(years) <= set(chart_years) and all(yy in reviewed for yy in chart_years), f'{sid}: its chart covers its own years, and every year it touches is a reviewed one ({chart_years})'
+        lines.append({**s, 'years': years, 'chart_years': chart_years, 'year_papers': {yy: len(reviewed[yy]['newspapers']) for yy in chart_years}, 'by': by, 'acts': acts, 'every': every, 'papers': papers, 'obs': obs, 'kids_of': kids_of,
                       'top_of': top_of, 'top_label': top_label})
     return lines
 
@@ -255,7 +257,13 @@ def _jit(k):
 def _head(s, sky, order, first):
     """The thread's reviewed stories on the time axis of its chart (x as in _chart): up, how many newspapers printed each;
     numbered and joined in the order they were first printed. Faint behind them, the other stories of the same months in
-    three or more newspapers, in the Telescope's colours (long-running texts left out, as there). sky: the build's stars."""
+    three or more newspapers, in the Telescope's colours (long-running texts left out, as there). sky: the build's stars.
+
+    The other stories are taken by the day each was first printed, whatever its year (8 December 2026). Three charts
+    open before their thread's first year (the King's speech of October 1775 was printed in America in 1776), and until
+    then their stories came from the thread's own years only, so those months were drawn empty, as if nothing had been
+    printed in them. Where the months cross into a new year a line names it, and the key counts the newspapers of every
+    year the chart touches."""
     W, L, top, bottom = 960, 222, 30, 14
     x0, x1 = D(s['chart']['from']), D(s['chart']['to'])
     w = W - L - 18
@@ -263,7 +271,7 @@ def _head(s, sky, order, first):
     at = {st['id']: st for st in sky}
     own = set(order)
     back = [(k, st, SKY_EPOCH + timedelta(days=st['first'])) for k, st in enumerate(sky)
-            if st['year'] in s['years'] and st['kind'] in (0, 1) and not st.get('long') and st['papers'] >= 3 and st['id'] not in own]
+            if st['kind'] in (0, 1) and not st.get('long') and st['papers'] >= 3 and st['id'] not in own]
     back = [(k, st, d) for k, st, d in back if x0 <= d <= x1]
     pmax = max([at[t]['papers'] for t in order] + [st['papers'] for _, st, _ in back])
     H = top + bottom + 22 * (pmax - 2)
@@ -275,7 +283,7 @@ def _head(s, sky, order, first):
     while m <= x1:
         if m >= x0:
             x = X(m)
-            new_year = m.month == 1 and len(s['years']) > 1
+            new_year = m.month == 1 and x0.year != x1.year
             out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top - 6}" y2="{H - bottom}" class="{"hc-year" if new_year else "grid"}"/>')
             if new_year:
                 out.append(f'<text x="{x + 4:.1f}" y="{top - 12}" class="hc-yl">{m.year}</text>')
@@ -300,7 +308,7 @@ def _head(s, sky, order, first):
                    f'<text x="{x:.1f}" y="{y + 3.6:.1f}" class="hc-num" text-anchor="middle">{n}</text></a>')
     out.append('</svg>')
     n_rev = sum(1 for _, st, _ in back if st['kind'])
-    counts = [(s['year_papers'][y], y) for y in s['years']]
+    counts = [(s['year_papers'][y], y) for y in s['chart_years']]
     held = f'{counts[0][0]} newspapers in {counts[0][1]}' + ''.join(f'{" and" if k == len(counts) - 1 else ","} {n} in {y}' for k, (n, y) in enumerate(counts[1:], 1))
     short = ('<figcaption class="key"><i class="rk">1</i> an AI-reviewed story of this thread, by the day it was first printed and the number of newspapers. '
              'Faint: the other stories of those months.</figcaption>')

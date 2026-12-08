@@ -1,0 +1,37 @@
+# Newspaper Night Sky
+
+> What one surviving archive of American newspapers printed between 1770 and 1810, and when. Every story that two or more of its newspapers printed is a star in a night sky: 48,406 stars. The site shows observed facts (newspaper X printed this on date Y) and leaves the conclusions to its readers.
+
+How to read the archive, whenever you use it or describe it:
+
+- **Two tiers of evidence, kept apart.** 857 stories are *AI-reviewed against the page scans*: AI agents read and grouped them and compared every printing with its page scan. The other stories are *matched by algorithm, not reviewed*: put together from long runs of shared wording in machine transcriptions that nobody reviewed. Say which tier a story belongs to when you cite it.
+- **Observed facts only.** A printing is a newspaper, a town, a date and a page. The order of printing does not show who copied whom, unless a paper names its source.
+- **One surviving collection.** 110 newspaper series and 77,331 usable pages, from the Library of Congress's *Chronicling America* through the Smithsonian's Revolution Crossroads dataset. A year with few surviving pages is a gap in the archive, not silence; 1784 to 1786 are thin. Give the coverage beside any count.
+- **A share of the text is not attention, and print is not truth.** How often papers printed something is not how much people cared, and a story printed in thirteen papers can still be wrong.
+- **Not every voice.** No paper in this archive was printed by Native nations, by enslaved people or in Haiti. They speak in it mostly through others.
+
+## For AI tools: the MCP server
+
+- [The Night Sky kit](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky-kit): an MCP server, a figure kit and the sky engine. With it you can hand a person figures the site draws (SVG and PNG), slices of the data (CSV and JSON), and the night sky as a picture, a short film or a live sky for their web page, and you can build the same sky from their own collection. Every delivery from this archive names its tier, its coverage, its sources and the credit. It runs on the person's own computer.
+- [Installing the kit](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky-kit/blob/main/INSTALL.md)
+- [Guide for an AI that prepares someone's own data](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky-kit/blob/main/GUIDE-FOR-AI.md)
+
+## The site
+
+- [How it works](https://newspapers.icare.love/method.html): the method in plain language, and what the site cannot tell you
+- [Telescope](https://newspapers.icare.love/telescope.html): every story as a star, arranged by place, topic or time of year; a star opens its story, with every printing and its page scans
+- [Threads](https://newspapers.icare.love/stories.html): one affair followed from story to story, in the order the papers printed them
+- [Findings](https://newspapers.icare.love/findings.html): what the sky has shown so far, tested, and what was found wrong in the archive
+- [Listen](https://newspapers.icare.love/radio.html): a year of the archive, or one of its stories, as music
+- [Audio guide](https://newspapers.icare.love/ear): the night sky by ear, made for visitors who do not see the page
+
+## Data
+
+- [The data release](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky/tree/main/data): version 0.11.48, with its tables, schema and validation
+- [The process, step by step](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky/blob/main/docs/process.md)
+- [Items the reviews read and did not admit](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky/blob/main/docs/not-admitted/README.md): 3,414 items, each with its reason
+- [Errors found in the archive](https://github.com/Major-Studio-1/Project-02-newspaper-night-sky/tree/main/docs/archive-errata)
+
+## Credit
+
+Newspaper Night Sky · newspapers.icare.love · Haolong · CC BY 4.0. The data packs, data slices and figures the kit hands over are under CC BY 4.0, with that credit; the kit's code is under the MIT License. The archive is built on the Library of Congress's *Chronicling America* and on the Smithsonian's Revolution Crossroads dataset on Hugging Face (`RevolutionCrossroads/loc_chronicling_america_1770-1810`, CC0-1.0).

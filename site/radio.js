@@ -616,10 +616,10 @@ async function clipBuffer(id) {
 // said when the connection is gone for a moment (the owner, 6 December 2026, of the Audio guide: "load all necessary
 // audio clips early"). A pack that is wanted nearly whole is fetched whole. Otherwise its wanted recordings are
 // gathered into stretches as they lie in the pack (one that follows another within 16 kB goes with it: the 84 names the
-// guide says are one stretch of 0.6 MB), and each stretch is one request, one at a time: asked of a server several at
-// once, the parts of one file can be refused by the browser's own store (seen on the live site, 6 December 2026). A
-// server that does not cut a file sends the whole pack: then the rest need no asking. Resolves to how many of the
-// recordings asked for are at hand.
+// guide says are two stretches, 0.6 MB in all, since a town it never says lies among them), and each stretch is one
+// request, one at a time: asked of a server several at once, the parts of one file can be refused by the browser's own
+// store (seen on the live site, 6 December 2026). A server that does not cut a file sends the whole pack: then the rest
+// need no asking. Resolves to how many of the recordings asked for are at hand.
 let packEnds = null;
 async function keepClips(ids) {
   await loadClips(); if (!clipIndex) return 0;
