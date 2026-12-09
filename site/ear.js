@@ -10,13 +10,16 @@
        west or east. A star keeps this voice in every arrangement;
      - louder: printed in more newspapers. Warmer and longer: AI-reviewed against the page scans. Plainer: matched by
        algorithm, not reviewed;
-     - more notes: more stars under the lens (by the square root of their number, so that a crowd does not roar);
+     - more notes: more stars under the lens (by the square root of their number, so that a crowd does not roar). They
+       sound when something changes (the lens moves or comes to a new place; the years, the arrangement or a search
+       change what it holds) and fall silent within three seconds; while the voice answers, reads or explains, they wait;
      - the announcer names the part of the sky the lens enters: a town, a kind of news, a month; and the middle of a
        ring and its outside, which hold no star but tell a hand where it is;
      - where there is no star, only the room's breath is left (the music's air): a gap sounds like a gap;
      - in Orbit the year can play by itself, and a small bell marks New Year (the music's bell).
-   A guide in ten steps teaches this first; every step waits for the visitor. Each arrangement says what it is the
-   first time it is chosen, and again when its button is pressed while one is in it.
+   A guide in seven steps teaches this first; every step waits for the visitor. Each arrangement says what it is the
+   first time it is chosen, and again when its button is pressed while one is in it. Until the guide ends, the site's
+   header and the tools under the sky wait, switched off where they stand.
    Nothing is generated while one listens: the notes are made in the browser, and the voice is the site's recordings
    (work/audio_render.py). The guide's own sentences are work/ear_lines.json, recorded as the clips g:<key>; a sentence
    whose recording cannot be fetched is said by the browser's own voice. One voice at a time: the page's own
@@ -152,7 +155,7 @@ function mount(sky) {
     const tp = D.topic[i]; if (tp >= 0 && D.topics[tp]) famOf[i] = D.topics[tp].family || 0;
     monthOf[i] = new Date(EPOCH + D.first[i] * MS).getUTCMonth();
   }
-  const panel = $('ear'), tools = $('ear-tools'), main = $('ear-main'), where = $('ear-where');
+  const panel = $('ear'), tools = $('ear-tools'), main = $('ear-main'), where = $('ear-where'), head = $('site-header');
   const lens = {x: 0, y: 0, r: RP, show: false, moved: 0, hand: null};   // hand: the angle of Orbit's own hand while the year plays
   let on = false, phase = '', streaming = false, stats = {n: 0, towns: [], fams: [], months: []}, part = '', pending = '', asked = -1, lastCap = '', heard = {};
   let daysRun = null, daysTimer = 0, searchRun = 0;   // a star's days now heard; the search now asked
@@ -216,15 +219,20 @@ function mount(sky) {
   // lowers every other sound by some 13 dB while it speaks and for a while after: the sound comes back between 1.2 and
   // 1.6 s after its last word. (It also read the button's description each time, thirteen seconds of it: the main
   // button has none any more.) So after a press that a screen reader may have made, the wait is as long as the
-  // pressed button's name and the phone's own delay: "Next" a little over two seconds, "What is brightest here?" a
-  // little over three.
+  // pressed button's name and the phone's own delay: "Next" two and a half seconds, "What is brightest here?" three and
+  // a half.
+  // The owner's recording of 8 December 2026 (the whole guide with VoiceOver): the name was not all it said. The main
+  // button was the first thing inside the page's <main>, and after every press VoiceOver said "Next, button, main,
+  // landmark", 2.1 s: the guide began just as it ended, and its sentence was 5 to 13 dB down at its beginning in five
+  // steps of ten. So the strip stands outside <main> now (work/telescope.html), in no landmark of its own, and the
+  // phone's delay is counted at a second and a half (it was measured between 1.2 and 1.6 s).
   // Which presses are those? A page cannot ask. But a finger or a mouse goes down on the button itself, somewhere on
   // it; a screen reader presses for its user with no pointer at all, or at the button's very middle, and so does the
   // keyboard. A press a finger really made keeps the second it had; a mouse's hardly waits.
   const LEAD = (() => { const v = parseFloat(sky.lead); return v >= 0 && v <= 5 ? v * 1000 : null; })();   // ?lead=1.5: handed over by the Telescope, whose address is rewritten before this script is given the sky
   let quietUntil = 0, lastLead = 150, reader = false, pressedOn = null;   // reader: a screen reader may have spoken at the last press
   const hold = ms => { quietUntil = Math.max(quietUntil, performance.now() + ms); };
-  const sayTime = name => 250 + 60 * (name.length + 8) + 1200;   // a screen reader saying a name and "button", then the phone giving the sound back: milliseconds from the press
+  const sayTime = name => 250 + 60 * (name.length + 8) + 1500;   // a screen reader saying a name and "button", then the phone giving the sound back: milliseconds from the press
   const nameOf = b => (b.getAttribute('aria-label') || b.textContent || '').trim();
   const down = {at: -1e9, on: null, x: 0, y: 0, kind: ''};   // the last time a finger or a mouse went down, and where
   addEventListener('pointerdown', e => { down.at = performance.now(); down.on = e.target; down.x = e.clientX; down.y = e.clientY; down.kind = e.pointerType || 'mouse'; }, true);
@@ -262,7 +270,7 @@ function mount(sky) {
   }
   // ---- The recordings the guide will need, fetched when its card opens and kept (work/radio.js, keepClips): its own
   // lines, all of them; the names it says (towns, months, years); and, once its steps are known, the passage of the
-  // star the seventh step asks for. A connection that is gone for a moment then takes no step's voice away (the owner,
+  // star the fourth step asks for. A connection that is gone for a moment then takes no step's voice away (the owner,
   // 6 December 2026: "the user will hear no voice guide reading but just breath or blank maybe").
   let kept = null;
   const keep = () => kept || (kept = Radio.live.clips.load().then(() => {
@@ -271,14 +279,14 @@ function mount(sky) {
     ids = [...new Set(ids)].filter(id => Radio.live.clips.has(id));   // each once (two towns may share a name); a name with no recording is said by the browser's own voice
     return Radio.live.clips.keep(ids).then(n => { log('kept ' + n + ' of ' + ids.length); if (n < ids.length) kept = null; return n; });   // not all of them: asked again at the next chance
   }).catch(() => { kept = null; return 0; }));
-  // The star the guide's seventh step asks for, in the view as it stands: the brightest of the town it names.
+  // The star the guide's fourth step asks for, in the view as it stands: the brightest of the town it names.
   function keepAsked() {
     const T = stats.towns, t = T.find(x => x.name === sky.ask) || (T.length ? T.reduce((a, b) => b.n > a.n ? b : a) : null); if (!t) return;
     let b = -1; sky.shown(i => { if (townOf[i] === t.k && better(i, b)) b = i; });
     if (b >= 0) Radio.live.clips.keep([(D.kind[b] ? 's:' : 't:') + D.id[b]]).then(n => log('kept the asked star: ' + n));
   }
   // ---- One voice at a time; the stars step back while it speaks
-  let voiceRun = 0, voiceNode = null, speaking = false, talking = false;   // talking: an answer or an explanation is being said (it gives way when the lens enters another part of the sky: the hand leads)
+  let voiceRun = 0, voiceNode = null, speaking = false, talking = false;   // talking: an answer or an explanation is being said (it gives way when the lens enters another part of the sky: the hand leads). 2: the stars wait for it; 1: a short announcement, under which they go on
   const duck = to => { if (ctx) strings.gain.setTargetAtTime(to, ctx.currentTime, to < 1 ? .05 : .12); };
   // A voice that is stopped fades over a fortieth of a second: cut dead in the middle of a word, it would click.
   function hush() {
@@ -352,19 +360,31 @@ function mount(sky) {
     clearInterval(glideTimer); const from = [lens.x, lens.y], t0 = performance.now(); if (reduced) ms = 1;
     glideTimer = setInterval(() => { const f = Math.min(1, (performance.now() - t0) / ms), e = f * f * (3 - 2 * f); moveTo(from[0] + (goal[0] - from[0]) * e, from[1] + (goal[1] - from[1]) * e); if (f >= 1) clearInterval(glideTimer); }, 30);
   }
-  const coastX = y => {   // along the towns, north to south: where the up and down keys lead
-    const s = stats.towns; if (s.length < 2) return lens.x; if (y >= s[0].xy[1]) return s[0].xy[0]; if (y <= s[s.length - 1].xy[1]) return s[s.length - 1].xy[0];
-    for (let i = 0; i < s.length - 1; i++) { const a = s[i].xy, b = s[i + 1].xy; if (y <= a[1] && y >= b[1]) return a[1] === b[1] ? a[0] : a[0] + (b[0] - a[0]) * (a[1] - y) / (a[1] - b[1]); }
-    return lens.x;
-  };
 
-  // ---- The stars under the lens sound; a part of the sky that comes under it is named once the voice is free
+  // ---- The stars under the lens sound when something changes; a part of the sky that comes under it is named once the
+  // voice is free.
+  // Until 8 December 2026 a lens at rest went on sounding, a quarter as many notes, without end: over Philadelphia in
+  // the guide's own view (1,046 stars under the lens) fourteen notes a second, measured on the built site, and as many
+  // under the voice that answered or read. The owner, with a recording of 57 such seconds: "the audio is a bit noisy
+  // as it is constantly playing the random percussions when in the sky where dense stars are in focus but user not
+  // actively changing it or user is listening to the read aloud". So the stars answer a change and then are silent:
+  //   - a change is the lens moving or coming to a new place, or the years, the arrangement or a search changing what
+  //     it holds (lens.moved is its time). For four tenths of a second the stars sound in full, then they thin out; at
+  //     three seconds nothing is left but the room's breath;
+  //   - while the voice answers, reads or explains (talking is 2) they wait. Under a part's name or the years, which
+  //     are short, they go on;
+  //   - after a press that a screen reader may have made they wait until it has spoken (quietUntil), and begin then:
+  //     the phone holds every other sound down meanwhile.
+  // Orbit's own hand (Play the year) is a change all the time: the year sounds as long as it plays.
+  const REST = [400, 1300, 3000];   // milliseconds after a change: in full until the first, a quarter at the second, nothing from the third
+  const rest = ms => ms <= REST[0] ? 1 : ms <= REST[1] ? 1 - .75 * (ms - REST[0]) / (REST[1] - REST[0]) : ms < REST[2] ? .25 * (REST[2] - ms) / (REST[2] - REST[1]) : 0;
   function tick() {
     if (!on || !streaming || !bank || sky.busy()) return;
     if (scrub) { yearSound(); return; }   // a finger is on the ruler of years: its year sounds, and the lens waits
     const now = performance.now(), here = partAt(), n = here && here.still ? 0 : lens.hand != null ? sky.hits(lens.hand, 0, TAU / 24, true) : sky.hits(lens.x, lens.y, lens.r, false);
-    if (n && !daysRun) {   // while a star's days are heard, the stars under the lens wait
-      const moving = lens.hand != null ? .55 : Math.max(.25, 1 - Math.max(0, now - lens.moved - 400) / 1200);   // a hand at rest hears its place more quietly
+    const woke = reader ? Math.max(lens.moved, quietUntil) : lens.moved;   // when the change may be heard
+    if (n && !daysRun && talking !== 2 && now >= woke) {   // while a star's days are heard, the stars under the lens wait
+      const moving = lens.hand != null ? .55 : rest(now - woke);
       let k = rateOf(n) * moving * TICK / 1000, whole = Math.floor(k); if (Math.random() < k - whole) whole++;
       for (let j = 0; j < whole; j++) { const i = sky.buf[Math.floor(Math.random() * n)], t = towns[townOf[i]]; if (t) note(t, !!D.kind[i], loud(D.papers[i]), ctx.currentTime + .02 + Math.random() * TICK / 1000); }
       if (whole) log('stars ' + whole);
@@ -395,7 +415,7 @@ function mount(sky) {
   // opening), a matched story's title.
   const better = (i, j) => j < 0 || D.papers[i] > D.papers[j] || (D.papers[i] === D.papers[j] && (D.kind[i] > D.kind[j] || (D.kind[i] === D.kind[j] && D.first[i] < D.first[j])));   // the brighter of two stars: more newspapers; then AI-reviewed; then the earlier
   async function ask(cut = 12) {
-    stopPlay(); hush(); talking = true; const my = voiceRun, here = partAt(); let b = -1;
+    stopPlay(); hush(); talking = 2; const my = voiceRun, here = partAt(); let b = -1;
     if (!ring()) { if (here) sky.shown(i => { if (townOf[i] === here.town.k && better(i, b)) b = i; }); }
     else if (!(here && here.still)) { const n = sky.hits(lens.x, lens.y, lens.r, false); for (let k = 0; k < n; k++) if (better(sky.buf[k], b)) b = sky.buf[k]; }
     log('ask ' + (b < 0 ? 'empty' : D.id[b]));
@@ -411,10 +431,12 @@ function mount(sky) {
     return done(await say('g:matched0'));
   }
   // An arrangement says what it is: whole (its sentence) the first time and when it is asked again, else by its name alone.
-  async function explain(whole) { const line = sky.layout(); hush(); talking = true; const my = voiceRun; heard[line] = 1; await say('g:' + line + (whole ? '' : '0')); if (my === voiceRun) talking = false; }
+  async function explain(whole) { const line = sky.layout(); hush(); talking = 2; const my = voiceRun; heard[line] = 1; await say('g:' + line + (whole ? '' : '0')); if (my === voiceRun) { talking = false; lens.moved = performance.now(); } }   // said to its end: now the place the lens stands in is heard
   // A control that does not apply stays where it is and is switched off, never hidden: for a visitor who cannot see,
   // nothing may move, appear or disappear when the state changes (the owner, 4 December 2026).
   function syncAsk() { const off = !(asked >= 0 && phase === 'sky'); $('ear-open').disabled = off; $('ear-days').disabled = off; }
+  let stepped = 0;
+  const step = dir => { const now = performance.now(); if (now - stepped < 120) return; stepped = now; hop(dir); };   // one gesture may arrive twice (a key and a changed value): it is one step
   function hop(dir) {   // to the next part: a town to the north or the south; the next kind of news or month around the ring
     stopPlay(); let goal = null;
     if (!ring()) { const T = stats.towns, to = dir > 0 ? T.find(t => t.xy[1] < lens.y - .004) : [...T].reverse().find(t => t.xy[1] > lens.y + .004); if (to) goal = to.xy; }
@@ -423,7 +445,7 @@ function mount(sky) {
       let to = dir > 0 ? mids.find(m => m > a + .03) : [...mids].reverse().find(m => m < a - .03); if (to === undefined) to = dir > 0 ? mids[0] : mids[mids.length - 1];
       goal = ringPoint(to);
     }
-    if (goal) glide(goal);
+    if (goal) glide(goal); else settle();   // no part farther on: the name of this one is said again
   }
   // Orbit can play by itself: a hand goes around the ring, a month in a little over a second, and the bell marks New
   // Year. turns: how many years (the guide plays one); none: until it is stopped.
@@ -436,6 +458,7 @@ function mount(sky) {
     if (lens.hand != null) { stopPlay(); return false; }
     clearInterval(glideTimer); hush(); const my = voiceRun;
     if (!turns && !heard.play) { heard.play = 1; if (!await say('g:play') || my !== voiceRun) return false; }
+    if (reader && quietUntil > performance.now() && !await wait((quietUntil - performance.now()) / 1000, my)) return false;   // a screen reader is still saying the button: the year begins when it has
     lens.hand = 0; let done = 0; $('ear-play').textContent = 'Stop the year'; bell(ctx.currentTime + .05); log('play start');
     return new Promise(res => {
       playDone = res;
@@ -447,7 +470,7 @@ function mount(sky) {
     });
   }
   async function sayYears(ys) {   // after travelling in time: the years now in view
-    hush(); talking = true; const my = voiceRun;
+    hush(); talking = 1; const my = voiceRun;
     if (!ys) await say('g:allyears'); else if (await say('a:year:' + ys[0]) && my === voiceRun && ys[1] !== ys[0] && await say('g:through') && my === voiceRun) await say('a:year:' + ys[1]);
     if (my === voiceRun) talking = false;
   }
@@ -463,7 +486,7 @@ function mount(sky) {
   async function hearDays() {
     if (daysRun) { stopDays(); return; }
     if (asked < 0 || phase !== 'sky') return;
-    stopPlay(); hush(); talking = true; const my = voiceRun, i = asked; let plan = null;
+    stopPlay(); hush(); talking = 2; const my = voiceRun, i = asked; let plan = null;
     try { plan = await sky.days(i); } catch (e) { log('no days ' + D.id[i]); }
     if (my !== voiceRun) return;
     if (!plan) { talking = false; return; }
@@ -485,7 +508,7 @@ function mount(sky) {
     perYear = null; lastCap = ''; drawRuler();
   }
   async function tell(q) {   // what the search found: said, written, and the sky taken there
-    hush(); talking = true; const my = voiceRun, perYear = new Map(); let n = 0;
+    hush(); talking = 2; const my = voiceRun, perYear = new Map(); let n = 0;
     sky.found(i => { n++; const y = D.year[i]; perYear.set(y, (perYear.get(y) || 0) + 1); });
     log('found ' + n);
     if (!n) { syncSearch(`no story in ${sky.min()} or more newspapers has “${q}”`); await say('g:nothing'); if (my === voiceRun) talking = false; return; }
@@ -500,7 +523,7 @@ function mount(sky) {
   async function search(q) {
     q = (q || '').trim(); const was = sky.query(), run = ++searchRun;
     if (!q && !was) return;
-    stopPlay(); hush(); talking = true; const my = voiceRun; clearInterval(glideTimer);
+    stopPlay(); hush(); talking = 2; const my = voiceRun; clearInterval(glideTimer);
     if (!q) { await sky.search(''); syncSearch(''); measure(); syncPanel(); log('search cleared'); if (my === voiceRun) { await say('g:cleared'); if (my === voiceRun) talking = false; } return; }
     foundText = 'searching…'; lastCap = ''; log('search ' + q);
     const told = say('g:searching');   // said while the search text loads (some megabytes, the first time)
@@ -554,7 +577,7 @@ function mount(sky) {
   function yearSound() {   // the stars of the year under the finger: as many notes as the lens would give them; its name once the finger rests
     const list = years().get(scrub.y) || [], n = list.length, q = sky.query();
     if (n) {
-      const k = rateOf(n) * TICK / 1000; let whole = Math.floor(k); if (Math.random() < k - whole) whole++;
+      const k = rateOf(n) * rest(performance.now() - scrub.at) * TICK / 1000; let whole = Math.floor(k); if (Math.random() < k - whole) whole++;   // a year the finger rests on falls silent as the lens's stars do
       for (let j = 0; j < whole; j++) { const i = list[Math.floor(Math.random() * n)], t = towns[townOf[i]]; if (t) note(t, !!D.kind[i], loud(D.papers[i]), ctx.currentTime + .02 + Math.random() * TICK / 1000); }
     }
     if (scrub.spoken && !scrub.named && !speaking && performance.now() - scrub.at > 380) { scrub.named = true; say('a:year:' + scrub.y); }
@@ -617,27 +640,36 @@ function mount(sky) {
   }
   async function oneYear(my) { streaming = true; part = ''; pending = ''; const whole = await play(1); if (phase === 'tour') streaming = false; return whole; }   // whole: the year went around and was not stopped
   let steps = null, at = 0, prompted = false, starting = false, stepRun = 0;
+  // Seven steps, each of one sentence or more: a sentence, then what it says, heard. Until 8 December 2026 every
+  // sentence was a step of its own, ten of them: the owner's recording of that day took four minutes and five seconds
+  // for the ten, and every press costs a visitor with a screen reader some six seconds ("Press Next.", the press, the
+  // screen reader saying the button again, the guide's wait). The sentences are the ones that were recorded (tour1 to
+  // tour10): where a note says its town (high in the north, low in the south, the towns from north to south) is one
+  // step now, and how many notes there are (more stories, more notes; the empty sky) another.
   function tourSteps() {
     const T = stats.towns, most = T.reduce((a, b) => b.n > a.n ? b : a), least = T.reduce((a, b) => b.n < a.n ? b : a), asks = T.find(t => t.name === sky.ask) || most;
-    keepAsked();   // the star the seventh step asks for, in the guide's own view: its recording is fetched now
+    keepAsked();   // the star the fourth step asks for, in the guide's own view: its recording is fetched now
     return [
-      {line: 'tour1', layout: 'place', then: my => singles(most, 3, .7, my)},
-      {line: 'tour2', layout: 'place', then: async my => await singles(T[0], 4, .4, my) && say('a:town:' + T[0].name)},
-      {line: 'tour3', layout: 'place', then: async my => await singles(T[T.length - 1], 4, .4, my) && say('a:town:' + T[T.length - 1].name)},
-      {line: 'tour4', layout: 'place', then: async my => { for (const t of T) { lensTo(t.xy); note(t, true, .22, ctx.currentTime + .03); log('note ' + t.name); if (!await wait(.45, my) || !await say('a:town:' + t.name) || !await wait(.4, my)) return false; } return true; }},
-      {line: 'tour5', layout: 'place', then: async my => { for (const t of [least, most]) if (!await say('a:town:' + t.name) || !await burst(t, 2.7, my)) return false; return true; }},
-      {line: 'tour6', layout: 'place', then: my => { lensTo(emptySpot()); return wait(2.6, my); }},
-      {line: 'tour7', layout: 'place', then: async my => { clearInterval(glideTimer); moveTo(asks.xy[0], asks.xy[1]); return ask(9); }},
-      {line: 'tour8', layout: 'topic', then: around},
-      {line: 'tour9', layout: 'orbit', then: oneYear},
-      {line: 'tour10', layout: 'place', then: async () => true},
+      {layout: 'place', parts: [{line: 'tour1', then: my => singles(most, 3, .7, my)}]},
+      {layout: 'place', parts: [
+        {line: 'tour2', then: async my => await singles(T[0], 4, .4, my) && say('a:town:' + T[0].name)},
+        {line: 'tour3', then: async my => await singles(T[T.length - 1], 4, .4, my) && say('a:town:' + T[T.length - 1].name)},
+        {line: 'tour4', then: async my => { for (const t of T) { lensTo(t.xy); note(t, true, .22, ctx.currentTime + .03); log('note ' + t.name); if (!await wait(.45, my) || !await say('a:town:' + t.name) || !await wait(.4, my)) return false; } return true; }}]},
+      {layout: 'place', parts: [
+        {line: 'tour5', then: async my => { for (const t of [least, most]) if (!await say('a:town:' + t.name) || !await burst(t, 2.7, my)) return false; return true; }},
+        {line: 'tour6', then: my => { lensTo(emptySpot()); return wait(2.6, my); }}]},
+      {layout: 'place', parts: [{line: 'tour7', then: async my => { clearInterval(glideTimer); moveTo(asks.xy[0], asks.xy[1]); return ask(9); }}]},
+      {layout: 'topic', parts: [{line: 'tour8', then: around}]},
+      {layout: 'orbit', parts: [{line: 'tour9', then: oneYear}]},
+      {layout: 'place', parts: [{line: 'tour10', then: async () => true}]},
     ];
   }
   async function go(k) {
     hush(); stopPlay(); clearInterval(glideTimer); streaming = false; coming(true);   // the step's sentence is on its way (the stars may have to change places first)
-    if (!steps) { sky.setView(); measure(); steps = tourSteps(); steady(); syncSearch(''); }
+    const first = !steps; if (first) { sky.setView(); measure(); steps = tourSteps(); syncSearch(''); }
     at = Math.max(0, Math.min(steps.length - 1, k)); const my = voiceRun, s = steps[at], run = ++stepRun;
-    $('ear-line').textContent = textOf(s.line); $('ear-count').textContent = `Step ${at + 1} of ${steps.length}`; $('ear-back').disabled = at === 0;
+    $('ear-line').textContent = textOf(s.parts[0].line); $('ear-count').textContent = `Step ${at + 1} of ${steps.length}`; $('ear-back').disabled = at === 0;
+    if (first) steady();   // measured with the step's number written: the row it stands in decides how wide the sentence's column is (measured before it, the strip grew by a line at the last step in a window 1,024 px wide)
     log('step ' + (at + 1));
     if (sky.layout() !== s.layout) { sky.setLayout(s.layout); if (!await wait(reduced ? .1 : 1.5, my)) return; }   // the stars go to their places first
     lens.show = true; sky.redraw();
@@ -647,7 +679,14 @@ function mount(sky) {
     // still on it. Said in full once, then in two words.
     // "Heard to its end" is asked of the step, not of the voice: a step's own sounds may take the voice (the star that is
     // asked for, the year that plays).
-    if (await say('g:' + s.line) && my === voiceRun && await s.then(my) && run === stepRun && phase === 'tour' && await wait(.6, voiceRun)) { const full = !prompted; prompted = true; log('prompt'); await say(full ? 'g:next' : 'g:next0'); }
+    // A step's sentences follow each other after a breath, and the strip writes the one that is being said.
+    let whole = true;
+    for (const [j, p] of s.parts.entries()) {
+      const mine = voiceRun;
+      if (j) { if (!await wait(.45, mine) || run !== stepRun || phase !== 'tour') { whole = false; break; } $('ear-line').textContent = textOf(p.line); log('say on'); }
+      if (!(await say('g:' + p.line) && mine === voiceRun && await p.then(mine)) || run !== stepRun || phase !== 'tour') { whole = false; break; }
+    }
+    if (whole && await wait(.6, voiceRun) && run === stepRun && phase === 'tour') { const full = !prompted; prompted = true; log('prompt'); await say(full ? 'g:next' : 'g:next0'); }
   }
   // Nothing under a hand moves. The main button is the first thing in the strip, so nothing above it can push it: it
   // stands in one place from the opening to the open sky. From the guide's first step on, the guide's sentence keeps
@@ -667,6 +706,12 @@ function mount(sky) {
     tour.hidden = a; lens$.hidden = b; if (H) panel.style.minHeight = H + 'px';
   }
   addEventListener('resize', () => { if (on) steady(); });
+  // The site's header while the guide is on (the owner, 8 December 2026: "the menu is missing in that mode now, user
+  // can only work on the sky but nothing else", and then: "we do not need to have the menu in the tour. but after the
+  // tour you need to think how blind ppl navigate"). It stands where it stands on every page. Through the opening and
+  // the guide's steps it is switched off, dimmed and taken from the screen reader (which then meets the guide's main
+  // button first, as it must: work/telescope.html); when the sky is the visitor's it comes on, and nothing has moved.
+  const offHead = off => { if (!head) return; head.toggleAttribute('inert', off); if (off) head.setAttribute('aria-hidden', 'true'); else head.removeAttribute('aria-hidden'); };
   // One button leads, from the opening to the open sky. It is the first thing in the strip and it stays: its words say
   // what a press will do next. The other buttons come and go under it. It has a name and nothing else: no description
   // (a screen reader said the opening's words again after every press), and its arrow is for the eye only.
@@ -679,7 +724,7 @@ function mount(sky) {
       if (name === 'tour') { const arrow = document.createElement('span'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = ' ›'; main.append(arrow); }
       hold(LEAD != null ? LEAD + 400 : reader ? sayTime(MAIN[name]) : lastLead + 400);
     }
-    tools.toggleAttribute('inert', name !== 'sky'); steady();   // the tools wait, switched off where they stand, until the sky is the visitor's
+    tools.toggleAttribute('inert', name !== 'sky'); offHead(name !== 'sky'); steady();   // the tools wait, switched off where they stand, until the sky is the visitor's; and so does the site's header
   };
   function syncPanel() {
     setText($('ear-prev'), ring() ? 'Back around' : 'North'); setText($('ear-on'), ring() ? 'On around' : 'South');
@@ -715,8 +760,9 @@ function mount(sky) {
   function viewChanged() {   // the Telescope shows other years or other stories
     if (!on) return; clearTimeout(viewTimer);
     viewTimer = setTimeout(() => {
-      if (!on) return; perYear = null; measure(); syncPanel(); sky.aim();
+      if (!on) return; perYear = null; const was = stats.n; measure(); syncPanel(); sky.aim();
       const ys = sky.years(), key = ys ? ys.join('-') : 'all', changed = key !== yearsKey, quiet = quietYears; yearsKey = key; quietYears = false;
+      if ((changed || stats.n !== was) && phase === 'sky') lens.moved = performance.now();   // other stars stand under the lens: they are heard
       if (changed && phase === 'sky') { stopPlay(); if (!quiet) sayYears(ys); }   // quiet: the ruler was moved as a slider, and a screen reader says its value
     }, 600);
   }
@@ -728,7 +774,7 @@ function mount(sky) {
   }
   function leave() {
     if (!on) return; hush(); stopPlay(); clearInterval(glideTimer); clearTimeout(viewTimer); streaming = false; if (ctx) air(false);
-    on = false; phase = ''; lens.show = false; panel.hidden = true; tools.hidden = true; panel.style.minHeight = ''; log('leave'); sky.left();
+    on = false; phase = ''; lens.show = false; panel.hidden = true; tools.hidden = true; panel.style.minHeight = ''; offHead(false); log('leave'); sky.left();
   }
   for (const el of [panel, tools]) el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pressed(e, b); }, true);   // before the button's own answer: the guide's next words wait
   main.addEventListener('click', () => {
@@ -739,7 +785,7 @@ function mount(sky) {
   });
   $('ear-free').addEventListener('click', () => begin(false));
   $('ear-back').addEventListener('click', () => go(at - 1)); $('ear-again').addEventListener('click', () => go(at));
-  $('ear-end').addEventListener('click', () => toSky(at >= 3));
+  $('ear-end').addEventListener('click', () => toSky(at >= 2));   // from the third step on, the visitor has heard what a note's place is
   $('ear-prev').addEventListener('click', () => hop(-1)); $('ear-on').addEventListener('click', () => hop(1));
   $('ear-play').addEventListener('click', () => play());
   $('ear-hush').addEventListener('click', () => { stopPlay(); hush(); });
@@ -765,10 +811,17 @@ function mount(sky) {
   const api = window.Ear.guide = {
     get on() { return on; }, get phase() { return phase; }, lens, start, leave, arranged, viewChanged,
     pointer(x, y) { if (phase !== 'sky') return; stopPlay(); clearInterval(glideTimer); moveTo(x, y); },   // a finger or the mouse, on the "now" frame
-    key(e) {   // from the sky: the arrows move the lens, Space asks, Page Up and Page Down travel a year
+    // The keys: the arrows take the lens to the next part (a town to the north or the south; the next kind of news or
+    // month around the ring), Space asks, Page Up and Page Down travel a year. Until 8 December 2026 the arrows moved
+    // the lens a small way; a finger or the mouse still does. From part to part is what a screen reader's own gesture
+    // for a slider needs (the sky is one to it while the guide is on: work/telescope.html): on a phone a swipe up or
+    // down on a slider reaches the page as one press of an arrow key (WebKit, AccessibilityNodeObject.cpp,
+    // postKeyboardKeysForValueChange: ArrowUp and ArrowDown for an upright slider, ArrowRight and ArrowLeft for a level
+    // one), and one press must arrive somewhere.
+    key(e) {
       if (phase !== 'sky') return false;
-      const d = {ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]}[e.key];
-      if (d) { stopPlay(); clearInterval(glideTimer); if (ring()) moveTo(lens.x + d[0] * .07, lens.y + d[1] * .07); else if (d[1]) { const y = lens.y + d[1] * .02; moveTo(coastX(y), y); } else moveTo(lens.x + d[0] * .03, lens.y); return true; }
+      const d = {ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1}[e.key];
+      if (d) { step(d); return true; }
       if (e.key === ' ' || e.key === 'Enter') { ask(); return true; }
       if (e.key === 'd' || e.key === 'D') { hearDays(); return true; }
       if (e.key === '/') { $('ear-q').focus({preventScroll: true}); return true; }
@@ -777,6 +830,11 @@ function mount(sky) {
       return false;
     },
     turn() { if (phase === 'sky') sky.setLayout({place: 'topic', topic: 'orbit', orbit: 'place'}[sky.layout()]); },   // a tap with two fingers: the next arrangement
+    // A screen reader's own ways on the sky. adjust: its gesture for a slider, where the browser changed the slider's
+    // value itself instead of sending a key (more: up the map, or on around the ring). press: it pressed the sky for
+    // its visitor (a double tap), which asks for the brightest star; it may say the sky's name first, so the answer waits.
+    adjust(more) { if (phase === 'sky') step(ring() ? (more ? 1 : -1) : (more ? -1 : 1)); },
+    press(name) { if (phase !== 'sky') return; pressedOn = null; reader = true; lastLead = LEAD != null ? LEAD : sayTime(name); hold(lastLead); ask(); },
     // for the silent checks
     log: LOG, get part() { return part; }, get step() { return at + 1; }, get stats() { return stats; }, moveTo, ask, hop, play, go, hearDays, search, scrubTo, scrubEnd,
     get quiet() { return Math.max(0, Math.round(quietUntil - performance.now())); },
